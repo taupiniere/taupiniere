@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mon planning · La Taupinière</title>
 <meta name="description" content="Organise ta semaine de travail : place un chapitre, des exercices, un TD ou un DS blanc dans chaque créneau, puis ouvre-le d'un clic.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Manrope:wght@500..800&display=swap">
@@ -153,7 +154,7 @@ textarea{min-height:64px; resize:vertical}
 </style>
 <body>
 <header class="sitetop"><div class="hnav">
-  <a class="logo" href="../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><path d="M3 41c5-8 11-11.5 21-11.5S40 33 45 41v1a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="#fff" opacity=".3"/><circle cx="24" cy="21" r="8" fill="#fff"/><circle cx="21" cy="20" r="1.6" fill="#13213f"/><circle cx="27" cy="20" r="1.6" fill="#13213f"/></svg>La Taupinière</a>
+  <a class="logo" href="../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg>La Taupinière</a>
   <a class="l" href="../">Mon espace</a><a class="l on" href="./">Planning</a><a class="l" href="../#matieres">Matières</a>
 </div></header>
 <main>
@@ -189,7 +190,8 @@ const PLAN = window.TAUPINIERE_PLAN || { firebase: null, mods: [] };
 const MODS = PLAN.mods, MK = Object.fromEntries(MODS.map(m => [m.k, m]));
 const TABS = [['cours', 'Cours'], ['fiche', 'Fiche'], ['demos', 'Démos'], ['cartes', 'Cartes'], ['quiz', 'Quiz'], ['exos', 'Exercices'], ['classiques', 'Classiques'], ['td', 'TD']];
 const TL = Object.fromEntries(TABS);
-const KINDS = [['ch', 'Un chapitre'], ['ds', 'Un DS blanc'], ['review', 'Révisions du jour'], ['mix', 'Mode colle'], ['free', 'Autre chose']];
+const KINDS = [['ch', 'Un chapitre'], ['colle', 'Une colle blanche'], ['ds', 'Un DS blanc'], ['review', 'Révisions du jour'], ['mix', 'Mode colle'], ['free', 'Autre chose']];
+const COLLE_MODS = ['pcsi', 'physique', 'chimie', 'mathspc', 'physpc'];
 const DAYS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
 const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const KEY = 'taupiniere-planning', H0 = 7, H1 = 23;
@@ -245,12 +247,13 @@ function label(s) {
   if (!m) return { a: 'Matière introuvable', b: '' };
   if (s.kind === 'ch') { const c = chOf(s); return { a: c ? c.s : 'Chapitre retiré', b: `${m.label} · ${TL[s.tab] || 'Cours'}` }; }
   if (s.kind === 'ds') { const d = m.ds.find(x => x.id === s.ds); return { a: d ? `DS blanc n° ${d.n}` : 'DS blanc', b: d ? `${m.label} · ${d.t}` : m.label }; }
+  if (s.kind === 'colle') { const c = chOf(s); return { a: 'Colle blanche', b: `${m.label} · ${c ? c.s : 'chapitre retiré'}` }; }
   if (s.kind === 'review') return { a: 'Révisions du jour', b: `${m.label} · cartes à revoir` };
   return { a: 'Mode colle', b: `${m.label} · exercices mélangés` };
 }
 function href(s) {
   const m = MK[s.m]; if (!m || s.kind === 'free') return null;
-  const h = s.kind === 'ch' ? `ch.${s.ch}.${s.tab || 'cours'}` : s.kind === 'ds' ? `ds.${s.ds}` : s.kind;
+  const h = s.kind === 'ch' ? `ch.${s.ch}.${s.tab || 'cours'}` : s.kind === 'colle' ? `colle.${s.ch}` : s.kind === 'ds' ? `ds.${s.ds}` : s.kind;
   return `../${m.dir}/#${h}`;
 }
 
@@ -327,7 +330,7 @@ function drawForm() {
   const c = m.chs.find(x => x.id === s.ch);
   const tabs = TABS.filter(([k]) => (k !== 'classiques' || (c && c.cl)) && (k !== 'td' || m.td));
   if (!tabs.find(t => t[0] === s.tab)) s.tab = 'cours';
-  const kinds = KINDS.filter(([k]) => k !== 'ds' || m.ds.length);
+  const kinds = KINDS.filter(([k]) => (k !== 'ds' || m.ds.length) && (k !== 'colle' || COLLE_MODS.includes(m.k)));
   if (!kinds.find(k => k[0] === s.kind)) s.kind = 'ch';
   if (s.kind === 'ds' && !m.ds.find(d => d.id === s.ds)) s.ds = m.ds[0].id;
   const wd = (parse(s.date).getDay() + 6) % 7, h = href(s), lab = label(s);
@@ -341,8 +344,8 @@ function drawForm() {
   </div>
   <div class="f"><label for="f-mod">Matière</label><select id="f-mod">${optMods(m.k)}</select></div>
   <div class="f"><span class="lbl">Ce que tu fais</span><div class="seg" role="group">${kinds.map(([k, t]) => `<button type="button" class="${k === s.kind ? 'on' : ''}" data-act="kind" data-k="${k}">${t}</button>`).join('')}</div></div>
-  ${s.kind === 'ch' ? `<div class="f"><label for="f-ch">Chapitre</label><select id="f-ch">${optChs(m, s.ch)}</select></div>
-  <div class="f"><span class="lbl">Partie du chapitre</span><div class="seg" role="group">${tabs.map(([k, t]) => `<button type="button" class="${k === s.tab ? 'on' : ''}" data-act="tab" data-k="${k}">${t}</button>`).join('')}</div></div>` : ''}
+  ${s.kind === 'ch' || s.kind === 'colle' ? `<div class="f"><label for="f-ch">${s.kind === 'colle' ? 'Programme de colle' : 'Chapitre'}</label><select id="f-ch">${optChs(m, s.ch)}</select></div>` : ''}
+  ${s.kind === 'ch' ? `<div class="f"><span class="lbl">Partie du chapitre</span><div class="seg" role="group">${tabs.map(([k, t]) => `<button type="button" class="${k === s.tab ? 'on' : ''}" data-act="tab" data-k="${k}">${t}</button>`).join('')}</div></div>` : ''}
   ${s.kind === 'ds' ? `<div class="f"><label for="f-ds">DS blanc</label><select id="f-ds">${m.ds.map(d => `<option value="${esc(d.id)}" ${d.id === s.ds ? 'selected' : ''}>DS ${d.n} · ${esc(d.t)} (${durfr(d.dur)})</option>`).join('')}</select></div>` : ''}
   ${s.kind === 'free' ? `<div class="f"><label for="f-title">Intitulé</label><input id="f-title" maxlength="80" value="${esc(s.title || '')}" placeholder="Relire mes notes, préparer la colle…"></div>` : ''}
   <div class="f"><label for="f-note">Note (facultatif)</label><input id="f-note" maxlength="120" value="${esc(s.note || '')}" placeholder="Exercices 5 à 8, refaire la démo du théorème…"></div>
@@ -367,7 +370,7 @@ function newSlot(date, start) {
 function commit() {
   readForm();
   const s = F, wd = (parse(s.date).getDay() + 6) % 7;
-  const rec = { id: s.id || uid(), m: s.m, kind: s.kind, ch: s.kind === 'ch' ? s.ch : null, tab: s.kind === 'ch' ? s.tab : null, ds: s.kind === 'ds' ? s.ds : null, title: s.kind === 'free' ? s.title : '', note: s.note || '', start: s.start, dur: s.dur, rep: s.rep };
+  const rec = { id: s.id || uid(), m: s.m, kind: s.kind, ch: s.kind === 'ch' || s.kind === 'colle' ? s.ch : null, tab: s.kind === 'ch' ? s.tab : null, ds: s.kind === 'ds' ? s.ds : null, title: s.kind === 'free' ? s.title : '', note: s.note || '', start: s.start, dur: s.dur, rep: s.rep };
   const L0 = label(rec); rec.la = L0.a; rec.lb = L0.b;
   if (s.rep === 'w') { rec.wd = wd; const old = P.slots.find(x => x.id === s.id); rec.from = old && old.rep === 'w' && old.wd === wd ? old.from : ymd(monday(parse(s.date))); rec.skip = old && old.rep === 'w' ? (old.skip || []) : []; }
   else rec.date = s.date;
