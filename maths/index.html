@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Taupinière PCSI</title>
 <meta name="description" content="Cours complet de maths de PCSI, démonstrations, cartes de révision, quiz, exercices corrigés et jeux.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Manrope:wght@500..800&family=JetBrains+Mono:wght@500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap">
@@ -700,17 +701,6 @@ input[type=email],input[type=password]{font:inherit; font-family:var(--f-display
 .cl-table li a{text-decoration:none; color:inherit}
 @media (max-width:640px){ .cl-table li{grid-template-columns:1fr; gap:4px} }
 /* </classiques> */
-/* <planning> */
-.plan-today{margin:0 0 18px; padding:14px 18px; display:grid; gap:4px}
-.plan-today h3{display:flex; gap:8px; align-items:center}
-.plan-today h3 .icon{width:20px; height:20px}
-.plan-today a.small{display:inline-flex; gap:4px; align-items:center}
-.plan-row{display:grid; grid-template-columns:56px minmax(0,1fr) auto; gap:12px; align-items:center; padding:9px 0; border-top:1px solid var(--line)}
-.plan-row .pt{font-weight:800}
-.plan-row .pw{display:flex; flex-direction:column}
-.plan-row.done .pw{opacity:.55; text-decoration:line-through}
-.plan-cta{margin:0 0 18px}
-/* </planning> */
 /* <td-ds> ============ TD imprimables et DS blancs (bloc posé par outils/td_ds_patch.py) ============ */
 .td-tools{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:16px 18px; box-shadow:var(--shadow); margin-bottom:18px}
 .td-opts{display:grid; gap:10px}
@@ -886,6 +876,129 @@ h1,h2,h3,h4{letter-spacing:-.02em}
 .topbar{background:color-mix(in srgb,var(--paper) 92%,transparent)}
 .panel,.card,.ch-card,.exo{box-shadow:var(--shadow)}
 /* </theme-pro> */
+/* <colles> */
+.colle-ck{display:flex; gap:8px; align-items:center; font-size:14.5px; color:var(--ink-2)}
+.colle-ck input{width:18px; height:18px; accent-color:var(--acc, var(--blue))}
+.colle-bar{position:sticky; top:62px; z-index:20; display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap; margin:10px 0 14px; padding:10px 14px; background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow)}
+.colle-steps{display:flex; gap:6px; flex-wrap:wrap; flex:1; font-family:var(--f-display); font-weight:700; font-size:13.5px}
+.colle-steps span{white-space:nowrap; display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:999px; background:var(--surface-3); color:var(--ink-3)}
+.colle-steps span svg{width:14px; height:14px}
+.colle-steps span.on{background:var(--blue-soft); color:var(--blue)}
+.colle-steps span.done{background:var(--green-soft); color:var(--green)}
+.colle-time{font-family:var(--f-display); font-weight:800; font-size:24px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; min-width:72px; text-align:right}
+.colle-time.warn{color:var(--amber)}
+.colle-time.over{color:var(--red)}
+.colle-k{display:flex; align-items:center; gap:10px; font-family:var(--f-display); font-weight:800; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--acc, var(--blue)); margin-bottom:8px}
+.colle-q{font-size:18px; margin:0 0 12px}
+.colle-flash{margin:0 0 6px; padding-left:22px; display:grid; gap:10px}
+.colle-flash .reveal{margin-top:6px}
+.colle-hh{display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap}
+.colle-hh h2{margin:0; font-size:20px}
+.colle-hist{margin-top:18px}
+.colle-row{justify-content:space-between}
+.colle-n{font-family:var(--f-display); font-variant-numeric:tabular-nums}
+.colle-n.good,.colle-big b.good{color:var(--green)}
+.colle-n.bad,.colle-big b.bad{color:var(--red)}
+.colle-big{display:flex; align-items:baseline; gap:8px; font-family:var(--f-display)}
+.colle-big b{font-size:56px; line-height:1; letter-spacing:-.03em}
+.colle-big span{font-size:20px; color:var(--ink-3); font-weight:700}
+.colle-ls{display:grid; gap:6px; max-width:420px}
+.colle-li{display:flex; justify-content:space-between; gap:10px; padding:8px 12px; border-radius:10px; background:var(--surface-2)}
+.colle-li b{font-family:var(--f-display); font-variant-numeric:tabular-nums}
+.colle-cta svg{flex:none}
+@media (max-width:700px){ .colle-bar{top:56px; padding:8px 10px} .colle-steps{flex-basis:100%; font-size:12.5px} .colle-steps span{padding:4px 8px} .colle-time{margin-right:auto; text-align:left} .colle-time{font-size:20px; min-width:60px} .colle-big b{font-size:46px} }
+/* </colles> */
+/* <planning> */
+.plan-today{margin:0 0 18px; padding:14px 18px; display:grid; gap:4px}
+.plan-today h3{display:flex; gap:8px; align-items:center}
+.plan-today h3 .icon{width:20px; height:20px}
+.plan-today a.small{display:inline-flex; gap:4px; align-items:center}
+.plan-row{display:grid; grid-template-columns:56px minmax(0,1fr) auto; gap:12px; align-items:center; padding:9px 0; border-top:1px solid var(--line)}
+.plan-row .pt{font-weight:800}
+.plan-row .pw{display:flex; flex-direction:column}
+.plan-row.done .pw{opacity:.55; text-decoration:line-through}
+.plan-cta{margin:0 0 18px}
+/* </planning> */
+/* <sobre> ============ Habillage « outil de travail » (outils/sobre_patch.py) ============ */
+/* formes : moins arrondi, moins d'ombre */
+.panel,.exo,.ch-card,.stat,.tile,.badge{border-radius:10px; box-shadow:none}
+.btn{border-radius:8px}
+.chip{border-radius:6px}
+.mix-cta{border:1px solid var(--line); border-radius:10px; background:var(--surface); box-shadow:none}
+.mix-cta > .icon{color:var(--ink-3)}
+.mix-cta b{color:var(--ink)}
+.mix-cta:hover{border-color:var(--ink-3)}
+.xp-pop,.tb-streak,.tb-goal,.tb-level{display:none !important}
+b,.stat b,.sb-kpi b,.chip,.side-ch .m{font-variant-numeric:tabular-nums}
+.nav a .icon,.nav a svg{color:var(--ink-3)}
+.nav a.on .icon,.nav a.on svg{color:var(--ink)}
+/* tableau de bord */
+.sb-head{display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; margin:2px 0 18px}
+.sb-head h1{font-size:clamp(26px,3.4vw,34px); letter-spacing:-.025em; margin:4px 0 2px}
+.sb-head p{margin:0}
+.sb-kpis{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; background:var(--surface); border:1px solid var(--line); border-radius:10px; margin-bottom:16px}
+.sb-kpis.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.sb-kpi{padding:14px 16px; border-left:1px solid var(--line); display:flex; flex-direction:column; gap:2px}
+.sb-kpi:first-child{border-left:0}
+.sb-kpi b{font-family:var(--f-display); font-size:24px; font-weight:750; letter-spacing:-.02em; line-height:1.15}
+.sb-kpi b small{font-size:14px; color:var(--ink-3); font-weight:600; margin-left:1px}
+.sb-kpi span{font-size:13.5px; color:var(--ink-2)}
+.sb-kpi small{font-size:12px; color:var(--ink-3)}
+.sb-grid{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:16px; margin-bottom:16px}
+.sb-grid.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr); margin-top:16px}
+.sb-h{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:8px}
+.sb-h h2{margin:0; font-size:17px; letter-spacing:-.01em}
+.sb-h a,.sb-h > span{white-space:nowrap}
+.sb-row{display:grid; grid-template-columns:30px minmax(0,1fr) auto; gap:12px; align-items:center; padding:11px 0; border-top:1px solid var(--line)}
+.sb-today .sb-h + .sb-row,.sb-plan + .sb-row{border-top:0}
+.sb-ic{width:30px; height:30px; border-radius:8px; background:var(--surface-2); display:grid; place-items:center; color:var(--ink-2)}
+.sb-ic svg,.sb-ic .icon{width:16px; height:16px}
+.sb-rt b{display:block; font-family:var(--f-display); font-size:15px; font-weight:650}
+.sb-rt small{color:var(--ink-3); font-size:13px}
+.sb-plan .plan-row{border-radius:0}
+.sb-plan{margin-bottom:4px}
+.sb-tot{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:10px}
+.sb-tot b{font-family:var(--f-display); font-size:26px; letter-spacing:-.02em}
+.sb-tot span{color:var(--ink-2); font-size:14px}
+.sb-bars{display:grid; grid-template-columns:repeat(7,1fr); gap:8px; height:120px; align-items:end}
+.sb-bars.wide{grid-template-columns:repeat(12,1fr); height:150px; margin-top:6px}
+.sb-bars div{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:6px}
+.sb-bars i{display:block; width:100%; max-width:34px; min-height:2px; background:var(--line-2); border-radius:4px 4px 0 0}
+.sb-bars div.today i{background:var(--acc, var(--blue))}
+.sb-bars div.future i{opacity:.35}
+.sb-bars span{font-size:11.5px; color:var(--ink-3); font-family:var(--f-mono)}
+.sb-table-w{margin-bottom:16px}
+.sb-tg{margin-top:12px; padding-top:12px; border-top:1px solid var(--line)}
+.sb-tg .time-goal{margin:0; padding:0; border:0; background:none}
+.sb-week{display:flex; flex-direction:column}
+.sb-week .sb-bars{flex:1; min-height:120px; height:auto}
+.sb-table tr.idle .sb-frac b{color:inherit; font-weight:500}
+.sb-scroll{overflow-x:auto}
+.sb-table{width:100%; border-collapse:collapse; font-size:14px}
+.sb-table th{text-align:left; font-family:var(--f-display); font-weight:650; font-size:12.5px; color:var(--ink-3); padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap}
+.sb-table td{padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap}
+.sb-table tr:last-child td{border-bottom:0}
+.sb-table td a{color:var(--ink); text-decoration:none; font-weight:600; display:inline-flex; gap:10px; align-items:baseline; white-space:normal}
+.sb-table td a:hover{text-decoration:underline}
+.sb-table tr.idle td{color:var(--ink-3)}
+.sb-table tr.idle td a{color:var(--ink-2); font-weight:500}
+.sb-table .sb-grp td{font-family:var(--f-display); font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-3); background:var(--surface-2); padding:6px 10px}
+.sb-n{font-family:var(--f-mono); font-size:11.5px; color:var(--ink-3)}
+.sb-frac{color:var(--ink-3)}
+.sb-frac b{color:var(--ink); font-weight:600}
+.sb-table b.good{color:var(--green)} .sb-table b.bad{color:var(--red)}
+.sb-m{display:inline-flex; align-items:center; gap:8px; font-variant-numeric:tabular-nums; font-size:13px; color:var(--ink-2)}
+.sb-bar{display:block; width:90px; height:6px; border-radius:99px; background:var(--surface-3); overflow:hidden}
+.sb-bar i{display:block; height:100%; background:var(--acc, var(--blue)); border-radius:99px}
+.sb-start{margin-bottom:16px}
+.sb-start h2{margin:0 0 8px; font-size:17px}
+.sb-start ol{margin:0 0 12px; padding-left:20px; color:var(--ink-2); display:grid; gap:3px}
+.sb-badges{margin-top:16px}
+.sb-badges summary{cursor:pointer; font-family:var(--f-display); font-weight:700; font-size:16px}
+.sb-badges .badge-grid{margin-top:12px}
+@media (max-width:900px){ .sb-grid,.sb-grid.even{grid-template-columns:minmax(0,1fr)} .sb-kpis.six{grid-template-columns:repeat(3,minmax(0,1fr))} .sb-kpis.six .sb-kpi:nth-child(4){border-left:0} .sb-kpis.six .sb-kpi:nth-child(n+4){border-top:1px solid var(--line)} }
+@media (max-width:640px){ .sb-kpis,.sb-kpis.six{grid-template-columns:repeat(2,minmax(0,1fr))} .sb-kpi:nth-child(odd){border-left:0} .sb-kpis.six .sb-kpi:nth-child(4){border-left:1px solid var(--line)} .sb-kpi:nth-child(n+3){border-top:1px solid var(--line)} .sb-table .c-hide{display:none} .sb-bar{display:none} .sb-table th,.sb-table td{padding:8px 6px} .sb-bars.wide span{font-size:9.5px} }
+/* </sobre> */
 
 </style>
 <div class="app" id="app"><noscript>Active JavaScript pour utiliser Taupinière.</noscript></div>
@@ -950,7 +1063,7 @@ const IC = {
   cloud: '<path d="M7 18.5h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18.5z"/>'
 };
 const ic = (n, cls = '') => `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
-const LOGO = `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="var(--blue)"/><path d="M3 41c5-8 11-11.5 21-11.5S40 33 45 41v1a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z" fill="var(--on-blue)" opacity=".3"/><path d="M30 9c-2.8-.9-4.8.9-5.2 3.8l-3 20c-.4 2.9-2.4 4.7-5.2 3.8" stroke="var(--on-blue)" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>`;
+const LOGO = `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg>`;
 
 /* ============================================================
    Rendu Markdown léger + LaTeX (KaTeX)
@@ -1329,7 +1442,7 @@ const CHMAP = Object.fromEntries(CH.map(c => [c.id, c]));
 const LS_KEY = 'taupiniere-pcsi-v1';
 function defaultState() {
   return {
-    v: 1, xp: 0, days: {}, time: {}, read: {}, cards: {}, quiz: {}, demos: {}, ex: {}, ds: {}, daily: {}, badges: {},
+    v: 1, xp: 0, days: {}, time: {}, read: {}, cards: {}, quiz: {}, demos: {}, ex: {}, colles: [], ds: {}, daily: {}, badges: {},
     stats: { cards: 0, quizzes: 0, perfect: 0, puzzles: 0, chronoBest: 0, survieBest: 0, pairsBest: 0, pairsPerfect: 0, defiPerfect: 0, bestStreak: 0 },
     settings: { goal: 60, newPerDay: 15, timeGoal: 120, timePeriod: 2, timeAnchor: 0 }, newDay: { d: 0, n: 0 }, last: null, updatedAt: 0, owner: null
   };
@@ -1618,7 +1731,7 @@ function timeChip() {
 function timeGoalHTML() {
   const g = (S.settings.timeGoal | 0) * 60, t = periodTime(), td = S.time[dayNum()] || 0;
   const tools = `<div class="tg-tools"><button class="btn sm ghost" data-act="time-add" data-v="-900" title="Retirer 15 minutes">−15 min</button><button class="btn sm" data-act="time-add" data-v="900" title="Ajouter 15 minutes de travail hors écran">+15 min</button><a class="btn sm ghost" href="#profile">Régler</a></div>`;
-  if (!g) return `<div class="time-goal" id="time-goal"><div class="tg-top"><span>${ic('clock')} Temps de travail aujourd’hui</span><b>${fmtDur(td)}</b></div><div class="tg-sub">Pas d’objectif de temps : tu peux en fixer un dans ton profil.</div>${tools}</div>`;
+  if (!g) return `<div class="time-goal" id="time-goal"><div class="tg-top"><span>${ic('clock')} Temps de travail aujourd’hui</span><b>${fmtDur(td)}</b></div><div class="tg-sub">Pas d’objectif de temps : tu peux en fixer un dans tes statistiques.</div>${tools}</div>`;
   return `<div class="time-goal ${t >= g ? 'done' : ''}" id="time-goal">
     <div class="tg-top"><span>${ic('clock')} ${t >= g ? 'Objectif de temps atteint' : 'Objectif de temps'}</span><b>${fmtDur(t)} / ${fmtDur(g)}</b></div>
     <div class="bar ${t >= g ? 'green' : ''}"><i style="width:${clamp(t / g * 100, 0, 100)}%"></i></div>
@@ -1635,11 +1748,10 @@ function gain(n, why, quiet) {
   S.days[dn] = (S.days[dn] || 0) + n;
   S.stats.bestStreak = Math.max(S.stats.bestStreak || 0, streak());
   save();
-  if (quiet) xpPop(n); else toast(`<span class="x">+${n} XP</span> ${esc(why || '')}`);
-  if (!hadGoal && S.days[dn] >= S.settings.goal) setTimeout(() => toast(`${ic('target')} Objectif du jour atteint !`), 400);
+  /*sobre-gain*/ if (false && !hadGoal && S.days[dn] >= S.settings.goal) setTimeout(() => toast(`${ic('target')} Objectif du jour atteint !`), 400);
   const after = levelOf(S.xp);
   updateTopbar();
-  if (after > before) setTimeout(() => levelUp(after), 350);
+  if (false && after > before) setTimeout(() => levelUp(after), 350);
   checkBadges();
 }
 function xpPop(n) {
@@ -1705,7 +1817,7 @@ function checkBadges() {
   for (const b of BADGES) {
     if (S.badges[b.id]) continue;
     let ok = false; try { ok = b.test(); } catch (e) { ok = false; }
-    if (ok) { S.badges[b.id] = dayNum(); changed = true; setTimeout(() => toast(`${ic(b.icon)} Badge débloqué : <b>${esc(b.name)}</b>`, 3400), 700); }
+    if (ok) { S.badges[b.id] = dayNum(); changed = true; if (false) setTimeout(() => toast(`${ic(b.icon)} Badge débloqué : <b>${esc(b.name)}</b>`, 3400), 700); }
   }
   if (changed) save();
 }
@@ -1787,11 +1899,11 @@ function sideHTML() {
     ${WEB ? `<a href="../">${ic('user')}Mon espace</a>` : ''}
     <a class="${on('home')}" href="#home">${ic('home')}Tableau de bord</a>
     <a class="${on('chapters') || on('ch')}" href="#chapters">${ic('book')}Chapitres</a>
-    <a class="${on('review') || on('mix')}" href="#review">${ic('cards')}Révisions${due ? `<span class="count">${due}</span>` : ''}</a>
+    <a class="${on('review') || on('mix') || on('games') || on('game')}" href="#review">${ic('cards')}Révisions${due ? `<span class="count">${due}</span>` : ''}</a>
+    <a class="${on('colle')}" href="#colle">${ic('clock')}Colles blanches</a>
     <a class="${on('ds')}" href="#ds">${ic('doc')}${DS.length ? 'TD et DS' : 'TD à imprimer'}</a>
     ${WEB ? `<a href="../planning/">${ic('clock')}Mon planning</a>` : ''}
-    <a class="${on('games') || on('game')}" href="#games">${ic('dice')}Salle de jeux</a>
-    <a class="${on('profile')}" href="#profile">${ic('user')}Profil & badges</a>
+    <a class="${on('profile')}" href="#profile">${ic('target')}Mes statistiques</a>
   </nav>
   <div><div class="side-h">Semestre 1</div>${CH.filter(c => c.sem === 1).map(chLink).join('')}</div>
   <div><div class="side-h">Semestre 2</div>${CH.filter(c => c.sem === 2).map(chLink).join('')}</div>`;
@@ -1802,16 +1914,14 @@ function topbarHTML() {
   const td = S.days[dayNum()] || 0, g = S.settings.goal, st = streak();
   return `${WEB ? `<a class="tb-home" href="../" aria-label="Mon espace">${LOGO}</a>` : ''}<button class="search-btn" data-act="search" aria-label="Rechercher">${ic('search')}<span>Rechercher un théorème, une notion…</span><kbd>/</kbd></button>
   <div class="tb-stats">
-    <div class="tb-streak ${st ? '' : 'off'}" title="Série : ${plural(st, 'jour')} d’affilée">${ic('flame')}${st}</div>
-    <div class="tb-goal" title="Objectif du jour : ${g} XP"><div class="ring" style="--p:${clamp(td / g * 100, 0, 100)}"></div><span>${Math.min(td, g)}/${g}</span></div>
     ${timeChip()}
-    <a class="tb-level" href="#profile" title="${esc(levelTitle(L))}"><span class="lv">Niv. ${L}</span><span class="xpbar"><i style="width:${pct}%"></i></span><span class="xptxt">${S.xp} XP</span></a>${acctChip()}
+    ${acctChip()}
   </div>`;
 }
 function bottomHTML() {
   const on = (...n) => n.includes(R[0]) ? 'on' : '';
   const due = allDue().length;
-  return `<a class="${on('home')}" href="#home">${ic('home')}Accueil</a><a class="${on('chapters', 'ch')}" href="#chapters">${ic('book')}Chapitres</a><a class="${on('review', 'mix')}" href="#review">${ic('cards')}Révisions${due ? `<span class="dot">${due > 99 ? '99+' : due}</span>` : ''}</a><a class="${on('games', 'game')}" href="#games">${ic('dice')}Jeux</a><a class="${on('profile')}" href="#profile">${ic('user')}Profil</a>`;
+  return `<a class="${on('home')}" href="#home">${ic('home')}Accueil</a><a class="${on('chapters', 'ch')}" href="#chapters">${ic('book')}Chapitres</a><a class="${on('review', 'mix', 'games', 'game')}" href="#review">${ic('cards')}Révisions${due ? `<span class="dot">${due > 99 ? '99+' : due}</span>` : ''}</a>${typeof viewColle === 'function' ? `<a class="${on('colle')}" href="#colle">${ic('clock')}Colles</a>` : ''}<a class="${on('profile')}" href="#profile">${ic('target')}Stats</a>`;
 }
 function updateTopbar() { const t = $('#topbar'); if (t) t.innerHTML = topbarHTML(); }
 function updateChrome() { $('#side').innerHTML = sideHTML(); updateTopbar(); $('#bottomnav').innerHTML = bottomHTML(); }
@@ -1829,11 +1939,12 @@ function render() {
       case 'ch': html = viewChapter(R[1], R[2] || 'cours', R[3]); break;
       case 'review': html = viewReview(); break;
       case 'mix': html = viewMix(); break;
+      case 'colle': html = viewColle(R[1]); break;
       case 'ds': html = viewDS(R[1], R[2]); break;
       case 'games': html = viewGames(); break;
       case 'game': html = viewGame(R[1]); break;
-      case 'profile': html = viewProfile(); break;
-      default: html = acctNudge() + viewHome();
+      case 'profile': html = viewStats(); break;
+      default: html = viewHomeSobre();
     }
   } catch (e) { console.error(e); html = `<div class="empty">Cette page n’a pas pu s’afficher. <a href="#home">Retour à l’accueil</a></div>`; }
   $('#view').innerHTML = html;
@@ -1841,6 +1952,7 @@ function render() {
   afterRender();
 }
 function afterRender() {
+  if (R[0] === 'colle' && UI.colle && !UI.colle.end) every(colleTick, 500);
   if (R[0] === 'ds' && R[1]) every(dsTick, 1000);
   if ($('#puzzle')) bindPuzzleDnD();
   if (UI.game && UI.game.type === 'chrono' && !UI.game.over && R[0] === 'game') runChronoTimer();
@@ -1862,7 +1974,7 @@ function planToday() {
     .sort((a, b) => a.start.localeCompare(b.start));
   if (!L.length) return `<a class="mix-cta plan-cta" href="../planning/">${ic('clock')}<span><b>Mon planning</b> Organise ta semaine : place un chapitre, des exercices ou un DS blanc dans chaque créneau, et ouvre-le d’un clic. Toutes les matières au même endroit.</span>${ic('right')}</a>`;
   const now = d.getHours() * 60 + d.getMinutes(), mins = t => +t.slice(0, 2) * 60 + +t.slice(3, 5);
-  const href = s => { const dir = PLAN_DIRS[s.m]; if (!dir || s.kind === 'free') return null; const h = s.kind === 'ch' ? `ch.${s.ch}.${s.tab || 'cours'}` : s.kind === 'ds' ? `ds.${s.ds}` : s.kind; return `../${dir}/#${h}`; };
+  const href = s => { const dir = PLAN_DIRS[s.m]; if (!dir || s.kind === 'free') return null; const h = s.kind === 'ch' ? `ch.${s.ch}.${s.tab || 'cours'}` : s.kind === 'colle' ? `colle.${s.ch}` : s.kind === 'ds' ? `ds.${s.ds}` : s.kind; return `../${dir}/#${h}`; };
   const done = s => !!(P.done && P.done[s.id + '@' + today]);
   const next = L.find(s => !done(s) && mins(s.start) + s.dur > now);
   return `<section class="panel plan-today"><div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0;font-size:18px">${ic('clock')} Au programme aujourd’hui</h3><a class="small" href="../planning/">Ouvrir mon planning ${ic('right')}</a></div>
@@ -2436,7 +2548,7 @@ function tabExos(ch) {
     items = ch.exercises.slice().sort((a, b) => a.diff - b.diff || a.num - b.num).map(e => { let h = ''; if (e.diff !== prev) { prev = e.diff; const n = ch.exercises.filter(x => x.diff === e.diff).length; h = `<div class="exo-lvl"><h3>${LV[e.diff][0]} <span class="muted small">(${n})</span></h3><p class="muted small">${LV[e.diff][1]}</p></div>`; } return h + exoHTML(e); }).join('');
   }
   return `<div class="ex-top"><p class="muted" style="margin:0">${ok} / ${ch.exercises.length} réussis. ${mode === 'part' ? 'Les exercices suivent le plan du cours : après chaque partie, fais ceux des niveaux 1 et 2 ; garde les niveaux 3 et 4 pour la fin du chapitre.' : 'Cherche vraiment avant d’ouvrir un indice : 15 minutes de recherche valent mieux qu’une correction lue trop tôt.'}</p>${sw}</div>
-  <a href="#" class="mix-cta" data-act="mix-chapter" data-ch="${ch.id}">${ic('refresh')}<span><b>Chapitre terminé ? Passe en mode colle.</b> Des exercices du chapitre tirés au hasard, sans savoir de quelle partie ils viennent : c’est à toi de reconnaître la méthode.</span></a>${items}`;
+  <a href="#" class="mix-cta" data-act="mix-chapter" data-ch="${ch.id}">${ic('refresh')}<span><b>Chapitre terminé ? Passe en mode colle.</b> Des exercices du chapitre tirés au hasard, sans savoir de quelle partie ils viennent : c’est à toi de reconnaître la méthode.</span></a><a class="mix-cta colle-cta" href="#colle.${ch.id}">${ic('clock')}<span><b>Prêt pour la colle ? Fais une colle blanche.</b> Une démonstration du chapitre puis un exercice, avec un chrono et une note sur 20.</span></a>${items}`;
 }
 
 function rateExercise(id, v) {
@@ -2537,16 +2649,285 @@ function viewMix() {
   </div></article>`;
 }
 
+/* <colles> ============================================================
+   Colles blanches (posé par outils/colles_patch.py)
+   Une question de cours (une démonstration du chapitre, sinon des questions
+   de cours rapides), un exercice, un exercice bonus s'il reste du temps,
+   un chrono, une note sur 20 et un historique gardé dans S.colles.
+   ============================================================ */
+const COLLE_DUR = [20, 30, 55];
+const COLLE_PTS = { cours: { ok: 6, mid: 3, ko: 0 }, ex: { ok: 12, mid: 7, ko: 2 }, bonus: { ok: 2, mid: 1, ko: 0 } };
+function colleCh() { const k = UI.colleCh; return CHMAP[k] ? CHMAP[k] : (S.last && CHMAP[S.last.ch]) ? CHMAP[S.last.ch] : CH[0]; }
+function collePick(list, w) {
+  const tot = list.reduce((a, x) => a + w(x), 0); let r = Math.random() * tot;
+  for (const x of list) { r -= w(x); if (r <= 0) return x; }
+  return list[list.length - 1];
+}
+function collePool(c, also) { const k = CH.indexOf(c); return [c].concat(also && k > 0 ? [CH[k - 1]] : []); }
+function colleDraw(c, also) {
+  const items = [];
+  if (c.demos.length) { const d = collePick(c.demos, d => S.demos[d.id] ? 1 : 3); items.push({ type: 'demo', id: d.id, ch: c.id }); }
+  else if (c.cards.length) {
+    const L = c.cards.map(x => ({ x, r: Math.random() })).sort((a, b) => a.r - b.r).slice(0, 3).map(o => o.x);
+    items.push({ type: 'flash', ids: L.map(x => x.id), ch: c.id });
+  }
+  const exs = collePool(c, also).flatMap(x => x.exercises), w = e => ({ ko: 4, mid: 2, ok: 0.4 })[S.ex[e.id]] || 3;
+  if (!exs.length) return items;
+  const main = exs.filter(e => e.diff === 2 || e.diff === 3);
+  const e1 = collePick(main.length ? main : exs, w);
+  items.push({ type: 'ex', id: e1.id });
+  let rest = exs.filter(e => e !== e1 && e.diff >= 3);
+  if (!rest.length) rest = exs.filter(e => e !== e1);
+  if (rest.length) {
+    const other = rest.filter(e => e.ch !== e1.ch || e.sec !== e1.sec);
+    items.push({ type: 'ex', id: collePick(other.length ? other : rest, w).id, bonus: true });
+  }
+  return items;
+}
+const colleNote = n => String(Math.round(n * 2) / 2).replace('.', ',');
+function colleLeft(C) { return C.dur * 60000 - ((C.t1 || Date.now()) - C.t0); }
+function colleClock(C) {
+  const left = colleLeft(C), a = Math.abs(left), m = Math.floor(a / 60000), s = Math.floor(a % 60000 / 1000);
+  return (left < 0 ? '+' : '') + m + ':' + String(s).padStart(2, '0');
+}
+function colleTick() {
+  const C = UI.colle, el = $('#colle-time');
+  if (!C || C.end || !el) return;
+  const left = colleLeft(C);
+  el.textContent = colleClock(C);
+  el.classList.toggle('warn', left > 0 && left < 120000);
+  el.classList.toggle('over', left <= 0);
+  if (left <= 0 && !C.warned) { C.warned = true; toast('Temps écoulé. En vraie colle, le colleur t’arrêterait ici : termine ta phrase.', 4200); }
+}
+function colleItemName(it) { return it.type === 'ex' ? (it.bonus ? 'Exercice bonus' : 'Exercice') : 'Question de cours'; }
+function colleScore(C) {
+  let cours = null, ex = null, bonus = null, cap = false, hints = 0;
+  C.items.forEach((it, i) => {
+    const r = C.res[i]; if (!r) return;
+    hints += r.h;
+    if (it.type !== 'ex') { cours = Math.max(0, COLLE_PTS.cours[r.v] - r.h); if (r.v === 'ko') cap = true; }
+    else if (!it.bonus) ex = Math.max(0, COLLE_PTS.ex[r.v] - r.h);
+    else bonus = Math.max(0, COLLE_PTS.bonus[r.v] - r.h * 0.5);
+  });
+  let n = (cours || 0) + (ex || 0) + (bonus || 0);
+  if (cap) n = Math.min(n, 10);
+  return { n: Math.min(20, Math.round(n * 2) / 2), cours, ex, bonus, cap, hints };
+}
+function colleFinish() {
+  const C = UI.colle; if (!C || C.end) return;
+  C.end = true; C.t1 = Date.now();
+  const sc = colleScore(C);
+  if (!Object.keys(C.res).length) { UI.colle = null; return; }
+  if (!Array.isArray(S.colles)) S.colles = [];
+  S.colles.push({ t: C.t1, ch: C.ch, also: C.also, dur: C.dur, used: Math.round((C.t1 - C.t0) / 1000), note: sc.n,
+    items: C.items.map((it, i) => ({ type: it.type, id: it.id || null, bonus: !!it.bonus, v: C.res[i] ? C.res[i].v : null, h: C.res[i] ? C.res[i].h : 0 })) });
+  if (S.colles.length > 200) S.colles = S.colles.slice(-200);
+  gain(10 + Math.round(sc.n), 'Colle blanche');
+  save();
+}
+function colleNext() {
+  const C = UI.colle; if (!C) return;
+  C.k++; C.o = { h: 0, sol: false };
+  if (C.k >= C.items.length) colleFinish();
+  else if (C.items[C.k].bonus) C.ask = true;
+  render(); window.scrollTo(0, 0);
+}
+function colleHistory() {
+  const H = (Array.isArray(S.colles) ? S.colles : []).slice().reverse();
+  if (!H.length) return '';
+  const L5 = H.slice(0, 5), avg = L5.reduce((a, x) => a + x.note, 0) / L5.length;
+  return `<section class="panel colle-hist"><div class="colle-hh"><h2>Mes colles blanches</h2><span class="muted small">${H.length} colle${H.length > 1 ? 's' : ''} · ${L5.length > 1 ? `moyenne des ${L5.length} dernières` : 'note'} : <b>${colleNote(avg)}/20</b></span></div>
+  <div class="pe-list">${H.slice(0, 30).map(x => { const c = CHMAP[x.ch]; return `<div class="pe-item colle-row"><span class="pe-t">${new Date(x.t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} · ${esc(c ? c.short : 'Chapitre retiré')}<span class="muted small"> · ${Math.max(1, Math.round(x.used / 60))} min sur ${x.dur}</span></span><b class="colle-n ${x.note >= 12 ? 'good' : x.note < 8 ? 'bad' : ''}">${colleNote(x.note)}/20</b></div>`; }).join('')}</div></section>`;
+}
+function colleSetup(head) {
+  const c = colleCh(), k = CH.indexOf(c), dur = UI.colleDur || 20, also = !!UI.colleAlso && k > 0;
+  const nEx = collePool(c, also).reduce((a, x) => a + x.exercises.length, 0);
+  const opt = x => `<option value="${x.id}" ${x === c ? 'selected' : ''}>${x.sem ? `S${x.sem}·${x.numInSem} — ` : ''}${esc(x.short)}</option>`;
+  return `${head}<p class="muted" style="max-width:70ch;margin-top:0">Comme en vraie colle : <b>une question de cours</b>${c.demos.length ? ' (énoncer et démontrer un résultat du chapitre)' : ''}, puis <b>un exercice</b>, et un second s’il te reste du temps. Un chrono tourne. Travaille au tableau ou sur une feuille, à voix haute si tu peux : en colle, on note aussi la façon d’expliquer. Les indices jouent le rôle des coups de pouce du colleur et coûtent des points. À la fin, tu t’évalues honnêtement et tu obtiens une note sur 20.</p>
+  <div class="panel mix-setup colle-setup">
+    <label class="scope" for="colle-ch">Programme de colle :<select id="colle-ch">${CH.map(opt).join('')}</select></label>
+    ${k > 0 ? `<label class="colle-ck"><input type="checkbox" id="colle-also" ${also ? 'checked' : ''}> Inclure aussi le chapitre précédent (${esc(CH[k - 1].short)}) pour les exercices</label>` : ''}
+    <div class="ex-mode" role="group" aria-label="Durée">${COLLE_DUR.map(d => `<button class="${dur === d ? 'on' : ''}" data-act="colle-dur" data-v="${d}" aria-pressed="${dur === d}">${d} min</button>`).join('')}</div>
+    <p class="small muted" style="margin:0">${c.demos.length ? `Question de cours parmi ${plural(c.demos.length, 'démonstration')} du chapitre` : c.cards.length ? 'Question de cours : trois questions rapides tirées des cartes du chapitre' : 'Pas de question de cours pour ce chapitre'} · ${plural(nEx, 'exercice')} possibles. Les démonstrations pas encore maîtrisées et les exercices ratés ou jamais faits sortent plus souvent.</p>
+    <div><button class="btn primary lg" data-act="colle-start" ${nEx || c.demos.length || c.cards.length ? '' : 'disabled'}>${ic('play')} Commencer la colle</button></div>
+  </div>${colleHistory()}`;
+}
+function colleItemHTML(C, it) {
+  const o = C.o, rate = q => `<div class="selfrate">${q}<button class="btn sm good" data-act="colle-rate" data-v="ok">Réussi</button><button class="btn sm" data-act="colle-rate" data-v="mid">En partie</button><button class="btn sm danger" data-act="colle-rate" data-v="ko">Raté</button></div>`;
+  const hintLbl = `Coup de pouce du colleur (−${it.bonus ? '0,5' : '1'} pt)`;
+  if (it.type === 'demo') {
+    const c = CHMAP[it.ch], d = c && c.demos.find(x => x.id === it.id); if (!d) return '';
+    const vague = !d.title || d.title === 'Démonstration';
+    const ask = vague ? 'Démontre le résultat suivant.' : `Énonce puis démontre : <b>${mdi(d.title)}</b>${LABEL[d.ptype] ? ` <span class="muted">(${esc(LABEL[d.ptype].toLowerCase())})</span>` : ''}.`;
+    const H = [].concat(!vague && d.statement ? ['st'] : [], d.idea ? ['idea'] : []), got = H.slice(0, o.h);
+    const showSt = d.statement && (vague || got.includes('st') || o.sol);
+    return `<div class="colle-k">Question de cours</div><p class="colle-q">${ask}</p>
+      ${showSt ? `<div class="reveal hint"><div class="rl">${vague ? 'Énoncé' : 'Rappel de l’énoncé'}</div><div class="md">${md(d.statement)}</div></div>` : ''}
+      ${got.includes('idea') && !o.sol ? `<div class="reveal hint"><div class="rl">L’idée</div><div class="md">${md(d.idea)}</div></div>` : ''}
+      ${o.sol ? `<div class="reveal sol"><div class="rl">Démonstration</div><div class="md">${demoBodyHTML(d)}</div></div>` : ''}
+      <div class="exo-tools">${!o.sol && o.h < H.length ? `<button class="btn sm" data-act="colle-hint">${ic('bulb')} ${H[o.h] === 'st' ? 'Rappel de l’énoncé' : 'L’idée de la preuve'} (−1 pt)</button>` : ''}${!o.sol ? `<button class="btn sm" data-act="colle-sol">${ic('eye')} J’ai fini : voir le corrigé</button>` : ''}</div>
+      ${o.sol ? rate('Énoncé et démonstration au point ?') : ''}`;
+  }
+  if (it.type === 'flash') {
+    const c = CHMAP[it.ch], L = it.ids.map(id => c && c.cards.find(x => x.id === id)).filter(Boolean);
+    return `<div class="colle-k">Question de cours</div><p class="colle-q">Réponds à ces questions rapides, à voix haute ou sur ta feuille, sans regarder le cours.</p>
+      <ol class="colle-flash">${L.map(x => `<li><div class="md">${md(x.q)}</div>${o.sol ? `<div class="reveal sol"><div class="md">${md(x.r)}</div></div>` : ''}</li>`).join('')}</ol>
+      <div class="exo-tools">${!o.sol ? `<button class="btn sm" data-act="colle-sol">${ic('eye')} J’ai fini : voir les réponses</button>` : ''}</div>
+      ${o.sol ? rate('Tout était juste et précis ?') : ''}`;
+  }
+  const [e] = findEx(it.id); if (!e) return '';
+  return `<div class="colle-k">${colleItemName(it)} ${diffHTML(e)}</div><div class="md">${md(e.statement)}</div>
+    ${e.hints.slice(0, o.h).map((h, i) => `<div class="reveal hint"><div class="rl">Coup de pouce ${i + 1}</div><div class="md">${md(h)}</div></div>`).join('')}
+    ${o.sol ? `<div class="reveal sol"><div class="rl">Correction</div><div class="md">${md(e.solution)}</div></div>${mixSourceHTML(e)}` : ''}
+    <div class="exo-tools">${o.h < e.hints.length && !o.sol ? `<button class="btn sm" data-act="colle-hint">${ic('bulb')} ${hintLbl}</button>` : ''}${!o.sol ? `<button class="btn sm" data-act="colle-sol">${ic('eye')} J’ai fini : voir la correction</button><button class="btn sm ghost" data-act="colle-skip">Je sèche, passer</button>` : ''}</div>
+    ${o.sol ? rate('Honnêtement, tu l’avais ?') : ''}`;
+}
+function colleEnd(head) {
+  const C = UI.colle, sc = colleScore(C), c = CHMAP[C.ch];
+  const verdict = sc.n >= 16 ? 'Très bonne colle : cours su et exercice mené jusqu’au bout.' : sc.n >= 12 ? 'Bonne colle. Regarde ce qui t’a manqué ci-dessous avant la prochaine.' : sc.n >= 8 ? 'Colle moyenne : reprends les points ci-dessous, puis retente une colle sur ce chapitre.' : 'Colle difficile : revois le cours et les démonstrations avant de retenter.';
+  const row = (t, v, max) => `<div class="colle-li"><span>${t}</span><b>${v == null ? '—' : colleNote(v)} / ${max}</b></div>`;
+  const todo = C.items.map((it, i) => {
+    const r = C.res[i]; if (r && r.v === 'ok' && !r.h) return '';
+    if (it.type === 'demo') { const ch = CHMAP[it.ch], k = ch ? ch.demos.findIndex(d => d.id === it.id) : -1; return k < 0 ? '' : `<a class="pe-item" href="#ch.${ch.id}.demos.${k}"><span class="pe-t">Retravailler la démonstration pas à pas : ${mdi(ch.demos[k].title)}</span>${ic('right')}</a>`; }
+    if (it.type === 'flash') return `<a class="pe-item" href="#ch.${it.ch}.cartes"><span class="pe-t">Revoir les cartes du chapitre</span>${ic('right')}</a>`;
+    const [e] = findEx(it.id); return e ? `<a href="#" class="pe-item" data-act="goto-ex" data-id="${e.id}"><span class="pe-t">${r ? 'Refaire' : 'Chercher'} l’exercice « ${mdi(e.title)} »</span>${ic('right')}</a>` : '';
+  }).filter(Boolean);
+  return `${head}<div class="panel colle-end">
+    <div class="colle-big"><b class="${sc.n >= 12 ? 'good' : sc.n < 8 ? 'bad' : ''}">${colleNote(sc.n)}</b><span>/ 20</span></div>
+    <p style="margin:4px 0 14px">${verdict}</p>
+    <div class="colle-ls">${row('Question de cours', sc.cours, 6)}${row('Exercice', sc.ex, 12)}${C.items.some(x => x.bonus) ? row('Exercice bonus', sc.bonus, 2) : ''}</div>
+    <p class="small muted" style="margin:10px 0 0">${esc(c ? c.title : '')} · ${Math.max(1, Math.round((C.t1 - C.t0) / 60000))} min sur ${C.dur}${sc.hints ? ` · ${plural(sc.hints, 'coup')} de pouce` : ' · sans coup de pouce'}${sc.cap ? ' · question de cours non sue : la note est plafonnée à 10, comme chez beaucoup de colleurs' : ''}.</p>
+    ${todo.length ? `<h3 style="margin:18px 0 4px;font-size:17px">À reprendre</h3><div class="pe-list">${todo.join('')}</div>` : ''}
+    <div class="row" style="margin-top:18px"><button class="btn primary" data-act="colle-again">${ic('refresh')} Nouvelle colle sur ce chapitre</button><button class="btn" data-act="colle-reset">Changer de chapitre</button></div>
+  </div>${colleHistory()}`;
+}
+function viewColle(arg) {
+  if (arg && CHMAP[arg] && !UI.colle) UI.colleCh = arg;
+  const head = `<div class="eyebrow">Entraînement à l’oral</div><h1 style="font-size:clamp(28px,4vw,40px);margin:6px 0 10px">Colle blanche</h1>`;
+  const C = UI.colle;
+  if (!C) return colleSetup(head);
+  if (C.end) return colleEnd(head);
+  const it = C.items[C.k]; if (!it) { colleFinish(); return viewColle(); }
+  const c = CHMAP[C.ch];
+  const bar = `<div class="colle-bar"><span class="colle-steps">${C.items.map((x, i) => `<span class="${i === C.k ? 'on' : i < C.k ? 'done' : ''}">${i < C.k ? ic('check') : ''}${colleItemName(x)}</span>`).join('')}</span><span class="colle-time" id="colle-time" title="Temps restant">${colleClock(C)}</span><button class="btn sm ghost" data-act="colle-stop">Terminer la colle</button></div>`;
+  const top = `<div class="eyebrow">Colle blanche · ${esc(c ? c.short : '')}</div>${bar}`;
+  if (C.ask) {
+    const left = colleLeft(C);
+    return `${top}<div class="panel colle-ask"><h2 style="margin:0 0 6px;font-size:21px">Exercice terminé</h2><p style="margin:0 0 14px">${left > 0 ? `Il te reste ${plural(Math.max(1, Math.floor(left / 60000)), 'minute')}.` : 'Le temps est écoulé.'} En vraie colle, le colleur enchaîne sur un exercice plus difficile s’il reste du temps : il peut te rapporter jusqu’à 2 points de plus.</p>
+      <div class="row"><button class="btn primary" data-act="colle-bonus">${ic('play')} Exercice bonus</button><button class="btn" data-act="colle-stop">Terminer la colle</button></div></div>`;
+  }
+  return `${top}<article class="exo mix-card colle-card"><div class="exo-b">${colleItemHTML(C, it)}</div></article>`;
+}
+/* </colles> */
+/* <sobre> ============================================================
+   Habillage « outil de travail » (posé par outils/sobre_patch.py) :
+   tableau de bord de suivi, page « Mes statistiques », plus d'XP ni de
+   niveaux à l'écran (ils restent calculés en interne pour les badges).
+   ============================================================ */
+const SOB_KEY = String(LS_KEY).split('-')[1];
+const SOB_NAME = { premiere: 'Maths de Première', terminale: 'Maths de Terminale', pcsi: 'Maths PCSI', physique: 'Physique PCSI', chimie: 'Chimie PCSI', mathspc: 'Maths PC', physpc: 'Physique PC' }[SOB_KEY] || 'Mes révisions';
+const SOB_COLLE = typeof viewColle === 'function';
+const SOB_DAYS = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'];
+function sobGroups() {
+  const out = [];
+  CH.forEach(c => { let g = out.find(x => x.k === (c.sem || 0)); if (!g) out.push(g = { k: c.sem || 0, chs: [] }); g.chs.push(c); });
+  out.forEach(g => { g.name = typeof GROUPS !== 'undefined' && GROUPS[g.k] ? GROUPS[g.k].name : g.k ? `Semestre ${g.k}` : ''; });
+  return out;
+}
+function sobRead(c) { return c.sections.filter((s, i) => S.read[rk(c, i)]).length; }
+function sobLastColle(c) { const L = (Array.isArray(S.colles) ? S.colles : []).filter(x => x.ch === c.id); return L.length ? L[L.length - 1] : null; }
+function sobStarted(c) { return sobRead(c) > 0 || c.exercises.some(e => S.ex[e.id]) || c.demos.some(d => S.demos[d.id]) || c.cards.some(x => S.cards[x.id]); }
+function sobWeekTime(dn) { let t = 0; for (let d = monday(dn); d < monday(dn) + 7; d++) t += S.time[d] || 0; return t; }
+function sobKpi(v, t, sub) { return `<div class="sb-kpi"><b>${v}</b><span>${t}</span>${sub ? `<small>${sub}</small>` : ''}</div>`; }
+function sobColleAvg(n) { const L = (Array.isArray(S.colles) ? S.colles : []).slice(-n); return L.length ? L.reduce((a, x) => a + x.note, 0) / L.length : null; }
+const sobNote = n => String(Math.round(n * 2) / 2).replace('.', ',');
+function sobFrac(a, b) { return b ? `<span class="sb-frac"><b>${a}</b>/${b}</span>` : '<span class="muted">—</span>'; }
+
+function sobTodayRows() {
+  const rows = [], dn = dayNum(), due = allDue().length, fresh = newCandidates().length;
+  const plan = planToday();
+  const hasPlan = plan && !plan.includes('plan-cta');
+  const last = S.last && CHMAP[S.last.ch];
+  const nextCh = last || CH.find(c => mastery(c) < 80) || CH[0];
+  const TABN = { cours: 'Cours', fiche: 'Fiche', demos: 'Démos', cartes: 'Cartes', quiz: 'Quiz', exos: 'Exercices', classiques: 'Classiques', td: 'TD' };
+  const row = (icn, t, s, href, btn, primary) => `<div class="sb-row"><span class="sb-ic">${ic(icn)}</span><span class="sb-rt"><b>${t}</b><small>${s}</small></span>${href ? `<a class="btn sm ${primary ? 'primary' : ''}" href="${href}">${btn}</a>` : ''}</div>`;
+  rows.push(row('cards', due ? plural(due, 'carte') + ' à revoir' : fresh ? plural(fresh, 'nouvelle carte', 'nouvelles cartes') + ' à apprendre' : 'Révisions à jour', due || fresh ? 'Répétition espacée, 5 à 10 minutes.' : 'Les cartes des chapitres commencés reviendront ici.', due || fresh ? '#review' : '', 'Réviser', !!due));
+  if (nextCh) rows.push(row('book', `${last ? 'Reprendre' : 'Commencer'} : ${esc(nextCh.short)}`, last ? `${TABN[S.last.tab] || 'Cours'} · maîtrise ${mastery(nextCh)} %` : `Chapitre ${nextCh.numInSem || 1}`, `#ch.${nextCh.id}.${last && S.last.tab ? S.last.tab : 'cours'}`, 'Ouvrir', !due));
+  if (SOB_COLLE && nextCh) rows.push(row('clock', 'Colle blanche', `Une question de cours et un exercice sur ${esc(nextCh.short)}, chronométrés.`, `#colle.${nextCh.id}`, 'Lancer'));
+  return { plan: hasPlan ? plan.replace(/^<section class="panel plan-today"><div class="row"[\s\S]*?<\/a><\/div>/, '').replace(/<\/section>\s*$/, '') : '', rows: rows.join(''), noPlan: !hasPlan && WEB };
+}
+function sobWeekHTML() {
+  const dn = dayNum(), m0 = monday(dn), tot = sobWeekTime(dn), prev = sobWeekTime(m0 - 7);
+  const vals = SOB_DAYS.map((d, i) => S.time[m0 + i] || 0), mx = Math.max(1800, ...vals);
+  return `<section class="panel sb-week"><div class="sb-h"><h2>Cette semaine</h2><span class="muted small">${prev ? `semaine dernière : ${fmtDur(prev)}` : ''}</span></div>
+    <div class="sb-tot"><b>${fmtDur(tot)}</b><span>de travail dans cette matière</span></div>
+    <div class="sb-bars">${vals.map((v, i) => `<div class="${m0 + i === dn ? 'today' : ''} ${m0 + i > dn ? 'future' : ''}" title="${SOB_DAYS[i]} : ${fmtDur(v)}"><i style="height:${Math.round(v / mx * 100)}%"></i><span>${SOB_DAYS[i].slice(0, 1).toUpperCase()}</span></div>`).join('')}</div><div class="sb-tg">${timeGoalHTML()}</div></section>`;
+}
+function sobTable() {
+  const G = sobGroups(), colle = SOB_COLLE;
+  const head = `<tr><th>Chapitre</th><th class="c-hide">Cours lu</th><th class="c-hide">Démos</th><th>Exercices</th>${colle ? '<th class="c-hide">Colle</th>' : ''}<th>Maîtrise</th></tr>`;
+  const body = G.map(g => `${g.name && G.length > 1 ? `<tr class="sb-grp"><td colspan="${colle ? 6 : 5}">${esc(g.name)}</td></tr>` : ''}${g.chs.map((c, i) => {
+    const m = mastery(c), lc = colle ? sobLastColle(c) : null, ok = c.exercises.filter(e => S.ex[e.id] === 'ok').length;
+    return `<tr class="${sobStarted(c) ? '' : 'idle'}"><td><a href="#ch.${c.id}.cours"><span class="sb-n">${String(c.numInSem || i + 1).padStart(2, '0')}</span>${esc(c.short || c.title)}</a></td><td class="c-hide">${sobFrac(sobRead(c), c.sections.length)}</td><td class="c-hide">${sobFrac(c.demos.filter(d => S.demos[d.id]).length, c.demos.length)}</td><td>${sobFrac(ok, c.exercises.length)}</td>${colle ? `<td class="c-hide">${lc ? `<b class="${lc.note >= 12 ? 'good' : lc.note < 8 ? 'bad' : ''}">${sobNote(lc.note)}</b>/20` : '<span class="muted">—</span>'}</td>` : ''}<td><span class="sb-m"><span class="sb-bar"><i style="width:${m}%"></i></span><span>${m} %</span></span></td></tr>`;
+  }).join('')}`).join('');
+  return `<section class="panel sb-table-w"><div class="sb-h"><h2>Progression par chapitre</h2><a class="muted small" href="#chapters">Tous les chapitres</a></div><div class="sb-scroll"><table class="sb-table">${head}${body}</table></div>
+    <p class="small muted" style="margin:10px 0 0">La maîtrise combine les cartes, le quiz, les démonstrations, les exercices et le cours lu.</p></section>`;
+}
+function viewHomeSobre() {
+  const dn = dayNum(), date = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const started = CH.filter(sobStarted).length, exOk = countEx('ok'), exAll = CH.reduce((a, c) => a + c.exercises.length, 0);
+  const avg = SOB_COLLE ? sobColleAvg(5) : null, T = sobTodayRows();
+  const onboarding = !started ? `<section class="panel sb-start"><h2>Par où commencer</h2><ol><li><b>Lis</b> une partie de cours et valide-la quand tu l’as comprise.</li><li><b>Mémorise</b> avec les cartes : elles reviennent juste avant que tu les oublies.</li><li><b>Entraîne-toi</b> sur les exercices, indices d’abord, correction ensuite.</li><li><b>Évalue-toi</b>${SOB_COLLE ? ' avec une colle blanche ou' : ' avec'} le quiz du chapitre.</li></ol><a class="btn primary" href="#ch.${CH[0].id}.cours">${ic('play')} Commencer le chapitre 1</a></section>` : '';
+  return `<header class="sb-head"><div><div class="eyebrow">${esc(date)}</div><h1>Tableau de bord</h1><p class="muted">${esc(SOB_NAME)} · ${CH.length} chapitres</p></div></header>
+  ${acctNudge()}
+  <div class="sb-kpis">${sobKpi(fmtDur(sobWeekTime(dn)), 'cette semaine')}${sobKpi(`${started}<small>/${CH.length}</small>`, 'chapitres commencés')}${sobKpi(`${exOk}<small>/${exAll}</small>`, 'exercices réussis')}${SOB_COLLE ? sobKpi(avg == null ? '—' : sobNote(avg) + '<small>/20</small>', 'moyenne des colles', avg == null ? 'aucune colle blanche' : '') : sobKpi(allDue().length, 'cartes à revoir')}</div>
+  ${onboarding}
+  <div class="sb-grid"><section class="panel sb-today"><div class="sb-h"><h2>Aujourd’hui</h2>${WEB ? '<a class="muted small" href="../planning/">Mon planning</a>' : ''}</div>
+    ${T.plan ? `<div class="sb-plan">${T.plan}</div>` : ''}${T.noPlan ? `<div class="sb-row sb-noplan"><span class="sb-ic">${ic('calendar')}</span><span class="sb-rt"><b>Aucun créneau prévu</b><small>Place ${SOB_COLLE ? 'tes chapitres, tes colles et tes DS' : 'tes chapitres et tes révisions'} dans ta semaine.</small></span><a class="btn sm" href="../planning/">Organiser</a></div>` : ''}${T.rows}</section>
+    ${sobWeekHTML()}</div>
+  ${sobTable()}`;
+}
+function sobWeeksHTML(n) {
+  const dn = dayNum(), m0 = monday(dn), W = [];
+  for (let k = n - 1; k >= 0; k--) { let t = 0; for (let d = m0 - 7 * k; d < m0 - 7 * k + 7; d++) t += S.time[d] || 0; W.push({ t, d: dayDate(m0 - 7 * k) }); }
+  const mx = Math.max(3600, ...W.map(w => w.t));
+  return `<div class="sb-bars wide">${W.map((w, i) => `<div class="${i === W.length - 1 ? 'today' : ''}" title="Semaine du ${w.d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })} : ${fmtDur(w.t)}"><i style="height:${Math.round(w.t / mx * 100)}%"></i><span>${w.d.getDate()}/${w.d.getMonth() + 1}</span></div>`).join('')}</div>`;
+}
+function viewStats() {
+  const dn = dayNum(), totT = Object.values(S.time).reduce((a, x) => a + (x || 0), 0);
+  const demosM = Object.keys(S.demos).length, exOk = countEx('ok'), parts = Object.keys(S.read).length;
+  const avg = SOB_COLLE ? sobColleAvg(5) : null, nC = Array.isArray(S.colles) ? S.colles.length : 0;
+  const st = CH.filter(sobStarted).map(c => ({ c, m: mastery(c), ko: c.exercises.filter(e => S.ex[e.id] === 'ko').length }));
+  const solid = st.filter(x => x.m >= 60).sort((a, b) => b.m - a.m).slice(0, 4);
+  const weak = st.filter(x => x.m < 60).sort((a, b) => (b.ko - a.ko) || (a.m - b.m)).slice(0, 4);
+  const li = (x, why) => `<a class="pe-item" href="#ch.${x.c.id}.cours"><span class="pe-t">${esc(x.c.short || x.c.title)}<span class="muted small"> · ${why}</span></span><span class="sb-m"><span class="sb-bar"><i style="width:${x.m}%"></i></span><span>${x.m} %</span></span></a>`;
+  const got = BADGES.filter(b => S.badges[b.id]).length;
+  let rest = viewProfile();
+  const cut = rest.indexOf('<div class="sec-title"><h2>Réglages</h2></div>');
+  rest = cut >= 0 ? rest.slice(cut) : '';
+  rest = rest.replace(/<label class="field" for="set-goal">[\s\S]*?<\/label>/, '').replace('Cahier (clair)', 'Clair').replace('de l’accueil', 'du tableau de bord').replace('dans ton profil', 'dans tes statistiques').replace('Tableau noir (sombre)', 'Sombre');
+  return `<header class="sb-head"><div><div class="eyebrow">${esc(SOB_NAME)}</div><h1>Mes statistiques</h1><p class="muted">${cloudBadge()}</p></div></header>
+  <div class="sb-kpis six">${sobKpi(fmtDur(totT), 'de travail au total')}${sobKpi(fmtDur(sobWeekTime(dn)), 'cette semaine')}${sobKpi(parts, 'parties de cours comprises')}${sobKpi(demosM, 'démonstrations maîtrisées')}${sobKpi(exOk, 'exercices réussis')}${SOB_COLLE ? sobKpi(avg == null ? '—' : sobNote(avg) + '<small>/20</small>', 'moyenne des colles', nC ? plural(nC, 'colle') + ' blanche' + (nC > 1 ? 's' : '') : '') : sobKpi(S.stats.cards || 0, 'cartes révisées')}</div>
+  <section class="panel"><div class="sb-h"><h2>Temps de travail</h2><span class="muted small">12 dernières semaines</span></div>${sobWeeksHTML(12)}</section>
+  <div class="sb-grid even"><section class="panel"><div class="sb-h"><h2>Chapitres solides</h2></div>${solid.length ? `<div class="pe-list">${solid.map(x => li(x, 'maîtrise élevée')).join('')}</div>` : '<p class="muted small" style="margin:6px 0 0">Aucun chapitre à 60 % de maîtrise pour l’instant.</p>'}</section>
+    <section class="panel"><div class="sb-h"><h2>À consolider</h2></div>${weak.length ? `<div class="pe-list">${weak.map(x => li(x, x.ko ? plural(x.ko, 'exercice') + ' raté' + (x.ko > 1 ? 's' : '') : 'maîtrise faible')).join('')}</div>` : '<p class="muted small" style="margin:6px 0 0">Rien à signaler : commence un chapitre pour voir apparaître tes points faibles.</p>'}</section></div>
+  ${SOB_COLLE && nC ? colleHistory() : ''}
+  ${rest}
+  <details class="panel sb-badges"><summary>Badges <span class="muted small">${got} / ${BADGES.length}</span></summary><div class="badge-grid">${BADGES.map(b => `<div class="badge ${S.badges[b.id] ? '' : 'locked'}"><span class="medal">${ic(b.icon)}</span><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></div>`).join('')}</div></details>`;
+}
+/* </sobre> */
 /* ---------- Révisions globales ---------- */
 function viewReview() {
   if (UI.session && UI.session.origin === 'review') return sessionHTML();
   const due = allDue(), fresh = newCandidates();
   const rows = CH.map(c => { const s = cardStats(c.cards); return { c, due: s.due, seen: c.cards.length - s.fresh, total: c.cards.length }; }).filter(x => x.seen > 0);
   return `<div class="eyebrow">Répétition espacée</div><h1 style="font-size:clamp(28px,4vw,40px);margin:6px 0 4px">Révisions du jour</h1>
-  <p class="muted">Les cartes de tous tes chapitres commencés, au bon moment. Les nouvelles cartes viennent des chapitres que tu as déjà ouverts (limite réglable dans le profil : ${S.settings.newPerDay} par jour).</p>
+  <p class="muted">Les cartes de tous tes chapitres commencés, au bon moment. Les nouvelles cartes viennent des chapitres que tu as déjà ouverts (limite réglable dans tes statistiques : ${S.settings.newPerDay} par jour).</p>
   <div class="srs-summary" style="margin-top:18px"><div class="stat"><b>${due.length}</b><span>cartes à revoir</span></div><div class="stat"><b>${fresh.length}</b><span>nouvelles aujourd’hui</span></div><div class="stat"><b>${S.stats.cards}</b><span>révisions au total</span></div><div class="stat">${boxesHTML(cardStats(allCards()).boxes)}</div></div>
   <div class="row" style="margin-top:16px"><button class="btn primary lg" data-act="session-review" ${due.length + fresh.length ? '' : 'disabled'}>${ic('play')} Lancer la session (${due.length + fresh.length})</button>${!startedChapters().length ? `<a class="btn lg" href="#ch.${CH[0] ? CH[0].id : ''}.cartes">Commencer par le chapitre 1</a>` : ''}</div>
   <a class="mix-cta big" href="#mix">${ic('refresh')}<span><b>Exercices mélangés · mode colle</b> ${MIX_N} exercices tirés au hasard dans les chapitres que tu as commencés, sans titre ni indication de chapitre : à toi de reconnaître la méthode, comme en colle.</span>${ic('right')}</a>
+  <a class="mix-cta big games-cta" href="#games">${ic('bolt')}<span><b>Entraînement rapide</b> Défi du jour, questions chronométrées, survie, paires à associer : quelques minutes pour réactiver le cours.</span>${ic('right')}</a>
+  <a class="mix-cta big colle-cta" href="#colle">${ic('clock')}<span><b>Colle blanche</b> Une question de cours et un exercice sur le chapitre de ton choix, avec un chrono, des coups de pouce qui coûtent des points et une note sur 20.</span>${ic('right')}</a>
   ${dsCTA()}
   ${rows.length ? `<div class="sec-title"><h2>Par chapitre</h2></div><div class="panel"><div class="prog-list">${rows.map(x => `<a class="prog-item" href="#ch.${x.c.id}.cartes"><span class="n">${String(x.c.numInSem).padStart(2, '0')}</span><span class="t">${esc(x.c.title)}</span><span class="bar"><i style="width:${x.seen / x.total * 100}%"></i></span><span class="p">${x.due ? `<b style="color:var(--red)">${x.due}</b>` : '—'}</span></a>`).join('')}</div><p class="small muted" style="margin:8px 0 0">Barre : part des cartes déjà vues · chiffre rouge : cartes à revoir aujourd’hui.</p></div>` : `<div class="empty" style="margin-top:22px">Aucune carte en cours de mémorisation. Ouvre l’onglet « Cartes » d’un chapitre pour démarrer.</div>`}`;
 }
@@ -2565,7 +2946,7 @@ function viewGames() {
     ['puzzle', 'Démo-puzzle', 'Une démonstration mélangée au hasard : remets les étapes dans l’ordre.', 'puzzle', 'g-violet', `${S.stats.puzzles} puzzle${S.stats.puzzles > 1 ? 's' : ''} réussi${S.stats.puzzles > 1 ? 's' : ''}`],
     ['defi', 'Défi du jour', 'Six questions tirées sur tout le programme, les mêmes pour tout le monde aujourd’hui. Un seul essai.', 'calendar', 'g-blue', S.daily[dn] != null ? `Fait : ${S.daily[dn]} / 6` : 'Disponible']
   ];
-  return `<div class="eyebrow">Apprendre en jouant</div><h1 style="font-size:clamp(28px,4vw,40px);margin:6px 0 10px">Salle de jeux</h1>
+  return `<a class="backlink" href="#review">${ic('left')} Révisions</a><div class="eyebrow" style="margin-top:10px">Révisions</div><h1 style="font-size:clamp(28px,4vw,40px);margin:6px 0 10px">Entraînement rapide</h1>
   <div class="row" style="margin-bottom:18px">${scopeSelect()}</div>
   <div class="games">${G.map(([k, t, d, i, c, b]) => `<a class="game ${c}" href="#game.${k}"><span class="gi">${ic(i)}</span><h3>${t}</h3><p>${d}</p><span class="best">${b}</span></a>`).join('')}</div>`;
 }
@@ -2578,7 +2959,7 @@ function viewGame(k) {
     if (S.daily[dn] != null) return `<div class="quiz"><div class="panel result"><div class="eyebrow">Défi du jour</div><div class="score">${S.daily[dn]} / 6</div><div class="muted">Tu as déjà relevé le défi aujourd’hui. Un nouveau tirage t’attend demain.</div><a class="btn" href="#games">Retour à la salle de jeux</a></div></div>`;
     return `<div class="quiz"><div class="panel result"><div class="eyebrow">Défi du jour</div><div class="score">6</div><div class="muted">questions tirées sur tout le programme. +10 XP par bonne réponse, +20 XP pour un sans-faute. Un seul essai !</div><button class="btn primary lg" data-act="defi-start">${ic('play')} C’est parti</button></div></div>`;
   }
-  const head = `<div class="row" style="justify-content:space-between;margin-bottom:12px"><a class="backlink" href="#games">${ic('left')} Salle de jeux</a>${!g || g.over || g.type !== k ? scopeSelect() : ''}</div>`;
+  const head = `<div class="row" style="justify-content:space-between;margin-bottom:12px"><a class="backlink" href="#games">${ic('left')} Entraînement rapide</a>${!g || g.over || g.type !== k ? scopeSelect() : ''}</div>`;
   if (!g || g.type !== k) return head + gameIntro(k);
   if (k === 'chrono') return head + chronoHTML();
   if (k === 'survie') return head + survieHTML();
@@ -2589,7 +2970,7 @@ function viewGame(k) {
 function gameIntro(k) {
   const info = { chrono: ['Chrono 60 s', 'Soixante secondes, des affirmations : vrai ou faux ? Chaque bonne réponse rapporte 2 XP. Les erreurs sont corrigées à la fin.'], survie: ['Survie', 'Des questions sans fin. Trois erreurs et c’est terminé. 3 XP par bonne réponse.'], paires: ['Paires', 'Six paires à reconstituer le plus vite possible. Clique un élément à gauche puis son partenaire à droite.'], puzzle: ['Démo-puzzle', 'Une démonstration du programme, découpée et mélangée. À toi de la remettre dans l’ordre.'] }[k];
   if (!info) return `<div class="empty">Jeu inconnu.</div>`;
-  return `<div class="arena"><div class="panel result"><div class="eyebrow">Salle de jeux</div><h2 style="font-size:32px">${info[0]}</h2><p class="muted" style="max-width:48ch">${info[1]}</p><button class="btn primary lg" data-act="game-start" data-g="${k}">${ic('play')} Jouer</button></div></div>`;
+  return `<div class="arena"><div class="panel result"><div class="eyebrow">Entraînement rapide</div><h2 style="font-size:32px">${info[0]}</h2><p class="muted" style="max-width:48ch">${info[1]}</p><button class="btn primary lg" data-act="game-start" data-g="${k}">${ic('play')} Jouer</button></div></div>`;
 }
 function startGame(k) {
   const chs = scopeCh();
@@ -2823,6 +3204,16 @@ const A = {
     UI.exOpen[e.id] = Object.assign({ h: 0, sol: false }, UI.exOpen[e.id], { open: true });
     go(`ch.${e.ch}.exos`, { anchor: 'ex-' + e.id });
   },
+  'colle-dur': el => { UI.colleDur = +el.dataset.v; render(); },
+  'colle-start': () => { const c = colleCh(), also = !!UI.colleAlso && CH.indexOf(c) > 0, items = colleDraw(c, also); if (!items.length) return; UI.colle = { ch: c.id, also, dur: UI.colleDur || 20, t0: Date.now(), items, k: 0, o: { h: 0, sol: false }, res: {}, ask: !!items[0].bonus, end: false, warned: false }; if (R[0] === 'colle' && !R[1]) render(); else go('colle'); window.scrollTo(0, 0); },
+  'colle-again': () => { UI.colleCh = UI.colle ? UI.colle.ch : UI.colleCh; UI.colle = null; A['colle-start'](); },
+  'colle-reset': () => { if (UI.colle) UI.colleCh = UI.colle.ch; UI.colle = null; if (R[1]) go('colle'); else render(); },
+  'colle-hint': () => { if (UI.colle) { UI.colle.o.h++; render(); } },
+  'colle-sol': () => { if (UI.colle) { UI.colle.o.sol = true; render(); } },
+  'colle-rate': el => { const C = UI.colle; if (!C) return; const it = C.items[C.k]; C.res[C.k] = { v: el.dataset.v, h: C.o.h }; if (it.type === 'ex') rateExercise(it.id, el.dataset.v); colleNext(); },
+  'colle-skip': () => { const C = UI.colle; if (!C) return; C.res[C.k] = { v: 'ko', h: C.o.h, skip: true }; colleNext(); },
+  'colle-bonus': () => { if (UI.colle) { UI.colle.ask = false; render(); window.scrollTo(0, 0); } },
+  'colle-stop': () => { if (UI.colle && !UI.colle.end && !Object.keys(UI.colle.res).length && !confirm('Arrêter la colle sans t’évaluer ? Elle ne sera pas notée.')) return; colleFinish(); render(); window.scrollTo(0, 0); },
   'mix-start': () => { UI.mix = { ids: mixDraw(), k: 0, res: {}, o: { h: 0, sol: false } }; go('mix'); window.scrollTo(0, 0); },
   'mix-reset': () => { UI.mix = null; render(); },
   'mix-chapter': el => { UI.mixScope = el.dataset.ch; UI.mix = null; go('mix'); },
@@ -3000,6 +3391,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.id === 'colle-ch') { UI.colleCh = t.value; if (R[1]) go('colle'); else render(); return; }
+  if (t.id === 'colle-also') { UI.colleAlso = t.checked; render(); return; }
   if (t.id === 'mix-scope') { UI.mixScope = t.value; render(); return; }
   if (t.id === 'scope') { UI.scope = t.value; if (UI.game && UI.game.over) UI.game = null; render(); return; }
   if (t.dataset && t.dataset.act === 'set') { S.settings[t.dataset.k] = +t.value; if (t.dataset.k === 'timePeriod') S.settings.timeAnchor = dayNum(); save(); render(); return; }
