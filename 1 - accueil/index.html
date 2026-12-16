@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Taupinière · cours et exercices corrigés de maths, physique, chimie (lycée, PCSI, PC)</title>
+<meta name="description" content="La Taupinière : tout le programme de maths, physique et chimie de la Première à la PC. Cours complets avec démonstrations, 3 000 exercices corrigés, méthodes classiques, colles et DS blancs corrigés. Gratuit, sans publicité.">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="La Taupinière · toute la prépa, pas à pas"><meta property="og:description" content="Cours, démonstrations, exercices corrigés, colles et DS blancs de maths, physique et chimie, du lycée à la PC. Gratuit."><meta property="og:url" content="https://taupiniere.github.io/taupiniere/"><meta property="og:locale" content="fr_FR">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "La Taupinière", "alternateName": "La Taupiniere", "url": "https://taupiniere.github.io/taupiniere/", "inLanguage": "fr", "description": "Cours et exercices corrigés de maths, physique et chimie, du lycée (Première, Terminale) à la prépa (PCSI, PC). Gratuit."}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Manrope:wght@500..800&family=Source+Serif+4:ital,opsz,wght@1,8..60,400..700&display=swap">
+<style>
+:root{
+  --bg:#f5f6f8; --surface:#fff; --sunk:#f1f3f6; --line:#e4e7ec; --ink:#101828; --ink-2:#475467; --ink-3:#667085;
+  --brand:#13213f; --brand-2:#1d3260; --on-brand:#fff; --on-brand-2:#c9d4ec; --accent:#e0492f; --accent-soft:#fdeae6; --ok:#12805a; --ok-soft:#e2f5ec;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06); --shadow-lg:0 18px 40px rgba(16,24,40,.16);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e1116; --surface:#151a21; --sunk:#1c222b; --line:#262d37; --ink:#e7ecf2; --ink-2:#a9b3bf; --ink-3:#7f8995;
+  --brand:#101b33; --brand-2:#1a2a4d; --on-brand:#eef2fa; --on-brand-2:#a9b8d6; --accent:#ff7a5c; --accent-soft:#3a1d18; --ok:#6fd6a5; --ok-soft:#16301e;
+  --shadow:0 1px 2px rgba(0,0,0,.35); --shadow-lg:0 18px 40px rgba(0,0,0,.5);
+}}
+:root[data-theme="dark"]{ --bg:#0e1116; --surface:#151a21; --sunk:#1c222b; --line:#262d37; --ink:#e7ecf2; --ink-2:#a9b3bf; --ink-3:#7f8995; --brand:#101b33; --brand-2:#1a2a4d; --on-brand:#eef2fa; --on-brand-2:#a9b8d6; --accent:#ff7a5c; --accent-soft:#3a1d18; --ok:#6fd6a5; --ok-soft:#16301e; }
+*,*::before,*::after{box-sizing:border-box; min-width:0}
+body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif; overflow-x:clip}
+h1,h2,h3,.ui{font-family:Manrope,"Avenir Next","Segoe UI",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1180px; margin:0 auto; padding:0 16px}
+html{scroll-padding-top:20px; scroll-behavior:smooth}
+/* en-tête */
+header.top{background:var(--brand); color:var(--on-brand)}
+.nav{display:flex; align-items:center; gap:6px; min-height:64px; flex-wrap:wrap}
+.logo{display:flex; align-items:center; gap:10px; text-decoration:none; font-family:Manrope,sans-serif; font-weight:800; font-size:18px; margin-right:auto}
+.logo svg{width:36px; height:36px}
+.nav a.l{font-family:Manrope,sans-serif; font-weight:700; font-size:15px; text-decoration:none; color:var(--on-brand-2); padding:8px 12px; border-radius:9px}
+.nav a.l:hover,.nav a.l.on{color:var(--on-brand); background:var(--brand-2)}
+.nav a.cta{background:var(--accent); color:#fff; font-family:Manrope,sans-serif; font-weight:800; font-size:15px; text-decoration:none; padding:9px 14px; border-radius:10px; margin-left:4px}
+/* bandeau */
+.hero{background:var(--brand); color:var(--on-brand); padding:22px 0 34px; overflow:hidden}
+.hero-g{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:32px; align-items:center}
+.hero .date{font-family:Manrope,sans-serif; font-size:14px; font-weight:700; color:var(--on-brand-2)}
+.hero h1{font-size:clamp(34px,5vw,56px); line-height:1.03; letter-spacing:-.035em; margin:6px 0 12px}
+.hero h1 em{font-family:"Source Serif 4",Georgia,serif; font-style:italic; font-weight:500; color:#ffb4a6; letter-spacing:-.01em}
+.hero p{color:var(--on-brand-2); margin:0 0 20px; max-width:50ch; font-size:17px}
+.seg{display:inline-flex; gap:4px; padding:4px; border-radius:12px; background:var(--brand-2); flex-wrap:wrap}
+.seg button{min-height:42px; padding:0 15px; border:0; border-radius:9px; background:transparent; color:var(--on-brand-2); font:700 15px Manrope,sans-serif; cursor:pointer}
+.seg button.on{background:var(--on-brand); color:var(--brand)}
+.seg-l{font-family:Manrope,sans-serif; font-size:13px; font-weight:700; color:var(--on-brand-2); margin:0 0 8px}
+.pills{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; font-family:Manrope,sans-serif; font-size:14px; color:var(--on-brand-2)}
+.pills span::before{content:"✓"; color:#7fd99b; font-weight:800; margin-right:6px}
+.start{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.start button{min-height:48px; padding:0 18px; border-radius:12px; border:1px solid rgba(255,255,255,.18); background:var(--brand-2); color:var(--on-brand); font:800 16px Manrope,sans-serif; cursor:pointer}
+.start button.main{background:var(--accent); border-color:var(--accent); color:#fff}
+.start a{color:var(--on-brand-2); font-family:Manrope,sans-serif; font-weight:700; font-size:15px}
+.card{background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow)}
+.today{padding:16px 18px}
+.today h2{font-size:17px; margin:0 0 4px; display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+.today h2 a{font-size:14px; color:var(--ink-2); font-weight:700; text-decoration:none}
+.trow{display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:10px; align-items:center; padding:10px 0; border-top:1px solid var(--line)}
+.trow:first-of-type{border-top:0}
+.trow .t{font:800 14px Manrope,sans-serif}
+.trow b{display:block; font-family:Manrope,sans-serif; font-size:15px}
+.trow span.s{color:var(--ink-2); font-size:14px}
+.trow.done{opacity:.55}
+.tag{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:38px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font:700 14px Manrope,sans-serif; text-decoration:none; cursor:pointer; white-space:nowrap}
+.btn:hover{border-color:var(--ink-3)}
+.btn.p{background:var(--accent); border-color:var(--accent); color:#fff}
+.empty{color:var(--ink-2); margin:6px 0 12px}
+/* démonstration animée du produit */
+.demo{position:relative; height:360px}
+.shot{position:absolute; inset:0; background:var(--surface); color:var(--ink); border-radius:18px; box-shadow:var(--shadow-lg); padding:18px 20px; display:flex; flex-direction:column; gap:10px; opacity:0; transform:translateY(14px) scale(.98); transition:opacity .5s, transform .5s; pointer-events:none}
+.shot.on{opacity:1; transform:none; pointer-events:auto}
+.shot .k{font:800 12px Manrope,sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+.shot h3{margin:0; font-size:20px; letter-spacing:-.01em}
+.shot .math{font-family:"Source Serif 4",Georgia,serif; font-style:italic}
+.refl{background:#fff4dc; color:#6b4500; border-radius:10px; padding:9px 12px; font-size:14.5px}
+.refl b{font-family:Manrope,sans-serif; margin-right:6px}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .refl{background:#3a2f1a; color:#ffd58a} }
+.steps{margin:0; padding-left:20px; color:var(--ink-2); font-size:14.5px; display:grid; gap:4px}
+.mini{display:flex; gap:8px; flex-wrap:wrap; margin-top:auto}
+.chip{display:inline-flex; align-items:center; gap:6px; font:700 13px Manrope,sans-serif; padding:6px 10px; border-radius:999px; background:var(--sunk); color:var(--ink-2)}
+.chip.g{background:var(--ok-soft); color:var(--ok)}
+.chip.a{background:var(--accent-soft); color:var(--accent)}
+.prow{display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:10px; align-items:center; padding:10px 12px; border-radius:12px; background:var(--sunk)}
+.prow b{display:block; font-family:Manrope,sans-serif}
+.prow small{color:var(--ink-2)}
+.prow .t{font:800 14px Manrope,sans-serif}
+.clock{font:800 40px Manrope,sans-serif; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.note{display:flex; align-items:baseline; gap:8px}
+.note b{font:800 44px Manrope,sans-serif; color:var(--ok)}
+.bars{display:grid; gap:6px; font-size:13.5px; color:var(--ink-2)}
+.bars div{display:grid; grid-template-columns:110px minmax(0,1fr) 40px; gap:8px; align-items:center}
+.bars i{display:block; height:8px; border-radius:99px; background:var(--sunk); overflow:hidden}
+.bars i::after{content:""; display:block; height:100%; width:var(--w); background:var(--ok); border-radius:99px}
+.dots{position:absolute; left:0; right:0; bottom:-26px; display:flex; justify-content:center; gap:8px}
+.dots button{width:28px; height:8px; border-radius:99px; border:0; background:rgba(255,255,255,.3); cursor:pointer; padding:0}
+.dots button.on{background:#fff}
+/* sections */
+section.s{padding:34px 0 6px}
+.sh{display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:16px}
+.sh h2{font-size:24px; letter-spacing:-.02em; margin:0}
+.sh p{margin:0; color:var(--ink-2)}
+.grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+.stats{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; padding:18px 8px}
+.stats div{padding:6px 14px; border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0}
+.stats b{display:block; font:800 clamp(24px,3vw,32px)/1.1 Manrope,sans-serif; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.stats span{color:var(--ink-2); font-size:14px}
+.how{padding:20px; display:flex; flex-direction:column; gap:10px}
+.how .n{width:34px; height:34px; border-radius:10px; display:grid; place-items:center; font:800 16px Manrope,sans-serif; color:#fff; background:var(--brand)}
+.how h3{margin:0; font-size:19px}
+.how ul{margin:0; padding-left:18px; color:var(--ink-2); display:grid; gap:4px}
+.how .mini{margin-top:6px}
+.resume{padding:16px 18px; display:flex; flex-direction:column; gap:8px; text-decoration:none; border-top:4px solid var(--c)}
+.resume small{font:700 13px Manrope,sans-serif; color:var(--c)}
+.resume b{font:800 18px/1.25 Manrope,sans-serif}
+.resume span{color:var(--ink-2); font-size:14px}
+.resume:hover{box-shadow:var(--shadow-lg)}
+.subj{padding:18px; display:flex; flex-direction:column; gap:12px; position:relative; overflow:hidden}
+.subj::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:var(--c)}
+.subj .hd{display:flex; gap:12px; align-items:center}
+.subj .ic{width:40px; height:40px; border-radius:11px; background:var(--c); color:#fff; display:grid; place-items:center; font:800 16px Manrope,sans-serif; flex:none}
+.subj h3{margin:0; font-size:19px; letter-spacing:-.01em}
+.subj .meta{color:var(--ink-3); font-size:13.5px}
+.subj p{margin:0; color:var(--ink-2); font-size:14.5px}
+.pr{display:grid; grid-template-columns:128px minmax(0,1fr) 48px; gap:10px; align-items:center; font-size:13.5px; color:var(--ink-2)}
+.pr .bar{height:8px; border-radius:99px; background:var(--sunk); overflow:hidden}
+.pr .bar i{display:block; height:100%; background:var(--c); border-radius:99px}
+.pr .v{text-align:right; font-variant-numeric:tabular-nums}
+.subj .acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:auto}
+.tools .tool{padding:18px; text-decoration:none; display:flex; gap:14px; align-items:flex-start}
+.tool svg{width:28px; height:28px; flex:none; stroke:var(--accent); fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.tool b{display:block; font:800 17px Manrope,sans-serif; margin-bottom:2px}
+.tool span{color:var(--ink-2); font-size:14.5px}
+.tool:hover{box-shadow:var(--shadow-lg)}
+.foot-note{color:var(--ink-3); font-size:14px; margin:28px 0 0}
+footer{padding:26px 0 34px; color:var(--ink-3); font-size:13.5px; text-align:center}
+footer a{color:var(--ink-2)}
+/* deux modes : nouveau visiteur ou élève qui revient */
+body:not(.new) .only-new, body.new .only-back{display:none !important}
+.btn:focus-visible,.seg button:focus-visible,.start button:focus-visible,a:focus-visible,.dots button:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+@media (max-width:900px){ .hero-g{grid-template-columns:minmax(0,1fr)} .grid{grid-template-columns:repeat(2,minmax(0,1fr))} .stats{grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:14px} .stats div:nth-child(4){border-left:0} .demo{height:340px; margin-bottom:24px} }
+@media (max-width:600px){ .nav a.l[href="#comment"]{display:none} .grid{grid-template-columns:minmax(0,1fr)} .nav a.l{padding:8px 9px; font-size:14px} .pr{grid-template-columns:96px minmax(0,1fr) 44px} .stats{grid-template-columns:repeat(2,minmax(0,1fr))} .stats div:nth-child(odd){border-left:0} .stats div:nth-child(4){border-left:1px solid var(--line)} .demo{height:370px} }
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; scroll-behavior:auto !important} }
+
+/* <vitrine> — page d'arrivée des nouveaux visiteurs */
+#landing{--n0:#0b1428; --n1:#13213f; --n2:#1d3260; --cr:#ff7a5c; --cr2:#e0492f; --cream:#f6f2ea; --ink0:#0f172a; background:var(--cream); color:var(--ink0)}
+#landing .wrap{max-width:1200px}
+#landing em{font-family:"Source Serif 4",Georgia,serif; font-style:italic; font-weight:500; letter-spacing:-.01em}
+.lnav{position:sticky; top:0; z-index:30; background:rgba(11,20,40,.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(255,255,255,.07); color:#fff}
+.lnav-in{display:flex; align-items:center; gap:10px; min-height:64px}
+.lnav .logo{margin-right:auto; color:#fff}
+.lnav-l{display:flex; gap:2px}
+.lnav-l a{color:#c9d4ec; text-decoration:none; font:700 14.5px Manrope,sans-serif; padding:8px 12px; border-radius:9px}
+.lnav-l a:hover{color:#fff; background:rgba(255,255,255,.07)}
+.lbtn{display:inline-flex; align-items:center; min-height:40px; padding:0 16px; border-radius:999px; background:var(--cr); color:#1a0d08; font:800 14.5px Manrope,sans-serif; text-decoration:none; white-space:nowrap}
+.lbtn:hover{background:#ff9378}
+.lbtn.ghost{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.22)}
+.lbtn.ghost:hover{background:rgba(255,255,255,.08)}
+.lhero{position:relative; overflow:hidden; color:#fff; background:radial-gradient(900px 520px at 78% 18%, rgba(255,122,92,.20), transparent 60%), radial-gradient(700px 500px at 8% 90%, rgba(80,120,255,.16), transparent 60%), var(--n0); padding:54px 0 36px; margin-top:-64px; padding-top:118px}
+.topo{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.topo path{fill:none; stroke:rgba(255,255,255,.07); stroke-width:1.1}
+.lhero-g{position:relative; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:44px; align-items:center}
+.pill{display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); font:700 13px Manrope,sans-serif; color:#dfe6f5}
+.pill i{width:7px; height:7px; border-radius:50%; background:#7fd99b; box-shadow:0 0 0 4px rgba(127,217,155,.18)}
+.lhero h1{font:800 clamp(44px,6vw,84px)/.98 Manrope,sans-serif; letter-spacing:-.045em; margin:20px 0 18px}
+.lhero h1 em{color:var(--cr); font-weight:500; font-size:1.04em}
+.lead{font-size:18px; line-height:1.6; color:#c3cde2; max-width:54ch; margin:0 0 26px}
+.lq{font:700 13px Manrope,sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#93a3c4; margin-bottom:10px}
+.lchoice{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; max-width:560px}
+.lchoice.center{margin:0 auto}
+.lchoice button{display:flex; flex-direction:column; align-items:flex-start; gap:3px; padding:14px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); color:#fff; cursor:pointer; text-align:left; transition:transform .15s, background .15s, border-color .15s}
+.lchoice button:hover{transform:translateY(-2px); background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.3)}
+.lchoice button b{font:800 22px Manrope,sans-serif; letter-spacing:-.02em}
+.lchoice button span{font-size:13px; color:#aab6cf}
+.lchoice button.hot{background:var(--cr); border-color:var(--cr); color:#1a0d08}
+.lchoice button.hot span{color:#4a1c10}
+.lchoice button.hot:hover{background:#ff9378}
+.lapp{background:#fff; color:var(--ink0); border-radius:18px; box-shadow:0 40px 90px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08); overflow:hidden; transform:perspective(1400px) rotateY(-6deg) rotateX(2deg); transition:transform .6s}
+.lapp:hover{transform:none}
+.lapp-bar{display:flex; align-items:center; gap:6px; padding:10px 14px; background:#eef1f6; border-bottom:1px solid #e1e5ec; font:700 12px Manrope,sans-serif; color:#667085}
+.lapp-bar i{width:10px; height:10px; border-radius:50%; background:#d0d5dd}
+.lapp-bar i:nth-child(1){background:#ff6159} .lapp-bar i:nth-child(2){background:#ffbd2e} .lapp-bar i:nth-child(3){background:#28c941}
+.lapp-bar span{margin-left:10px}
+.lapp-body{display:grid; grid-template-columns:150px minmax(0,1fr); min-height:340px}
+.lapp-side{background:#f7f8fa; border-right:1px solid #eceff3; padding:14px 10px; display:flex; flex-direction:column; gap:4px; font:600 13px Manrope,sans-serif; color:#667085}
+.lapp-side b{color:#101828; font-size:13.5px; margin:0 6px 6px}
+.lapp-side span{padding:6px 8px; border-radius:7px}
+.lapp-side span.on{background:#fff; color:#101828; box-shadow:inset 3px 0 0 #2146c7}
+#landing .demo{position:relative; height:auto; min-height:340px; padding:0}
+#landing .shot{position:absolute; inset:0; border-radius:0; box-shadow:none; padding:20px 22px 36px; background:#fff; color:#101828}
+#landing .shot h3{font-size:19px; margin:2px 0 6px}
+.stp{padding:9px 12px; border-radius:9px; background:#f2f4f7; font-size:14px; opacity:0; transform:translateY(6px); transition:opacity .45s, transform .45s}
+.stp.in{opacity:1; transform:none}
+.stp.ok{background:#e2f5ec; color:#0b6b48; font-weight:600}
+.cbar{display:flex; gap:6px; align-items:center; flex-wrap:wrap; font:700 12.5px Manrope,sans-serif}
+.cbar span{padding:5px 10px; border-radius:999px; background:#f2f4f7; color:#667085}
+.cbar span.on{background:#e8eefc; color:#2146c7}
+.cbar span.done{background:#e2f5ec; color:#0b6b48}
+.ctime{margin-left:auto; font:800 22px Manrope,sans-serif; font-variant-numeric:tabular-nums; color:#101828}
+#landing .dots{bottom:12px}
+#landing .dots button{background:#d0d5dd}
+#landing .dots button.on{background:#2146c7}
+.lstats{position:relative; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin-top:54px; border-top:1px solid rgba(255,255,255,.1); padding-top:26px}
+.lstats div{padding:0 14px; border-left:1px solid rgba(255,255,255,.1)}
+.lstats div:first-child{border-left:0; padding-left:0}
+.lstats b{display:block; font:800 clamp(26px,3.2vw,38px)/1.05 Manrope,sans-serif; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.lstats span{font-size:13.5px; color:#93a3c4}
+.marquee{background:var(--n1); color:#c9d4ec; overflow:hidden; border-top:1px solid rgba(255,255,255,.06); padding:14px 0; white-space:nowrap}
+.mq{display:inline-flex; gap:0; animation:mq 140s linear infinite; font:600 14.5px Manrope,sans-serif}
+.mq span{padding:0 16px; position:relative}
+.mq span::after{content:"◆"; position:absolute; right:-6px; color:var(--cr); font-size:8px; top:5px}
+.mq span b{color:#fff; margin-right:6px; font-weight:800}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lsec{padding:96px 0}
+.lsec.alt{background:#fff}
+.lh{max-width:760px; margin-bottom:40px}
+.kick{font:800 12.5px Manrope,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--cr2)}
+.lh h2{font:800 clamp(32px,4.6vw,54px)/1.04 Manrope,sans-serif; letter-spacing:-.04em; margin:12px 0 14px}
+.lh h2 em{color:var(--cr2)}
+.lh p{font-size:17.5px; color:#475467; margin:0; max-width:62ch}
+.lpar{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+.lcol{background:#fff; border:1px solid #e7e1d6; border-radius:18px; padding:20px; display:flex; flex-direction:column; gap:10px; transition:box-shadow .2s, border-color .2s, transform .2s}
+.lcol.sel{border-color:var(--cr2); box-shadow:0 0 0 4px rgba(224,73,47,.12), 0 18px 40px rgba(16,24,40,.08); transform:translateY(-3px)}
+.lcol-h{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
+.lcol-h h3{margin:0; font:800 26px Manrope,sans-serif; letter-spacing:-.03em}
+.lcol-h span{font-size:13.5px; color:#667085}
+.lcol p{margin:0 0 4px; color:#475467; font-size:14.5px}
+.lsub{display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:12px; align-items:center; padding:12px; border-radius:12px; background:#faf8f4; border:1px solid #efe9de; text-decoration:none; color:inherit; transition:background .15s, border-color .15s}
+.lsub:hover{background:#fff; border-color:var(--c)}
+.lsub .ic{width:44px; height:44px; border-radius:12px; background:var(--c); color:#fff; display:grid; place-items:center; font:800 16px Manrope,sans-serif}
+.lsub b{display:block; font:800 16.5px Manrope,sans-serif; letter-spacing:-.01em}
+.lsub small{color:#667085; font-size:13px}
+.lsub .go{font:800 18px Manrope,sans-serif; color:var(--c)}
+.feat{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:56px; align-items:center; padding:44px 0; border-top:1px solid #efe9de}
+.feat:first-of-type{border-top:0}
+.feat.rev .ft{order:2}
+.fk{font:800 12.5px Manrope,sans-serif; letter-spacing:.1em; text-transform:uppercase; color:#2146c7}
+.ft h3{font:800 clamp(26px,3vw,34px)/1.12 Manrope,sans-serif; letter-spacing:-.03em; margin:10px 0 12px}
+.ft p{color:#475467; font-size:16.5px; margin:0 0 16px}
+.fchips{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px}
+.fchips span{font:700 13px Manrope,sans-serif; padding:6px 11px; border-radius:999px; background:#f2efe8; color:#475467}
+.flink{font:800 15px Manrope,sans-serif; color:var(--cr2); text-decoration:none}
+.flink:hover{text-decoration:underline}
+.fv{position:relative}
+.fv::before{content:""; position:absolute; inset:-18px; border-radius:28px; background:linear-gradient(135deg, #e8eefc, #fdeae6); z-index:0}
+.fcard,.fsheet,.fweek{position:relative; z-index:1; background:#fff; border:1px solid #e4e7ec; border-radius:16px; padding:20px 22px; box-shadow:0 18px 40px rgba(16,24,40,.10)}
+.fcard .k,#landing .shot .k{font:800 12px Manrope,sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--cr2)}
+.fcard h4{font:800 19px/1.3 Manrope,sans-serif; margin:6px 0 12px; letter-spacing:-.01em}
+.fsteps{display:grid; gap:8px; align-content:start}
+.fs{position:relative; padding:10px 12px; border-radius:10px; border:1px dashed #d0d5dd; color:transparent; font-size:14.5px; user-select:none}
+.fs .math{color:transparent}
+.fs::before{content:"Étape " attr(data-n); position:absolute; left:12px; top:10px; color:#98a2b3; font:600 13px Manrope,sans-serif}
+.fs.in{border-color:transparent; background:#f2f4f7; color:inherit; user-select:auto; animation:fsin .4s ease}
+.fs.in .math{color:inherit}
+.fs.in::before{content:none}
+@keyframes fsin{from{opacity:0; transform:translateY(6px)}}
+.frow{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; flex-wrap:wrap}
+.fq{font:600 14px Manrope,sans-serif; color:#667085; font-style:italic}
+.fbtn{min-height:40px; padding:0 16px; border-radius:10px; border:0; background:#2146c7; color:#fff; font:800 14px Manrope,sans-serif; cursor:pointer}
+.fbtn:hover{background:#1a39a6}
+.fnote{display:flex; align-items:baseline; gap:8px; margin-top:16px; padding-top:14px; border-top:1px solid #eceff3}
+.fnote b{font:800 40px Manrope,sans-serif; color:#12805a; letter-spacing:-.03em}
+.fnote span{color:#667085; font-size:14px}
+.fsheet{padding:26px 28px; font-family:"Source Serif 4",Georgia,serif}
+.fsh-h{display:flex; justify-content:space-between; font:700 12px Manrope,sans-serif; color:#667085; border-bottom:1px solid #eceff3; padding-bottom:10px; margin-bottom:14px}
+.fsheet h4{font:800 16px Manrope,sans-serif; margin:14px 0 8px; display:flex; justify-content:space-between}
+.fsheet h4 small{font:600 12.5px Manrope,sans-serif; color:#667085}
+.fsheet i{display:block; height:8px; border-radius:4px; background:#eef0f4; margin:7px 0}
+.fsheet i.s{width:62%}
+.fpdf{position:absolute; right:-14px; bottom:24px; background:var(--cr2); color:#fff; font:800 13px Manrope,sans-serif; padding:8px 12px; border-radius:10px; box-shadow:0 10px 24px rgba(224,73,47,.35); transform:rotate(-6deg)}
+.fweek{padding:16px}
+.fw-h{display:grid; grid-template-columns:40px repeat(5,1fr); gap:6px; font:700 12.5px Manrope,sans-serif; color:#667085; text-align:center; margin-bottom:8px}
+.fw-g{display:grid; grid-template-columns:40px repeat(5,1fr); grid-auto-rows:64px; gap:6px}
+.fw-g .t{font:700 11.5px Manrope,sans-serif; color:#98a2b3; grid-column:1; padding-top:4px}
+.fw-g b{border-radius:9px; background:color-mix(in srgb,var(--c) 12%,#fff); border-left:3px solid var(--c); color:var(--c); font:800 12.5px/1.2 Manrope,sans-serif; padding:7px 8px; overflow:hidden}
+.fw-g b small{display:block; font-weight:600; color:#667085; margin-top:3px}
+.lsteps{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px}
+.lsteps div{background:#fff; border:1px solid #e7e1d6; border-radius:18px; padding:22px}
+.lsteps b{display:grid; place-items:center; width:40px; height:40px; border-radius:12px; background:var(--n1); color:#fff; font:800 17px Manrope,sans-serif}
+.lsteps h3{font:800 21px Manrope,sans-serif; margin:14px 0 6px; letter-spacing:-.02em}
+.lsteps p{margin:0; color:#475467; font-size:15px}
+.lcta{position:relative; overflow:hidden; background:radial-gradient(700px 400px at 50% 0%, rgba(255,122,92,.22), transparent 65%), var(--n0); color:#fff; text-align:center; padding:96px 0}
+.lcta h2{position:relative; font:800 clamp(36px,5.4vw,64px)/1.02 Manrope,sans-serif; letter-spacing:-.045em; margin:0 0 16px}
+.lcta h2 em{color:var(--cr)}
+.lcta p{position:relative; color:#c3cde2; font-size:17.5px; margin:0 auto 28px; max-width:52ch}
+.lcta .lchoice{position:relative}
+.lfoot{background:var(--n0); color:#93a3c4; border-top:1px solid rgba(255,255,255,.08); font-size:13.5px}
+.lfoot-in{display:flex; gap:12px 24px; justify-content:space-between; flex-wrap:wrap; padding:22px 16px 28px}
+.lfoot b{color:#fff}
+.lfoot a{color:#c9d4ec}
+.lnav .logo svg{width:34px; height:34px}
+@media (max-width:980px){
+  .lhero-g{grid-template-columns:minmax(0,1fr)} .lapp{transform:none; max-width:620px} .lnav-l{display:none}
+  .lpar,.lsteps{grid-template-columns:minmax(0,1fr)} .lsteps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feat,.feat.rev{grid-template-columns:minmax(0,1fr); gap:34px} .feat.rev .ft{order:0}
+  .lstats{grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:22px} .lstats div:nth-child(4){border-left:0; padding-left:0}
+}
+@media (max-width:600px){
+  .lnav-esp{display:none} .lhero{padding-top:100px} .lead{font-size:16.5px}
+  .lchoice{grid-template-columns:minmax(0,1fr)} .lchoice button{flex-direction:row; align-items:baseline; justify-content:space-between}
+  .lapp-body{grid-template-columns:minmax(0,1fr)} .lapp-side{display:none}
+  .lstats{grid-template-columns:repeat(2,minmax(0,1fr))} .lstats div{border-left:0; padding-left:0}
+  .lsec{padding:64px 0} .lsteps{grid-template-columns:minmax(0,1fr)} .fv::before{inset:-10px}
+  .fpdf{right:8px} .fw-g{grid-auto-rows:56px} .fw-g b{font-size:11px; padding:5px}
+}
+body.known .lnav-esp{background:var(--cr); border-color:var(--cr); color:#1a0d08}
+body.known .lnav-esp + .lbtn{background:transparent; color:#fff; border:1px solid rgba(255,255,255,.22)}
+@media (max-width:600px){ body.known .lnav-esp{display:inline-flex} body.known .lnav-esp + .lbtn{display:none} }
+.lplan{background:#fff; padding:72px 0; border-top:1px solid #efe9de}
+.lplan h2{font:800 clamp(24px,3vw,32px) Manrope,sans-serif; letter-spacing:-.03em; margin:0 0 26px}
+.lplan-g{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:26px 32px}
+.lplan h3{font:800 15px Manrope,sans-serif; margin:0 0 8px; padding-left:10px; border-left:3px solid var(--c)}
+.lplan h3 a{color:#101828; text-decoration:none}
+.lplan ul{list-style:none; margin:0; padding:0; font:500 14px/1.45 Manrope,sans-serif}
+.lplan li{margin:3px 0} .lplan li a{color:#475467; text-decoration:none} .lplan li a:hover{color:#e0492f; text-decoration:underline}
+@media (prefers-reduced-motion: reduce){ .mq{animation:none} .lapp{transform:none} }
+/* </vitrine> */
+</style>
+<body>
+<div id="landing" class="only-new">
+<header class="lnav" id="lnav"><div class="wrap lnav-in">
+  <a class="logo" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg>La Taupinière</a>
+  <nav class="lnav-l" aria-label="Sections"><a href="#l-parcours">Matières</a><a href="#l-outils">Fonctionnalités</a><a href="#l-methode">La méthode</a><a href="planning/">Planning</a></nav>
+  <a class="lbtn ghost lnav-esp" href="./" data-back="1">Mon espace</a>
+  <a class="lbtn" href="#l-parcours">Commencer</a>
+</div></header>
+
+<section class="lhero">
+  <svg class="topo" id="topo" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap lhero-g">
+    <div class="lhero-t">
+      <span class="pill"><i></i>Gratuit · sans publicité · programmes officiels</span>
+      <h1>Toute la prépa,<br><em>pas à pas.</em></h1>
+      <p class="lead">Maths, physique et chimie, de la Première à la PC. Le cours complet avec chaque démonstration expliquée, des milliers d’exercices corrigés, les méthodes classiques, des colles et des DS blancs. Pour travailler vraiment, pas pour faire défiler.</p>
+      <div class="lq">Tu es en…</div>
+      <div class="lchoice">
+        <button type="button" data-lp="lycee"><b>Lycée</b><span>Première · Terminale</span></button>
+        <button type="button" data-lp="pcsi" class="hot"><b>PCSI</b><span>Maths · Physique · Chimie</span></button>
+        <button type="button" data-lp="pc"><b>PC</b><span>Maths · Physique</span></button>
+      </div>
+    </div>
+    <div class="lapp" aria-label="Aperçu de La Taupinière">
+      <div class="lapp-bar"><i></i><i></i><i></i><span>La Taupinière · Maths PCSI</span></div>
+      <div class="lapp-body">
+        <div class="lapp-side"><b>Réels et suites</b><span class="on">Cours</span><span>Démos</span><span>Exercices</span><span>Classiques</span><span>Colle blanche</span></div>
+        <div class="demo" id="demo">
+          <div class="shot on">
+            <div class="k">Démonstration · pas à pas</div>
+            <h3>√2 est irrationnel</h3>
+            <div class="stp">Par l’absurde : <span class="math">√2 = p/q</span>, fraction irréductible.</div>
+            <div class="stp">Alors <span class="math">p² = 2q²</span> : <span class="math">p</span> est pair, <span class="math">p = 2p′</span>.</div>
+            <div class="stp">D’où <span class="math">q² = 2p′²</span> : <span class="math">q</span> est pair aussi.</div>
+            <div class="stp ok">Les deux sont pairs : contradiction. ∎</div>
+          </div>
+          <div class="shot">
+            <div class="k">Classique à savoir refaire</div>
+            <h3>Suite <span class="math">u<sub>n+1</sub> = f(u<sub>n</sub>)</span>, <span class="math">f</span> croissante</h3>
+            <div class="refl"><b>Le réflexe</b>La suite est monotone : son sens se lit sur <span class="math">u<sub>1</sub> − u<sub>0</sub></span>.</div>
+            <ol class="steps"><li>Trouver un intervalle stable.</li><li>Monotone et bornée : elle converge.</li><li>La limite est un point fixe de <span class="math">f</span>.</li></ol>
+          </div>
+          <div class="shot">
+            <div class="k">Colle blanche · 20 min</div>
+            <div class="cbar"><span class="on">Question de cours</span><span>Exercice</span><b class="ctime" data-clock="1">19:42</b></div>
+            <h3>Énonce puis démontre : le théorème de Rolle</h3>
+            <div class="mini"><span class="chip">Rappel de l’énoncé (−1 pt)</span><span class="chip a">J’ai fini : voir le corrigé</span></div>
+          </div>
+          <div class="shot">
+            <div class="k">DS blanc n° 3 · 2 h</div>
+            <h3>Suites, continuité et dérivabilité</h3>
+            <div class="note"><b>14,5</b><span>/ 20</span></div>
+            <div class="bars"><div>Exercice 1<i style="--w:90%"></i>5,5/6</div><div>Exercice 2<i style="--w:70%"></i>3,5/5</div><div>Problème<i style="--w:61%"></i>5,5/9</div></div>
+          </div>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><div class="lstats" id="lstats"></div></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="mq" id="mq"></div></div>
+
+<section class="lsec" id="l-parcours"><div class="wrap">
+  <div class="lh"><span class="kick">01 · Les parcours</span><h2>Choisis ton année.<br><em>Tout le reste est rangé.</em></h2><p>Chaque matière suit le programme officiel, chapitre par chapitre, dans l’ordre de l’année. Clique sur une matière pour commencer, sans créer de compte.</p></div>
+  <div class="lpar" id="lpar"></div>
+</div></section>
+
+<section class="lsec alt" id="l-outils"><div class="wrap">
+  <div class="lh"><span class="kick">02 · Ce que tu trouves dans chaque chapitre</span><h2>Bien plus que des PDF.<br><em>Un outil pour travailler.</em></h2></div>
+
+  <article class="feat">
+    <div class="ft"><span class="fk">Comprendre</span><h3>Chaque démonstration, étape par étape</h3><p>Le cours complet, avec toutes les démonstrations du programme. Tu les refais en devinant l’étape suivante avant de la révéler, puis en remettant les étapes dans l’ordre comme un puzzle.</p><div class="fchips"><span>Cours complet</span><span>Démos pas à pas</span><span>Fiches de synthèse</span></div><a class="flink" href="maths/#ch.suites.demos">Essayer une démo →</a></div>
+    <div class="fv"><div class="fcard" id="f-demo">
+      <div class="k">Démonstration</div><h4>Une suite convergente est bornée</h4>
+      <div class="fsteps">
+        <div class="fs">Soit <span class="math">ℓ</span> la limite. Avec <span class="math">ε = 1</span> : il existe <span class="math">N</span> tel que <span class="math">|u<sub>n</sub> − ℓ| ≤ 1</span> pour <span class="math">n ≥ N</span>.</div>
+        <div class="fs">Pour <span class="math">n ≥ N</span> : <span class="math">|u<sub>n</sub>| ≤ |ℓ| + 1</span>.</div>
+        <div class="fs">Il ne reste qu’un nombre fini de termes, <span class="math">u<sub>0</sub>, …, u<sub>N−1</sub></span>.</div>
+        <div class="fs">Donc <span class="math">|u<sub>n</sub>| ≤ max(|u<sub>0</sub>|, …, |u<sub>N−1</sub>|, |ℓ| + 1)</span> pour tout <span class="math">n</span>. ∎</div>
+      </div>
+      <div class="frow"><span class="fq" id="f-q">Par quoi commencerais-tu ?</span><button type="button" class="fbtn" id="f-next">Révéler l’étape 1/4</button></div>
+    </div></div>
+  </article>
+
+  <article class="feat rev">
+    <div class="ft"><span class="fk">Maîtriser les méthodes</span><h3>Les classiques, avec leur squelette</h3><p>Les raisonnements types qui reviennent en DS et en colle : le réflexe à avoir, le squelette de la preuve, la rédaction complète et les chapitres où ça resert.</p><div class="fchips"><span>191 classiques en maths PCSI</span><span>Le réflexe</span><span>Où ça resert</span></div><a class="flink" href="maths/#ch.suites.classiques">Voir les classiques →</a></div>
+    <div class="fv"><div class="fcard">
+      <div class="k">Classique · Intégration</div><h4>Limite d’une somme de Riemann</h4>
+      <div class="refl"><b>Le réflexe</b>Reconnaître <span class="math">(1/n) Σ f(k/n)</span>, puis passer à l’intégrale.</div>
+      <ol class="steps"><li>Factoriser pour faire apparaître <span class="math">k/n</span>.</li><li>Identifier <span class="math">f</span> continue sur <span class="math">[0, 1]</span>.</li><li>Conclure : la somme tend vers <span class="math">∫<sub>0</sub><sup>1</sup> f</span>.</li></ol>
+      <div class="mini"><span class="chip a">Voir la rédaction</span><span class="chip">Resert : séries, probabilités</span></div>
+    </div></div>
+  </article>
+
+  <article class="feat">
+    <div class="ft"><span class="fk">S’entraîner à l’oral</span><h3>Des colles blanches, chronométrées et notées</h3><p>Une question de cours, un exercice, un bonus s’il reste du temps. Les coups de pouce coûtent des points, comme avec un vrai colleur. À la fin : une note sur 20 et la liste de ce qu’il faut reprendre.</p><div class="fchips"><span>Chrono 20, 30 ou 55 min</span><span>Note sur 20</span><span>Historique</span></div><a class="flink" href="maths/#colle">Passer une colle →</a></div>
+    <div class="fv"><div class="fcard">
+      <div class="cbar"><span class="done">✓ Question de cours</span><span class="on">Exercice</span><span>Bonus</span><b class="ctime" data-clock="1">12:08</b></div>
+      <div class="k" style="margin-top:12px">Exercice</div><h4>Montrer que <span class="math">H<sub>2n</sub> − H<sub>n</sub> ≥ 1/2</span>, puis que <span class="math">H<sub>n</sub> → +∞</span>.</h4>
+      <div class="mini"><span class="chip">Coup de pouce du colleur (−1 pt)</span><span class="chip a">J’ai fini : voir la correction</span></div>
+      <div class="fnote"><b>16</b><span>/ 20 · cours 5/6 · exercice 11/12</span></div>
+    </div></div>
+  </article>
+
+  <article class="feat rev">
+    <div class="ft"><span class="fk">S’évaluer à l’écrit</span><h3>Des TD à imprimer et des DS blancs corrigés</h3><p>Un TD par chapitre avec la place pour rédiger, et des devoirs surveillés de 2 à 4 h avec barème et corrigé détaillé. En ligne ou en PDF.</p><div class="fchips"><span>16 DS blancs</span><span>218 PDF</span><span>Barème détaillé</span></div><a class="flink" href="maths/#ds">Voir les DS →</a></div>
+    <div class="fv"><div class="fsheet"><div class="fsh-h"><span>La Taupinière · Maths PCSI</span><span>DS n° 3 · 2 h</span></div><h4>Exercice 1 <small>6 points</small></h4><i></i><i></i><i class="s"></i><h4>Exercice 2 <small>5 points</small></h4><i></i><i class="s"></i><h4>Problème <small>9 points</small></h4><i></i><i></i><i class="s"></i><span class="fpdf">PDF</span></div></div>
+  </article>
+
+  <article class="feat">
+    <div class="ft"><span class="fk">S’organiser</span><h3>Ta semaine de travail, en un coup d’œil</h3><p>Place un chapitre, une colle blanche ou un DS dans chaque créneau. Un clic sur le créneau ouvre directement la bonne page, dans la bonne matière. Exportable dans ton agenda.</p><div class="fchips"><span>Toutes les matières</span><span>Créneaux répétés</span><span>Export .ics</span></div><a class="flink" href="planning/">Ouvrir le planning →</a></div>
+    <div class="fv"><div class="fweek">
+      <div class="fw-h"><span></span><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span></div>
+      <div class="fw-g">
+        <span class="t">17h</span><b style="--c:#2146c7;grid-column:2">Suites<small>Classiques</small></b><b style="--c:#b93c0b;grid-column:3">Circuits RC<small>Exercices</small></b><b style="--c:#2146c7;grid-column:4">Colle blanche<small>Maths</small></b><b style="--c:#6d28d9;grid-column:5">Cinétique<small>Cours</small></b><b style="--c:#b93c0b;grid-column:6">Révisions<small>Cartes</small></b>
+        <span class="t">20h</span><b style="--c:#6d28d9;grid-column:2">Atomistique<small>Quiz</small></b><b style="--c:#2146c7;grid-column:4">DS blanc 3<small>2 h</small></b><b style="--c:#b93c0b;grid-column:6">Optique<small>TD</small></b>
+      </div>
+    </div></div>
+  </article>
+</div></section>
+
+<section class="lsec" id="l-methode"><div class="wrap">
+  <div class="lh"><span class="kick">03 · La méthode</span><h2>Quatre temps, <em>dans chaque chapitre.</em></h2></div>
+  <div class="lsteps">
+    <div><b>1</b><h3>Lire</h3><p>Une partie de cours à la fois, que tu valides quand tu l’as comprise.</p></div>
+    <div><b>2</b><h3>Retenir</h3><p>Des cartes de révision qui reviennent juste avant que tu les oublies.</p></div>
+    <div><b>3</b><h3>Refaire</h3><p>Les démonstrations et les classiques, jusqu’à savoir les écrire seul.</p></div>
+    <div><b>4</b><h3>S’évaluer</h3><p>Exercices, colles et DS blancs : la note te dit où tu en es vraiment.</p></div>
+  </div>
+</div></section>
+
+<section class="lcta"><svg class="topo" id="topo2" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div class="wrap">
+  <h2>Prêt à creuser ?<br><em>C’est gratuit.</em></h2>
+  <p>Pas besoin de compte pour commencer. Crée-en un plus tard pour retrouver ta progression sur tous tes appareils.</p>
+  <div class="lchoice center"><button type="button" data-lp="lycee"><b>Lycée</b><span>Première · Terminale</span></button><button type="button" data-lp="pcsi" class="hot"><b>PCSI</b><span>Maths · Physique · Chimie</span></button><button type="button" data-lp="pc"><b>PC</b><span>Maths · Physique</span></button></div>
+</div></section>
+
+<section class="lplan" aria-label="Tous les chapitres"><div class="wrap"><h2>Tous les cours et exercices corrigés</h2><div class="lplan-g"><div><h3 style="--c:#1f7a3d"><a href="premiere/">Maths de Première</a></h3><ul><li><a href="premiere/automatismes-calculs-pourcentages-et-lectures/">Automatismes : calculs, pourcentages et lectures</a></li><li><a href="premiere/suites-numeriques/">Suites numériques</a></li><li><a href="premiere/suites-arithmetiques-et-geometriques/">Suites arithmétiques et géométriques</a></li><li><a href="premiere/second-degre/">Second degré</a></li><li><a href="premiere/nombre-derive-et-tangente/">Nombre dérivé et tangente</a></li><li><a href="premiere/fonction-derivee/">Fonction dérivée</a></li><li><a href="premiere/variations-et-courbes-representatives/">Variations et courbes représentatives</a></li><li><a href="premiere/fonction-exponentielle/">Fonction exponentielle</a></li><li><a href="premiere/trigonometrie/">Trigonométrie</a></li><li><a href="premiere/calcul-vectoriel-et-produit-scalaire/">Calcul vectoriel et produit scalaire</a></li><li><a href="premiere/geometrie-reperee/">Géométrie repérée</a></li><li><a href="premiere/probabilites-conditionnelles-et-independance/">Probabilités conditionnelles et indépendance</a></li><li><a href="premiere/variables-aleatoires-reelles/">Variables aléatoires réelles</a></li><li><a href="premiere/logique-ensembles-et-python/">Logique, ensembles et Python</a></li></ul></div><div><h3 style="--c:#b3245c"><a href="terminale/">Maths de Terminale</a></h3><ul><li><a href="terminale/raisonnement-par-recurrence/">Raisonnement par récurrence</a></li><li><a href="terminale/limites-de-suites/">Limites de suites</a></li><li><a href="terminale/limites-de-fonctions/">Limites de fonctions</a></li><li><a href="terminale/derivation-et-convexite/">Dérivation et convexité</a></li><li><a href="terminale/continuite-et-theoreme-des-valeurs-intermediaires/">Continuité et théorème des valeurs intermédiaires</a></li><li><a href="terminale/fonction-logarithme-neperien/">Fonction logarithme népérien</a></li><li><a href="terminale/fonctions-sinus-et-cosinus/">Fonctions sinus et cosinus</a></li><li><a href="terminale/primitives-et-equations-differentielles/">Primitives et équations différentielles</a></li><li><a href="terminale/calcul-integral/">Calcul intégral</a></li><li><a href="terminale/combinatoire-et-denombrement/">Combinatoire et dénombrement</a></li><li><a href="terminale/vecteurs-droites-et-plans-de-l-espace/">Vecteurs, droites et plans de l&#x27;espace</a></li><li><a href="terminale/orthogonalite-et-distances-dans-l-espace/">Orthogonalité et distances dans l&#x27;espace</a></li><li><a href="terminale/representations-parametriques-et-equations-cartesiennes/">Représentations paramétriques et équations cartésiennes</a></li><li><a href="terminale/succession-d-epreuves-et-loi-binomiale/">Succession d&#x27;épreuves et loi binomiale</a></li><li><a href="terminale/sommes-de-variables-aleatoires/">Sommes de variables aléatoires</a></li><li><a href="terminale/concentration-et-loi-des-grands-nombres/">Concentration et loi des grands nombres</a></li><li><a href="terminale/nombres-complexes-point-de-vue-algebrique/">Nombres complexes : point de vue algébrique</a></li><li><a href="terminale/nombres-complexes-point-de-vue-geometrique/">Nombres complexes : point de vue géométrique</a></li><li><a href="terminale/divisibilite-division-euclidienne-et-congruences/">Divisibilité, division euclidienne et congruences</a></li><li><a href="terminale/pgcd-theoremes-de-bezout-et-de-gauss/">PGCD, théorèmes de Bézout et de Gauss</a></li><li><a href="terminale/nombres-premiers-et-petit-theoreme-de-fermat/">Nombres premiers et petit théorème de Fermat</a></li><li><a href="terminale/matrices-et-graphes/">Matrices et graphes</a></li><li><a href="terminale/suites-de-matrices-et-chaines-de-markov/">Suites de matrices et chaînes de Markov</a></li></ul></div><div><h3 style="--c:#2146c7"><a href="maths/">Maths PCSI</a></h3><ul><li><a href="maths/raisonnement-et-vocabulaire-ensembliste/">Raisonnement et vocabulaire ensembliste</a></li><li><a href="maths/calcul-algebrique-et-trigonometrie/">Calcul algébrique et trigonométrie</a></li><li><a href="maths/nombres-complexes/">Nombres complexes</a></li><li><a href="maths/fonctions-usuelles-et-derivation/">Fonctions usuelles et dérivation</a></li><li><a href="maths/primitives-et-equations-differentielles-lineaires/">Primitives et équations différentielles linéaires</a></li><li><a href="maths/nombres-reels-et-suites-numeriques/">Nombres réels et suites numériques</a></li><li><a href="maths/limites-et-continuite/">Limites et continuité</a></li><li><a href="maths/derivabilite-et-convexite/">Dérivabilité et convexité</a></li><li><a href="maths/calcul-matriciel-et-systemes-lineaires/">Calcul matriciel et systèmes linéaires</a></li><li><a href="maths/polynomes-et-fractions-rationnelles/">Polynômes et fractions rationnelles</a></li><li><a href="maths/analyse-asymptotique/">Analyse asymptotique</a></li><li><a href="maths/espaces-vectoriels-et-dimension/">Espaces vectoriels et dimension</a></li><li><a href="maths/applications-lineaires/">Applications linéaires</a></li><li><a href="maths/matrices-et-applications-lineaires/">Matrices et applications linéaires</a></li><li><a href="maths/determinants/">Déterminants</a></li><li><a href="maths/integration-sur-un-segment/">Intégration sur un segment</a></li><li><a href="maths/denombrement/">Dénombrement</a></li><li><a href="maths/probabilites-sur-un-univers-fini/">Probabilités sur un univers fini</a></li><li><a href="maths/esperance-et-variance/">Espérance et variance</a></li><li><a href="maths/espaces-prehilbertiens-reels/">Espaces préhilbertiens réels</a></li><li><a href="maths/series-numeriques/">Séries numériques</a></li><li><a href="maths/fonctions-de-deux-variables/">Fonctions de deux variables</a></li></ul></div><div><h3 style="--c:#b93c0b"><a href="physique/">Physique PCSI</a></h3><ul><li><a href="physique/mesures-incertitudes-et-analyse-dimensionnelle/">Mesures, incertitudes et analyse dimensionnelle</a></li><li><a href="physique/formation-des-images/">Formation des images</a></li><li><a href="physique/signaux-electriques-dans-l-arqs/">Signaux électriques dans l&#x27;ARQS</a></li><li><a href="physique/circuits-lineaires-du-premier-ordre/">Circuits linéaires du premier ordre</a></li><li><a href="physique/oscillateurs-libres/">Oscillateurs libres</a></li><li><a href="physique/oscillateurs-forces-et-resonance/">Oscillateurs forcés et résonance</a></li><li><a href="physique/filtrage-lineaire/">Filtrage linéaire</a></li><li><a href="physique/propagation-d-un-signal/">Propagation d&#x27;un signal</a></li><li><a href="physique/description-et-parametrage-du-mouvement-d-un-point/">Description et paramétrage du mouvement d&#x27;un point</a></li><li><a href="physique/lois-de-newton/">Lois de Newton</a></li><li><a href="physique/approche-energetique-du-mouvement-d-un-point/">Approche énergétique du mouvement d&#x27;un point</a></li><li><a href="physique/particules-chargees-dans-des-champs-uniformes/">Particules chargées dans des champs uniformes</a></li><li><a href="physique/moment-cinetique/">Moment cinétique</a></li><li><a href="physique/mouvements-dans-un-champ-de-force-centrale-conservatif/">Mouvements dans un champ de force centrale conservatif</a></li><li><a href="physique/mouvement-d-un-solide/">Mouvement d&#x27;un solide</a></li><li><a href="physique/descriptions-microscopique-et-macroscopique-de-la-matiere/">Descriptions microscopique et macroscopique de la matière</a></li><li><a href="physique/energie-echangee-et-premier-principe/">Énergie échangée et premier principe</a></li><li><a href="physique/deuxieme-principe-et-bilans-d-entropie/">Deuxième principe et bilans d&#x27;entropie</a></li><li><a href="physique/machines-thermiques/">Machines thermiques</a></li><li><a href="physique/statique-des-fluides/">Statique des fluides</a></li><li><a href="physique/champ-magnetique-et-actions-de-laplace/">Champ magnétique et actions de Laplace</a></li><li><a href="physique/lois-de-l-induction-auto-induction-et-induction-mutuelle/">Lois de l&#x27;induction, auto-induction et induction mutuelle</a></li><li><a href="physique/circuit-mobile-dans-un-champ-stationnaire-conversion-electromecanique/">Circuit mobile dans un champ stationnaire : conversion électromécanique</a></li><li><a href="physique/introduction-a-la-physique-quantique/">Introduction à la physique quantique</a></li></ul></div><div><h3 style="--c:#6d28d9"><a href="chimie/">Chimie PCSI</a></h3><ul><li><a href="chimie/description-d-un-systeme-et-evolution-vers-un-etat-final/">Description d&#x27;un système et évolution vers un état final</a></li><li><a href="chimie/evolution-temporelle-d-un-systeme-cinetique-chimique/">Évolution temporelle d&#x27;un système : cinétique chimique</a></li><li><a href="chimie/tableau-periodique-et-modele-de-lewis/">Tableau périodique et modèle de Lewis</a></li><li><a href="chimie/geometrie-et-polarite-des-entites-chimiques/">Géométrie et polarité des entités chimiques</a></li><li><a href="chimie/structure-des-entites-organiques-et-stereochimie/">Structure des entités organiques et stéréochimie</a></li><li><a href="chimie/interactions-entre-entites-et-proprietes-physiques/">Interactions entre entités et propriétés physiques</a></li><li><a href="chimie/reactivite-des-especes-organiques-et-mecanismes-reactionnels/">Réactivité des espèces organiques et mécanismes réactionnels</a></li><li><a href="chimie/substitutions-nucleophiles-et-eliminations-les-halogenoalcanes/">Substitutions nucléophiles et éliminations : les halogénoalcanes</a></li><li><a href="chimie/construction-du-squelette-carbone-les-organomagnesiens-mixtes/">Construction du squelette carboné : les organomagnésiens mixtes</a></li><li><a href="chimie/au-laboratoire-securite-solutions-mesures-et-titrages/">Au laboratoire : sécurité, solutions, mesures et titrages</a></li><li><a href="chimie/mecanismes-reactionnels-et-lois-de-vitesse/">Mécanismes réactionnels et lois de vitesse</a></li><li><a href="chimie/structures-microscopiques-et-proprietes-des-solides/">Structures microscopiques et propriétés des solides</a></li><li><a href="chimie/reactions-acide-base/">Réactions acide-base</a></li><li><a href="chimie/dissolution-et-precipitation/">Dissolution et précipitation</a></li><li><a href="chimie/reactions-d-oxydoreduction/">Réactions d&#x27;oxydoréduction</a></li><li><a href="chimie/diagrammes-potentiel-ph/">Diagrammes potentiel-pH</a></li><li><a href="chimie/spectroscopies-uv-visible-infrarouge-et-rmn/">Spectroscopies UV-visible, infrarouge et RMN</a></li><li><a href="chimie/oxydoreduction-en-chimie-organique/">Oxydoréduction en chimie organique</a></li><li><a href="chimie/activation-des-groupes-caracteristiques/">Activation des groupes caractéristiques</a></li><li><a href="chimie/protection-de-groupes-et-strategie-de-synthese/">Protection de groupes et stratégie de synthèse</a></li></ul></div><div><h3 style="--c:#0b7a72"><a href="maths-pc/">Maths PC</a></h3><ul><li><a href="maths-pc/complements-d-algebre-lineaire/">Compléments d&#x27;algèbre linéaire</a></li><li><a href="maths-pc/elements-propres-et-polynome-caracteristique/">Éléments propres et polynôme caractéristique</a></li><li><a href="maths-pc/diagonalisation/">Diagonalisation</a></li><li><a href="maths-pc/polynomes-annulateurs-et-trigonalisation/">Polynômes annulateurs et trigonalisation</a></li><li><a href="maths-pc/applications-de-la-reduction/">Applications de la réduction</a></li><li><a href="maths-pc/isometries-et-matrices-orthogonales/">Isométries et matrices orthogonales</a></li><li><a href="maths-pc/endomorphismes-autoadjoints-et-theoreme-spectral/">Endomorphismes autoadjoints et théorème spectral</a></li><li><a href="maths-pc/espaces-vectoriels-normes/">Espaces vectoriels normés</a></li><li><a href="maths-pc/topologie-limites-et-continuite/">Topologie, limites et continuité</a></li><li><a href="maths-pc/complements-sur-les-series-numeriques/">Compléments sur les séries numériques</a></li><li><a href="maths-pc/suites-et-series-de-fonctions/">Suites et séries de fonctions</a></li><li><a href="maths-pc/series-entieres/">Séries entières</a></li><li><a href="maths-pc/developpements-en-serie-entiere/">Développements en série entière</a></li><li><a href="maths-pc/integrales-generalisees/">Intégrales généralisées</a></li><li><a href="maths-pc/convergence-dominee-et-integration-terme-a-terme/">Convergence dominée et intégration terme à terme</a></li><li><a href="maths-pc/integrales-a-parametre/">Intégrales à paramètre</a></li><li><a href="maths-pc/familles-sommables-et-espaces-probabilises/">Familles sommables et espaces probabilisés</a></li><li><a href="maths-pc/variables-aleatoires-discretes/">Variables aléatoires discrètes</a></li><li><a href="maths-pc/esperance-et-variance/">Espérance et variance</a></li><li><a href="maths-pc/fonctions-generatrices-et-loi-des-grands-nombres/">Fonctions génératrices et loi des grands nombres</a></li><li><a href="maths-pc/fonctions-vectorielles-et-calcul-differentiel/">Fonctions vectorielles et calcul différentiel</a></li><li><a href="maths-pc/ordre-2-et-extremums/">Ordre 2 et extremums</a></li></ul></div><div><h3 style="--c:#5a3bc4"><a href="physique-pc/">Physique PC</a></h3><ul><li><a href="physique-pc/outils-d-analyse-vectorielle/">Outils d&#x27;analyse vectorielle</a></li><li><a href="physique-pc/electrostatique/">Électrostatique</a></li><li><a href="physique-pc/magnetostatique/">Magnétostatique</a></li><li><a href="physique-pc/dipoles-electrostatique-et-magnetique/">Dipôles électrostatique et magnétique</a></li><li><a href="physique-pc/equations-de-maxwell/">Équations de Maxwell</a></li><li><a href="physique-pc/energie-electromagnetique/">Énergie électromagnétique</a></li><li><a href="physique-pc/ondes-electromagnetiques-dans-le-vide/">Ondes électromagnétiques dans le vide</a></li><li><a href="physique-pc/ondes-electromagnetiques-dans-les-milieux/">Ondes électromagnétiques dans les milieux</a></li><li><a href="physique-pc/modele-scalaire-de-la-lumiere-et-interferences/">Modèle scalaire de la lumière et interférences</a></li><li><a href="physique-pc/trous-d-young-et-coherence-spatiale/">Trous d&#x27;Young et cohérence spatiale</a></li><li><a href="physique-pc/interferometre-de-michelson-et-coherence-temporelle/">Interféromètre de Michelson et cohérence temporelle</a></li><li><a href="physique-pc/interferences-a-n-ondes-le-reseau/">Interférences à N ondes : le réseau</a></li><li><a href="physique-pc/thermodynamique-des-systemes-ouverts/">Thermodynamique des systèmes ouverts</a></li><li><a href="physique-pc/diffusion-thermique/">Diffusion thermique</a></li><li><a href="physique-pc/diffusion-de-particules/">Diffusion de particules</a></li><li><a href="physique-pc/cinematique-des-fluides/">Cinématique des fluides</a></li><li><a href="physique-pc/dynamique-des-fluides-visqueux/">Dynamique des fluides visqueux</a></li><li><a href="physique-pc/ecoulements-parfaits-et-bilans-macroscopiques/">Écoulements parfaits et bilans macroscopiques</a></li><li><a href="physique-pc/ondes-de-d-alembert-corde-vibrante-et-cable-coaxial/">Ondes de d&#x27;Alembert : corde vibrante et câble coaxial</a></li><li><a href="physique-pc/ondes-acoustiques-dans-les-fluides/">Ondes acoustiques dans les fluides</a></li><li><a href="physique-pc/dispersion-absorption-et-paquets-d-ondes/">Dispersion, absorption et paquets d&#x27;ondes</a></li><li><a href="physique-pc/referentiels-non-galileens/">Référentiels non galiléens</a></li><li><a href="physique-pc/electronique-retroaction-et-oscillateurs/">Électronique : rétroaction et oscillateurs</a></li><li><a href="physique-pc/electronique-numerique-et-traitement-du-signal/">Électronique numérique et traitement du signal</a></li><li><a href="physique-pc/introduction-a-la-physique-quantique/">Introduction à la physique quantique</a></li></ul></div></div></div></section>
+<footer class="lfoot"><div class="wrap lfoot-in"><span><b>La Taupinière</b> · du lycée à la prépa</span><span>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</span><a href="./" data-back="1">Mon espace</a></div></footer>
+</div>
+
+<header class="top only-back"><div class="wrap nav">
+  <a class="logo" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg>La Taupinière</a>
+  <a class="l only-back on" href="./">Mon espace</a>
+  <a class="l" href="planning/">Planning</a>
+  <a class="l" href="#matieres">Matières</a>
+</div></header>
+
+<div class="hero only-back"><div class="wrap hero-g">
+  <div class="only-back">
+    <div class="date" id="date"></div>
+    <h1 id="hello">Ton espace de travail</h1>
+    <p>Organise ta semaine, reprends là où tu t’es arrêté et suis ta progression.</p>
+    <div class="seg-l">Mon parcours</div>
+    <div class="seg" id="parcours" role="group" aria-label="Mon parcours"></div>
+  </div>
+  <div class="card today only-back" id="today"></div>
+</div></div>
+
+<main class="wrap only-back">
+  <section class="s only-back" id="resume-s"><div class="sh"><h2>Reprendre</h2><p>Là où tu t’es arrêté, matière par matière.</p></div><div class="grid" id="resume"></div></section>
+  <section class="s"><div class="card stats" id="stats"></div></section>
+  <section class="s" id="matieres"><div class="sh"><h2>Mes matières</h2><p id="subj-p"></p></div><div class="grid" id="subjects"></div></section>
+  <section class="s"><div class="sh"><h2>Outils</h2></div><div class="grid tools" id="tools"></div></section>
+  <p class="foot-note">Un seul compte gratuit pour toutes les matières et le planning : ta progression est sauvegardée en ligne et te suit sur tous tes appareils. Tu peux aussi tout utiliser sans compte. Les chiffres de progression affichés ici sont ceux de cet appareil.</p>
+</main>
+<footer class="only-back">La Taupinière · contenu non relu par un professeur : en cas de doute, vérifie avec ton cours · <a href="?decouvrir" id="discover">Découvrir La Taupinière</a></footer>
+<script>window.TAUPINIERE_HOME = {"mods": [{"k": "premiere", "dir": "premiere", "label": "Maths de Première", "c": "#1f7a3d", "cd": "#7fd99b", "td": false, "chs": [{"id": "automatismes", "t": "Automatismes : calculs, pourcentages et lectures", "s": "Automatismes", "sem": 1, "cl": false, "ns": 7, "ne": 19}, {"id": "suites", "t": "Suites numériques", "s": "Suites", "sem": 1, "cl": false, "ns": 6, "ne": 17}, {"id": "arithgeo", "t": "Suites arithmétiques et géométriques", "s": "Suites arithmétiques et géométriques", "sem": 1, "cl": false, "ns": 6, "ne": 16}, {"id": "second", "t": "Second degré", "s": "Second degré", "sem": 1, "cl": false, "ns": 7, "ne": 18}, {"id": "nombrederive", "t": "Nombre dérivé et tangente", "s": "Nombre dérivé", "sem": 1, "cl": false, "ns": 6, "ne": 16}, {"id": "derivee", "t": "Fonction dérivée", "s": "Fonction dérivée", "sem": 1, "cl": false, "ns": 5, "ne": 17}, {"id": "variations", "t": "Variations et courbes représentatives", "s": "Variations", "sem": 1, "cl": false, "ns": 7, "ne": 15}, {"id": "exponentielle", "t": "Fonction exponentielle", "s": "Exponentielle", "sem": 1, "cl": false, "ns": 6, "ne": 16}, {"id": "trigo", "t": "Trigonométrie", "s": "Trigonométrie", "sem": 1, "cl": false, "ns": 7, "ne": 15}, {"id": "scalaire", "t": "Calcul vectoriel et produit scalaire", "s": "Produit scalaire", "sem": 2, "cl": false, "ns": 7, "ne": 17}, {"id": "reperee", "t": "Géométrie repérée", "s": "Géométrie repérée", "sem": 2, "cl": false, "ns": 6, "ne": 17}, {"id": "condproba", "t": "Probabilités conditionnelles et indépendance", "s": "Probabilités conditionnelles", "sem": 2, "cl": false, "ns": 7, "ne": 18}, {"id": "va", "t": "Variables aléatoires réelles", "s": "Variables aléatoires", "sem": 2, "cl": false, "ns": 6, "ne": 16}, {"id": "logique", "t": "Logique, ensembles et Python", "s": "Logique et Python", "sem": 2, "cl": false, "ns": 7, "ne": 17}], "ds": []}, {"k": "terminale", "dir": "terminale", "label": "Maths de Terminale", "c": "#b3245c", "cd": "#ff8db8", "td": false, "chs": [{"id": "recurrence", "t": "Raisonnement par récurrence", "s": "Récurrence", "sem": 1, "cl": false, "ns": 5, "ne": 15}, {"id": "limsuites", "t": "Limites de suites", "s": "Limites de suites", "sem": 1, "cl": false, "ns": 7, "ne": 16}, {"id": "limfonctions", "t": "Limites de fonctions", "s": "Limites de fonctions", "sem": 1, "cl": false, "ns": 7, "ne": 17}, {"id": "convexite", "t": "Dérivation et convexité", "s": "Dérivation et convexité", "sem": 1, "cl": false, "ns": 7, "ne": 16}, {"id": "continuite", "t": "Continuité et théorème des valeurs intermédiaires", "s": "Continuité", "sem": 1, "cl": false, "ns": 5, "ne": 16}, {"id": "ln", "t": "Fonction logarithme népérien", "s": "Logarithme", "sem": 1, "cl": false, "ns": 6, "ne": 17}, {"id": "trigo", "t": "Fonctions sinus et cosinus", "s": "Sinus et cosinus", "sem": 1, "cl": false, "ns": 7, "ne": 17}, {"id": "equadiff", "t": "Primitives et équations différentielles", "s": "Primitives, équations différentielles", "sem": 1, "cl": false, "ns": 7, "ne": 17}, {"id": "integrales", "t": "Calcul intégral", "s": "Intégrales", "sem": 1, "cl": false, "ns": 9, "ne": 17}, {"id": "denombrement", "t": "Combinatoire et dénombrement", "s": "Dénombrement", "sem": 1, "cl": false, "ns": 7, "ne": 17}, {"id": "espace", "t": "Vecteurs, droites et plans de l'espace", "s": "Vecteurs de l'espace", "sem": 1, "cl": false, "ns": 6, "ne": 17}, {"id": "orthogonalite", "t": "Orthogonalité et distances dans l'espace", "s": "Orthogonalité dans l'espace", "sem": 1, "cl": false, "ns": 6, "ne": 17}, {"id": "equations", "t": "Représentations paramétriques et équations cartésiennes", "s": "Équations de droites et de plans", "sem": 1, "cl": false, "ns": 6, "ne": 17}, {"id": "binomiale", "t": "Succession d'épreuves et loi binomiale", "s": "Loi binomiale", "sem": 1, "cl": false, "ns": 5, "ne": 17}, {"id": "sommes", "t": "Sommes de variables aléatoires", "s": "Sommes de variables aléatoires", "sem": 1, "cl": false, "ns": 6, "ne": 17}, {"id": "lgn", "t": "Concentration et loi des grands nombres", "s": "Loi des grands nombres", "sem": 1, "cl": false, "ns": 5, "ne": 17}, {"id": "complexes", "t": "Nombres complexes : point de vue algébrique", "s": "Complexes (algèbre)", "sem": 2, "cl": false, "ns": 6, "ne": 17}, {"id": "complexesgeo", "t": "Nombres complexes : point de vue géométrique", "s": "Complexes (géométrie)", "sem": 2, "cl": false, "ns": 7, "ne": 17}, {"id": "divisibilite", "t": "Divisibilité, division euclidienne et congruences", "s": "Divisibilité et congruences", "sem": 2, "cl": false, "ns": 5, "ne": 17}, {"id": "pgcd", "t": "PGCD, théorèmes de Bézout et de Gauss", "s": "PGCD, Bézout, Gauss", "sem": 2, "cl": false, "ns": 6, "ne": 17}, {"id": "premiers", "t": "Nombres premiers et petit théorème de Fermat", "s": "Nombres premiers", "sem": 2, "cl": false, "ns": 6, "ne": 17}, {"id": "matrices", "t": "Matrices et graphes", "s": "Matrices et graphes", "sem": 2, "cl": false, "ns": 6, "ne": 17}, {"id": "markov", "t": "Suites de matrices et chaînes de Markov", "s": "Chaînes de Markov", "sem": 2, "cl": false, "ns": 5, "ne": 17}], "ds": []}, {"k": "pcsi", "dir": "maths", "label": "Maths PCSI", "c": "#2146c7", "cd": "#93b6ff", "td": true, "chs": [{"id": "logique", "t": "Raisonnement et vocabulaire ensembliste", "s": "Logique & ensembles", "sem": 1, "cl": true, "ns": 8, "ne": 36}, {"id": "calculs", "t": "Calcul algébrique et trigonométrie", "s": "Sommes & trigo", "sem": 1, "cl": true, "ns": 13, "ne": 46}, {"id": "complexes", "t": "Nombres complexes", "s": "Complexes", "sem": 1, "cl": true, "ns": 9, "ne": 34}, {"id": "fonctions", "t": "Fonctions usuelles et dérivation", "s": "Fonctions usuelles", "sem": 1, "cl": true, "ns": 7, "ne": 30}, {"id": "primitives", "t": "Primitives et équations différentielles linéaires", "s": "Primitives & EDL", "sem": 1, "cl": true, "ns": 5, "ne": 26}, {"id": "suites", "t": "Nombres réels et suites numériques", "s": "Réels & suites", "sem": 1, "cl": true, "ns": 8, "ne": 30}, {"id": "continuite", "t": "Limites et continuité", "s": "Limites & continuité", "sem": 1, "cl": true, "ns": 5, "ne": 24}, {"id": "derivabilite", "t": "Dérivabilité et convexité", "s": "Dérivabilité", "sem": 1, "cl": true, "ns": 7, "ne": 28}, {"id": "matrices", "t": "Calcul matriciel et systèmes linéaires", "s": "Matrices & systèmes", "sem": 1, "cl": true, "ns": 5, "ne": 25}, {"id": "polynomes", "t": "Polynômes et fractions rationnelles", "s": "Polynômes", "sem": 1, "cl": true, "ns": 7, "ne": 29}, {"id": "asymptotique", "t": "Analyse asymptotique", "s": "DL & équivalents", "sem": 2, "cl": true, "ns": 7, "ne": 30}, {"id": "ev", "t": "Espaces vectoriels et dimension", "s": "Espaces vectoriels", "sem": 2, "cl": true, "ns": 7, "ne": 30}, {"id": "applin", "t": "Applications linéaires", "s": "Applications linéaires", "sem": 2, "cl": true, "ns": 7, "ne": 30}, {"id": "matapp", "t": "Matrices et applications linéaires", "s": "Matrices & bases", "sem": 2, "cl": true, "ns": 5, "ne": 24}, {"id": "determinants", "t": "Déterminants", "s": "Déterminants", "sem": 2, "cl": true, "ns": 5, "ne": 23}, {"id": "integration", "t": "Intégration sur un segment", "s": "Intégration", "sem": 2, "cl": true, "ns": 7, "ne": 29}, {"id": "denombrement", "t": "Dénombrement", "s": "Dénombrement", "sem": 2, "cl": true, "ns": 4, "ne": 29}, {"id": "probas", "t": "Probabilités sur un univers fini", "s": "Probabilités", "sem": 2, "cl": true, "ns": 6, "ne": 31}, {"id": "esperance", "t": "Espérance et variance", "s": "Espérance & variance", "sem": 2, "cl": true, "ns": 4, "ne": 26}, {"id": "prehilbert", "t": "Espaces préhilbertiens réels", "s": "Produit scalaire", "sem": 2, "cl": true, "ns": 6, "ne": 26}, {"id": "series", "t": "Séries numériques", "s": "Séries", "sem": 2, "cl": true, "ns": 4, "ne": 27}, {"id": "deuxvar", "t": "Fonctions de deux variables", "s": "Deux variables", "sem": 2, "cl": true, "ns": 5, "ne": 24}], "ds": [{"id": "ds1", "n": 1, "t": "Raisonnements, sommes et nombres complexes", "dur": 120}, {"id": "ds2", "n": 2, "t": "Fonctions usuelles, primitives et équations différentielles", "dur": 120}, {"id": "ds3", "n": 3, "t": "Suites, continuité et dérivabilité", "dur": 120}, {"id": "ds4", "n": 4, "t": "Calcul matriciel et polynômes", "dur": 120}, {"id": "ds5", "n": 5, "t": "Analyse asymptotique et espaces vectoriels", "dur": 120}, {"id": "ds6", "n": 6, "t": "Applications linéaires, matrices et déterminants", "dur": 120}, {"id": "ds7", "n": 7, "t": "Intégration, dénombrement et probabilités", "dur": 120}, {"id": "ds8", "n": 8, "t": "Séries, fonctions de deux variables et espaces préhilbertiens", "dur": 120}]}, {"k": "physique", "dir": "physique", "label": "Physique PCSI", "c": "#b93c0b", "cd": "#ff9f5f", "td": true, "chs": [{"id": "mesures", "t": "Mesures, incertitudes et analyse dimensionnelle", "s": "Mesures & incertitudes", "sem": 1, "cl": true, "ns": 6, "ne": 28}, {"id": "optique", "t": "Formation des images", "s": "Optique géométrique", "sem": 1, "cl": true, "ns": 5, "ne": 26}, {"id": "arqs", "t": "Signaux électriques dans l'ARQS", "s": "Circuits & ARQS", "sem": 1, "cl": true, "ns": 6, "ne": 26}, {"id": "premier-ordre", "t": "Circuits linéaires du premier ordre", "s": "Circuits RC et RL", "sem": 1, "cl": true, "ns": 5, "ne": 25}, {"id": "oscillateurs-libres", "t": "Oscillateurs libres", "s": "Oscillateurs libres", "sem": 1, "cl": true, "ns": 3, "ne": 21}, {"id": "oscillateurs-forces", "t": "Oscillateurs forcés et résonance", "s": "Résonance", "sem": 1, "cl": true, "ns": 5, "ne": 26}, {"id": "filtrage", "t": "Filtrage linéaire", "s": "Filtrage", "sem": 1, "cl": true, "ns": 4, "ne": 22}, {"id": "ondes", "t": "Propagation d'un signal", "s": "Ondes & interférences", "sem": 1, "cl": true, "ns": 7, "ne": 28}, {"id": "cinematique", "t": "Description et paramétrage du mouvement d'un point", "s": "Cinématique", "sem": 1, "cl": true, "ns": 5, "ne": 23}, {"id": "newton", "t": "Lois de Newton", "s": "Lois de Newton", "sem": 1, "cl": true, "ns": 6, "ne": 28}, {"id": "energie", "t": "Approche énergétique du mouvement d'un point", "s": "Énergie mécanique", "sem": 1, "cl": true, "ns": 5, "ne": 25}, {"id": "particules", "t": "Particules chargées dans des champs uniformes", "s": "Particules chargées", "sem": 1, "cl": true, "ns": 4, "ne": 22}, {"id": "moment-cinetique", "t": "Moment cinétique", "s": "Moment cinétique", "sem": 2, "cl": true, "ns": 4, "ne": 22}, {"id": "forces-centrales", "t": "Mouvements dans un champ de force centrale conservatif", "s": "Forces centrales", "sem": 2, "cl": true, "ns": 5, "ne": 23}, {"id": "solide", "t": "Mouvement d'un solide", "s": "Solide", "sem": 2, "cl": true, "ns": 9, "ne": 32}, {"id": "thermo-etats", "t": "Descriptions microscopique et macroscopique de la matière", "s": "États de la matière", "sem": 2, "cl": true, "ns": 8, "ne": 30}, {"id": "premier-principe", "t": "Énergie échangée et premier principe", "s": "Premier principe", "sem": 2, "cl": true, "ns": 7, "ne": 27}, {"id": "second-principe", "t": "Deuxième principe et bilans d'entropie", "s": "Second principe", "sem": 2, "cl": true, "ns": 8, "ne": 29}, {"id": "machines", "t": "Machines thermiques", "s": "Machines thermiques", "sem": 2, "cl": true, "ns": 5, "ne": 23}, {"id": "statique-fluides", "t": "Statique des fluides", "s": "Statique des fluides", "sem": 2, "cl": true, "ns": 8, "ne": 31}, {"id": "magnetisme", "t": "Champ magnétique et actions de Laplace", "s": "Champ magnétique", "sem": 2, "cl": true, "ns": 6, "ne": 29}, {"id": "induction", "t": "Lois de l'induction, auto-induction et induction mutuelle", "s": "Induction", "sem": 2, "cl": true, "ns": 6, "ne": 26}, {"id": "conversion", "t": "Circuit mobile dans un champ stationnaire : conversion électromécanique", "s": "Conversion électromécanique", "sem": 2, "cl": true, "ns": 6, "ne": 23}, {"id": "quantique", "t": "Introduction à la physique quantique", "s": "Physique quantique", "sem": 2, "cl": true, "ns": 6, "ne": 28}], "ds": []}, {"k": "chimie", "dir": "chimie", "label": "Chimie PCSI", "c": "#6d28d9", "cd": "#c4a5ff", "td": false, "chs": [{"id": "transformations", "t": "Description d'un système et évolution vers un état final", "s": "Transformations & équilibres", "sem": 1, "cl": false, "ns": 7, "ne": 21}, {"id": "cinetique", "t": "Évolution temporelle d'un système : cinétique chimique", "s": "Cinétique chimique", "sem": 1, "cl": false, "ns": 7, "ne": 22}, {"id": "lewis", "t": "Tableau périodique et modèle de Lewis", "s": "Modèle de Lewis", "sem": 1, "cl": false, "ns": 5, "ne": 21}, {"id": "geometrie", "t": "Géométrie et polarité des entités chimiques", "s": "Géométrie & polarité", "sem": 1, "cl": false, "ns": 4, "ne": 19}, {"id": "stereochimie", "t": "Structure des entités organiques et stéréochimie", "s": "Stéréochimie", "sem": 1, "cl": false, "ns": 5, "ne": 20}, {"id": "interactions", "t": "Interactions entre entités et propriétés physiques", "s": "Interactions & solvants", "sem": 1, "cl": false, "ns": 7, "ne": 21}, {"id": "mecanismes", "t": "Réactivité des espèces organiques et mécanismes réactionnels", "s": "Réactivité & mécanismes", "sem": 1, "cl": false, "ns": 6, "ne": 21}, {"id": "halogenoalcanes", "t": "Substitutions nucléophiles et éliminations : les halogénoalcanes", "s": "Halogénoalcanes", "sem": 1, "cl": false, "ns": 6, "ne": 20}, {"id": "organomagnesiens", "t": "Construction du squelette carboné : les organomagnésiens mixtes", "s": "Organomagnésiens", "sem": 1, "cl": false, "ns": 5, "ne": 19}, {"id": "laboratoire", "t": "Au laboratoire : sécurité, solutions, mesures et titrages", "s": "Laboratoire & analyses", "sem": 1, "cl": false, "ns": 6, "ne": 20}, {"id": "mecanismes-cinetique", "t": "Mécanismes réactionnels et lois de vitesse", "s": "Mécanismes & catalyse", "sem": 2, "cl": false, "ns": 6, "ne": 18}, {"id": "cristallographie", "t": "Structures microscopiques et propriétés des solides", "s": "Cristallographie", "sem": 2, "cl": false, "ns": 9, "ne": 20}, {"id": "acide-base", "t": "Réactions acide-base", "s": "Acide-base", "sem": 2, "cl": false, "ns": 7, "ne": 20}, {"id": "precipitation", "t": "Dissolution et précipitation", "s": "Précipitation", "sem": 2, "cl": false, "ns": 5, "ne": 19}, {"id": "oxydoreduction", "t": "Réactions d'oxydoréduction", "s": "Oxydoréduction", "sem": 2, "cl": false, "ns": 5, "ne": 21}, {"id": "potentiel-ph", "t": "Diagrammes potentiel-pH", "s": "Diagrammes E-pH", "sem": 2, "cl": false, "ns": 6, "ne": 19}, {"id": "spectroscopies", "t": "Spectroscopies UV-visible, infrarouge et RMN", "s": "Spectroscopies", "sem": 2, "cl": false, "ns": 6, "ne": 16}, {"id": "oxydo-orga", "t": "Oxydoréduction en chimie organique", "s": "Oxydoréduction organique", "sem": 2, "cl": false, "ns": 6, "ne": 16}, {"id": "activation", "t": "Activation des groupes caractéristiques", "s": "Activation", "sem": 2, "cl": false, "ns": 6, "ne": 15}, {"id": "strategie", "t": "Protection de groupes et stratégie de synthèse", "s": "Protection & stratégie", "sem": 2, "cl": false, "ns": 6, "ne": 14}], "ds": []}, {"k": "mathspc", "dir": "maths-pc", "label": "Maths PC", "c": "#0b7a72", "cd": "#6ad8ca", "td": true, "chs": [{"id": "complements-algebre", "t": "Compléments d'algèbre linéaire", "s": "Algèbre linéaire", "sem": 1, "cl": false, "ns": 7, "ne": 30}, {"id": "elements-propres", "t": "Éléments propres et polynôme caractéristique", "s": "Éléments propres", "sem": 1, "cl": false, "ns": 5, "ne": 23}, {"id": "diagonalisation", "t": "Diagonalisation", "s": "Diagonalisation", "sem": 1, "cl": false, "ns": 4, "ne": 21}, {"id": "trigonalisation", "t": "Polynômes annulateurs et trigonalisation", "s": "Trigonalisation", "sem": 1, "cl": false, "ns": 4, "ne": 20}, {"id": "applications-reduction", "t": "Applications de la réduction", "s": "Applications", "sem": 1, "cl": false, "ns": 5, "ne": 24}, {"id": "isometries", "t": "Isométries et matrices orthogonales", "s": "Isométries", "sem": 1, "cl": false, "ns": 5, "ne": 20}, {"id": "theoreme-spectral", "t": "Endomorphismes autoadjoints et théorème spectral", "s": "Théorème spectral", "sem": 1, "cl": false, "ns": 4, "ne": 20}, {"id": "evn", "t": "Espaces vectoriels normés", "s": "Normes", "sem": 1, "cl": false, "ns": 4, "ne": 19}, {"id": "topologie", "t": "Topologie, limites et continuité", "s": "Topologie", "sem": 1, "cl": false, "ns": 5, "ne": 22}, {"id": "series-numeriques", "t": "Compléments sur les séries numériques", "s": "Séries numériques", "sem": 1, "cl": false, "ns": 7, "ne": 26}, {"id": "suites-series-fonctions", "t": "Suites et séries de fonctions", "s": "Suites de fonctions", "sem": 1, "cl": false, "ns": 5, "ne": 23}, {"id": "series-entieres", "t": "Séries entières", "s": "Séries entières", "sem": 1, "cl": false, "ns": 5, "ne": 23}, {"id": "developpements-serie-entiere", "t": "Développements en série entière", "s": "DSE", "sem": 1, "cl": false, "ns": 4, "ne": 22}, {"id": "integrales-generalisees", "t": "Intégrales généralisées", "s": "Intégrales généralisées", "sem": 1, "cl": false, "ns": 6, "ne": 25}, {"id": "convergence-dominee", "t": "Convergence dominée et intégration terme à terme", "s": "Convergence dominée", "sem": 2, "cl": false, "ns": 3, "ne": 20}, {"id": "integrales-parametre", "t": "Intégrales à paramètre", "s": "Intégrales à paramètre", "sem": 2, "cl": false, "ns": 4, "ne": 21}, {"id": "espaces-probabilises", "t": "Familles sommables et espaces probabilisés", "s": "Espaces probabilisés", "sem": 2, "cl": false, "ns": 6, "ne": 24}, {"id": "variables-aleatoires", "t": "Variables aléatoires discrètes", "s": "Variables aléatoires", "sem": 2, "cl": false, "ns": 6, "ne": 24}, {"id": "esperance-variance", "t": "Espérance et variance", "s": "Espérance et variance", "sem": 2, "cl": false, "ns": 5, "ne": 21}, {"id": "fonctions-generatrices", "t": "Fonctions génératrices et loi des grands nombres", "s": "Génératrices", "sem": 2, "cl": false, "ns": 5, "ne": 22}, {"id": "calcul-differentiel", "t": "Fonctions vectorielles et calcul différentiel", "s": "Calcul différentiel", "sem": 2, "cl": false, "ns": 6, "ne": 22}, {"id": "extremums", "t": "Ordre 2 et extremums", "s": "Extremums", "sem": 2, "cl": false, "ns": 6, "ne": 25}], "ds": [{"id": "ds1", "n": 1, "t": "Compléments d'algèbre linéaire et éléments propres", "dur": 120}, {"id": "ds2", "n": 2, "t": "Réduction des endomorphismes et applications", "dur": 120}, {"id": "ds3", "n": 3, "t": "Isométries, matrices orthogonales et théorème spectral", "dur": 120}, {"id": "ds4", "n": 4, "t": "Espaces vectoriels normés, topologie et séries numériques", "dur": 120}, {"id": "ds5", "n": 5, "t": "Suites et séries de fonctions, séries entières", "dur": 120}, {"id": "ds6", "n": 6, "t": "Intégrales généralisées, convergence dominée, intégrales à paramètre", "dur": 120}, {"id": "ds7", "n": 7, "t": "Probabilités", "dur": 120}, {"id": "ds8", "n": 8, "t": "Calcul différentiel et extremums", "dur": 120}]}, {"k": "physpc", "dir": "physique-pc", "label": "Physique PC", "c": "#5a3bc4", "cd": "#b6a2ff", "td": true, "chs": [{"id": "outils", "t": "Outils d'analyse vectorielle", "s": "Analyse vectorielle", "sem": 1, "cl": true, "ns": 7, "ne": 27}, {"id": "electrostatique", "t": "Électrostatique", "s": "Électrostatique", "sem": 1, "cl": true, "ns": 8, "ne": 30}, {"id": "magnetostatique", "t": "Magnétostatique", "s": "Magnétostatique", "sem": 1, "cl": true, "ns": 6, "ne": 25}, {"id": "dipoles", "t": "Dipôles électrostatique et magnétique", "s": "Dipôles", "sem": 1, "cl": true, "ns": 5, "ne": 25}, {"id": "maxwell", "t": "Équations de Maxwell", "s": "Maxwell", "sem": 1, "cl": true, "ns": 5, "ne": 25}, {"id": "energie-em", "t": "Énergie électromagnétique", "s": "Énergie EM", "sem": 1, "cl": true, "ns": 4, "ne": 21}, {"id": "ondes-vide", "t": "Ondes électromagnétiques dans le vide", "s": "Ondes EM (vide)", "sem": 1, "cl": true, "ns": 6, "ne": 26}, {"id": "ondes-milieux", "t": "Ondes électromagnétiques dans les milieux", "s": "Ondes EM (milieux)", "sem": 1, "cl": true, "ns": 4, "ne": 19}, {"id": "optique-scalaire", "t": "Modèle scalaire de la lumière et interférences", "s": "Modèle scalaire", "sem": 1, "cl": true, "ns": 5, "ne": 18}, {"id": "young", "t": "Trous d'Young et cohérence spatiale", "s": "Young", "sem": 1, "cl": true, "ns": 5, "ne": 19}, {"id": "michelson", "t": "Interféromètre de Michelson et cohérence temporelle", "s": "Michelson", "sem": 1, "cl": true, "ns": 5, "ne": 18}, {"id": "reseaux", "t": "Interférences à N ondes : le réseau", "s": "Réseaux", "sem": 1, "cl": true, "ns": 4, "ne": 19}, {"id": "systemes-ouverts", "t": "Thermodynamique des systèmes ouverts", "s": "Systèmes ouverts", "sem": 2, "cl": true, "ns": 5, "ne": 19}, {"id": "diffusion-thermique", "t": "Diffusion thermique", "s": "Diffusion thermique", "sem": 2, "cl": true, "ns": 6, "ne": 18}, {"id": "diffusion-particules", "t": "Diffusion de particules", "s": "Diffusion de particules", "sem": 2, "cl": true, "ns": 5, "ne": 19}, {"id": "cinematique-fluides", "t": "Cinématique des fluides", "s": "Cinématique des fluides", "sem": 2, "cl": true, "ns": 5, "ne": 19}, {"id": "fluides-visqueux", "t": "Dynamique des fluides visqueux", "s": "Fluides visqueux", "sem": 2, "cl": true, "ns": 6, "ne": 19}, {"id": "ecoulements-parfaits", "t": "Écoulements parfaits et bilans macroscopiques", "s": "Bernoulli et bilans", "sem": 2, "cl": true, "ns": 5, "ne": 19}, {"id": "dalembert", "t": "Ondes de d'Alembert : corde vibrante et câble coaxial", "s": "d'Alembert", "sem": 2, "cl": true, "ns": 6, "ne": 19}, {"id": "acoustique", "t": "Ondes acoustiques dans les fluides", "s": "Acoustique", "sem": 2, "cl": true, "ns": 7, "ne": 18}, {"id": "dispersion", "t": "Dispersion, absorption et paquets d'ondes", "s": "Dispersion", "sem": 2, "cl": true, "ns": 4, "ne": 19}, {"id": "referentiels-non-galileens", "t": "Référentiels non galiléens", "s": "Non galiléens", "sem": 2, "cl": true, "ns": 5, "ne": 18}, {"id": "electronique", "t": "Électronique : rétroaction et oscillateurs", "s": "Électronique", "sem": 2, "cl": true, "ns": 5, "ne": 19}, {"id": "electronique-numerique", "t": "Électronique numérique et traitement du signal", "s": "Numérique", "sem": 2, "cl": true, "ns": 6, "ne": 19}, {"id": "quantique", "t": "Introduction à la physique quantique", "s": "Quantique", "sem": 2, "cl": true, "ns": 6, "ne": 18}], "ds": []}], "stats": {"ch": 150, "ex": 3274, "demo": 1013, "cl": 357, "ds": 16, "pdf": 218}};</script>
+<script>
+{
+const HOME = window.TAUPINIERE_HOME || { mods: [], stats: {} };
+const MODS = HOME.mods, MK = Object.fromEntries(MODS.map(m => [m.k, m]));
+const PARCOURS = [['lycee', 'Lycée', ['premiere', 'terminale']], ['pcsi', 'PCSI', ['pcsi', 'physique', 'chimie']], ['pc', 'PC', ['mathspc', 'physpc']], ['tout', 'Tout', MODS.map(m => m.k)]];
+const BLURB = { premiere: 'Spécialité de Première : suites, second degré, dérivation, exponentielle, trigonométrie, probabilités.', terminale: 'Spécialité et maths expertes : limites, logarithme, intégrales, complexes, arithmétique, matrices.', pcsi: 'Tout le programme de maths de PCSI, avec les classiques à connaître, des TD et 8 DS blancs.', physique: 'Électricité, optique, mécanique, thermodynamique, induction et quantique, avec TD et schémas.', chimie: 'Atomistique, cinétique, solutions aqueuses, thermochimie et chimie organique.', mathspc: 'Réduction, espaces euclidiens, séries, intégrales, probabilités et calcul différentiel, avec 8 DS blancs.', physpc: 'Électromagnétisme, ondes, optique ondulatoire, diffusion, fluides et quantique, avec TD.' };
+const TL = { cours: 'Cours', fiche: 'Fiche', demos: 'Démos', cartes: 'Cartes', quiz: 'Quiz', exos: 'Exercices', classiques: 'Classiques', td: 'TD' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const get = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const setLS = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } };
+const dark = () => document.documentElement.dataset.theme === 'dark' || (matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light');
+const col = m => dark() ? m.cd : m.c;
+const nf = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+let par = (() => { try { return localStorage.getItem('taupiniere-parcours'); } catch (e) { return null; } })();
+
+function states() {
+  const out = {};
+  for (const m of MODS) {
+    const S = get(`taupiniere-${m.k}-v1`); if (!S) continue;
+    const read = Object.keys(S.read || {}), ex = S.ex || {};
+    const ns = m.chs.reduce((a, c) => a + c.ns, 0), ne = m.chs.reduce((a, c) => a + c.ne, 0);
+    const ok = Object.entries(ex).filter(([k, v]) => v === 'ok' && !k.includes('_cl_')).length;
+    out[m.k] = { read: Math.min(read.length, ns), ns, ok: Math.min(ok, ne), ne, t: S.updatedAt || 0, last: S.last, xp: S.xp || 0 };
+  }
+  return out;
+}
+function guess(st) {
+  const act = Object.entries(st).sort((a, b) => b[1].t - a[1].t)[0];
+  if (!act) return 'pcsi';
+  return PARCOURS.find(p => p[0] !== 'tout' && p[2].includes(act[0]))[0];
+}
+function isNew(st) {
+  // tout le monde arrive sur la vitrine ; on passe à « Mon espace » en revenant d'une matière ou du planning,
+  // ou après avoir cliqué sur « Mon espace » (mémorisé pour l'onglet)
+  if (/[?&]decouvrir\b/.test(location.search)) return true;
+  if (/[?&]espace\b/.test(location.search)) return false;
+  try { if (sessionStorage.getItem('taupiniere-espace')) return false; } catch (e) { /* ignore */ }
+  try { const r = document.referrer && new URL(document.referrer); if (r && r.origin === location.origin && r.pathname.replace(/index\.html$/, '') !== location.pathname.replace(/index\.html$/, '')) return false; } catch (e) { /* ignore */ }
+  return true;
+}
+function isKnown(st) { const P = get('taupiniere-planning'); return Object.values(st).some(x => x.xp > 0 || x.last) || !!(P && P.slots && P.slots.length); }
+function render() {
+  const st = states(); if (!par) par = guess(st);
+  document.body.classList.toggle('new', isNew(st)); document.body.classList.toggle('known', isKnown(st));
+  const P = PARCOURS.find(p => p[0] === par) || PARCOURS[1], keys = P[2];
+  const d = new Date(), h = d.getHours();
+  $('#date').textContent = d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('#hello').textContent = h < 18 ? 'Bonjour, prêt à travailler ?' : 'Bonsoir, on avance un peu ?';
+  $('#parcours').innerHTML = PARCOURS.map(([k, n]) => `<button type="button" class="${k === par ? 'on' : ''}" data-p="${k}" aria-pressed="${k === par}">${n}</button>`).join('');
+  const S = HOME.stats || {};
+  $('#stats').innerHTML = [[S.ch, 'chapitres, du lycée à la PC'], [S.ex, 'exercices corrigés'], [S.demo, 'démonstrations pas à pas'], [S.cl, 'méthodes classiques'], [S.ds, 'DS blancs corrigés'], [S.pdf, 'TD et DS en PDF']].filter(x => x[0]).map(([n, t]) => `<div><b>${nf(n)}</b><span>${t}</span></div>`).join('');
+  renderToday();
+  const R = Object.entries(st).filter(([k, x]) => x.last && keys.includes(k) && MK[k]).sort((a, b) => b[1].t - a[1].t).slice(0, 3);
+  $('#resume-s').style.display = R.length ? '' : 'none';
+  $('#resume').innerHTML = R.map(([k, x]) => { const m = MK[k], c = m.chs.find(c => c.id === x.last.ch); if (!c) return ''; return `<a class="card resume" style="--c:${col(m)}" href="${m.dir}/#ch.${c.id}.${x.last.tab || 'cours'}"><small>${esc(m.label)}</small><b>${esc(c.t)}</b><span>${esc(TL[x.last.tab] || 'Cours')} · reprendre là où tu t’es arrêté →</span></a>`; }).join('');
+  const L = keys.map(k => MK[k]).filter(Boolean);
+  $('#subj-p').textContent = `${L.reduce((a, m) => a + m.chs.length, 0)} chapitres dans ce parcours.`;
+  $('#subjects').innerHTML = L.map(m => {
+    const x = st[m.k], ns = m.chs.reduce((a, c) => a + c.ns, 0), ne = m.chs.reduce((a, c) => a + c.ne, 0);
+    const rp = x ? Math.round(x.read / Math.max(1, ns) * 100) : 0, ep = x ? Math.round(x.ok / Math.max(1, ne) * 100) : 0;
+    return `<article class="card subj" style="--c:${col(m)}"><div class="hd"><span class="ic" aria-hidden="true">${esc(m.label.split(' ')[0].slice(0, 2))}</span><div><h3>${esc(m.label)}</h3><div class="meta">${m.chs.length} chapitres · ${nf(ne)} exercices${m.ds.length ? ` · ${m.ds.length} DS` : ''}</div></div></div>
+      <p>${esc(BLURB[m.k] || '')}</p>
+      <div class="pr"><span>Cours lu</span><span class="bar"><i style="width:${rp}%"></i></span><span class="v">${rp} %</span></div>
+      <div class="pr"><span>Exos réussis</span><span class="bar"><i style="width:${ep}%"></i></span><span class="v">${x ? x.ok : 0}</span></div>
+      <div class="acts"><a class="btn p" href="${m.dir}/">${x ? 'Continuer' : 'Commencer'}</a><a class="btn" href="${m.dir}/#chapters">Chapitres</a>${m.td ? `<a class="btn" href="${m.dir}/#ds">${m.ds.length ? 'TD et DS' : 'TD'}</a>` : ''}</div></article>`;
+  }).join('');
+  const first = L[0] || MODS[0];
+  $('#tools').innerHTML = [
+    ['planning/', 'Mon planning', 'Place un chapitre, des exercices ou un DS blanc dans chaque créneau de ta semaine, puis ouvre-le d’un clic.', '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'],
+    [`${first.dir}/#review`, 'Révisions du jour', 'Les cartes qui reviennent juste avant que tu les oublies, et le mode colle pour t’entraîner sans indication de chapitre.', '<rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3.5h10.5A1.5 1.5 0 0 1 20 5v12"/>'],
+    [`${(L.find(m => m.td) || first).dir}/#ds`, 'TD et DS blancs', 'Des TD à imprimer avec la place pour rédiger, et des DS blancs chronométrés avec barème et corrigé, en PDF.', '<path d="M6 3h8.5L18 6.5V21H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>']
+  ].map(([href, t, s, i]) => `<a class="card tool" href="${href}"><svg viewBox="0 0 24 24" aria-hidden="true">${i}</svg><span><b>${t}</b><span>${s}</span></span></a>`).join('');
+}
+function renderToday() {
+  const P = get('taupiniere-planning'), d = new Date(), pad = n => String(n).padStart(2, '0');
+  const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, wd = (d.getDay() + 6) % 7;
+  const L = ((P && P.slots) || []).filter(s => s.rep === 'w' ? s.wd === wd && today >= (s.from || '') && !(s.skip || []).includes(today) : s.date === today).sort((a, b) => a.start.localeCompare(b.start));
+  const now = d.getHours() * 60 + d.getMinutes(), mins = t => +t.slice(0, 2) * 60 + +t.slice(3, 5), done = s => !!(P.done && P.done[s.id + '@' + today]);
+  const next = L.find(s => !done(s) && mins(s.start) + s.dur > now);
+  const href = s => { const m = MK[s.m]; if (!m || s.kind === 'free') return null; return `${m.dir}/#${s.kind === 'ch' ? `ch.${s.ch}.${s.tab || 'cours'}` : s.kind === 'colle' ? `colle.${s.ch}` : s.kind === 'ds' ? `ds.${s.ds}` : s.kind}`; };
+  $('#today').innerHTML = `<h2>Aujourd’hui <a href="planning/">Mon planning →</a></h2>${L.length ? L.map(s => { const m = MK[s.m], h = href(s); return `<div class="trow ${done(s) ? 'done' : ''}"><span class="t">${s.start.replace(':', 'h').replace(/h00$/, 'h')}</span><span><b>${m ? `<span class="tag" style="background:${col(m)}"></span>` : ''}${esc(s.la || 'Créneau')}</b><span class="s">${esc(s.lb || '')}</span></span>${h ? `<a class="btn ${s === next ? 'p' : ''}" href="${h}">${s === next ? 'Commencer' : 'Ouvrir'}</a>` : ''}</div>`; }).join('') : `<p class="empty">Rien de prévu aujourd’hui. Construis ta semaine de travail : un chapitre ou un DS blanc par créneau, un clic pour t’y rendre.</p><a class="btn p" href="planning/">Organiser ma semaine</a>`}`;
+}
+/* aperçu animé */
+const shots = [...document.querySelectorAll('.shot')];
+let cur = 0, timer = null;
+const show = i => { cur = (i + shots.length) % shots.length; shots.forEach((s, k) => s.classList.toggle('on', k === cur)); playSteps(shots[cur]); [...$('#dots').children].forEach((b, k) => { b.classList.toggle('on', k === cur); b.setAttribute('aria-pressed', k === cur); }); };
+$('#dots').innerHTML = shots.map((s, k) => `<button type="button" aria-label="Aperçu ${k + 1}" data-shot="${k}"></button>`).join('');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stepT = [];
+function playSteps(shot) {
+  stepT.forEach(clearTimeout); stepT = [];
+  const L = [...shot.querySelectorAll('.stp')]; L.forEach(x => x.classList.remove('in'));
+  L.forEach((x, k) => stepT.push(setTimeout(() => x.classList.add('in'), RM ? 0 : 350 + k * 900)));
+}
+const auto = () => { clearInterval(timer); if (!RM) timer = setInterval(() => show(cur + 1), 5600); };
+show(0); auto();
+/* vitrine : courbes de niveau, chiffres, bande des chapitres, parcours */
+function topo(svg, cx, cy, n, r0, dr, seed) {
+  if (!svg) return; let out = '';
+  for (let k = 0; k < n; k++) {
+    const r = r0 + k * dr, pts = [];
+    for (let a = 0; a <= 64; a++) { const t = a / 64 * Math.PI * 2, w = 1 + .10 * Math.sin(3 * t + seed + k * .35) + .06 * Math.sin(5 * t - seed * 1.7 + k * .2) + .04 * Math.sin(9 * t + k);
+      pts.push([cx + Math.cos(t) * r * 1.35 * w, cy + Math.sin(t) * r * .82 * w]); }
+    out += `<path d="M${pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L')}Z"/>`;
+  }
+  svg.innerHTML = out;
+}
+topo($('#topo'), 930, 260, 16, 30, 34, 1.3); topo($('#topo2'), 600, 520, 12, 40, 38, 2.1);
+const LPAR = [['lycee', 'Lycée', 'Première et Terminale', 'La spécialité maths de Première et de Terminale, et les maths expertes : de quoi arriver en prépa avec des bases solides.'], ['pcsi', 'PCSI', 'Première année de prépa', 'Les maths, la physique et la chimie de PCSI, avec 8 DS blancs en maths, les classiques, des TD et des colles blanches.'], ['pc', 'PC', 'Deuxième année de prépa', 'Les maths et la physique de PC, jusqu’aux concours, avec 8 DS blancs en maths, des TD et des colles blanches.']];
+const short = { premiere: 'Maths de Première', terminale: 'Maths de Terminale', pcsi: 'Maths', physique: 'Physique', chimie: 'Chimie', mathspc: 'Maths', physpc: 'Physique' };
+function renderLanding() {
+  const S = HOME.stats || {};
+  $('#lstats').innerHTML = [[S.ch, 'chapitres'], [S.ex, 'exercices corrigés'], [S.demo, 'démonstrations'], [S.cl, 'méthodes classiques'], [S.ds, 'DS blancs corrigés'], [S.pdf, 'TD et DS en PDF']].filter(x => x[0]).map(([n, t]) => `<div><b>${nf(n)}</b><span>${t}</span></div>`).join('');
+  const T = MODS.flatMap(m => m.chs.map(c => [m.label.replace(/^Maths (de )?/, 'Maths ').split(' ')[0], c.s || c.t]));
+  const seq = T.map(([a, b]) => `<span><b>${esc(a)}</b>${esc(b)}</span>`).join('');
+  $('#mq').innerHTML = seq + seq;
+  const sel = (PARCOURS.find(p => p[0] === par) ? par : 'pcsi');
+  $('#lpar').innerHTML = LPAR.map(([k, n, sub, txt]) => { const keys = PARCOURS.find(p => p[0] === k)[2];
+    return `<div class="lcol ${k === sel && UI.lp ? 'sel' : ''}" id="lp-${k}"><div class="lcol-h"><h3>${n}</h3><span>${sub}</span></div><p>${txt}</p>${keys.map(x => MK[x]).filter(Boolean).map(m => { const ne = m.chs.reduce((a, c) => a + c.ne, 0);
+      return `<a class="lsub" style="--c:${m.c}" href="${m.dir}/" data-vu="1"><span class="ic">${esc(short[m.k].slice(0, 2))}</span><span><b>${esc(short[m.k])}</b><small>${m.chs.length} chapitres · ${nf(ne)} exercices${m.ds.length ? ` · ${m.ds.length} DS` : ''}</small></span><span class="go">→</span></a>`; }).join('')}</div>`; }).join('');
+}
+const UI = { lp: false };
+renderLanding();
+/* démo de la section « Comprendre » */
+const fS = [...document.querySelectorAll('#f-demo .fs')], fB = $('#f-next'), fQ = $('#f-q');
+fS.forEach((x, k) => x.dataset.n = k + 1);
+let fK = 0, fAuto = null;
+function fStep() {
+  if (fK >= fS.length) { fS.forEach(x => x.classList.remove('in')); fK = 0; fB.textContent = `Révéler l’étape 1/${fS.length}`; fQ.textContent = 'Par quoi commencerais-tu ?'; return; }
+  fS[fK].classList.add('in'); fK++;
+  fQ.textContent = fK < fS.length ? 'Et ensuite ? Réfléchis avant de révéler.' : 'Démonstration terminée.';
+  fB.textContent = fK < fS.length ? `Révéler l’étape ${fK + 1}/${fS.length}` : 'Recommencer';
+}
+if (fB) fB.addEventListener('click', () => { clearInterval(fAuto); fAuto = 'stop'; fStep(); });
+if ('IntersectionObserver' in window && fB && !RM) new IntersectionObserver((es, o) => { if (es[0].isIntersecting && fAuto === null) { fAuto = setInterval(() => { if (fK >= fS.length) { clearInterval(fAuto); return; } fStep(); }, 1700); o.disconnect(); } }, { threshold: .6 }).observe($('#f-demo'));
+/* chronos des aperçus de colle */
+const clocks = [...document.querySelectorAll('[data-clock]')].map(el => { const [m, s2] = el.textContent.split(':').map(Number); return { el, t: m * 60 + s2 }; });
+if (!RM) setInterval(() => clocks.forEach(c => { c.t = c.t > 0 ? c.t - 1 : 20 * 60; c.el.textContent = `${Math.floor(c.t / 60)}:${String(c.t % 60).padStart(2, '0')}`; }), 1000);
+document.addEventListener('click', e => {
+  const sh = e.target.closest('[data-shot]'); if (sh) { show(+sh.dataset.shot); auto(); return; }
+  const lp = e.target.closest('[data-lp]');
+  if (lp) { par = lp.dataset.lp; setLS('taupiniere-parcours', par); UI.lp = true; renderLanding(); const col = $('#lp-' + par); $('#l-parcours').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); if (col && innerWidth < 980) setTimeout(() => col.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }), RM ? 0 : 450); return; }
+  if (e.target.closest('[data-vu]')) setLS('taupiniere-vu', '1');
+  const bk = e.target.closest('[data-back]');
+  if (bk) { e.preventDefault(); try { sessionStorage.setItem('taupiniere-espace', '1'); } catch (x) { /* ignore */ } if (location.search) history.replaceState(null, '', location.pathname); render(); window.scrollTo(0, 0); return; }
+  const b = e.target.closest('[data-p]');
+  if (b) {
+    e.preventDefault(); par = b.dataset.p; setLS('taupiniere-parcours', par);
+    if (b.dataset.go) { setLS('taupiniere-vu', '1'); if (location.search) history.replaceState(null, '', location.pathname); render(); $('#matieres').scrollIntoView(); return; }
+    render(); return;
+  }
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+window.addEventListener('pageshow', render);
+render();
+}
+</script>
+</body>
+</html>

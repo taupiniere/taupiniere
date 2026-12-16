@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon planning · La Taupinière</title>
+<meta name="description" content="Organise ta semaine de travail : place un chapitre, des exercices, un TD ou un DS blanc dans chaque créneau, puis ouvre-le d'un clic.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Manrope:wght@500..800&display=swap">
+<style>
+:root{
+  --paper:#f5f6f8; --grid:transparent; --surface:#fff; --sunk:#f1f3f6; --line:#e4e7ec;
+  --ink:#101828; --ink-2:#475467; --ink-3:#667085; --accent:#e0492f; --accent-soft:#fbe6e1; --ok:#1f7a3d; --ok-soft:#e1f2e6;
+  --shadow:0 1px 2px rgba(20,20,40,.06),0 10px 30px rgba(20,20,40,.08); --dark:0;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0e1116; --grid:transparent; --surface:#151a21; --sunk:#1c222b; --line:#262d37;
+    --ink:#e7ecf2; --ink-2:#a9b3bf; --ink-3:#7f8995; --accent:#ff7a5c; --accent-soft:#3a1d18; --ok:#7fd99b; --ok-soft:#16301e;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.3); --dark:1;
+  }
+}
+*,*::before,*::after{box-sizing:border-box; min-width:0}
+body{margin:0; min-height:100vh; color:var(--ink); background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px); background-size:24px 24px;
+  font-family:Inter,"Segoe UI",system-ui,sans-serif; font-size:16px; line-height:1.5; overflow-x:clip}
+.ui,button,input,select,textarea{font-family:Manrope,"Segoe UI",system-ui,sans-serif}
+header.sitetop{background:#13213f; color:#fff}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) header.sitetop{background:#101b33} }
+.hnav{max-width:1240px; margin:0 auto; padding:0 16px; display:flex; align-items:center; gap:6px; min-height:64px; flex-wrap:wrap}
+.logo{display:flex; align-items:center; gap:10px; text-decoration:none; font-family:Manrope,sans-serif; font-weight:800; font-size:18px; margin-right:auto; color:#fff}
+.logo svg{width:34px; height:34px}
+.hnav a.l{font-family:Manrope,sans-serif; font-weight:700; font-size:15px; text-decoration:none; color:#c9d4ec; padding:8px 12px; border-radius:9px}
+.hnav a.l:hover,.hnav a.l.on{color:#fff; background:#1d3260}
+main{max-width:1240px; margin:0 auto; padding:22px 16px 48px}
+a{color:inherit}
+.top{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:8px}
+.back{display:none;font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-weight:700; font-size:14px; color:var(--ink-2); text-decoration:none}
+.acct{margin-left:auto; font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-size:14px; color:var(--ink-2); display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.dot{width:9px; height:9px; border-radius:50%; background:var(--ink-3); display:inline-block}
+.dot.on{background:var(--ok)}
+h1{font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-weight:800; font-size:clamp(34px,5vw,50px); line-height:1.05; letter-spacing:-.03em; margin:6px 0 4px}
+h1 .hand{font-family:Caveat,cursive; font-weight:700; font-size:.55em; letter-spacing:0; color:var(--ink-2); display:inline-block; transform:rotate(-3deg); margin-left:.25em}
+.lead{color:var(--ink-2); margin:0 0 18px; max-width:62ch}
+.btn{display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 14px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink); font-weight:700; font-size:15px; cursor:pointer; text-decoration:none}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#1b1e28}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn.primary{color:#1b1e28} }
+.btn.sm{min-height:34px; padding:0 10px; font-size:14px}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--accent)}
+.btn:focus-visible,.slot:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow)}
+/* Aujourd'hui */
+.today{padding:16px 18px; margin-bottom:18px; display:grid; gap:10px}
+.today h2,.sum h2{font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-size:18px; margin:0; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap}
+.today h2 small{font-weight:600; color:var(--ink-3); font-size:14px}
+.trow{display:grid; grid-template-columns:62px 1fr auto; gap:12px; align-items:center; padding:10px 0; border-top:1px solid var(--line)}
+.trow .t{font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-weight:800; font-size:15px}
+.trow .what{display:flex; gap:10px; align-items:center}
+.trow .what b{font-family:Manrope,"Segoe UI",system-ui,sans-serif}
+.trow .what span{color:var(--ink-2); font-size:14px}
+.trow.done .what{opacity:.55; text-decoration:line-through}
+.tag{width:12px; height:12px; border-radius:4px; flex:none; background:var(--c)}
+.muted{color:var(--ink-3)}
+/* barre de semaine */
+.bar{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:0 0 12px}
+.bar .wk{font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-weight:800; font-size:18px; margin:0 6px}
+.bar .grow{flex:1}
+/* grille */
+.week{display:grid; grid-template-columns:52px repeat(7,minmax(0,1fr)); overflow:hidden}
+.dh{font-family:Manrope,"Segoe UI",system-ui,sans-serif; text-align:center; padding:10px 4px 8px; border-bottom:1px solid var(--line); font-size:14px; font-weight:700; color:var(--ink-2)}
+.dh b{display:block; font-size:20px; color:var(--ink); line-height:1.1}
+.dh.now b{color:#fff; background:var(--accent); border-radius:999px; width:34px; height:34px; line-height:34px; margin:0 auto}
+:root[data-theme="dark"] .dh.now b{color:#1b1e28}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .dh.now b{color:#1b1e28} }
+.hours{position:relative; border-right:1px solid var(--line)}
+.hours span{position:absolute; right:6px; transform:translateY(-50%); font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-size:12px; color:var(--ink-3)}
+.col{position:relative; border-right:1px solid var(--line); cursor:copy;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px); background-size:100% var(--h)}
+.col:last-child{border-right:0}
+.col.today{background-color:color-mix(in srgb,var(--accent) 7%,transparent)}
+.nowline{position:absolute; left:0; right:0; height:2px; background:var(--accent); z-index:3; pointer-events:none}
+.slot{--c:#2146c7; position:absolute; z-index:2; display:flex; flex-direction:column; gap:1px; padding:5px 7px 5px 9px; border-radius:9px; overflow:hidden; text-decoration:none; color:var(--ink); cursor:pointer;
+  background:color-mix(in srgb,var(--c) 16%,var(--surface)); border:1px solid color-mix(in srgb,var(--c) 45%,transparent); border-left:4px solid var(--c); font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-size:13px; line-height:1.2}
+.slot:hover{background:color-mix(in srgb,var(--c) 26%,var(--surface))}
+.slot .st{font-weight:800; color:var(--c)}
+.slot .sl{font-weight:700; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+.slot .sn{color:var(--ink-2); font-weight:500}
+.slot.done{opacity:.55}
+.slot.done .sl{text-decoration:line-through}
+.slot .tools{position:absolute; top:3px; right:3px; display:flex; gap:2px; opacity:0; transition:opacity .12s}
+.slot:hover .tools,.slot:focus-within .tools{opacity:1}
+.ib{width:26px; height:26px; border-radius:7px; border:1px solid var(--line); background:var(--surface); color:var(--ink); display:grid; place-items:center; cursor:pointer; padding:0}
+.ib svg,.btn svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.ib.on{background:var(--ok); border-color:var(--ok); color:#fff}
+/* liste mobile */
+.mob{display:none}
+.days{display:flex; gap:6px; overflow-x:auto; scroll-snap-type:x mandatory; padding:12px; border-bottom:1px solid var(--line)}
+.days button{flex:none; scroll-snap-align:start; width:52px; min-height:56px; border-radius:12px; border:1px solid var(--line); background:var(--sunk); color:var(--ink-2); font-weight:700; cursor:pointer}
+.days button b{display:block; font-size:19px; color:var(--ink)}
+.days button.sel{background:var(--accent); border-color:var(--accent); color:#fff}
+.days button.sel b{color:#fff}
+.days button i{display:block; width:6px; height:6px; border-radius:50%; margin:2px auto 0; background:var(--accent)}
+.days button.sel i{background:#fff}
+.mlist{padding:4px 14px 14px}
+.mrow{display:grid; grid-template-columns:56px 1fr auto; gap:10px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line)}
+.mrow a.mw{display:flex; gap:10px; align-items:center; text-decoration:none}
+.mrow .mw b{font-family:Manrope,"Segoe UI",system-ui,sans-serif; display:block}
+.mrow .mw span{color:var(--ink-2); font-size:14px}
+.mrow.done .mw{opacity:.55}
+.mrow .tt{font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-weight:800; font-size:14px}
+.mrow .acts{display:flex; gap:4px}
+.mrow .ib{width:38px; height:38px}
+/* bilan */
+.sum{padding:16px 18px; margin-top:18px}
+.srow{display:grid; grid-template-columns:minmax(120px,190px) 1fr 92px; gap:12px; align-items:center; margin-top:10px; font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-size:14px}
+.track{height:12px; border-radius:6px; background:var(--sunk); border:1px solid var(--line); overflow:hidden; position:relative}
+.track i{position:absolute; inset:0 auto 0 0; background:color-mix(in srgb,var(--c) 35%,transparent)}
+.track i.d{background:var(--c)}
+.srow .v{text-align:right; color:var(--ink-2)}
+/* dialogue */
+dialog{border:0; padding:0; border-radius:18px; background:var(--surface); color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.35); width:min(560px,calc(100vw - 24px)); max-height:calc(100vh - 24px)}
+dialog::backdrop{background:rgba(10,12,20,.45)}
+.dlg{padding:20px 20px 16px; display:grid; gap:12px}
+.dlg h2{font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-size:22px; margin:0}
+.f{display:grid; gap:5px}
+.f label,.lbl{font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-weight:700; font-size:14px; color:var(--ink-2)}
+.f2{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+select,input,textarea{width:100%; min-height:44px; font-size:16px; border-radius:10px; border:1px solid var(--line); background:var(--sunk); color:var(--ink); padding:8px 10px}
+textarea{min-height:64px; resize:vertical}
+.seg{display:flex; gap:6px; flex-wrap:wrap}
+.seg button{min-height:38px; padding:0 12px; border-radius:999px; border:1px solid var(--line); background:var(--sunk); color:var(--ink-2); font-weight:700; cursor:pointer}
+.seg button.on{background:var(--ink); color:var(--surface); border-color:var(--ink)}
+.dfoot{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; padding-top:6px; border-top:1px solid var(--line)}
+.dfoot .l{margin-right:auto; display:flex; gap:8px; flex-wrap:wrap}
+.preview{font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-size:14px; color:var(--ink-2); padding:10px 12px; border-radius:10px; background:var(--sunk); border:1px dashed var(--line)}
+.preview a{color:var(--accent); font-weight:700}
+.login{display:grid; gap:8px}
+.toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:var(--ink); color:var(--surface); padding:10px 16px; border-radius:12px; font-family:Manrope,"Segoe UI",system-ui,sans-serif; font-size:15px; z-index:50; box-shadow:var(--shadow)}
+@media (max-width:760px){
+  .desk{display:none}
+  .mob{display:block}
+  .trow{grid-template-columns:48px minmax(0,1fr)}
+  .trow > .row{grid-column:2}
+  .bar .wk{width:100%; order:-1; margin:0}
+  .srow{grid-template-columns:minmax(0,1fr) 72px; }
+  .srow .track{grid-column:1 / -1; grid-row:2}
+  .f2{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important; scroll-behavior:auto !important} }
+</style>
+<body>
+<header class="sitetop"><div class="hnav">
+  <a class="logo" href="../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg>La Taupinière</a>
+  <a class="l" href="../">Mon espace</a><a class="l on" href="./">Planning</a><a class="l" href="../#matieres">Matières</a>
+</div></header>
+<main>
+  <div class="top">
+    <a class="back" href="../">← La Taupinière</a>
+    <div class="acct" id="acct"><span class="dot"></span><span>Planning gardé sur cet appareil</span></div>
+  </div>
+  <h1>Mon planning</h1>
+  <p class="lead">Place dans chaque créneau une matière, un chapitre et ce que tu veux y faire (cours, cartes, exercices, classiques, TD, DS blanc…). Un clic sur le créneau t’y emmène directement ; coche-le une fois le travail fait.</p>
+  <section class="panel today" id="today" aria-live="polite"></section>
+  <div class="bar ui">
+    <button class="btn sm" id="prev" aria-label="Semaine précédente">‹</button>
+    <button class="btn sm" id="next" aria-label="Semaine suivante">›</button>
+    <button class="btn sm ghost" id="go-today">Aujourd’hui</button>
+    <span class="wk" id="wk"></span>
+    <span class="grow"></span>
+    <button class="btn sm ghost" id="copy-week" title="Recopie les créneaux ponctuels de cette semaine sur la suivante">Recopier sur la semaine suivante</button>
+    <button class="btn sm ghost" id="ics" title="Fichier à importer dans Google Agenda, Apple Calendrier ou Outlook">Exporter vers mon agenda</button>
+    <button class="btn sm primary" id="add">+ Créneau</button>
+  </div>
+  <section class="panel">
+    <div class="desk" id="desk"></div>
+    <div class="mob" id="mob"></div>
+  </section>
+  <section class="panel sum" id="sum"></section>
+</main>
+<dialog id="dlg"><form class="dlg" id="form" method="dialog"></form></dialog>
+<dialog id="dlg-login"><div class="dlg" id="login"></div></dialog>
+<script>window.TAUPINIERE_PLAN = {"firebase": {"apiKey": "AIzaSyCNd2qFRv-SQgEiPbeDpS6E5JoYbnSgIAI", "authDomain": "taupiniere-eedf0.firebaseapp.com", "projectId": "taupiniere-eedf0", "storageBucket": "taupiniere-eedf0.firebasestorage.app", "messagingSenderId": "187768339803", "appId": "1:187768339803:web:9a3035c17c816f9ef9ee7e"}, "mods": [{"k": "premiere", "dir": "premiere", "label": "Maths de Première", "c": "#1f7a3d", "cd": "#7fd99b", "td": false, "chs": [{"id": "automatismes", "t": "Automatismes : calculs, pourcentages et lectures", "s": "Automatismes", "sem": 1, "cl": false, "ns": 7, "ne": 19}, {"id": "suites", "t": "Suites numériques", "s": "Suites", "sem": 1, "cl": false, "ns": 6, "ne": 17}, {"id": "arithgeo", "t": "Suites arithmétiques et géométriques", "s": "Suites arithmétiques et géométriques", "sem": 1, "cl": false, "ns": 6, "ne": 16}, {"id": "second", "t": "Second degré", "s": "Second degré", "sem": 1, "cl": false, "ns": 7, "ne": 18}, {"id": "nombrederive", "t": "Nombre dérivé et tangente", "s": "Nombre dérivé", "sem": 1, "cl": false, "ns": 6, "ne": 16}, {"id": "derivee", "t": "Fonction dérivée", "s": "Fonction dérivée", "sem": 1, "cl": false, "ns": 5, "ne": 17}, {"id": "variations", "t": "Variations et courbes représentatives", "s": "Variations", "sem": 1, "cl": false, "ns": 7, "ne": 15}, {"id": "exponentielle", "t": "Fonction exponentielle", "s": "Exponentielle", "sem": 1, "cl": false, "ns": 6, "ne": 16}, {"id": "trigo", "t": "Trigonométrie", "s": "Trigonométrie", "sem": 1, "cl": false, "ns": 7, "ne": 15}, {"id": "scalaire", "t": "Calcul vectoriel et produit scalaire", "s": "Produit scalaire", "sem": 2, "cl": false, "ns": 7, "ne": 17}, {"id": "reperee", "t": "Géométrie repérée", "s": "Géométrie repérée", "sem": 2, "cl": false, "ns": 6, "ne": 17}, {"id": "condproba", "t": "Probabilités conditionnelles et indépendance", "s": "Probabilités conditionnelles", "sem": 2, "cl": false, "ns": 7, "ne": 18}, {"id": "va", "t": "Variables aléatoires réelles", "s": "Variables aléatoires", "sem": 2, "cl": false, "ns": 6, "ne": 16}, {"id": "logique", "t": "Logique, ensembles et Python", "s": "Logique et Python", "sem": 2, "cl": false, "ns": 7, "ne": 17}], "ds": []}, {"k": "terminale", "dir": "terminale", "label": "Maths de Terminale", "c": "#b3245c", "cd": "#ff8db8", "td": false, "chs": [{"id": "recurrence", "t": "Raisonnement par récurrence", "s": "Récurrence", "sem": 1, "cl": false, "ns": 5, "ne": 15}, {"id": "limsuites", "t": "Limites de suites", "s": "Limites de suites", "sem": 1, "cl": false, "ns": 7, "ne": 16}, {"id": "limfonctions", "t": "Limites de fonctions", "s": "Limites de fonctions", "sem": 1, "cl": false, "ns": 7, "ne": 17}, {"id": "convexite", "t": "Dérivation et convexité", "s": "Dérivation et convexité", "sem": 1, "cl": false, "ns": 7, "ne": 16}, {"id": "continuite", "t": "Continuité et théorème des valeurs intermédiaires", "s": "Continuité", "sem": 1, "cl": false, "ns": 5, "ne": 16}, {"id": "ln", "t": "Fonction logarithme népérien", "s": "Logarithme", "sem": 1, "cl": false, "ns": 6, "ne": 17}, {"id": "trigo", "t": "Fonctions sinus et cosinus", "s": "Sinus et cosinus", "sem": 1, "cl": false, "ns": 7, "ne": 17}, {"id": "equadiff", "t": "Primitives et équations différentielles", "s": "Primitives, équations différentielles", "sem": 1, "cl": false, "ns": 7, "ne": 17}, {"id": "integrales", "t": "Calcul intégral", "s": "Intégrales", "sem": 1, "cl": false, "ns": 9, "ne": 17}, {"id": "denombrement", "t": "Combinatoire et dénombrement", "s": "Dénombrement", "sem": 1, "cl": false, "ns": 7, "ne": 17}, {"id": "espace", "t": "Vecteurs, droites et plans de l'espace", "s": "Vecteurs de l'espace", "sem": 1, "cl": false, "ns": 6, "ne": 17}, {"id": "orthogonalite", "t": "Orthogonalité et distances dans l'espace", "s": "Orthogonalité dans l'espace", "sem": 1, "cl": false, "ns": 6, "ne": 17}, {"id": "equations", "t": "Représentations paramétriques et équations cartésiennes", "s": "Équations de droites et de plans", "sem": 1, "cl": false, "ns": 6, "ne": 17}, {"id": "binomiale", "t": "Succession d'épreuves et loi binomiale", "s": "Loi binomiale", "sem": 1, "cl": false, "ns": 5, "ne": 17}, {"id": "sommes", "t": "Sommes de variables aléatoires", "s": "Sommes de variables aléatoires", "sem": 1, "cl": false, "ns": 6, "ne": 17}, {"id": "lgn", "t": "Concentration et loi des grands nombres", "s": "Loi des grands nombres", "sem": 1, "cl": false, "ns": 5, "ne": 17}, {"id": "complexes", "t": "Nombres complexes : point de vue algébrique", "s": "Complexes (algèbre)", "sem": 2, "cl": false, "ns": 6, "ne": 17}, {"id": "complexesgeo", "t": "Nombres complexes : point de vue géométrique", "s": "Complexes (géométrie)", "sem": 2, "cl": false, "ns": 7, "ne": 17}, {"id": "divisibilite", "t": "Divisibilité, division euclidienne et congruences", "s": "Divisibilité et congruences", "sem": 2, "cl": false, "ns": 5, "ne": 17}, {"id": "pgcd", "t": "PGCD, théorèmes de Bézout et de Gauss", "s": "PGCD, Bézout, Gauss", "sem": 2, "cl": false, "ns": 6, "ne": 17}, {"id": "premiers", "t": "Nombres premiers et petit théorème de Fermat", "s": "Nombres premiers", "sem": 2, "cl": false, "ns": 6, "ne": 17}, {"id": "matrices", "t": "Matrices et graphes", "s": "Matrices et graphes", "sem": 2, "cl": false, "ns": 6, "ne": 17}, {"id": "markov", "t": "Suites de matrices et chaînes de Markov", "s": "Chaînes de Markov", "sem": 2, "cl": false, "ns": 5, "ne": 17}], "ds": []}, {"k": "pcsi", "dir": "maths", "label": "Maths PCSI", "c": "#2146c7", "cd": "#93b6ff", "td": true, "chs": [{"id": "logique", "t": "Raisonnement et vocabulaire ensembliste", "s": "Logique & ensembles", "sem": 1, "cl": true, "ns": 8, "ne": 36}, {"id": "calculs", "t": "Calcul algébrique et trigonométrie", "s": "Sommes & trigo", "sem": 1, "cl": true, "ns": 13, "ne": 46}, {"id": "complexes", "t": "Nombres complexes", "s": "Complexes", "sem": 1, "cl": true, "ns": 9, "ne": 34}, {"id": "fonctions", "t": "Fonctions usuelles et dérivation", "s": "Fonctions usuelles", "sem": 1, "cl": true, "ns": 7, "ne": 30}, {"id": "primitives", "t": "Primitives et équations différentielles linéaires", "s": "Primitives & EDL", "sem": 1, "cl": true, "ns": 5, "ne": 26}, {"id": "suites", "t": "Nombres réels et suites numériques", "s": "Réels & suites", "sem": 1, "cl": true, "ns": 8, "ne": 30}, {"id": "continuite", "t": "Limites et continuité", "s": "Limites & continuité", "sem": 1, "cl": true, "ns": 5, "ne": 24}, {"id": "derivabilite", "t": "Dérivabilité et convexité", "s": "Dérivabilité", "sem": 1, "cl": true, "ns": 7, "ne": 28}, {"id": "matrices", "t": "Calcul matriciel et systèmes linéaires", "s": "Matrices & systèmes", "sem": 1, "cl": true, "ns": 5, "ne": 25}, {"id": "polynomes", "t": "Polynômes et fractions rationnelles", "s": "Polynômes", "sem": 1, "cl": true, "ns": 7, "ne": 29}, {"id": "asymptotique", "t": "Analyse asymptotique", "s": "DL & équivalents", "sem": 2, "cl": true, "ns": 7, "ne": 30}, {"id": "ev", "t": "Espaces vectoriels et dimension", "s": "Espaces vectoriels", "sem": 2, "cl": true, "ns": 7, "ne": 30}, {"id": "applin", "t": "Applications linéaires", "s": "Applications linéaires", "sem": 2, "cl": true, "ns": 7, "ne": 30}, {"id": "matapp", "t": "Matrices et applications linéaires", "s": "Matrices & bases", "sem": 2, "cl": true, "ns": 5, "ne": 24}, {"id": "determinants", "t": "Déterminants", "s": "Déterminants", "sem": 2, "cl": true, "ns": 5, "ne": 23}, {"id": "integration", "t": "Intégration sur un segment", "s": "Intégration", "sem": 2, "cl": true, "ns": 7, "ne": 29}, {"id": "denombrement", "t": "Dénombrement", "s": "Dénombrement", "sem": 2, "cl": true, "ns": 4, "ne": 29}, {"id": "probas", "t": "Probabilités sur un univers fini", "s": "Probabilités", "sem": 2, "cl": true, "ns": 6, "ne": 31}, {"id": "esperance", "t": "Espérance et variance", "s": "Espérance & variance", "sem": 2, "cl": true, "ns": 4, "ne": 26}, {"id": "prehilbert", "t": "Espaces préhilbertiens réels", "s": "Produit scalaire", "sem": 2, "cl": true, "ns": 6, "ne": 26}, {"id": "series", "t": "Séries numériques", "s": "Séries", "sem": 2, "cl": true, "ns": 4, "ne": 27}, {"id": "deuxvar", "t": "Fonctions de deux variables", "s": "Deux variables", "sem": 2, "cl": true, "ns": 5, "ne": 24}], "ds": [{"id": "ds1", "n": 1, "t": "Raisonnements, sommes et nombres complexes", "dur": 120}, {"id": "ds2", "n": 2, "t": "Fonctions usuelles, primitives et équations différentielles", "dur": 120}, {"id": "ds3", "n": 3, "t": "Suites, continuité et dérivabilité", "dur": 120}, {"id": "ds4", "n": 4, "t": "Calcul matriciel et polynômes", "dur": 120}, {"id": "ds5", "n": 5, "t": "Analyse asymptotique et espaces vectoriels", "dur": 120}, {"id": "ds6", "n": 6, "t": "Applications linéaires, matrices et déterminants", "dur": 120}, {"id": "ds7", "n": 7, "t": "Intégration, dénombrement et probabilités", "dur": 120}, {"id": "ds8", "n": 8, "t": "Séries, fonctions de deux variables et espaces préhilbertiens", "dur": 120}]}, {"k": "physique", "dir": "physique", "label": "Physique PCSI", "c": "#b93c0b", "cd": "#ff9f5f", "td": true, "chs": [{"id": "mesures", "t": "Mesures, incertitudes et analyse dimensionnelle", "s": "Mesures & incertitudes", "sem": 1, "cl": true, "ns": 6, "ne": 28}, {"id": "optique", "t": "Formation des images", "s": "Optique géométrique", "sem": 1, "cl": true, "ns": 5, "ne": 26}, {"id": "arqs", "t": "Signaux électriques dans l'ARQS", "s": "Circuits & ARQS", "sem": 1, "cl": true, "ns": 6, "ne": 26}, {"id": "premier-ordre", "t": "Circuits linéaires du premier ordre", "s": "Circuits RC et RL", "sem": 1, "cl": true, "ns": 5, "ne": 25}, {"id": "oscillateurs-libres", "t": "Oscillateurs libres", "s": "Oscillateurs libres", "sem": 1, "cl": true, "ns": 3, "ne": 21}, {"id": "oscillateurs-forces", "t": "Oscillateurs forcés et résonance", "s": "Résonance", "sem": 1, "cl": true, "ns": 5, "ne": 26}, {"id": "filtrage", "t": "Filtrage linéaire", "s": "Filtrage", "sem": 1, "cl": true, "ns": 4, "ne": 22}, {"id": "ondes", "t": "Propagation d'un signal", "s": "Ondes & interférences", "sem": 1, "cl": true, "ns": 7, "ne": 28}, {"id": "cinematique", "t": "Description et paramétrage du mouvement d'un point", "s": "Cinématique", "sem": 1, "cl": true, "ns": 5, "ne": 23}, {"id": "newton", "t": "Lois de Newton", "s": "Lois de Newton", "sem": 1, "cl": true, "ns": 6, "ne": 28}, {"id": "energie", "t": "Approche énergétique du mouvement d'un point", "s": "Énergie mécanique", "sem": 1, "cl": true, "ns": 5, "ne": 25}, {"id": "particules", "t": "Particules chargées dans des champs uniformes", "s": "Particules chargées", "sem": 1, "cl": true, "ns": 4, "ne": 22}, {"id": "moment-cinetique", "t": "Moment cinétique", "s": "Moment cinétique", "sem": 2, "cl": true, "ns": 4, "ne": 22}, {"id": "forces-centrales", "t": "Mouvements dans un champ de force centrale conservatif", "s": "Forces centrales", "sem": 2, "cl": true, "ns": 5, "ne": 23}, {"id": "solide", "t": "Mouvement d'un solide", "s": "Solide", "sem": 2, "cl": true, "ns": 9, "ne": 32}, {"id": "thermo-etats", "t": "Descriptions microscopique et macroscopique de la matière", "s": "États de la matière", "sem": 2, "cl": true, "ns": 8, "ne": 30}, {"id": "premier-principe", "t": "Énergie échangée et premier principe", "s": "Premier principe", "sem": 2, "cl": true, "ns": 7, "ne": 27}, {"id": "second-principe", "t": "Deuxième principe et bilans d'entropie", "s": "Second principe", "sem": 2, "cl": true, "ns": 8, "ne": 29}, {"id": "machines", "t": "Machines thermiques", "s": "Machines thermiques", "sem": 2, "cl": true, "ns": 5, "ne": 23}, {"id": "statique-fluides", "t": "Statique des fluides", "s": "Statique des fluides", "sem": 2, "cl": true, "ns": 8, "ne": 31}, {"id": "magnetisme", "t": "Champ magnétique et actions de Laplace", "s": "Champ magnétique", "sem": 2, "cl": true, "ns": 6, "ne": 29}, {"id": "induction", "t": "Lois de l'induction, auto-induction et induction mutuelle", "s": "Induction", "sem": 2, "cl": true, "ns": 6, "ne": 26}, {"id": "conversion", "t": "Circuit mobile dans un champ stationnaire : conversion électromécanique", "s": "Conversion électromécanique", "sem": 2, "cl": true, "ns": 6, "ne": 23}, {"id": "quantique", "t": "Introduction à la physique quantique", "s": "Physique quantique", "sem": 2, "cl": true, "ns": 6, "ne": 28}], "ds": []}, {"k": "chimie", "dir": "chimie", "label": "Chimie PCSI", "c": "#6d28d9", "cd": "#c4a5ff", "td": false, "chs": [{"id": "transformations", "t": "Description d'un système et évolution vers un état final", "s": "Transformations & équilibres", "sem": 1, "cl": false, "ns": 7, "ne": 21}, {"id": "cinetique", "t": "Évolution temporelle d'un système : cinétique chimique", "s": "Cinétique chimique", "sem": 1, "cl": false, "ns": 7, "ne": 22}, {"id": "lewis", "t": "Tableau périodique et modèle de Lewis", "s": "Modèle de Lewis", "sem": 1, "cl": false, "ns": 5, "ne": 21}, {"id": "geometrie", "t": "Géométrie et polarité des entités chimiques", "s": "Géométrie & polarité", "sem": 1, "cl": false, "ns": 4, "ne": 19}, {"id": "stereochimie", "t": "Structure des entités organiques et stéréochimie", "s": "Stéréochimie", "sem": 1, "cl": false, "ns": 5, "ne": 20}, {"id": "interactions", "t": "Interactions entre entités et propriétés physiques", "s": "Interactions & solvants", "sem": 1, "cl": false, "ns": 7, "ne": 21}, {"id": "mecanismes", "t": "Réactivité des espèces organiques et mécanismes réactionnels", "s": "Réactivité & mécanismes", "sem": 1, "cl": false, "ns": 6, "ne": 21}, {"id": "halogenoalcanes", "t": "Substitutions nucléophiles et éliminations : les halogénoalcanes", "s": "Halogénoalcanes", "sem": 1, "cl": false, "ns": 6, "ne": 20}, {"id": "organomagnesiens", "t": "Construction du squelette carboné : les organomagnésiens mixtes", "s": "Organomagnésiens", "sem": 1, "cl": false, "ns": 5, "ne": 19}, {"id": "laboratoire", "t": "Au laboratoire : sécurité, solutions, mesures et titrages", "s": "Laboratoire & analyses", "sem": 1, "cl": false, "ns": 6, "ne": 20}, {"id": "mecanismes-cinetique", "t": "Mécanismes réactionnels et lois de vitesse", "s": "Mécanismes & catalyse", "sem": 2, "cl": false, "ns": 6, "ne": 18}, {"id": "cristallographie", "t": "Structures microscopiques et propriétés des solides", "s": "Cristallographie", "sem": 2, "cl": false, "ns": 9, "ne": 20}, {"id": "acide-base", "t": "Réactions acide-base", "s": "Acide-base", "sem": 2, "cl": false, "ns": 7, "ne": 20}, {"id": "precipitation", "t": "Dissolution et précipitation", "s": "Précipitation", "sem": 2, "cl": false, "ns": 5, "ne": 19}, {"id": "oxydoreduction", "t": "Réactions d'oxydoréduction", "s": "Oxydoréduction", "sem": 2, "cl": false, "ns": 5, "ne": 21}, {"id": "potentiel-ph", "t": "Diagrammes potentiel-pH", "s": "Diagrammes E-pH", "sem": 2, "cl": false, "ns": 6, "ne": 19}, {"id": "spectroscopies", "t": "Spectroscopies UV-visible, infrarouge et RMN", "s": "Spectroscopies", "sem": 2, "cl": false, "ns": 6, "ne": 16}, {"id": "oxydo-orga", "t": "Oxydoréduction en chimie organique", "s": "Oxydoréduction organique", "sem": 2, "cl": false, "ns": 6, "ne": 16}, {"id": "activation", "t": "Activation des groupes caractéristiques", "s": "Activation", "sem": 2, "cl": false, "ns": 6, "ne": 15}, {"id": "strategie", "t": "Protection de groupes et stratégie de synthèse", "s": "Protection & stratégie", "sem": 2, "cl": false, "ns": 6, "ne": 14}], "ds": []}, {"k": "mathspc", "dir": "maths-pc", "label": "Maths PC", "c": "#0b7a72", "cd": "#6ad8ca", "td": true, "chs": [{"id": "complements-algebre", "t": "Compléments d'algèbre linéaire", "s": "Algèbre linéaire", "sem": 1, "cl": false, "ns": 7, "ne": 30}, {"id": "elements-propres", "t": "Éléments propres et polynôme caractéristique", "s": "Éléments propres", "sem": 1, "cl": false, "ns": 5, "ne": 23}, {"id": "diagonalisation", "t": "Diagonalisation", "s": "Diagonalisation", "sem": 1, "cl": false, "ns": 4, "ne": 21}, {"id": "trigonalisation", "t": "Polynômes annulateurs et trigonalisation", "s": "Trigonalisation", "sem": 1, "cl": false, "ns": 4, "ne": 20}, {"id": "applications-reduction", "t": "Applications de la réduction", "s": "Applications", "sem": 1, "cl": false, "ns": 5, "ne": 24}, {"id": "isometries", "t": "Isométries et matrices orthogonales", "s": "Isométries", "sem": 1, "cl": false, "ns": 5, "ne": 20}, {"id": "theoreme-spectral", "t": "Endomorphismes autoadjoints et théorème spectral", "s": "Théorème spectral", "sem": 1, "cl": false, "ns": 4, "ne": 20}, {"id": "evn", "t": "Espaces vectoriels normés", "s": "Normes", "sem": 1, "cl": false, "ns": 4, "ne": 19}, {"id": "topologie", "t": "Topologie, limites et continuité", "s": "Topologie", "sem": 1, "cl": false, "ns": 5, "ne": 22}, {"id": "series-numeriques", "t": "Compléments sur les séries numériques", "s": "Séries numériques", "sem": 1, "cl": false, "ns": 7, "ne": 26}, {"id": "suites-series-fonctions", "t": "Suites et séries de fonctions", "s": "Suites de fonctions", "sem": 1, "cl": false, "ns": 5, "ne": 23}, {"id": "series-entieres", "t": "Séries entières", "s": "Séries entières", "sem": 1, "cl": false, "ns": 5, "ne": 23}, {"id": "developpements-serie-entiere", "t": "Développements en série entière", "s": "DSE", "sem": 1, "cl": false, "ns": 4, "ne": 22}, {"id": "integrales-generalisees", "t": "Intégrales généralisées", "s": "Intégrales généralisées", "sem": 1, "cl": false, "ns": 6, "ne": 25}, {"id": "convergence-dominee", "t": "Convergence dominée et intégration terme à terme", "s": "Convergence dominée", "sem": 2, "cl": false, "ns": 3, "ne": 20}, {"id": "integrales-parametre", "t": "Intégrales à paramètre", "s": "Intégrales à paramètre", "sem": 2, "cl": false, "ns": 4, "ne": 21}, {"id": "espaces-probabilises", "t": "Familles sommables et espaces probabilisés", "s": "Espaces probabilisés", "sem": 2, "cl": false, "ns": 6, "ne": 24}, {"id": "variables-aleatoires", "t": "Variables aléatoires discrètes", "s": "Variables aléatoires", "sem": 2, "cl": false, "ns": 6, "ne": 24}, {"id": "esperance-variance", "t": "Espérance et variance", "s": "Espérance et variance", "sem": 2, "cl": false, "ns": 5, "ne": 21}, {"id": "fonctions-generatrices", "t": "Fonctions génératrices et loi des grands nombres", "s": "Génératrices", "sem": 2, "cl": false, "ns": 5, "ne": 22}, {"id": "calcul-differentiel", "t": "Fonctions vectorielles et calcul différentiel", "s": "Calcul différentiel", "sem": 2, "cl": false, "ns": 6, "ne": 22}, {"id": "extremums", "t": "Ordre 2 et extremums", "s": "Extremums", "sem": 2, "cl": false, "ns": 6, "ne": 25}], "ds": [{"id": "ds1", "n": 1, "t": "Compléments d'algèbre linéaire et éléments propres", "dur": 120}, {"id": "ds2", "n": 2, "t": "Réduction des endomorphismes et applications", "dur": 120}, {"id": "ds3", "n": 3, "t": "Isométries, matrices orthogonales et théorème spectral", "dur": 120}, {"id": "ds4", "n": 4, "t": "Espaces vectoriels normés, topologie et séries numériques", "dur": 120}, {"id": "ds5", "n": 5, "t": "Suites et séries de fonctions, séries entières", "dur": 120}, {"id": "ds6", "n": 6, "t": "Intégrales généralisées, convergence dominée, intégrales à paramètre", "dur": 120}, {"id": "ds7", "n": 7, "t": "Probabilités", "dur": 120}, {"id": "ds8", "n": 8, "t": "Calcul différentiel et extremums", "dur": 120}]}, {"k": "physpc", "dir": "physique-pc", "label": "Physique PC", "c": "#5a3bc4", "cd": "#b6a2ff", "td": true, "chs": [{"id": "outils", "t": "Outils d'analyse vectorielle", "s": "Analyse vectorielle", "sem": 1, "cl": true, "ns": 7, "ne": 27}, {"id": "electrostatique", "t": "Électrostatique", "s": "Électrostatique", "sem": 1, "cl": true, "ns": 8, "ne": 30}, {"id": "magnetostatique", "t": "Magnétostatique", "s": "Magnétostatique", "sem": 1, "cl": true, "ns": 6, "ne": 25}, {"id": "dipoles", "t": "Dipôles électrostatique et magnétique", "s": "Dipôles", "sem": 1, "cl": true, "ns": 5, "ne": 25}, {"id": "maxwell", "t": "Équations de Maxwell", "s": "Maxwell", "sem": 1, "cl": true, "ns": 5, "ne": 25}, {"id": "energie-em", "t": "Énergie électromagnétique", "s": "Énergie EM", "sem": 1, "cl": true, "ns": 4, "ne": 21}, {"id": "ondes-vide", "t": "Ondes électromagnétiques dans le vide", "s": "Ondes EM (vide)", "sem": 1, "cl": true, "ns": 6, "ne": 26}, {"id": "ondes-milieux", "t": "Ondes électromagnétiques dans les milieux", "s": "Ondes EM (milieux)", "sem": 1, "cl": true, "ns": 4, "ne": 19}, {"id": "optique-scalaire", "t": "Modèle scalaire de la lumière et interférences", "s": "Modèle scalaire", "sem": 1, "cl": true, "ns": 5, "ne": 18}, {"id": "young", "t": "Trous d'Young et cohérence spatiale", "s": "Young", "sem": 1, "cl": true, "ns": 5, "ne": 19}, {"id": "michelson", "t": "Interféromètre de Michelson et cohérence temporelle", "s": "Michelson", "sem": 1, "cl": true, "ns": 5, "ne": 18}, {"id": "reseaux", "t": "Interférences à N ondes : le réseau", "s": "Réseaux", "sem": 1, "cl": true, "ns": 4, "ne": 19}, {"id": "systemes-ouverts", "t": "Thermodynamique des systèmes ouverts", "s": "Systèmes ouverts", "sem": 2, "cl": true, "ns": 5, "ne": 19}, {"id": "diffusion-thermique", "t": "Diffusion thermique", "s": "Diffusion thermique", "sem": 2, "cl": true, "ns": 6, "ne": 18}, {"id": "diffusion-particules", "t": "Diffusion de particules", "s": "Diffusion de particules", "sem": 2, "cl": true, "ns": 5, "ne": 19}, {"id": "cinematique-fluides", "t": "Cinématique des fluides", "s": "Cinématique des fluides", "sem": 2, "cl": true, "ns": 5, "ne": 19}, {"id": "fluides-visqueux", "t": "Dynamique des fluides visqueux", "s": "Fluides visqueux", "sem": 2, "cl": true, "ns": 6, "ne": 19}, {"id": "ecoulements-parfaits", "t": "Écoulements parfaits et bilans macroscopiques", "s": "Bernoulli et bilans", "sem": 2, "cl": true, "ns": 5, "ne": 19}, {"id": "dalembert", "t": "Ondes de d'Alembert : corde vibrante et câble coaxial", "s": "d'Alembert", "sem": 2, "cl": true, "ns": 6, "ne": 19}, {"id": "acoustique", "t": "Ondes acoustiques dans les fluides", "s": "Acoustique", "sem": 2, "cl": true, "ns": 7, "ne": 18}, {"id": "dispersion", "t": "Dispersion, absorption et paquets d'ondes", "s": "Dispersion", "sem": 2, "cl": true, "ns": 4, "ne": 19}, {"id": "referentiels-non-galileens", "t": "Référentiels non galiléens", "s": "Non galiléens", "sem": 2, "cl": true, "ns": 5, "ne": 18}, {"id": "electronique", "t": "Électronique : rétroaction et oscillateurs", "s": "Électronique", "sem": 2, "cl": true, "ns": 5, "ne": 19}, {"id": "electronique-numerique", "t": "Électronique numérique et traitement du signal", "s": "Numérique", "sem": 2, "cl": true, "ns": 6, "ne": 19}, {"id": "quantique", "t": "Introduction à la physique quantique", "s": "Quantique", "sem": 2, "cl": true, "ns": 6, "ne": 18}], "ds": []}]};</script>
+<script>
+{
+const PLAN = window.TAUPINIERE_PLAN || { firebase: null, mods: [] };
+const MODS = PLAN.mods, MK = Object.fromEntries(MODS.map(m => [m.k, m]));
+const TABS = [['cours', 'Cours'], ['fiche', 'Fiche'], ['demos', 'Démos'], ['cartes', 'Cartes'], ['quiz', 'Quiz'], ['exos', 'Exercices'], ['classiques', 'Classiques'], ['td', 'TD']];
+const TL = Object.fromEntries(TABS);
+const KINDS = [['ch', 'Un chapitre'], ['colle', 'Une colle blanche'], ['ds', 'Un DS blanc'], ['review', 'Révisions du jour'], ['mix', 'Mode colle'], ['free', 'Autre chose']];
+const COLLE_MODS = ['pcsi', 'physique', 'chimie', 'mathspc', 'physpc'];
+const DAYS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
+const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const KEY = 'taupiniere-planning', H0 = 7, H1 = 23;
+const ICON = {
+  check: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  edit: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  go: '<svg viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>'
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const pad = n => String(n).padStart(2, '0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const monday = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
+const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
+const hhmm = m => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+const hfr = m => `${Math.floor(m / 60)}h${m % 60 ? pad(m % 60) : ''}`;
+const durfr = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + pad(m % 60) : ''}`;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function toast(t) { const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2600); }
+
+/* ---------- état ---------- */
+const empty = () => ({ v: 1, updatedAt: 0, slots: [], done: {} });
+let P = empty();
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && Array.isArray(s.slots)) P = Object.assign(empty(), s); } catch (e) { /* stockage indisponible */ }
+let W = monday(new Date()), mobDay = (new Date().getDay() + 6) % 7, dark = false;
+const Cloud = { api: null, user: null, ref: null, timer: null };
+function save() {
+  P.updatedAt = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { /* ignore */ }
+  if (Cloud.ref) { clearTimeout(Cloud.timer); Cloud.timer = setTimeout(push, 1200); }
+  render();
+}
+async function push() { if (!Cloud.ref) return; try { await Cloud.ref.set({ v: 1, updatedAt: P.updatedAt, json: JSON.stringify(P) }); } catch (e) { console.error(e); } }
+
+/* ---------- créneaux de la semaine ---------- */
+function occ(w) {
+  const out = [], end = addDays(w, 6), a = ymd(w), b = ymd(end);
+  for (const s of P.slots) {
+    let date = null;
+    if (s.rep === 'w') { const d = ymd(addDays(w, s.wd)); if (d >= (s.from || '') && !(s.skip || []).includes(d)) date = d; }
+    else if (s.date >= a && s.date <= b) date = s.date;
+    if (date) out.push({ s, date, wd: (parse(date).getDay() + 6) % 7, t0: mins(s.start), t1: mins(s.start) + s.dur, done: !!P.done[s.id + '@' + date] });
+  }
+  return out.sort((x, y) => x.date.localeCompare(y.date) || x.t0 - y.t0);
+}
+function color(s) { const m = MK[s.m]; return m ? (dark ? m.cd : m.c) : 'var(--ink-3)'; }
+function chOf(s) { const m = MK[s.m]; return m && m.chs.find(c => c.id === s.ch); }
+function label(s) {
+  const m = MK[s.m];
+  if (s.kind === 'free') return { a: s.title || 'Travail personnel', b: m ? m.label : '' };
+  if (!m) return { a: 'Matière introuvable', b: '' };
+  if (s.kind === 'ch') { const c = chOf(s); return { a: c ? c.s : 'Chapitre retiré', b: `${m.label} · ${TL[s.tab] || 'Cours'}` }; }
+  if (s.kind === 'ds') { const d = m.ds.find(x => x.id === s.ds); return { a: d ? `DS blanc n° ${d.n}` : 'DS blanc', b: d ? `${m.label} · ${d.t}` : m.label }; }
+  if (s.kind === 'colle') { const c = chOf(s); return { a: 'Colle blanche', b: `${m.label} · ${c ? c.s : 'chapitre retiré'}` }; }
+  if (s.kind === 'review') return { a: 'Révisions du jour', b: `${m.label} · cartes à revoir` };
+  return { a: 'Mode colle', b: `${m.label} · exercices mélangés` };
+}
+function href(s) {
+  const m = MK[s.m]; if (!m || s.kind === 'free') return null;
+  const h = s.kind === 'ch' ? `ch.${s.ch}.${s.tab || 'cours'}` : s.kind === 'colle' ? `colle.${s.ch}` : s.kind === 'ds' ? `ds.${s.ds}` : s.kind;
+  return `../${m.dir}/#${h}`;
+}
+
+/* ---------- rendu ---------- */
+function render() {
+  dark = getComputedStyle(document.documentElement).getPropertyValue('--dark').trim() === '1';
+  const O = occ(W), today = ymd(new Date()), end = addDays(W, 6);
+  $('#wk').textContent = W.getMonth() === end.getMonth() ? `du ${W.getDate()} au ${end.getDate()} ${MONTHS[end.getMonth()]}` : `du ${W.getDate()} ${MONTHS[W.getMonth()]} au ${end.getDate()} ${MONTHS[end.getMonth()]}`;
+  renderToday();
+  renderDesk(O, today);
+  renderMob(O, today);
+  renderSum(O);
+}
+function slotTools(o) { return `<button type="button" class="ib ${o.done ? 'on' : ''}" data-act="done" data-id="${o.s.id}" data-date="${o.date}" title="${o.done ? 'Marquer comme pas fait' : 'Marquer comme fait'}" aria-label="${o.done ? 'Marquer comme pas fait' : 'Marquer comme fait'}">${ICON.check}</button><button type="button" class="ib" data-act="edit" data-id="${o.s.id}" data-date="${o.date}" title="Modifier" aria-label="Modifier le créneau">${ICON.edit}</button>`; }
+function renderToday() {
+  const d = new Date(), w = monday(d), T = occ(w).filter(o => o.date === ymd(d)), now = d.getHours() * 60 + d.getMinutes();
+  const next = T.find(o => !o.done && o.t1 > now);
+  $('#today').innerHTML = `<h2>Aujourd’hui<small>${DAYS[(d.getDay() + 6) % 7]} ${d.getDate()} ${MONTHS[d.getMonth()]}${T.length ? ` · ${T.filter(o => o.done).length} / ${T.length} fait${T.length > 1 ? 's' : ''}` : ''}</small></h2>
+  ${T.length ? T.map(o => { const L = label(o.s), h = href(o.s); return `<div class="trow ${o.done ? 'done' : ''}" style="--c:${color(o.s)}"><span class="t">${hfr(o.t0)}</span><span class="what"><span class="tag"></span><span><b>${esc(L.a)}</b><br><span>${esc(L.b)}${o.s.note ? ' · ' + esc(o.s.note) : ''} · ${durfr(o.s.dur)}</span></span></span><span class="row" style="display:flex;gap:6px">${h ? `<a class="btn sm ${o === next ? 'primary' : ''}" href="${h}">${o === next ? 'Commencer' : 'Ouvrir'} ${ICON.go}</a>` : ''}${slotTools(o)}</span></div>`; }).join('') : `<p class="muted" style="margin:0">Rien de prévu aujourd’hui. Clique dans la grille (ou sur « + Créneau ») pour ajouter une séance de travail.</p>`}`;
+}
+function lanes(list) {
+  const cols = []; // place côte à côte les créneaux qui se chevauchent
+  for (const o of list) { let k = cols.findIndex(e => e <= o.t0); if (k < 0) { k = cols.length; cols.push(0); } cols[k] = o.t1; o.lane = k; }
+  for (const o of list) o.n = Math.max(...list.filter(p => p.t0 < o.t1 && p.t1 > o.t0).map(p => p.lane)) + 1;
+}
+function renderDesk(O, today) {
+  const hpx = 58, h0 = Math.min(H0, ...O.map(o => Math.floor(o.t0 / 60))), h1 = Math.max(H1, ...O.map(o => Math.ceil(o.t1 / 60)));
+  const H = (h1 - h0) * hpx, nowD = new Date(), nowM = nowD.getHours() * 60 + nowD.getMinutes();
+  let html = `<div class="week" style="--h:${hpx}px"><div class="dh"></div>`;
+  for (let i = 0; i < 7; i++) { const d = addDays(W, i); html += `<div class="dh ${ymd(d) === today ? 'now' : ''}">${DAYS[i].slice(0, 3)}.<b>${d.getDate()}</b></div>`; }
+  html += `<div class="hours" style="height:${H}px">${Array.from({ length: h1 - h0 - 1 }, (_, k) => `<span style="top:${(k + 1) * hpx}px">${h0 + k + 1}h</span>`).join('')}</div>`;
+  for (let i = 0; i < 7; i++) {
+    const date = ymd(addDays(W, i)), L = O.filter(o => o.wd === i); lanes(L);
+    html += `<div class="col ${date === today ? 'today' : ''}" data-act="add-at" data-date="${date}" data-h0="${h0}" data-hpx="${hpx}" style="height:${H}px" aria-label="${DAYS[i]} : cliquer pour ajouter un créneau">`;
+    if (date === today && nowM > h0 * 60 && nowM < h1 * 60) html += `<div class="nowline" style="top:${(nowM - h0 * 60) / 60 * hpx}px"></div>`;
+    for (const o of L) {
+      const lab = label(o.s), h = href(o.s), top = (o.t0 - h0 * 60) / 60 * hpx, ht = Math.max(22, o.s.dur / 60 * hpx - 2), w = 100 / o.n;
+      const tag = h ? `a href="${h}"` : `div tabindex="0" role="button" data-act="edit" data-id="${o.s.id}" data-date="${o.date}"`;
+      html += `<${tag} class="slot ${o.done ? 'done' : ''}" style="--c:${color(o.s)};top:${top}px;height:${ht}px;left:calc(${o.lane * w}% + 2px);width:calc(${w}% - 4px)" title="${esc(lab.a + ' · ' + lab.b + (o.s.note ? ' · ' + o.s.note : ''))}">${ht < 40 ? `<span class="sl"><span class="st">${hfr(o.t0)}</span> ${esc(lab.a)}</span>` : `<span class="st">${o.n > 1 ? hfr(o.t0) : hfr(o.t0) + ' – ' + hfr(o.t1)}</span><span class="sl">${esc(lab.a)}</span>`}${ht > 60 ? `<span class="sn">${esc(lab.b)}</span>` : ''}${ht > 84 && o.s.note ? `<span class="sn">${esc(o.s.note)}</span>` : ''}<span class="tools">${slotTools(o)}</span></${h ? 'a' : 'div'}>`;
+    }
+    html += `</div>`;
+  }
+  $('#desk').innerHTML = html + '</div>';
+}
+function renderMob(O, today) {
+  let days = '';
+  for (let i = 0; i < 7; i++) { const d = addDays(W, i); days += `<button type="button" class="${i === mobDay ? 'sel' : ''}" data-act="mob-day" data-i="${i}" aria-pressed="${i === mobDay}">${DAYS[i].slice(0, 3)}.<b>${d.getDate()}</b>${O.some(o => o.wd === i) ? '<i></i>' : ''}</button>`; }
+  const date = ymd(addDays(W, mobDay)), L = O.filter(o => o.wd === mobDay);
+  $('#mob').innerHTML = `<div class="days">${days}</div><div class="mlist">${L.length ? L.map(o => { const lab = label(o.s), h = href(o.s); return `<div class="mrow ${o.done ? 'done' : ''}" style="--c:${color(o.s)}"><span class="tt">${hfr(o.t0)}<br><span class="muted" style="font-weight:600">${durfr(o.s.dur)}</span></span>${h ? `<a class="mw" href="${h}">` : `<span class="mw" data-act="edit" data-id="${o.s.id}" data-date="${o.date}">`}<span class="tag"></span><span><b>${esc(lab.a)}</b><span>${esc(lab.b)}${o.s.note ? ' · ' + esc(o.s.note) : ''}</span></span>${h ? '</a>' : '</span>'}<span class="acts">${slotTools(o)}</span></div>`; }).join('') : `<p class="muted">Rien de prévu ${date === today ? 'aujourd’hui' : 'ce jour-là'}.</p>`}<p style="margin:12px 0 0"><button class="btn sm" type="button" data-act="add-day" data-date="${date}">+ Ajouter un créneau ce jour</button></p></div>`;
+}
+function renderSum(O) {
+  const tot = O.reduce((a, o) => a + o.s.dur, 0), done = O.filter(o => o.done).reduce((a, o) => a + o.s.dur, 0);
+  const by = {};
+  for (const o of O) { const k = o.s.m || '_'; (by[k] = by[k] || { p: 0, d: 0, s: o.s }); by[k].p += o.s.dur; if (o.done) by[k].d += o.s.dur; }
+  const max = Math.max(60, ...Object.values(by).map(x => x.p));
+  $('#sum').innerHTML = `<h2>Bilan de la semaine <small class="muted" style="font-weight:600; font-size:14px">${tot ? `${durfr(done)} faites sur ${durfr(tot)} prévues` : 'aucun créneau pour l’instant'}</small></h2>
+  ${Object.entries(by).map(([k, x]) => `<div class="srow" style="--c:${color(x.s)}"><span>${esc(MK[k] ? MK[k].label : 'Autre')}</span><span class="track" title="${durfr(x.d)} faites sur ${durfr(x.p)}"><i style="width:${x.p / max * 100}%"></i><i class="d" style="width:${x.d / max * 100}%"></i></span><span class="v">${durfr(x.d)} / ${durfr(x.p)}</span></div>`).join('')}`;
+}
+
+/* ---------- formulaire ---------- */
+let F = null; // brouillon du créneau édité
+function openForm(o) {
+  F = o; drawForm(); const d = $('#dlg'); if (!d.open) d.showModal();
+}
+function optMods(sel) { return MODS.map(m => `<option value="${m.k}" ${m.k === sel ? 'selected' : ''}>${esc(m.label)}</option>`).join(''); }
+function optChs(m, sel) {
+  const g = {}; for (const c of m.chs) (g[c.sem] = g[c.sem] || []).push(c);
+  const keys = Object.keys(g);
+  return keys.map(k => `${keys.length > 1 ? `<optgroup label="Semestre ${k}">` : ''}${g[k].map(c => `<option value="${esc(c.id)}" ${c.id === sel ? 'selected' : ''}>${esc(c.t)}</option>`).join('')}${keys.length > 1 ? '</optgroup>' : ''}`).join('');
+}
+function drawForm() {
+  const s = F, m = MK[s.m] || MODS[0];
+  if (!m.chs.find(c => c.id === s.ch)) s.ch = m.chs[0] && m.chs[0].id;
+  const c = m.chs.find(x => x.id === s.ch);
+  const tabs = TABS.filter(([k]) => (k !== 'classiques' || (c && c.cl)) && (k !== 'td' || m.td));
+  if (!tabs.find(t => t[0] === s.tab)) s.tab = 'cours';
+  const kinds = KINDS.filter(([k]) => (k !== 'ds' || m.ds.length) && (k !== 'colle' || COLLE_MODS.includes(m.k)));
+  if (!kinds.find(k => k[0] === s.kind)) s.kind = 'ch';
+  if (s.kind === 'ds' && !m.ds.find(d => d.id === s.ds)) s.ds = m.ds[0].id;
+  const wd = (parse(s.date).getDay() + 6) % 7, h = href(s), lab = label(s);
+  const durs = [15, 30, 45, 60, 75, 90, 120, 150, 180, 240];
+  if (!durs.includes(s.dur)) durs.push(s.dur), durs.sort((a, b) => a - b);
+  $('#form').innerHTML = `<h2>${s.id ? 'Modifier le créneau' : 'Nouveau créneau'}</h2>
+  <div class="f2">
+    <div class="f"><label for="f-date">Jour</label><input type="date" id="f-date" value="${s.date}" required></div>
+    <div class="f"><label for="f-start">Début</label><input type="time" id="f-start" value="${s.start}" step="300" required></div>
+    <div class="f"><label for="f-dur">Durée</label><select id="f-dur">${durs.map(d => `<option value="${d}" ${d === s.dur ? 'selected' : ''}>${durfr(d)}</option>`).join('')}</select></div>
+  </div>
+  <div class="f"><label for="f-mod">Matière</label><select id="f-mod">${optMods(m.k)}</select></div>
+  <div class="f"><span class="lbl">Ce que tu fais</span><div class="seg" role="group">${kinds.map(([k, t]) => `<button type="button" class="${k === s.kind ? 'on' : ''}" data-act="kind" data-k="${k}">${t}</button>`).join('')}</div></div>
+  ${s.kind === 'ch' || s.kind === 'colle' ? `<div class="f"><label for="f-ch">${s.kind === 'colle' ? 'Programme de colle' : 'Chapitre'}</label><select id="f-ch">${optChs(m, s.ch)}</select></div>` : ''}
+  ${s.kind === 'ch' ? `<div class="f"><span class="lbl">Partie du chapitre</span><div class="seg" role="group">${tabs.map(([k, t]) => `<button type="button" class="${k === s.tab ? 'on' : ''}" data-act="tab" data-k="${k}">${t}</button>`).join('')}</div></div>` : ''}
+  ${s.kind === 'ds' ? `<div class="f"><label for="f-ds">DS blanc</label><select id="f-ds">${m.ds.map(d => `<option value="${esc(d.id)}" ${d.id === s.ds ? 'selected' : ''}>DS ${d.n} · ${esc(d.t)} (${durfr(d.dur)})</option>`).join('')}</select></div>` : ''}
+  ${s.kind === 'free' ? `<div class="f"><label for="f-title">Intitulé</label><input id="f-title" maxlength="80" value="${esc(s.title || '')}" placeholder="Relire mes notes, préparer la colle…"></div>` : ''}
+  <div class="f"><label for="f-note">Note (facultatif)</label><input id="f-note" maxlength="120" value="${esc(s.note || '')}" placeholder="Exercices 5 à 8, refaire la démo du théorème…"></div>
+  <div class="f"><span class="lbl">Répétition</span><div class="seg" role="group"><button type="button" class="${s.rep !== 'w' ? 'on' : ''}" data-act="rep" data-k="1">Seulement ce jour-là</button><button type="button" class="${s.rep === 'w' ? 'on' : ''}" data-act="rep" data-k="w">Chaque ${DAYS[wd]}</button></div></div>
+  <div class="preview">${h ? `Un clic sur ce créneau ouvrira <a href="${h}" target="_blank" rel="noopener">${esc(lab.b)} : ${esc(lab.a)}</a>.` : 'Ce créneau n’ouvre pas de page : il sert à bloquer du temps de travail.'}</div>
+  <div class="dfoot"><span class="l">${s.id ? (s.rep === 'w' ? `<button type="button" class="btn sm danger" data-act="del-one">Supprimer cette semaine</button><button type="button" class="btn sm danger" data-act="del-all">Supprimer chaque semaine</button>` : `<button type="button" class="btn sm danger" data-act="del-all">Supprimer</button>`) : ''}</span><button type="button" class="btn" data-act="cancel">Annuler</button><button type="submit" class="btn primary">Enregistrer</button></div>`;
+}
+function readForm() {
+  const v = id => { const el = document.getElementById(id); return el ? el.value : undefined; };
+  const s = F;
+  s.date = v('f-date') || s.date; s.start = v('f-start') || s.start; s.dur = +v('f-dur') || s.dur;
+  const m = v('f-mod'); if (m && m !== s.m) { s.m = m; s.ch = null; s.ds = null; }
+  if (v('f-ch') !== undefined) s.ch = v('f-ch');
+  if (v('f-ds') !== undefined) s.ds = v('f-ds');
+  if (v('f-title') !== undefined) s.title = v('f-title').trim();
+  if (v('f-note') !== undefined) s.note = v('f-note').trim();
+}
+function newSlot(date, start) {
+  const last = P.slots[P.slots.length - 1];
+  return { id: null, m: last ? last.m : (MODS[2] || MODS[0]).k, kind: 'ch', ch: last ? last.ch : null, tab: 'cours', ds: null, note: '', title: '', date, start: start || '18:00', dur: 60, rep: '1' };
+}
+function commit() {
+  readForm();
+  const s = F, wd = (parse(s.date).getDay() + 6) % 7;
+  const rec = { id: s.id || uid(), m: s.m, kind: s.kind, ch: s.kind === 'ch' || s.kind === 'colle' ? s.ch : null, tab: s.kind === 'ch' ? s.tab : null, ds: s.kind === 'ds' ? s.ds : null, title: s.kind === 'free' ? s.title : '', note: s.note || '', start: s.start, dur: s.dur, rep: s.rep };
+  const L0 = label(rec); rec.la = L0.a; rec.lb = L0.b;
+  if (s.rep === 'w') { rec.wd = wd; const old = P.slots.find(x => x.id === s.id); rec.from = old && old.rep === 'w' && old.wd === wd ? old.from : ymd(monday(parse(s.date))); rec.skip = old && old.rep === 'w' ? (old.skip || []) : []; }
+  else rec.date = s.date;
+  const k = P.slots.findIndex(x => x.id === rec.id);
+  if (k >= 0) P.slots[k] = rec; else P.slots.push(rec);
+  $('#dlg').close(); save(); toast('Créneau enregistré.');
+}
+function edit(id, date) {
+  const s = P.slots.find(x => x.id === id); if (!s) return;
+  openForm(Object.assign({}, s, { date: s.rep === 'w' ? date : s.date, _occ: date }));
+}
+
+/* ---------- export agenda ---------- */
+function ics() {
+  const base = new URL('../', location.href).href, lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//La Taupiniere//Planning//FR', 'CALSCALE:GREGORIAN'];
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const dt = (date, m) => date.replace(/-/g, '') + 'T' + hhmm(m).replace(':', '') + '00';
+  const txt = s => String(s).replace(/\\/g, '\\\\').replace(/[,;]/g, c => '\\' + c).replace(/\n/g, '\\n');
+  for (const s of P.slots) {
+    let date = s.date;
+    if (s.rep === 'w') { const f = parse(s.from || ymd(monday(new Date()))); date = ymd(addDays(f, s.wd)); }
+    const L = label(s), h = href(s), t0 = mins(s.start);
+    lines.push('BEGIN:VEVENT', `UID:${s.id}@taupiniere`, `DTSTAMP:${stamp}`, `DTSTART:${dt(date, t0)}`, `DTEND:${dt(date, t0 + s.dur)}`, `SUMMARY:${txt(L.a + ' · ' + L.b)}`);
+    const url = h ? new URL(h, location.href).href : base;
+    lines.push(`DESCRIPTION:${txt((s.note ? s.note + '\n' : '') + url)}`, `URL:${url}`);
+    if (s.rep === 'w') { lines.push('RRULE:FREQ=WEEKLY'); for (const d of s.skip || []) lines.push(`EXDATE:${dt(d, t0)}`); }
+    lines.push('END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/calendar' }));
+  a.download = 'planning-taupiniere.ics'; document.body.appendChild(a); a.click(); a.remove();
+  toast(P.slots.length ? 'Fichier .ics prêt : ouvre-le avec ton agenda.' : 'Ton planning est vide.');
+}
+
+/* ---------- événements ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const a = el.dataset.act;
+  if (a === 'add-at') {
+    if (e.target.closest('.slot')) return;
+    const r = el.getBoundingClientRect(), y = e.clientY - r.top, t = Math.round((+el.dataset.h0 + y / +el.dataset.hpx) * 2) / 2;
+    openForm(newSlot(el.dataset.date, hhmm(Math.min(23 * 60, Math.max(0, t * 60)))));
+    return;
+  }
+  e.preventDefault(); e.stopPropagation();
+  if (a === 'done') { const k = el.dataset.id + '@' + el.dataset.date; if (P.done[k]) delete P.done[k]; else P.done[k] = 1; save(); }
+  else if (a === 'edit') edit(el.dataset.id, el.dataset.date);
+  else if (a === 'mob-day') { mobDay = +el.dataset.i; render(); }
+  else if (a === 'add-day') openForm(newSlot(el.dataset.date));
+  else if (a === 'kind' || a === 'tab' || a === 'rep') { readForm(); F[a] = el.dataset.k; drawForm(); }
+  else if (a === 'cancel') $('#dlg').close();
+  else if (a === 'del-all') { P.slots = P.slots.filter(x => x.id !== F.id); for (const k of Object.keys(P.done)) if (k.startsWith(F.id + '@')) delete P.done[k]; $('#dlg').close(); save(); toast('Créneau supprimé.'); }
+  else if (a === 'del-one') { const s = P.slots.find(x => x.id === F.id); if (s) { s.skip = (s.skip || []).concat(F._occ); } $('#dlg').close(); save(); toast('Créneau retiré de cette semaine.'); }
+  else if (a === 'login') openLogin();
+  else if (a === 'logout') Cloud.api && Cloud.api.signOut();
+  else if (a === 'google') Cloud.api.google().then(() => $('#dlg-login').close()).catch(err => loginErr(err));
+  else if (a === 'close-login') $('#dlg-login').close();
+});
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button][data-act]')) { e.preventDefault(); e.target.click(); } });
+document.addEventListener('change', e => { if (e.target.closest('#form') && ['f-mod', 'f-ch', 'f-date'].includes(e.target.id)) { readForm(); drawForm(); } });
+$('#form').addEventListener('submit', e => { e.preventDefault(); commit(); });
+$('#prev').onclick = () => { W = addDays(W, -7); render(); };
+$('#next').onclick = () => { W = addDays(W, 7); render(); };
+$('#go-today').onclick = () => { W = monday(new Date()); mobDay = (new Date().getDay() + 6) % 7; render(); };
+$('#add').onclick = () => { const d = ymd(new Date()) >= ymd(W) && ymd(new Date()) <= ymd(addDays(W, 6)) ? ymd(new Date()) : ymd(addDays(W, mobDay)); openForm(newSlot(d)); };
+$('#ics').onclick = ics;
+$('#copy-week').onclick = () => {
+  const a = ymd(W), b = ymd(addDays(W, 6)), L = P.slots.filter(s => s.rep !== 'w' && s.date >= a && s.date <= b);
+  if (!L.length) { toast('Aucun créneau ponctuel à recopier cette semaine (les créneaux hebdomadaires se répètent déjà).'); return; }
+  for (const s of L) P.slots.push(Object.assign({}, s, { id: uid(), date: ymd(addDays(parse(s.date), 7)) }));
+  W = addDays(W, 7); save(); toast(`${L.length} créneau${L.length > 1 ? 'x' : ''} recopié${L.length > 1 ? 's' : ''} sur la semaine suivante.`);
+};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+setInterval(renderToday, 60000);
+window.addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { P = Object.assign(empty(), JSON.parse(e.newValue)); render(); } catch (err) { /* ignore */ } } });
+
+/* ---------- compte (le même que celui des matières) ---------- */
+function acct() {
+  const el = $('#acct');
+  if (!PLAN.firebase) { el.innerHTML = '<span class="dot"></span><span>Planning gardé sur cet appareil</span>'; return; }
+  if (Cloud.user) el.innerHTML = `<span class="dot on"></span><span>Synchronisé · ${esc(Cloud.user.email || 'compte connecté')}</span><button class="btn sm ghost" data-act="logout">Se déconnecter</button>`;
+  else el.innerHTML = `<span class="dot"></span><span>Gardé sur cet appareil</span><button class="btn sm" data-act="login">Se connecter pour synchroniser</button>`;
+}
+function loginErr(err) { const c = String(err && err.code || ''); const m = $('#login-msg'); if (m) m.textContent = c.includes('wrong-password') || c.includes('invalid-credential') ? 'E-mail ou mot de passe incorrect.' : c.includes('popup') ? 'La fenêtre de connexion a été fermée.' : 'Connexion impossible pour le moment.'; }
+function openLogin() {
+  $('#login').innerHTML = `<h2>Se connecter</h2><p class="muted" style="margin:0">C’est le même compte que pour les matières : ton planning se retrouvera sur tous tes appareils.</p>
+  <button class="btn" data-act="google">Continuer avec Google</button>
+  <form class="login" id="login-form"><div class="f"><label for="l-mail">E-mail</label><input id="l-mail" type="email" autocomplete="email" required></div><div class="f"><label for="l-pass">Mot de passe</label><input id="l-pass" type="password" autocomplete="current-password" required></div><button class="btn primary" type="submit">Se connecter</button></form>
+  <p class="muted" id="login-msg" style="margin:0" aria-live="polite">Pas encore de compte ? Crée-le depuis n’importe quelle matière (rubrique Profil), puis reviens ici.</p>
+  <div class="dfoot"><button class="btn" data-act="close-login">Fermer</button></div>`;
+  $('#login-form').addEventListener('submit', e => { e.preventDefault(); Cloud.api.signIn($('#l-mail').value.trim(), $('#l-pass').value).then(() => $('#dlg-login').close()).catch(loginErr); });
+  $('#dlg-login').showModal();
+}
+async function cloud() {
+  if (!PLAN.firebase) return;
+  const V = '12.19.0', url = m => `https://www.gstatic.com/firebasejs/${V}/firebase-${m}.js`;
+  try {
+    const [fa, au, fs] = await Promise.all([import(url('app')), import(url('auth')), import(url('firestore'))]);
+    const app = fa.initializeApp(PLAN.firebase), auth = au.getAuth(app), db = fs.getFirestore(app);
+    auth.languageCode = 'fr';
+    const g = new au.GoogleAuthProvider(); g.setCustomParameters({ prompt: 'select_account' });
+    Cloud.api = { google: () => au.signInWithPopup(auth, g), signIn: (e, p) => au.signInWithEmailAndPassword(auth, e, p), signOut: () => au.signOut(auth) };
+    au.onAuthStateChanged(auth, async user => {
+      Cloud.user = user || null; Cloud.ref = null; acct();
+      if (!user) return;
+      const r = fs.doc(db, 'users', user.uid, 'progress', 'planning');
+      const ref = { get: () => fs.getDoc(r), set: d => fs.setDoc(r, d) };
+      try {
+        const snap = await ref.get();
+        const remote = snap.exists() ? JSON.parse(snap.data().json || 'null') : null;
+        Cloud.ref = ref;
+        if (remote && (remote.updatedAt || 0) > (P.updatedAt || 0)) { P = Object.assign(empty(), remote); try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { /* ignore */ } render(); }
+        else if (P.slots.length) await push();
+      } catch (e) { console.error(e); toast('Synchronisation indisponible pour le moment.'); }
+    });
+  } catch (e) { console.error(e); }
+  acct();
+}
+render(); acct(); cloud();
+}
+</script>
+</body>
+</html>
