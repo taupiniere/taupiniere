@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graphes : vocabulaire et représentations : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Graphes : vocabulaire et représentations. Graphes orientés, non orientés et pondérés ; degrés et lemme des poignées de main ; chemins, cycles, connexité ; représentation par matrice d&#x27;adjacence, par listes d&#x27;adjacence ou par dictionnaire, et coût des opérations selon la…">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/graphes-vocabulaire-et-representations/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Graphes : vocabulaire et représentations : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Graphes : vocabulaire et représentations. Graphes orientés, non orientés et pondérés ; degrés et lemme des poignées de main ; chemins, cycles, connexité ; représentation par matrice d&#x27;adjacence, par listes d&#x27;adjacence ou par dictionnaire, et coût des opérations selon la…"><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/graphes-vocabulaire-et-representations/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Graphes : vocabulaire et représentations", "description": "Graphes orientés, non orientés et pondérés ; degrés et lemme des poignées de main ; chemins, cycles, connexité ; représentation par matrice d'adjacence, par listes d'adjacence ou par dictionnaire, et coût des opérations selon la représentation.", "url": "https://taupiniere.github.io/taupiniere/informatique/graphes-vocabulaire-et-representations/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Graphes : vocabulaire et représentations", "item": "https://taupiniere.github.io/taupiniere/informatique/graphes-vocabulaire-et-representations/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.graphes">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Vocabulaire des graphes</a><a href="#p2"><span>2</span>Matrice d&#x27;adjacence</a><a href="#p3"><span>3</span>Listes d&#x27;adjacence</a><a href="#p4"><span>4</span>Comparer les représentations</a><a href="#p5"><span>5</span>Graphes pondérés</a><a href="#p6"><span>6</span>Chemins et nombre de chemins</a><a href="#p7"><span>7</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 13</div>
+    <h1>Graphes : vocabulaire et représentations</h1>
+    <p class="desc">Graphes orientés, non orientés et pondérés ; degrés et lemme des poignées de main ; chemins, cycles, connexité ; représentation par matrice d&#x27;adjacence, par listes d&#x27;adjacence ou par dictionnaire, et coût des opérations selon la représentation.</p>
+    <a class="app" href="../#ch.graphes"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Vocabulaire des graphes</h2><p>Un graphe modélise des <strong>relations</strong> entre des objets : des villes reliées par des routes, des personnes liées par une amitié, des pages web reliées par des liens, des tâches dont l&#x27;une doit précéder l&#x27;autre, des cases voisines d&#x27;un labyrinthe.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Graphe non orienté</span></div><div class="md"><p>Un <strong>graphe non orienté</strong> <span class="tx">G = (S, A)</span> est formé d&#x27;un ensemble fini <span class="tx">S</span> de <strong>sommets</strong> et d&#x27;un ensemble <span class="tx">A</span> d&#x27;<strong>arêtes</strong> : une arête est une paire <span class="tx">\{u, v\}</span> de deux sommets distincts. On dit que <span class="tx">u</span> et <span class="tx">v</span> sont <strong>voisins</strong> (ou adjacents). Le <strong>degré</strong> <span class="tx">\deg(u)</span> d&#x27;un sommet est son nombre de voisins.</p></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Graphe orienté</span></div><div class="md"><p>Dans un <strong>graphe orienté</strong>, les relations ont un sens : <span class="tx">A</span> est un ensemble d&#x27;<strong>arcs</strong> <span class="nobr"><span class="tx">(u, v)</span>,</span> couples de sommets ; <span class="tx">v</span> est un <strong>successeur</strong> de <span class="nobr"><span class="tx">u</span>,</span> et <span class="tx">u</span> un <strong>prédécesseur</strong> de <span class="nobr"><span class="tx">v</span>.</span> Le <strong>degré sortant</strong> <span class="tx">d^+(u)</span> est le nombre de successeurs de <span class="nobr"><span class="tx">u</span>,</span> le <strong>degré entrant</strong> <span class="tx">d^-(u)</span> son nombre de prédécesseurs.</p></div></div><p>Sauf mention contraire, les sommets d&#x27;un graphe à <span class="tx">n</span> sommets sont numérotés de <span class="tx">0</span> à <span class="nobr"><span class="tx">n - 1</span>,</span> et l&#x27;on note <span class="tx">m</span> le nombre d&#x27;arêtes (ou d&#x27;arcs). Les graphes non orientés étudiés ici n&#x27;ont pas de <strong>boucle</strong> (arête d&#x27;un sommet vers lui-même) ni d&#x27;arêtes multiples.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Graphe pondéré</span></div><div class="md"><p>Un graphe est <strong>pondéré</strong> si chaque arête (ou arc) porte un nombre, son <strong>poids</strong> : une distance, une durée, un coût.</p></div></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Lemme des poignées de main</span></div><div class="md"><p>Dans un graphe non orienté, <span class="nobr"><span class="tx">\sum_{u \in S} \deg(u) = 2m</span>.</span> En conséquence, le nombre de sommets de degré impair est pair. Dans un graphe orienté, <span class="nobr"><span class="tx">\sum_{u} d^+(u) = \sum_u d^-(u) = m</span>.</span></p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> On compte de deux façons les couples (sommet, arête qui le contient) : chaque arête est comptée deux fois, une fois par extrémité.</p><p><strong>Double comptage.</strong> Soit <span class="tx">N</span> le nombre de couples <span class="tx">(u, a)</span> où <span class="tx">a</span> est une arête contenant le sommet <span class="nobr"><span class="tx">u</span>.</span> Pour un sommet <span class="tx">u</span> fixé, il y a <span class="tx">\deg(u)</span> telles arêtes : <span class="nobr"><span class="tx">N = \sum_u \deg(u)</span>.</span> Pour une arête <span class="tx">a = \{u, v\}</span> fixée, il y a exactement deux sommets, <span class="tx">u</span> et <span class="nobr"><span class="tx">v</span> :</span> <span class="nobr"><span class="tx">N = 2m</span>.</span></p><p><strong>Degrés impairs.</strong> La somme des degrés pairs est paire ; comme la somme totale <span class="tx">2m</span> est paire, la somme des degrés impairs est paire, donc ils sont en nombre pair (une somme d&#x27;un nombre impair de nombres impairs est impaire).</p><p><strong>Cas orienté.</strong> Chaque arc <span class="tx">(u, v)</span> compte une fois dans <span class="tx">d^+(u)</span> et une fois dans <span class="nobr"><span class="tx">d^-(v)</span>.</span></p></div></details><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Chemin, cycle, connexité</span></div><div class="md"><ul><li>Un <strong>chemin</strong> de longueur <span class="tx">k</span> est une suite de sommets <span class="tx">s_0, s_1, \dots, s_k</span> telle que chaque <span class="tx">\{s_{i}, s_{i+1}\}</span> soit une arête (chaque <span class="tx">(s_i, s_{i+1})</span> un arc dans le cas orienté). Sa longueur est son nombre d&#x27;arêtes ; dans un graphe pondéré, son <strong>poids</strong> est la somme des poids de ses arêtes.</li><li>Un <strong>cycle</strong> est un chemin de longueur au moins 3 (au moins 1 dans le cas orienté) dont le dernier sommet est le premier, et dont les autres sommets sont distincts.</li><li>La <strong>distance</strong> entre deux sommets est la longueur d&#x27;un plus court chemin qui les relie.</li><li>Un graphe non orienté est <strong>connexe</strong> si deux sommets quelconques sont reliés par un chemin.</li></ul></div></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Nombre maximal d&#x27;arêtes</span></div><div class="md"><p>Un graphe non orienté à <span class="tx">n</span> sommets a au plus <span class="tx">\frac{n(n-1)}{2}</span> arêtes ; un graphe orienté sans boucle, au plus <span class="tx">n(n-1)</span> arcs. Le graphe non orienté qui a toutes les arêtes possibles est le <strong>graphe complet</strong> <span class="nobr"><span class="tx">K_n</span>.</span></p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Une arête est une paire de sommets distincts : il y en a au plus autant que de paires.</p><p><strong>Dénombrement.</strong> Le nombre de paires <span class="tx">\{u, v\}</span> de sommets distincts est <span class="nobr"><span class="tx">\binom{n}{2} = \frac{n(n-1)}{2}</span>.</span> Pour un graphe orienté, un arc est un couple <span class="tx">(u, v)</span> avec <span class="nobr"><span class="tx">u \neq v</span> :</span> <span class="tx">n</span> choix pour <span class="nobr"><span class="tx">u</span>,</span> puis <span class="tx">n - 1</span> pour <span class="nobr"><span class="tx">v</span>.</span></p><p><strong>Par les degrés.</strong> On retrouve aussi la borne par les poignées de main : chaque degré est au plus <span class="nobr"><span class="tx">n - 1</span>,</span> donc <span class="nobr"><span class="tx">2m \leqslant n(n-1)</span>.</span></p></div></details><p>On dit qu&#x27;un graphe est <strong>dense</strong> si <span class="tx">m</span> est de l&#x27;ordre de <span class="nobr"><span class="tx">n^2</span>,</span> et <strong>creux</strong> si <span class="tx">m</span> est beaucoup plus petit, de l&#x27;ordre de <span class="nobr"><span class="tx">n</span> :</span> un réseau routier ou un réseau social sont creux (chaque sommet a peu de voisins par rapport au nombre total de sommets).</p></section><section class="part" id="p2"><h2><span class="n">2</span>Matrice d&#x27;adjacence</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Matrice d&#x27;adjacence</span></div><div class="md"><p>La <strong>matrice d&#x27;adjacence</strong> d&#x27;un graphe à <span class="tx">n</span> sommets est la matrice <span class="tx">M</span> de taille <span class="tx">n \times n</span> telle que <span class="tx">M_{ij} = 1</span> s&#x27;il y a une arête (un arc) de <span class="tx">i</span> vers <span class="nobr"><span class="tx">j</span>,</span> et <span class="tx">M_{ij} = 0</span> sinon. En Python, c&#x27;est une liste de <span class="tx">n</span> listes de longueur <span class="nobr"><span class="tx">n</span>.</span></p></div></div><p>Pour un graphe non orienté, la matrice est <strong>symétrique</strong> (<span class="nobr"><span class="tx">M_{ij} = M_{ji}</span>),</span> et sa diagonale est nulle (pas de boucle). Le degré du sommet <span class="tx">i</span> est la somme de la ligne <span class="nobr"><span class="tx">i</span>.</span></p><figure class="code"><pre><code>#   0 --- 1 --- 3
+#    \   /
+#     \ /
+#      2
+M = [[0, 1, 1, 0],
+     [1, 0, 1, 1],
+     [1, 1, 0, 0],
+     [0, 1, 0, 0]]</code></pre></figure><figure class="code"><div class="code-cap">Exemple à exécuter : Lire une matrice d&#x27;adjacence</div><pre><code>M = [[0, 1, 1, 0],
+     [1, 0, 1, 1],
+     [1, 1, 0, 0],
+     [0, 1, 0, 0]]
+
+n = len(M)
+print(&quot;arête 1-3 ?&quot;, M[1][3] == 1)
+for i in range(n):
+    voisins = [j for j in range(n) if M[i][j] == 1]
+    print(&quot;sommet&quot;, i, &quot;: voisins&quot;, voisins, &quot;, degré&quot;, sum(M[i]))
+print(&quot;nombre d&#x27;arêtes :&quot;, sum(sum(ligne) for ligne in M) // 2)</code></pre></figure></section><section class="part" id="p3"><h2><span class="n">3</span>Listes d&#x27;adjacence</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Listes d&#x27;adjacence</span></div><div class="md"><p>Dans la représentation par <strong>listes d&#x27;adjacence</strong>, on stocke pour chaque sommet la liste de ses voisins (de ses successeurs dans le cas orienté). Quand les sommets sont numérotés de <span class="tx">0</span> à <span class="nobr"><span class="tx">n - 1</span>,</span> c&#x27;est une liste <code>G</code> de <span class="tx">n</span> listes : <code>G[i]</code> est la liste des voisins de <span class="nobr"><span class="tx">i</span>.</span></p></div></div><figure class="code"><pre><code>G = [[1, 2],      # voisins de 0
+     [0, 2, 3],   # voisins de 1
+     [0, 1],      # voisins de 2
+     [1]]         # voisins de 3</code></pre></figure><p>Quand les sommets ont des noms, on utilise un <strong>dictionnaire</strong> qui associe à chaque sommet la liste de ses voisins :</p><figure class="code"><pre><code>R = {&quot;Paris&quot;: [&quot;Lille&quot;, &quot;Lyon&quot;, &quot;Rennes&quot;],
+     &quot;Lille&quot;: [&quot;Paris&quot;],
+     &quot;Lyon&quot;: [&quot;Paris&quot;, &quot;Marseille&quot;],
+     &quot;Rennes&quot;: [&quot;Paris&quot;],
+     &quot;Marseille&quot;: [&quot;Lyon&quot;]}</code></pre></figure><figure class="code"><div class="code-cap">Exemple à exécuter : Parcourir des listes d&#x27;adjacence</div><pre><code>G = [[1, 2], [0, 2, 3], [0, 1], [1]]
+
+for i in range(len(G)):
+    print(&quot;sommet&quot;, i, &quot;: voisins&quot;, G[i], &quot;, degré&quot;, len(G[i]))
+
+R = {&quot;Paris&quot;: [&quot;Lille&quot;, &quot;Lyon&quot;, &quot;Rennes&quot;], &quot;Lille&quot;: [&quot;Paris&quot;],
+     &quot;Lyon&quot;: [&quot;Paris&quot;, &quot;Marseille&quot;], &quot;Rennes&quot;: [&quot;Paris&quot;], &quot;Marseille&quot;: [&quot;Lyon&quot;]}
+for ville in R:
+    print(ville, &quot;-&gt;&quot;, &quot;, &quot;.join(R[ville]))
+print(&quot;somme des degrés :&quot;, sum(len(R[v]) for v in R))</code></pre></figure><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Cohérence des listes</span></div><div class="md"><p>Dans un graphe non orienté, l&#x27;arête <span class="tx">\{u, v\}</span> apparaît <strong>deux fois</strong> : <span class="tx">v</span> dans la liste de <span class="tx">u</span> et <span class="tx">u</span> dans la liste de <span class="nobr"><span class="tx">v</span>.</span> Ajouter une arête, c&#x27;est donc faire deux <code>append</code>. Oublier l&#x27;un des deux crée un graphe orienté sans le vouloir.</p></div></div></section><section class="part" id="p4"><h2><span class="n">4</span>Comparer les représentations</h2><p>Le choix de la représentation dépend des opérations dont l&#x27;algorithme a besoin et de la densité du graphe.</p><div class="tbl"><table><thead><tr><th>Opération</th><th>Matrice d&#x27;adjacence</th><th>Listes d&#x27;adjacence</th></tr></thead><tbody><tr><td>Mémoire</td><td><span class="tx">O(n^2)</span></td><td><span class="tx">O(n + m)</span></td></tr><tr><td>Tester si <span class="tx">\{u, v\}</span> est une arête</td><td><span class="tx">O(1)</span></td><td><span class="tx">O(\deg u)</span></td></tr><tr><td>Parcourir les voisins de <span class="tx">u</span></td><td><span class="tx">O(n)</span></td><td><span class="tx">O(\deg u)</span></td></tr><tr><td>Parcourir toutes les arêtes</td><td><span class="tx">O(n^2)</span></td><td><span class="tx">O(n + m)</span></td></tr><tr><td>Ajouter une arête</td><td><span class="tx">O(1)</span></td><td><span class="tx">O(1)</span> (<code>append</code>)</td></tr></tbody></table></div><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Choisir une représentation</span></div><div class="md"><ol><li>Pour un graphe creux (réseau routier, réseau social, labyrinthe), prendre des listes d&#x27;adjacence : la matrice gaspillerait la mémoire (<span class="tx">10^6</span> sommets donneraient <span class="tx">10^{12}</span> cases).</li><li>Pour un graphe dense, ou si l&#x27;algorithme teste souvent l&#x27;existence d&#x27;une arête, prendre une matrice.</li><li>Les parcours de graphes (largeur, profondeur, Dijkstra) parcourent les voisins de chaque sommet : avec des listes d&#x27;adjacence, ils coûtent <span class="nobr"><span class="tx">O(n + m)</span>.</span></li><li>Pour tester rapidement une arête dans des listes, on peut remplacer chaque liste de voisins par un ensemble ou un dictionnaire.</li></ol></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Passer d&#x27;une représentation à l&#x27;autre</div><pre><code>def listes_vers_matrice(G):
+    n = len(G)
+    M = [[0] * n for i in range(n)]
+    for i in range(n):
+        for j in G[i]:
+            M[i][j] = 1
+    return M
+
+def matrice_vers_listes(M):
+    n = len(M)
+    return [[j for j in range(n) if M[i][j] == 1] for i in range(n)]
+
+G = [[1, 2], [0, 2, 3], [0, 1], [1]]
+M = listes_vers_matrice(G)
+for ligne in M:
+    print(ligne)
+print(matrice_vers_listes(M) == G)</code></pre></figure><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Créer une matrice</span></div><div class="md"><p><code>[[0] * n] * n</code> crée <span class="tx">n</span> fois <strong>la même</strong> ligne : modifier <code>M[0][1]</code> modifierait toutes les lignes. Il faut écrire <code>[[0] * n for i in range(n)]</code>.</p></div></div></section><section class="part" id="p5"><h2><span class="n">5</span>Graphes pondérés</h2><p>Pour un graphe pondéré, on adapte les deux représentations :</p><ul><li>dans la <strong>matrice</strong>, <span class="tx">M_{ij}</span> contient le poids de l&#x27;arête de <span class="tx">i</span> vers <span class="nobr"><span class="tx">j</span>,</span> et une valeur spéciale s&#x27;il n&#x27;y a pas d&#x27;arête : on utilise l&#x27;infini <code>math.inf</code> (ou <code>float(&quot;inf&quot;)</code>), et <span class="tx">0</span> sur la diagonale quand les poids sont des distances ;</li><li>dans les <strong>listes</strong>, <code>G[i]</code> contient des <strong>couples</strong> <code>(j, p)</code> : le voisin et le poids de l&#x27;arête ;</li><li>avec des noms, on utilise un dictionnaire de dictionnaires : <code>R[&quot;Paris&quot;][&quot;Lyon&quot;]</code> est la distance de Paris à Lyon.</li></ul><figure class="code"><pre><code>import math
+inf = math.inf
+#  0 --4-- 1 --5-- 3
+#   \     /       /
+#    1   2       8
+#     \ /       /
+#      2 ------
+M = [[0,   4,   1,   inf],
+     [4,   0,   2,   5],
+     [1,   2,   0,   8],
+     [inf, 5,   8,   0]]
+G = [[(1, 4), (2, 1)], [(0, 4), (2, 2), (3, 5)], [(0, 1), (1, 2), (3, 8)], [(1, 5), (2, 8)]]</code></pre></figure><figure class="code"><div class="code-cap">Exemple à exécuter : Poids d&#x27;un chemin</div><pre><code>G = [[(1, 4), (2, 1)], [(0, 4), (2, 2), (3, 5)], [(0, 1), (1, 2), (3, 8)], [(1, 5), (2, 8)]]
+
+def poids_arete(G, i, j):
+    for (k, p) in G[i]:
+        if k == j:
+            return p
+    return None
+
+def poids_chemin(G, ch):
+    total = 0
+    for i in range(len(ch) - 1):
+        p = poids_arete(G, ch[i], ch[i + 1])
+        if p is None:
+            return None
+        total = total + p
+    return total
+
+print(poids_chemin(G, [0, 1, 3]), poids_chemin(G, [0, 2, 1, 3]), poids_chemin(G, [0, 3]))</code></pre></figure><p><code>math.inf</code> se comporte comme un nombre plus grand que tous les autres : <code>inf &gt; 10 ** 100</code> vaut <code>True</code>, et <code>inf + 5</code> vaut <code>inf</code>. C&#x27;est commode pour les calculs de plus courts chemins.</p></section><section class="part" id="p6"><h2><span class="n">6</span>Chemins et nombre de chemins</h2><p>Vérifier qu&#x27;une suite de sommets est un chemin demande seulement de tester chaque arête consécutive. Trouver un chemin entre deux sommets, savoir si un graphe est connexe ou calculer une distance demande de <strong>parcourir</strong> le graphe : c&#x27;est l&#x27;objet du chapitre suivant.</p><p>La matrice d&#x27;adjacence permet aussi de <strong>compter</strong> les chemins.</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Puissances de la matrice d&#x27;adjacence</span></div><div class="md"><p>Si <span class="tx">M</span> est la matrice d&#x27;adjacence d&#x27;un graphe (orienté ou non), le coefficient <span class="tx">(M^k)_{ij}</span> est le nombre de chemins de longueur <span class="tx">k</span> de <span class="tx">i</span> vers <span class="tx">j</span> (les sommets d&#x27;un chemin pouvant se répéter).</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Un chemin de longueur <span class="tx">k + 1</span> de <span class="tx">i</span> à <span class="tx">j</span> est un chemin de longueur <span class="tx">k</span> de <span class="tx">i</span> à un sommet <span class="nobr"><span class="tx">\ell</span>,</span> suivi d&#x27;une arête de <span class="tx">\ell</span> à <span class="nobr"><span class="tx">j</span> :</span> on reconnaît la formule du produit matriciel.</p><p><strong>Récurrence sur <span class="nobr"><span class="tx">k</span>.</span></strong> Pour <span class="nobr"><span class="tx">k = 1</span>,</span> <span class="tx">M_{ij}</span> vaut 1 exactement s&#x27;il y a une arête de <span class="tx">i</span> à <span class="nobr"><span class="tx">j</span>,</span> c&#x27;est-à-dire un chemin de longueur 1. Supposons la propriété vraie au rang <span class="nobr"><span class="tx">k</span>.</span> En classant les chemins de longueur <span class="tx">k + 1</span> de <span class="tx">i</span> à <span class="tx">j</span> selon leur avant-dernier sommet <span class="nobr"><span class="tx">\ell</span>,</span> leur nombre est <span class="tx d">\sum_{\ell = 0}^{n - 1} (\text{nombre de chemins de longueur } k \text{ de } i \text{ à } \ell) \times M_{\ell j} = \sum_{\ell} (M^k)_{i \ell} M_{\ell j} = (M^{k+1})_{ij}.</span></p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : Compter les chemins</div><pre><code>def produit(A, B):
+    n = len(A)
+    return [[sum(A[i][l] * B[l][j] for l in range(n)) for j in range(n)] for i in range(n)]
+
+# un carré : 0 - 1 - 2 - 3 - 0
+M = [[0, 1, 0, 1], [1, 0, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0]]
+P = M
+for k in range(2, 5):
+    P = produit(P, M)
+    print(&quot;chemins de longueur&quot;, k, &quot;de 0 à 0 :&quot;, P[0][0], &quot;; de 0 à 1 :&quot;, P[0][1])</code></pre></figure></section><section class="part" id="p7"><h2><span class="n">7</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Graphe non orienté</td><td>sommets, arêtes <span class="nobr"><span class="tx">\{u, v\}</span>,</span> voisins, degré</td></tr><tr><td>Graphe orienté</td><td>arcs <span class="nobr"><span class="tx">(u, v)</span>,</span> successeurs, degrés sortant <span class="tx">d^+</span> et entrant <span class="tx">d^-</span></td></tr><tr><td>Poignées de main</td><td><span class="nobr"><span class="tx">\sum \deg(u) = 2m</span> ;</span> nombre pair de sommets de degré impair</td></tr><tr><td>Nombre d&#x27;arêtes</td><td><span class="nobr"><span class="tx">m \leqslant \frac{n(n-1)}{2}</span> ;</span> dense si <span class="nobr"><span class="tx">m \approx n^2</span>,</span> creux si <span class="tx">m \approx n</span></td></tr><tr><td>Chemin, cycle</td><td>suite de sommets reliés par des arêtes ; cycle : chemin fermé, sommets distincts</td></tr><tr><td>Connexe</td><td>deux sommets quelconques sont reliés par un chemin</td></tr><tr><td>Matrice d&#x27;adjacence</td><td><span class="tx">M_{ij} = 1</span> si arête ; symétrique si non orienté ; mémoire <span class="nobr"><span class="tx">O(n^2)</span>,</span> test d&#x27;arête <span class="tx">O(1)</span></td></tr><tr><td>Listes d&#x27;adjacence</td><td><code>G[i]</code> = voisins de <span class="tx">i</span> (dictionnaire si noms) ; mémoire <span class="tx">O(n + m)</span></td></tr><tr><td>Pondéré</td><td>matrice avec <code>math.inf</code> si pas d&#x27;arête ; listes de couples <code>(voisin, poids)</code></td></tr><tr><td><span class="tx">M^k</span></td><td><span class="tx">(M^k)_{ij}</span> = nombre de chemins de longueur <span class="tx">k</span> de <span class="tx">i</span> à <span class="tx">j</span></td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">19 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Degrés</h3><div class="md"><p>Le graphe non orienté <code>G</code> est donné par ses listes d&#x27;adjacence. Écrire <code>degres(G)</code> qui renvoie la liste des degrés des sommets, et <code>degre_max(G)</code> le plus grand degré (on suppose <span class="nobr"><span class="tx">n \geqslant 1</span>).</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def degres(G):
+    pass
+
+def degre_max(G):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Le degré du sommet <code>i</code> est <code>len(G[i])</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def degres(G):
+    return [len(G[i]) for i in range(len(G))]
+
+def degre_max(G):
+    return max(degres(G))</code></pre></figure><p>Avec des listes d&#x27;adjacence, le degré d&#x27;un sommet se lit en temps constant ; avec une matrice, il faudrait sommer une ligne, en <span class="nobr"><span class="tx">O(n)</span>.</span></p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>La liste des arêtes</h3><div class="md"><p>Écrire <code>aretes(G)</code> qui renvoie la liste des arêtes du graphe non orienté <code>G</code>, chaque arête <span class="tx">\{i, j\}</span> apparaissant <strong>une seule fois</strong>, sous la forme du couple <code>(i, j)</code> avec <span class="nobr"><span class="tx">i &lt; j</span>,</span> par ordre croissant de <span class="tx">i</span> puis de <span class="nobr"><span class="tx">j</span>.</span> Puis <code>nb_aretes(G)</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def aretes(G):
+    pass
+
+def nb_aretes(G):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours chaque sommet <code>i</code> et chacun de ses voisins <code>j</code>, et ne garde le couple que si <code>i &lt; j</code>. Trie ensuite la liste obtenue (les listes de voisins ne sont pas forcément triées).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def aretes(G):
+    A = []
+    for i in range(len(G)):
+        for j in G[i]:
+            if i &lt; j:
+                A.append((i, j))
+    A.sort()
+    return A
+
+def nb_aretes(G):
+    return sum(len(v) for v in G) // 2</code></pre></figure><p><code>nb_aretes</code> utilise le lemme des poignées de main. Le dernier test est le graphe complet <span class="nobr"><span class="tx">K_{50}</span> :</span> <span class="tx">\frac{50 \times 49}{2} = 1225</span> arêtes. Les couples se trient dans l&#x27;ordre lexicographique.</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Lire une matrice d&#x27;adjacence</h3><div class="md"><p>Le graphe est donné par sa matrice d&#x27;adjacence <code>M</code>. Écrire <code>est_arete(M, i, j)</code>, <code>voisins(M, i)</code> (la liste des voisins de <code>i</code> par ordre croissant) et <code>degre(M, i)</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def est_arete(M, i, j):
+    pass
+
+def voisins(M, i):
+    pass
+
+def degre(M, i):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>voisins(M, i)</code> : les indices <code>j</code> tels que <code>M[i][j] == 1</code>, en parcourant la ligne <code>i</code>. Le degré est la somme de la ligne.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def est_arete(M, i, j):
+    return M[i][j] == 1
+
+def voisins(M, i):
+    return [j for j in range(len(M)) if M[i][j] == 1]
+
+def degre(M, i):
+    return sum(M[i])</code></pre></figure><p><code>est_arete</code> coûte <span class="nobr"><span class="tx">O(1)</span>,</span> mais <code>voisins</code> et <code>degre</code> coûtent <span class="nobr"><span class="tx">O(n)</span>,</span> même si le sommet a très peu de voisins : c&#x27;est le défaut de la matrice pour les graphes creux.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Des listes à la matrice</h3><div class="md"><p>Écrire <code>listes_vers_matrice(G)</code> qui renvoie la matrice d&#x27;adjacence du graphe donné par ses listes d&#x27;adjacence (orienté ou non).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def listes_vers_matrice(G):
+    n = len(G)
+    M = [[0] * n] * n
+    for i in range(n):
+        for j in G[i]:
+            M[i][j] = 1
+    return M</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Le code de départ crée <span class="tx">n</span> fois la même ligne. Crée la matrice avec <code>[[0] * n for i in range(n)]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def listes_vers_matrice(G):
+    n = len(G)
+    M = [[0] * n for i in range(n)]
+    for i in range(n):
+        for j in G[i]:
+            M[i][j] = 1
+    return M</code></pre></figure><p>Avec <code>[[0] * n] * n</code>, les <span class="tx">n</span> lignes sont la même liste : écrire <code>M[0][1] = 1</code> met un 1 dans la colonne 1 de toutes les lignes. Le coût est <span class="tx">O(n^2)</span> pour créer la matrice, plus <span class="tx">O(m)</span> pour la remplir.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>De la matrice aux listes</h3><div class="md"><p>Écrire <code>matrice_vers_listes(M)</code> qui renvoie les listes d&#x27;adjacence (voisins par ordre croissant) du graphe de matrice <code>M</code>, puis <code>nb_arcs(M)</code>, le nombre de cases égales à 1.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def matrice_vers_listes(M):
+    pass
+
+def nb_arcs(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour chaque ligne <code>i</code>, construis la liste des <code>j</code> tels que <code>M[i][j] == 1</code> ; en parcourant <code>j</code> dans l&#x27;ordre croissant, la liste est automatiquement triée.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def matrice_vers_listes(M):
+    n = len(M)
+    return [[j for j in range(n) if M[i][j] == 1] for i in range(n)]
+
+def nb_arcs(M):
+    return sum(sum(ligne) for ligne in M)</code></pre></figure><p>Pour un graphe non orienté, <code>nb_arcs</code> compte chaque arête deux fois (une fois dans chaque sens) : le premier exemple a 4 arêtes et 8 cases à 1.</p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Orienté ou non ?</h3><div class="md"><p>Écrire <code>est_symetrique(M)</code> qui teste si la matrice <code>M</code> est symétrique (c&#x27;est alors la matrice d&#x27;un graphe non orienté), et <code>a_boucle(M)</code> qui teste si un sommet est relié à lui-même.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def est_symetrique(M):
+    pass
+
+def a_boucle(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>M</code> est symétrique si <code>M[i][j] == M[j][i]</code> pour tous <code>i</code> et <code>j</code> ; il suffit de tester les couples avec <code>i &lt; j</code>. Une boucle correspond à un 1 sur la diagonale.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def est_symetrique(M):
+    n = len(M)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if M[i][j] != M[j][i]:
+                return False
+    return True
+
+def a_boucle(M):
+    for i in range(len(M)):
+        if M[i][i] == 1:
+            return True
+    return False</code></pre></figure><p>On s&#x27;arrête dès qu&#x27;un couple ne convient pas. Dans le pire cas, <code>est_symetrique</code> fait <span class="tx">\frac{n(n-1)}{2}</span> comparaisons.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Degrés entrant et sortant</h3><div class="md"><p>Le graphe <strong>orienté</strong> <code>G</code> est donné par ses listes de successeurs. Écrire <code>degres_entrants(G)</code> (la liste des degrés entrants), <code>puits(G)</code> (la liste croissante des sommets sans successeur) et <code>sources(G)</code> (la liste croissante des sommets sans prédécesseur).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def degres_entrants(G):
+    pass
+
+def puits(G):
+    pass
+
+def sources(G):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour les degrés entrants, initialise une liste <code>d</code> de zéros, puis, pour chaque arc <code>i → j</code>, ajoute 1 à <code>d[j]</code>. Un seul parcours de tous les arcs suffit : <span class="nobr"><span class="tx">O(n + m)</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def degres_entrants(G):
+    d = [0] * len(G)
+    for i in range(len(G)):
+        for j in G[i]:
+            d[j] = d[j] + 1
+    return d
+
+def puits(G):
+    return [i for i in range(len(G)) if len(G[i]) == 0]
+
+def sources(G):
+    d = degres_entrants(G)
+    return [i for i in range(len(G)) if d[i] == 0]</code></pre></figure><p>Le degré sortant se lit directement (<code>len(G[i])</code>), mais pas le degré entrant : les listes de successeurs ne disent pas qui pointe vers un sommet. Compter, pour chaque sommet, combien de listes le contiennent coûterait <span class="nobr"><span class="tx">O(n \times m)</span>.</span></p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Depuis une liste d&#x27;arêtes</h3><div class="md"><p>Les graphes sont souvent fournis par leur nombre de sommets et la liste de leurs arêtes. Écrire <code>construit(n, A)</code> qui renvoie les listes d&#x27;adjacence du graphe <strong>non orienté</strong> à <code>n</code> sommets et d&#x27;arêtes <code>A</code> (des couples), avec des voisins par ordre croissant, puis <code>construit_oriente(n, A)</code> pour un graphe orienté.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def construit(n, A):
+    pass
+
+def construit_oriente(n, A):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pars de <code>[[] for i in range(n)]</code> (et non de <code>[[]] * n</code>, qui contiendrait <span class="tx">n</span> fois la même liste). Pour une arête <code>(u, v)</code> non orientée, fais deux <code>append</code>. Trie chaque liste à la fin.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def construit(n, A):
+    G = [[] for i in range(n)]
+    for (u, v) in A:
+        G[u].append(v)
+        G[v].append(u)
+    for L in G:
+        L.sort()
+    return G
+
+def construit_oriente(n, A):
+    G = [[] for i in range(n)]
+    for (u, v) in A:
+        G[u].append(v)
+    for L in G:
+        L.sort()
+    return G</code></pre></figure><p>La construction coûte <span class="nobr"><span class="tx">O(n + m)</span>,</span> plus le tri des listes. <code>for (u, v) in A</code> décompose chaque couple en deux variables.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Chemin ou pas ?</h3><div class="md"><p>Écrire <code>est_chemin(G, ch)</code> qui teste si la liste non vide de sommets <code>ch</code> est un chemin du graphe non orienté <code>G</code> (listes d&#x27;adjacence), puis <code>est_cycle(G, ch)</code> : <code>ch</code> est un cycle si c&#x27;est un chemin d&#x27;au moins 3 arêtes, dont le dernier sommet est le premier et dont les autres sommets sont distincts.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def est_chemin(G, ch):
+    pass
+
+def est_cycle(G, ch):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Chemin : pour chaque <code>i</code> de 0 à <code>len(ch) - 2</code>, <code>ch[i + 1]</code> doit être dans <code>G[ch[i]]</code>. Cycle : c&#x27;est un chemin, <code>len(ch) &gt;= 4</code>, <code>ch[0] == ch[-1]</code>, et les sommets de <code>ch[:-1]</code> sont distincts (compare <code>len(ch) - 1</code> au nombre d&#x27;éléments distincts, par exemple avec <code>set</code>).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def est_chemin(G, ch):
+    for i in range(len(ch) - 1):
+        if ch[i + 1] not in G[ch[i]]:
+            return False
+    return True
+
+def est_cycle(G, ch):
+    return (len(ch) &gt;= 4 and ch[0] == ch[-1]
+            and len(set(ch[:-1])) == len(ch) - 1 and est_chemin(G, ch))</code></pre></figure><p>Un chemin peut repasser par un sommet ou une arête (<code>[0, 1, 0, 1]</code>), pas un cycle. La condition « au moins 3 arêtes » exclut l&#x27;aller-retour <code>[0, 1, 0]</code> sur une même arête.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Poids d&#x27;un chemin</h3><div class="md"><p>Le graphe pondéré <code>G</code> est donné par listes de couples <code>(voisin, poids)</code>. Écrire <code>poids_arete(G, i, j)</code> qui renvoie le poids de l&#x27;arête de <code>i</code> à <code>j</code>, ou <code>None</code> s&#x27;il n&#x27;y en a pas, puis <code>poids_chemin(G, ch)</code> qui renvoie le poids du chemin <code>ch</code>, ou <code>None</code> si ce n&#x27;est pas un chemin. Enfin, <code>vers_matrice(G)</code> renvoie la matrice des poids, avec <code>math.inf</code> en l&#x27;absence d&#x27;arête et 0 sur la diagonale.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import math
+
+def poids_arete(G, i, j):
+    pass
+
+def poids_chemin(G, ch):
+    pass
+
+def vers_matrice(G):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>poids_arete</code> parcourt les couples <code>(k, p)</code> de <code>G[i]</code> et renvoie <code>p</code> si <code>k == j</code>. Dans <code>poids_chemin</code>, renvoie <code>None</code> dès qu&#x27;une arête manque. Pour la matrice, commence par <code>[[math.inf] * n for i in range(n)]</code>, mets des 0 sur la diagonale, puis les poids.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def poids_arete(G, i, j):
+    for (k, p) in G[i]:
+        if k == j:
+            return p
+    return None
+
+def poids_chemin(G, ch):
+    total = 0
+    for i in range(len(ch) - 1):
+        p = poids_arete(G, ch[i], ch[i + 1])
+        if p is None:
+            return None
+        total = total + p
+    return total
+
+def vers_matrice(G):
+    n = len(G)
+    M = [[math.inf] * n for i in range(n)]
+    for i in range(n):
+        M[i][i] = 0
+        for (j, p) in G[i]:
+            M[i][j] = p
+    return M</code></pre></figure><p>Il faut tester <code>p is None</code> et non <code>not p</code> : une arête de poids 0 donnerait sinon un faux « pas d&#x27;arête ». Le chemin réduit à un sommet a un poids nul.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Graphe complémentaire</h3><div class="md"><p>Le <strong>complémentaire</strong> d&#x27;un graphe non orienté <span class="tx">G</span> a les mêmes sommets, et une arête entre deux sommets distincts exactement quand ils ne sont <strong>pas</strong> voisins dans <span class="nobr"><span class="tx">G</span>.</span> Écrire <code>complementaire(M)</code> (matrices d&#x27;adjacence), puis <code>nb_aretes_complementaire(n, m)</code> qui donne, sans construire le graphe, son nombre d&#x27;arêtes pour un graphe à <code>n</code> sommets et <code>m</code> arêtes.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def complementaire(M):
+    pass
+
+def nb_aretes_complementaire(n, m):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Construis une <strong>nouvelle</strong> matrice : sa case <code>(i, j)</code> vaut <code>1 - M[i][j]</code> si <code>i != j</code>, et 0 sur la diagonale. Les arêtes du graphe et de son complémentaire forment ensemble celles du graphe complet.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def complementaire(M):
+    n = len(M)
+    return [[0 if i == j else 1 - M[i][j] for j in range(n)] for i in range(n)]
+
+def nb_aretes_complementaire(n, m):
+    return n * (n - 1) // 2 - m</code></pre></figure><p>Le quatrième test vérifie que <code>M</code> n&#x27;est pas modifiée : la fonction n&#x27;a pas d&#x27;effet de bord. Il ne faut pas inverser la diagonale, sinon on ajouterait des boucles.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Graphe transposé</h3><div class="md"><p>Le <strong>transposé</strong> d&#x27;un graphe orienté s&#x27;obtient en inversant le sens de tous les arcs. Écrire <code>transpose(G)</code> (listes de successeurs, celles du résultat par ordre croissant) en temps <span class="nobr"><span class="tx">O(n + m)</span>,</span> puis <code>predecesseurs(G, v)</code>, la liste croissante des prédécesseurs de <code>v</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def transpose(G):
+    pass
+
+def predecesseurs(G, v):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pars de <code>n</code> listes vides ; pour chaque arc <code>i → j</code>, ajoute <code>i</code> à la liste de <code>j</code>. Si tu parcours les sommets <code>i</code> dans l&#x27;ordre croissant, chaque liste se remplit dans l&#x27;ordre croissant : aucun tri n&#x27;est nécessaire.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def transpose(G):
+    T = [[] for i in range(len(G))]
+    for i in range(len(G)):
+        for j in G[i]:
+            T[j].append(i)
+    return T
+
+def predecesseurs(G, v):
+    return transpose(G)[v]</code></pre></figure><p>Le transposé sert dès qu&#x27;on a besoin des prédécesseurs : pour un seul sommet, on peut aussi parcourir tous les arcs, en <span class="nobr"><span class="tx">O(n + m)</span>,</span> mais si l&#x27;on interroge souvent, mieux vaut calculer le transposé une fois pour toutes.</p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Des noms aux numéros</h3><div class="md"><p>Le graphe non orienté <code>G</code> est un dictionnaire qui associe à chaque ville la liste de ses voisines. Écrire <code>numerotation(G)</code> qui renvoie le couple <code>(noms, L)</code> : <code>noms</code> est la liste des villes par ordre alphabétique (la ville <code>noms[i]</code> reçoit le numéro <code>i</code>), et <code>L</code> les listes d&#x27;adjacence avec ces numéros (par ordre croissant).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def numerotation(G):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Trie les clés du dictionnaire pour obtenir <code>noms</code>, puis construis un dictionnaire <code>num</code> qui associe à chaque nom son indice : <code>num[noms[i]] = i</code>. Il permet de convertir chaque voisin en temps constant, alors que <code>noms.index(v)</code> coûterait <span class="nobr"><span class="tx">O(n)</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def numerotation(G):
+    noms = sorted(G)
+    num = {}
+    for i in range(len(noms)):
+        num[noms[i]] = i
+    L = [sorted(num[v] for v in G[noms[i]]) for i in range(len(noms))]
+    return noms, L</code></pre></figure><p><code>sorted(G)</code> trie les clés d&#x27;un dictionnaire. Le dictionnaire <code>num</code> est l&#x27;inverse de la liste <code>noms</code>. Avec <code>noms.index</code>, le dernier test (5000 villes) ferait environ <span class="tx">5000 \times 2 \times 5000 = 5 \times 10^7</span> comparaisons.</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Amis d&#x27;amis</h3><div class="md"><p>Dans un réseau social représenté par un dictionnaire <code>R</code> (personne → liste de ses amis, relation symétrique), écrire <code>amis_communs(R, u, v)</code> (la liste triée des amis communs de <code>u</code> et <code>v</code>) et <code>suggestions(R, u)</code> : la liste triée des personnes à distance exactement 2 de <code>u</code> (amies d&#x27;un ami de <code>u</code>, différentes de <code>u</code> et qui ne sont pas déjà ses amies).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def amis_communs(R, u, v):
+    pass
+
+def suggestions(R, u):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour éviter des tests <code>in</code> sur des listes (coût linéaire), range les amis de <code>u</code> dans un ensemble ou un dictionnaire. Pour les suggestions, parcours les amis <code>a</code> de <code>u</code>, puis les amis <code>b</code> de <code>a</code>, et garde <code>b</code> s&#x27;il n&#x27;est ni <code>u</code> ni un ami de <code>u</code> ; un ensemble évite les doublons.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def amis_communs(R, u, v):
+    amis_u = set(R[u])
+    return sorted(w for w in R[v] if w in amis_u)
+
+def suggestions(R, u):
+    amis_u = set(R[u])
+    S = set()
+    for a in R[u]:
+        for b in R[a]:
+            if b != u and b not in amis_u:
+                S.add(b)
+    return sorted(S)</code></pre></figure><p>Le dernier test est le graphe complet à 3000 sommets : avec <code>w in R[u]</code> sur une liste, il faudrait environ <span class="tx">3000 \times 3000 = 9 \times 10^6</span> comparaisons ; avec un ensemble, 3000 tests en temps constant. C&#x27;est le principe des suggestions « vous connaissez peut-être » des réseaux sociaux.</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Compter les triangles</h3><div class="md"><p>Un <strong>triangle</strong> est un ensemble de trois sommets deux à deux voisins. Écrire <code>nb_triangles(G)</code> qui compte les triangles du graphe non orienté <code>G</code> (listes d&#x27;adjacence), chaque triangle étant compté une seule fois.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_triangles(G):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pour compter chaque triangle <span class="tx">\{i, j, k\}</span> une seule fois, impose <span class="nobr"><span class="tx">i &lt; j &lt; k</span> :</span> pour chaque sommet <code>i</code>, chaque voisin <code>j &gt; i</code>, chaque voisin <code>k &gt; j</code> de <code>j</code>, teste si <code>k</code> est voisin de <code>i</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Le test « <code>k</code> est voisin de <code>i</code> » doit être en temps constant : prépare une fois pour toutes la liste <code>V</code> des ensembles de voisins, <code>V[i] = set(G[i])</code>. Sinon, sur le graphe complet à 60 sommets, chaque test parcourrait une liste de 59 voisins.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_triangles(G):
+    V = [set(L) for L in G]
+    c = 0
+    for i in range(len(G)):
+        for j in G[i]:
+            if j &gt; i:
+                for k in G[j]:
+                    if k &gt; j and k in V[i]:
+                        c = c + 1
+    return c</code></pre></figure><p>Le graphe de Petersen (cinquième test) n&#x27;a aucun triangle, la roue à 6 rayons en a 6, et <span class="tx">K_{60}</span> en a <span class="nobr"><span class="tx">\binom{60}{3} = 34\,220</span>.</span> Le nombre de triangles mesure à quel point les amis d&#x27;un sommet sont amis entre eux ; on l&#x27;utilise pour étudier les réseaux sociaux.</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Le graphe d&#x27;un labyrinthe</h3><div class="md"><p>Un labyrinthe est une liste de chaînes de même longueur <code>w</code> : <code>&quot;#&quot;</code> est un mur, <code>&quot;.&quot;</code> une case libre. Chaque case <code>(i, j)</code> reçoit le numéro <code>i * w + j</code>. Écrire <code>labyrinthe(grille)</code> qui renvoie les listes d&#x27;adjacence (voisins par ordre croissant) du graphe dont les sommets sont <strong>toutes</strong> les cases (les murs n&#x27;ont aucun voisin), deux cases libres étant voisines si elles se touchent par un côté.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def labyrinthe(grille):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pour chaque case libre <code>(i, j)</code>, examine ses quatre voisines <code>(i - 1, j)</code>, <code>(i, j - 1)</code>, <code>(i, j + 1)</code>, <code>(i + 1, j)</code> dans cet ordre (leurs numéros sont alors croissants), en vérifiant qu&#x27;elles sont dans la grille et libres.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Vérifie les bornes <strong>avant</strong> de lire la case : <code>0 &lt;= a &lt; h and 0 &lt;= b &lt; w and grille[a][b] == &quot;.&quot;</code>. Grâce à l&#x27;évaluation paresseuse de <code>and</code>, la case n&#x27;est pas lue si elle est hors de la grille (attention, <code>grille[-1]</code> ne provoque pas d&#x27;erreur en Python : c&#x27;est la dernière ligne).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def labyrinthe(grille):
+    h, w = len(grille), len(grille[0])
+    G = [[] for k in range(h * w)]
+    for i in range(h):
+        for j in range(w):
+            if grille[i][j] == &quot;.&quot;:
+                for (a, b) in [(i - 1, j), (i, j - 1), (i, j + 1), (i + 1, j)]:
+                    if 0 &lt;= a &lt; h and 0 &lt;= b &lt; w and grille[a][b] == &quot;.&quot;:
+                        G[i * w + j].append(a * w + b)
+    return G</code></pre></figure><p>La grille <span class="tx">300 \times 300</span> sans mur a <span class="tx">2 \times 300 \times 299 = 179\,400</span> arêtes, soit <span class="tx">358\,800</span> entrées dans les listes. Ce graphe servira à chercher la sortie d&#x27;un labyrinthe par un parcours en largeur (chapitre suivant).</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Distance au plus 2</h3><div class="md"><p>Le <strong>carré</strong> d&#x27;un graphe non orienté <span class="tx">G</span> a les mêmes sommets, deux sommets distincts y étant voisins s&#x27;ils sont à distance 1 ou 2 dans <span class="nobr"><span class="tx">G</span>.</span> Écrire <code>carre(G)</code> (listes d&#x27;adjacence, voisins par ordre croissant), puis <code>diametre_au_plus_2(G)</code> qui teste si deux sommets distincts quelconques sont à distance au plus 2.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def carre(G):
+    pass
+
+def diametre_au_plus_2(G):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pour chaque sommet <code>u</code>, construis l&#x27;ensemble de ses voisins et des voisins de ses voisins, retire <code>u</code> lui-même, puis trie.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Deux sommets distincts sont à distance au plus 2 exactement quand ils sont voisins dans le carré : le graphe convient si, dans le carré, chaque sommet a <span class="tx">n - 1</span> voisins.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def carre(G):
+    R = []
+    for u in range(len(G)):
+        S = set(G[u])
+        for v in G[u]:
+            for w in G[v]:
+                S.add(w)
+        S.discard(u)
+        R.append(sorted(S))
+    return R
+
+def diametre_au_plus_2(G):
+    n = len(G)
+    return all(len(L) == n - 1 for L in carre(G))</code></pre></figure><p>Le graphe de Petersen a 10 sommets de degré 3, et pourtant deux sommets quelconques sont à distance au plus 2 ; le cycle à 6 sommets, non (deux sommets opposés sont à distance 3). <code>S.discard(u)</code> retire <code>u</code> s&#x27;il est présent, sans erreur sinon.</p></div></details></article><article class="exo" id="ex18"><div class="exo-h"><span class="exo-n">Exercice 18</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Colorier un graphe</h3><div class="md"><p>Une <strong>coloration</strong> d&#x27;un graphe attribue à chaque sommet une couleur (un entier positif ou nul) de sorte que deux voisins aient des couleurs différentes. L&#x27;algorithme <strong>glouton</strong> colorie les sommets dans un ordre donné, en donnant à chacun la plus petite couleur qui n&#x27;est pas déjà utilisée par l&#x27;un de ses voisins coloriés. Écrire <code>est_coloration(G, c)</code>, puis <code>coloration(G, ordre)</code> qui renvoie la liste des couleurs, en temps <span class="nobr"><span class="tx">O(n + m)</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def est_coloration(G, c):
+    pass
+
+def coloration(G, ordre):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p><code>est_coloration</code> : pour chaque sommet <code>u</code> et chaque voisin <code>v</code>, il faut <code>c[u] != c[v]</code>. Pour <code>coloration</code>, initialise <code>c = [None] * n</code> (pas encore colorié), puis traite les sommets dans l&#x27;ordre donné.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour le sommet <code>u</code>, range dans un ensemble les couleurs de ses voisins déjà coloriés, puis cherche le plus petit entier <code>k</code> absent de cet ensemble en partant de 0. Cette recherche fait au plus <span class="tx">\deg(u) + 1</span> tests : le coût total est <span class="nobr"><span class="tx">O(n + m)</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def est_coloration(G, c):
+    for u in range(len(G)):
+        for v in G[u]:
+            if c[u] == c[v]:
+                return False
+    return True
+
+def coloration(G, ordre):
+    c = [None] * len(G)
+    for u in ordre:
+        prises = set()
+        for v in G[u]:
+            if c[v] is not None:
+                prises.add(c[v])
+        k = 0
+        while k in prises:
+            k = k + 1
+        c[u] = k
+    return c</code></pre></figure><p>Le glouton utilise au plus <span class="tx">\Delta + 1</span> couleurs, où <span class="tx">\Delta</span> est le degré maximal : un sommet a au plus <span class="tx">\Delta</span> voisins, donc l&#x27;une des couleurs <span class="tx">0, \dots, \Delta</span> est libre. Mais il dépend beaucoup de l&#x27;ordre : sur la « couronne » des tests 4 et 5 (un graphe biparti, coloriable avec 2 couleurs), un mauvais ordre force 5 couleurs. Trouver le nombre minimal de couleurs est un problème difficile : on ne connaît pas d&#x27;algorithme efficace dans le cas général.</p></div></details></article><article class="exo" id="ex19"><div class="exo-h"><span class="exo-n">Exercice 19</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>L&#x27;échelle de mots</h3><div class="md"><p>Dans le jeu de l&#x27;échelle de mots, on passe d&#x27;un mot à un autre en changeant une seule lettre à la fois. Écrire <code>graphe_mots(mots)</code> qui renvoie le dictionnaire associant à chaque mot de la liste la liste <strong>triée</strong> des mots de la liste qui ont la même longueur et diffèrent en exactement une position. Il faut traiter 3125 mots en moins d&#x27;une seconde : comparer tous les couples est trop lent.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def graphe_mots(mots):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Associe à chaque mot ses <strong>motifs</strong> : le mot avec une position remplacée par <code>&quot;_&quot;</code> (<code>&quot;chat&quot;</code> donne <code>&quot;_hat&quot;</code>, <code>&quot;c_at&quot;</code>, <code>&quot;ch_t&quot;</code>, <code>&quot;cha_&quot;</code>). Deux mots distincts sont voisins exactement quand ils ont un motif en commun.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Construis d&#x27;abord un dictionnaire <code>paquets</code> : motif → liste des mots qui ont ce motif. Puis, pour chaque mot et chacun de ses motifs, ajoute à ses voisins les mots du paquet, sauf lui-même. Deux mots distincts n&#x27;ont jamais deux motifs communs : il n&#x27;y a pas de doublon.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def graphe_mots(mots):
+    paquets = {}
+    for m in mots:
+        for i in range(len(m)):
+            motif = m[:i] + &quot;_&quot; + m[i + 1:]
+            if motif not in paquets:
+                paquets[motif] = []
+            paquets[motif].append(m)
+    G = {}
+    for m in mots:
+        V = []
+        for i in range(len(m)):
+            for x in paquets[m[:i] + &quot;_&quot; + m[i + 1:]]:
+                if x != m:
+                    V.append(x)
+        V.sort()
+        G[m] = V
+    return G</code></pre></figure><p>Comparer les <span class="tx">\frac{3125 \times 3124}{2} \approx 4{,}9 \times 10^6</span> couples, chacun lettre par lettre, prend plusieurs secondes ; avec les motifs, chaque mot n&#x27;est comparé qu&#x27;à ses vrais voisins. Deux mots distincts qui partagent deux motifs coïncideraient partout. Trouver l&#x27;échelle la plus courte entre deux mots est un plus court chemin dans ce graphe : on le calculera par un parcours en largeur.</p></div></details></article></section>
+    <nav class="pn"><a href="../representation-des-nombres/"><small>← Chapitre précédent</small>Représentation des nombres</a><a class="nx" href="../parcours-de-graphes/"><small>Chapitre suivant →</small>Parcours de graphes</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/" aria-current="page">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

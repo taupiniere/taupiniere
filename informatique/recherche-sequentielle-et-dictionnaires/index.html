@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherche séquentielle et dictionnaires : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Recherche séquentielle et dictionnaires. Chercher un élément, le maximum, le second maximum ; les dictionnaires et le comptage ; coût constant et coût linéaire. Cours complet avec démonstrations, 18 exercices corrigés avec indices.">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/recherche-sequentielle-et-dictionnaires/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Recherche séquentielle et dictionnaires : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Recherche séquentielle et dictionnaires. Chercher un élément, le maximum, le second maximum ; les dictionnaires et le comptage ; coût constant et coût linéaire. Cours complet avec démonstrations, 18 exercices corrigés avec indices."><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/recherche-sequentielle-et-dictionnaires/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Recherche séquentielle et dictionnaires", "description": "Chercher un élément, le maximum, le second maximum ; les dictionnaires et le comptage ; coût constant et coût linéaire.", "url": "https://taupiniere.github.io/taupiniere/informatique/recherche-sequentielle-et-dictionnaires/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Recherche séquentielle et dictionnaires", "item": "https://taupiniere.github.io/taupiniere/informatique/recherche-sequentielle-et-dictionnaires/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.recherche">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Recherche d&#x27;un élément</a><a href="#p2"><span>2</span>Maximum et second maximum</a><a href="#p3"><span>3</span>Dictionnaires</a><a href="#p4"><span>4</span>Compter avec un dictionnaire</a><a href="#p5"><span>5</span>Coût constant, coût linéaire</a><a href="#p6"><span>6</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 3</div>
+    <h1>Recherche séquentielle et dictionnaires</h1>
+    <p class="desc">Chercher un élément, le maximum, le second maximum ; les dictionnaires et le comptage ; coût constant et coût linéaire.</p>
+    <a class="app" href="../#ch.recherche"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Recherche d&#x27;un élément</h2><p>Chercher une valeur dans un tableau est le problème le plus courant en informatique : un nom dans un annuaire, un mot dans un texte, un identifiant dans une base. Sans autre information sur le tableau, il n&#x27;y a qu&#x27;une méthode : le regarder case par case.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Recherche séquentielle</span></div><div class="md"><p>La <strong>recherche séquentielle</strong> de <code>x</code> dans la liste <code>L</code> parcourt les éléments dans l&#x27;ordre et s&#x27;arrête dès qu&#x27;elle trouve <code>x</code>. Si elle arrive au bout sans l&#x27;avoir trouvé, <code>x</code> n&#x27;est pas dans <code>L</code>.</p></div></div><figure class="code"><pre><code>def appartient(L, x):
+    for y in L:
+        if y == x:
+            return True
+    return False</code></pre></figure><p>Pour connaître la <strong>position</strong> de <code>x</code>, on parcourt par indice et on renvoie l&#x27;indice trouvé. Il faut alors décider ce que renvoie la fonction quand <code>x</code> est absent : ici la valeur <code>None</code>, qui veut dire « pas de résultat ». La spécification doit le préciser.</p><figure class="code"><pre><code>def premier_indice(L, x):
+    for i in range(len(L)):
+        if L[i] == x:
+            return i
+    return None</code></pre></figure><figure class="code"><div class="code-cap">Exemple à exécuter : Recherche séquentielle</div><pre><code>def premier_indice(L, x):
+    for i in range(len(L)):
+        if L[i] == x:
+            return i
+    return None
+
+L = [4, 8, 15, 16, 23, 42]
+print(premier_indice(L, 16))
+print(premier_indice(L, 5))
+print(16 in L, 5 in L)</code></pre></figure><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Coût, pire cas, meilleur cas</span></div><div class="md"><p>Le <strong>coût</strong> d&#x27;un algorithme est le nombre d&#x27;opérations élémentaires qu&#x27;il effectue (comparaisons, affectations, opérations arithmétiques), exprimé en fonction de la taille <span class="tx">n</span> de l&#x27;entrée. Ce nombre dépend souvent de l&#x27;entrée elle-même : on s&#x27;intéresse surtout au <strong>pire cas</strong>, le plus grand coût sur toutes les entrées de taille <span class="nobr"><span class="tx">n</span>.</span></p><ul><li>Un coût <strong>constant</strong> ne dépend pas de <span class="nobr"><span class="tx">n</span>.</span></li><li>Un coût <strong>linéaire</strong> est au plus proportionnel à <span class="nobr"><span class="tx">n</span> :</span> il est majoré par <span class="tx">Cn</span> pour une constante <span class="nobr"><span class="tx">C</span>.</span></li></ul></div></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Coût de la recherche séquentielle</span></div><div class="md"><p>Dans une liste de longueur <span class="nobr"><span class="tx">n</span>,</span> la recherche séquentielle fait au plus <span class="tx">n</span> comparaisons : son coût dans le pire cas est <strong>linéaire</strong>. Le pire cas est atteint quand <code>x</code> est absent ou en dernière position ; le meilleur cas, une seule comparaison, quand <code>x</code> est en tête.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Chaque tour de boucle fait une comparaison et un nombre borné d&#x27;autres opérations, et il y a au plus <span class="tx">n</span> tours ; quand <code>x</code> est absent, il faut faire tous les tours, puisqu&#x27;aucun <code>return</code> n&#x27;est atteint.</p><p><strong>Majoration.</strong> La boucle <code>for i in range(len(L))</code> fait au plus <span class="tx">n</span> tours. Chaque tour effectue une comparaison <code>L[i] == x</code> et, éventuellement, un <code>return</code>. Le coût total est donc au plus <span class="tx">Cn</span> pour une constante <span class="nobr"><span class="tx">C</span> :</span> il est linéaire.</p><p><strong>Le pire cas est atteint.</strong> Si <code>x</code> n&#x27;est pas dans <code>L</code>, aucune comparaison ne réussit : les <span class="tx">n</span> tours sont effectués, avec <span class="tx">n</span> comparaisons.</p><p><strong>Ce qu&#x27;on ne peut pas améliorer.</strong> Sans hypothèse sur la liste, un algorithme qui n&#x27;a pas regardé la case <span class="tx">i</span> ne peut pas savoir si elle contient <code>x</code> : il faut, dans le pire cas, examiner toutes les cases. Si la liste est <strong>triée</strong>, en revanche, on fait beaucoup mieux : ce sera la recherche dichotomique.</p></div></details><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Le else qui arrête trop tôt</span></div><div class="md"><p>Écrire <code>if L[i] == x: return i</code> suivi de <code>else: return None</code> <strong>dans</strong> la boucle est faux : la fonction s&#x27;arrête dès le premier élément examiné. La réponse « absent » n&#x27;est connue qu&#x27;après avoir tout parcouru, donc <strong>après</strong> la boucle.</p></div></div><p>L&#x27;opérateur <code>x in L</code> de Python fait exactement une recherche séquentielle : il est pratique, mais son coût est linéaire. Le placer dans une boucle sur une autre liste donne un coût de l&#x27;ordre de <span class="nobr"><span class="tx">n \times m</span>.</span></p></section><section class="part" id="p2"><h2><span class="n">2</span>Maximum et second maximum</h2><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Chercher un extremum</span></div><div class="md"><p>On garde le meilleur élément vu jusqu&#x27;ici, initialisé avec le <strong>premier élément</strong> de la liste (jamais avec <code>0</code>), et on le compare à chacun des suivants. Pour avoir aussi la position, on garde l&#x27;<strong>indice</strong> du meilleur et on compare <code>L[i]</code> à <code>L[imax]</code>.</p></div></div><p>La correction se démontre en vérifiant qu&#x27;après chaque tour, la variable contient le maximum de la partie déjà parcourue (voir le chapitre précédent). Le coût est linéaire : <span class="tx">n - 1</span> comparaisons.</p><p>Pour obtenir les <strong>deux</strong> plus grandes valeurs, on pourrait trier la liste, ou chercher le maximum, l&#x27;enlever, puis chercher à nouveau. Un seul parcours suffit, à condition de garder deux variables.</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Deux plus grandes valeurs en un parcours</span></div><div class="md"><p>Pour une liste d&#x27;au moins deux éléments, on initialise <code>m1</code> et <code>m2</code> avec les deux premiers éléments, rangés de sorte que <code>m1 &gt;= m2</code>. Puis, pour chaque élément <code>x</code> suivant :</p><ul><li>si <code>x &gt; m1</code>, l&#x27;ancien maximum devient le second : <code>m2 = m1</code>, puis <code>m1 = x</code> ;</li><li>sinon, si <code>x &gt; m2</code>, alors <code>m2 = x</code>.</li></ul><p>À la fin, <code>m1</code> est la plus grande valeur et <code>m2</code> la deuxième (éventuellement égale à <code>m1</code> si le maximum apparaît plusieurs fois).</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> On montre qu&#x27;après chaque élément, <code>m1</code> et <code>m2</code> sont les deux plus grandes valeurs de la partie déjà vue, avec <code>m1 &gt;= m2</code>.</p><p><strong>Initialisation.</strong> Avec les deux premiers éléments rangés dans l&#x27;ordre, la propriété est vraie pour la partie <span class="nobr"><span class="tx">L[0], L[1]</span>.</span></p><p><strong>Un tour.</strong> Soit <code>x</code> le nouvel élément. Si <code>x &gt; m1</code>, les deux plus grandes valeurs sont désormais <code>x</code> et l&#x27;ancien <code>m1</code> : c&#x27;est ce que fait la mise à jour. Si <code>m2 &lt; x &lt;= m1</code>, ce sont <code>m1</code> et <code>x</code>. Si <code>x &lt;= m2</code>, elles ne changent pas. Dans les trois cas, la propriété est conservée.</p><p><strong>Conclusion.</strong> Après le dernier élément, <code>m1</code> et <code>m2</code> sont les deux plus grandes valeurs de toute la liste. Le coût est linéaire : au plus deux comparaisons par élément.</p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : Deux plus grandes valeurs</div><pre><code>def deux_plus_grands(L):
+    m1, m2 = L[0], L[1]
+    if m2 &gt; m1:
+        m1, m2 = m2, m1
+    for x in L[2:]:
+        if x &gt; m1:
+            m1, m2 = x, m1
+        elif x &gt; m2:
+            m2 = x
+    return m1, m2
+
+print(deux_plus_grands([12, 7, 18, 15, 3]))
+print(deux_plus_grands([5, 9, 9, 1]))</code></pre></figure></section><section class="part" id="p3"><h2><span class="n">3</span>Dictionnaires</h2><p>Une liste associe une valeur à chaque <strong>indice</strong> entier <span class="nobr"><span class="tx">0, 1, \dots, n - 1</span>.</span> Souvent, on veut associer des valeurs à autre chose : le prix de chaque article, la note de chaque élève, le nombre d&#x27;apparitions de chaque mot.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Dictionnaire</span></div><div class="md"><p>Un <strong>dictionnaire</strong> (type <code>dict</code>) associe des <strong>valeurs</strong> à des <strong>clés</strong>. Il s&#x27;écrit entre accolades, avec des couples <code>clé: valeur</code> :</p><figure class="code"><pre><code>prix = {&quot;pain&quot;: 1.2, &quot;lait&quot;: 0.95, &quot;café&quot;: 4.5}</code></pre></figure><p>On lit la valeur associée à une clé avec <code>prix[&quot;lait&quot;]</code>, et on ajoute ou modifie une association avec <code>prix[&quot;thé&quot;] = 3.2</code>. Les clés sont distinctes : une clé n&#x27;a qu&#x27;une valeur. Le dictionnaire vide s&#x27;écrit <code>{}</code>.</p></div></div><div class="tbl"><table><thead><tr><th>Opération</th><th>Effet</th></tr></thead><tbody><tr><td><code>d[k]</code></td><td>valeur associée à la clé <code>k</code> (<code>KeyError</code> si <code>k</code> n&#x27;est pas une clé)</td></tr><tr><td><code>d[k] = v</code></td><td>associe <code>v</code> à <code>k</code> (ajout, ou remplacement de l&#x27;ancienne valeur)</td></tr><tr><td><code>k in d</code></td><td><code>True</code> si <code>k</code> est une clé de <code>d</code></td></tr><tr><td><code>len(d)</code></td><td>nombre de clés</td></tr><tr><td><code>for k in d:</code></td><td>parcourt les clés</td></tr><tr><td><code>for k, v in d.items():</code></td><td>parcourt les couples (clé, valeur)</td></tr><tr><td><code>d.copy()</code></td><td>copie (superficielle) du dictionnaire</td></tr></tbody></table></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Coût des opérations sur un dictionnaire</span></div><div class="md"><p>On admet que l&#x27;accès <code>d[k]</code>, l&#x27;affectation <code>d[k] = v</code> et le test <code>k in d</code> se font en <strong>temps constant</strong> en moyenne, quel que soit le nombre de clés. C&#x27;est toute la force des dictionnaires : un test d&#x27;appartenance coûte une opération, contre <span class="tx">n</span> pour une liste.</p></div></div><p>On utilise les dictionnaires en <strong>boîte noire</strong> : on ne cherche pas, en première année, à savoir comment Python obtient ce temps constant (c&#x27;est une technique appelée <strong>hachage</strong>, étudiée en deuxième année). Il faut seulement savoir que les clés doivent être <strong>immuables</strong> : nombres, chaînes, tuples, mais pas de listes.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Utiliser un dictionnaire</div><pre><code>prix = {&quot;pain&quot;: 1.2, &quot;lait&quot;: 0.95, &quot;café&quot;: 4.5}
+print(prix[&quot;café&quot;])
+prix[&quot;thé&quot;] = 3.2
+prix[&quot;pain&quot;] = 1.3
+print(len(prix), &quot;articles&quot;)
+print(&quot;sucre&quot; in prix, &quot;thé&quot; in prix)
+for article, p in prix.items():
+    print(article, &quot;:&quot;, p, &quot;euros&quot;)</code></pre></figure><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Lire une clé absente</span></div><div class="md"><p><code>d[k]</code> provoque une <code>KeyError</code> si <code>k</code> n&#x27;est pas une clé de <code>d</code>. Avant de lire, on teste <code>if k in d:</code>. C&#x27;est la cause de la plupart des erreurs avec les dictionnaires.</p></div></div><p>Comme les listes, les dictionnaires sont <strong>mutables</strong> : après <code>e = d</code>, les deux noms désignent le même dictionnaire, et une fonction qui reçoit un dictionnaire peut le modifier.</p></section><section class="part" id="p4"><h2><span class="n">4</span>Compter avec un dictionnaire</h2><p>Combien de fois apparaît chaque valeur dans une liste ? Avec une liste de compteurs, il faudrait connaître à l&#x27;avance toutes les valeurs possibles. Avec un dictionnaire, on crée un compteur pour chaque valeur au moment où on la rencontre.</p><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Compter les occurrences</span></div><div class="md"><p>On part d&#x27;un dictionnaire vide. Pour chaque élément <code>x</code> :</p><ul><li>si <code>x</code> est déjà une clé, on augmente son compteur de 1 ;</li><li>sinon, on crée la clé avec le compteur 1.</li></ul><figure class="code"><pre><code>def compte(L):
+    c = {}
+    for x in L:
+        if x in c:
+            c[x] = c[x] + 1
+        else:
+            c[x] = 1
+    return c</code></pre></figure></div></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Coût du comptage</span></div><div class="md"><p>Pour une liste de longueur <span class="nobr"><span class="tx">n</span>,</span> <code>compte(L)</code> a un coût linéaire : <span class="tx">n</span> tours de boucle, chacun en temps constant. À la fin, les clés de <code>c</code> sont exactement les valeurs distinctes de <code>L</code>, et <code>c[x]</code> est le nombre d&#x27;apparitions de <code>x</code>.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> On vérifie qu&#x27;après chaque élément, le dictionnaire compte correctement la partie déjà parcourue.</p><p><strong>Ce qui se conserve.</strong> Après avoir traité <span class="nobr"><span class="tx">L[0], \dots, L[i - 1]</span>,</span> les clés de <code>c</code> sont les valeurs distinctes de cette partie, et <code>c[x]</code> est le nombre d&#x27;apparitions de <code>x</code> dans cette partie. C&#x27;est vrai au départ (partie vide, dictionnaire vide). Quand on traite <span class="nobr"><span class="tx">L[i] = x</span> :</span> si <code>x</code> était déjà vu, son compteur augmente de 1 ; sinon on crée sa clé avec 1. Les autres compteurs ne changent pas. La propriété reste vraie pour <span class="nobr"><span class="tx">L[0], \dots, L[i]</span>.</span></p><p><strong>Coût.</strong> Chaque tour fait un test <code>x in c</code> et une affectation, en temps constant d&#x27;après la propriété des dictionnaires : le coût total est linéaire.</p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : Compter les lettres d&#x27;un mot</div><pre><code>def compte(L):
+    c = {}
+    for x in L:
+        if x in c:
+            c[x] = c[x] + 1
+        else:
+            c[x] = 1
+    return c
+
+print(compte(&quot;abracadabra&quot;))
+print(compte([3, 1, 3, 3, 2, 1]))</code></pre></figure><p>Une fois les occurrences comptées, beaucoup de questions se résolvent par un simple parcours du dictionnaire : l&#x27;élément le plus fréquent (maximum sur les valeurs), les éléments présents au moins deux fois, l&#x27;existence d&#x27;un doublon.</p><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Regrouper par une propriété</span></div><div class="md"><p>Pour regrouper des éléments selon une propriété (des mots selon leur première lettre, des élèves selon leur classe), on associe à chaque valeur de la propriété la <strong>liste</strong> des éléments correspondants :</p><figure class="code"><pre><code>groupes = {}
+for mot in mots:
+    p = mot[0]
+    if p not in groupes:
+        groupes[p] = []
+    groupes[p].append(mot)</code></pre></figure></div></div></section><section class="part" id="p5"><h2><span class="n">5</span>Coût constant, coût linéaire</h2><p>L&#x27;écart entre un coût constant et un coût linéaire semble faible pour une opération isolée. Il devient énorme dès que l&#x27;opération est <strong>répétée</strong> dans une boucle.</p><div class="blk side"><div class="tag"><b>Exemple</b> <span class="tt">Y a-t-il un doublon ?</span></div><div class="md"><p>Pour savoir si une liste de <span class="tx">n</span> éléments contient deux fois la même valeur :</p><ul><li>en comparant chaque élément à tous les suivants, on fait de l&#x27;ordre de <span class="tx">n^2 / 2</span> comparaisons ;</li><li>en mémorisant dans un dictionnaire les valeurs déjà vues, on fait <span class="tx">n</span> tests <code>x in vus</code>, chacun en temps constant : un coût linéaire.</li></ul><p>Pour <span class="nobr"><span class="tx">n = 10^5</span>,</span> c&#x27;est environ <span class="tx">5 \times 10^9</span> opérations contre <span class="nobr"><span class="tx">10^5</span> :</span> plusieurs minutes contre quelques millisecondes.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Mesurer la différence</div><pre><code>import time
+
+def doublon_lent(L):
+    for i in range(len(L)):
+        for j in range(i + 1, len(L)):
+            if L[i] == L[j]:
+                return True
+    return False
+
+def doublon_rapide(L):
+    vus = {}
+    for x in L:
+        if x in vus:
+            return True
+        vus[x] = True
+    return False
+
+L = list(range(6000))
+for f in [doublon_lent, doublon_rapide]:
+    t = time.perf_counter()
+    r = f(L)
+    print(f.__name__, r, round(time.perf_counter() - t, 4), &quot;secondes&quot;)</code></pre></figure><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Accélérer une recherche répétée</span></div><div class="md"><p>Quand un algorithme cherche plusieurs fois si une valeur est présente parmi des valeurs déjà rencontrées, on remplace la liste par un dictionnaire : le test <code>x in d</code> est en temps constant au lieu de linéaire. C&#x27;est l&#x27;astuce qui transforme beaucoup d&#x27;algorithmes quadratiques en algorithmes linéaires.</p></div></div></section><section class="part" id="p6"><h2><span class="n">6</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Recherche séquentielle</td><td>parcourir, <code>return</code> dès qu&#x27;on trouve, réponse négative <strong>après</strong> la boucle</td></tr><tr><td>Coût</td><td>nombre d&#x27;opérations élémentaires en fonction de <span class="nobr"><span class="tx">n</span>,</span> dans le pire cas</td></tr><tr><td>Recherche : coût</td><td>linéaire dans le pire cas (élément absent) ; <code>x in L</code> aussi</td></tr><tr><td>Maximum</td><td>initialiser avec le premier élément ; garder l&#x27;indice si on veut la position</td></tr><tr><td>Deux plus grands</td><td><code>m1 &gt;= m2</code>, mis à jour en un seul parcours</td></tr><tr><td>Dictionnaire</td><td>clés distinctes et immuables ; <code>d[k]</code>, <code>d[k] = v</code>, <code>k in d</code>, <code>len</code>, <code>items()</code></td></tr><tr><td>Coût d&#x27;un dictionnaire</td><td>accès, ajout, test d&#x27;appartenance en temps constant (admis)</td></tr><tr><td><code>KeyError</code></td><td>tester <code>k in d</code> avant de lire <code>d[k]</code></td></tr><tr><td>Comptage</td><td><code>if x in c: c[x] = c[x] + 1</code> sinon <code>c[x] = 1</code> ; coût linéaire</td></tr><tr><td>Accélérer</td><td>mémoriser les valeurs vues dans un dictionnaire : quadratique → linéaire</td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">18 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Appartenance</h3><div class="md"><p>Écrire <code>appartient(L, x)</code> qui renvoie <code>True</code> si <code>x</code> est un élément de la liste <code>L</code>, sans utiliser le test <code>x in L</code> (la boucle <code>for y in L</code> est permise). Le parcours doit s&#x27;arrêter dès que <code>x</code> est trouvé.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def appartient(L, x):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours les éléments avec <code>for y in L:</code>, et <code>return True</code> dès que <code>y == x</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def appartient(L, x):
+    for y in L:
+        if y == x:
+            return True
+    return False</code></pre></figure><p>Le <code>return False</code> est <strong>après</strong> la boucle. En pratique, on écrit simplement <code>x in L</code>, qui fait exactement cette recherche séquentielle.</p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Premier et dernier indice</h3><div class="md"><p>Écrire <code>premier_indice(L, x)</code> qui renvoie le plus petit indice <code>i</code> tel que <code>L[i] == x</code>, et <code>dernier_indice(L, x)</code> le plus grand. Les deux renvoient <code>None</code> si <code>x</code> n&#x27;est pas dans <code>L</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def premier_indice(L, x):
+    pass
+
+def dernier_indice(L, x):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour le dernier indice, parcours la liste à l&#x27;envers : <code>range(len(L) - 1, -1, -1)</code> donne <span class="nobr"><span class="tx">n - 1, n - 2, \dots, 0</span>.</span> Le troisième argument de <code>range</code> est le pas.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def premier_indice(L, x):
+    for i in range(len(L)):
+        if L[i] == x:
+            return i
+    return None
+
+def dernier_indice(L, x):
+    for i in range(len(L) - 1, -1, -1):
+        if L[i] == x:
+            return i
+    return None</code></pre></figure><p>En parcourant à l&#x27;envers, la première occurrence trouvée est la dernière de la liste, et on peut s&#x27;arrêter tout de suite. Une autre solution parcourt tout dans l&#x27;ordre en retenant le dernier indice trouvé : elle est correcte mais ne s&#x27;arrête jamais plus tôt.</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Prix d&#x27;un panier</h3><div class="md"><p>Un dictionnaire <code>prix</code> associe à chaque article son prix unitaire, et un dictionnaire <code>panier</code> associe à chaque article acheté la quantité achetée. Écrire <code>total(panier, prix)</code> qui renvoie le prix total du panier.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def total(panier, prix):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours les couples <code>(article, quantité)</code> du panier avec <code>panier.items()</code>, et va chercher le prix de chaque article dans <code>prix</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def total(panier, prix):
+    t = 0
+    for article, q in panier.items():
+        t = t + q * prix[article]
+    return t</code></pre></figure><p>On parcourt le panier, pas la liste des prix : les articles non achetés n&#x27;interviennent pas. Si un article du panier n&#x27;avait pas de prix, <code>prix[article]</code> provoquerait une <code>KeyError</code>, ce qui est raisonnable ici : la spécification suppose que tous les prix sont connus.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Compter les caractères</h3><div class="md"><p>Écrire <code>compte(s)</code> qui renvoie le dictionnaire associant à chaque caractère de la chaîne <code>s</code> son nombre d&#x27;apparitions.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def compte(s):
+    c = {}
+    return c</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour chaque caractère : si c&#x27;est déjà une clé, augmente son compteur ; sinon, crée la clé avec la valeur 1.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def compte(s):
+    c = {}
+    for x in s:
+        if x in c:
+            c[x] = c[x] + 1
+        else:
+            c[x] = 1
+    return c</code></pre></figure><p>L&#x27;égalité de deux dictionnaires ne dépend pas de l&#x27;ordre des clés : les tests comparent seulement les associations.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Annuaire inversé</h3><div class="md"><p>Un annuaire <code>a</code> associe à chaque nom un numéro, tous les numéros étant distincts. Écrire <code>inverse(a)</code> qui renvoie le dictionnaire associant à chaque numéro le nom correspondant.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def inverse(a):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Nouveau dictionnaire vide, puis pour chaque couple <code>(nom, numéro)</code>, une affectation dans l&#x27;autre sens.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def inverse(a):
+    r = {}
+    for nom, num in a.items():
+        r[num] = nom
+    return r</code></pre></figure><p>Si deux noms avaient le même numéro, le dictionnaire inversé n&#x27;en garderait qu&#x27;un : c&#x27;est pourquoi la spécification exige des numéros distincts.</p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Notes d&#x27;une classe</h3><div class="md"><p>Un dictionnaire <code>notes</code> associe à chaque élève sa note. Écrire <code>admis(notes)</code> qui renvoie la liste des élèves ayant au moins 10, et <code>moyenne_classe(notes)</code> qui renvoie la moyenne des notes (dictionnaire non vide).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def admis(notes):
+    pass
+
+def moyenne_classe(notes):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>for nom in notes:</code> parcourt les clés ; <code>notes[nom]</code> donne la note. <code>len(notes)</code> est le nombre d&#x27;élèves.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def admis(notes):
+    return [nom for nom in notes if notes[nom] &gt;= 10]
+
+def moyenne_classe(notes):
+    s = 0
+    for nom in notes:
+        s = s + notes[nom]
+    return s / len(notes)</code></pre></figure><p>Le test trie la liste renvoyée : l&#x27;ordre dans lequel on parcourt les clés n&#x27;a pas d&#x27;importance pour la question posée.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Élément le plus fréquent</h3><div class="md"><p>Écrire <code>plus_frequent(L)</code> qui renvoie l&#x27;élément le plus fréquent d&#x27;une liste non vide <code>L</code> (en cas d&#x27;égalité, n&#x27;importe lequel des plus fréquents). Le coût doit être linéaire.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def plus_frequent(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Deux étapes : compter les occurrences dans un dictionnaire, puis chercher la clé de plus grande valeur.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def plus_frequent(L):
+    c = {}
+    for x in L:
+        if x in c:
+            c[x] = c[x] + 1
+        else:
+            c[x] = 1
+    meilleur = L[0]
+    for x in c:
+        if c[x] &gt; c[meilleur]:
+            meilleur = x
+    return meilleur</code></pre></figure><p>Le comptage coûte <span class="tx">n</span> opérations, la recherche du maximum au plus <span class="tx">n</span> (il y a au plus <span class="tx">n</span> clés) : le total est linéaire. La version naïve, qui compte les occurrences de chaque élément par un parcours complet, est quadratique.</p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Y a-t-il un doublon ?</h3><div class="md"><p>Écrire <code>a_doublon(L)</code> qui renvoie <code>True</code> si une valeur apparaît au moins deux fois dans <code>L</code>. Le coût doit être linéaire : le dernier test, sur une liste de 200 000 éléments distincts, est trop long pour une double boucle.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def a_doublon(L):
+    for i in range(len(L)):
+        for j in range(i + 1, len(L)):
+            if L[i] == L[j]:
+                return True
+    return False</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Mémorise les valeurs déjà vues comme clés d&#x27;un dictionnaire (la valeur associée n&#x27;a pas d&#x27;importance, par exemple <code>True</code>).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def a_doublon(L):
+    vus = {}
+    for x in L:
+        if x in vus:
+            return True
+        vus[x] = True
+    return False</code></pre></figure><p>Chaque élément donne lieu à un test et une affectation en temps constant : le coût est linéaire. La double boucle proposée fait environ <span class="tx">2 \times 10^{10}</span> comparaisons sur la dernière liste : elle ne termine pas dans le temps imparti.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Regrouper par première lettre</h3><div class="md"><p>Écrire <code>par_initiale(mots)</code> qui renvoie le dictionnaire associant à chaque lettre la liste des mots de <code>mots</code> qui commencent par cette lettre, dans l&#x27;ordre où ils apparaissent.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def par_initiale(mots):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>À la première rencontre d&#x27;une lettre, associe-lui la liste vide ; ensuite, ajoute le mot à la liste avec <code>append</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def par_initiale(mots):
+    g = {}
+    for m in mots:
+        p = m[0]
+        if p not in g:
+            g[p] = []
+        g[p].append(m)
+    return g</code></pre></figure><p><code>g[p]</code> est une liste : <code>g[p].append(m)</code> la modifie directement dans le dictionnaire, sans réaffectation. C&#x27;est le schéma « regrouper » du cours.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Moyenne par élève</h3><div class="md"><p>On dispose d&#x27;une liste de couples <code>(nom, note)</code>, un élève pouvant avoir plusieurs notes. Écrire <code>moyennes(L)</code> qui renvoie le dictionnaire associant à chaque élève la moyenne de ses notes.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def moyennes(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Accumule dans deux dictionnaires : la somme des notes de chaque élève, et son nombre de notes. Puis divise.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def moyennes(L):
+    somme = {}
+    nb = {}
+    for nom, note in L:
+        if nom in somme:
+            somme[nom] = somme[nom] + note
+            nb[nom] = nb[nom] + 1
+        else:
+            somme[nom] = note
+            nb[nom] = 1
+    return {nom: somme[nom] / nb[nom] for nom in somme}</code></pre></figure><p>La dernière ligne est un <strong>dictionnaire en compréhension</strong>, analogue des listes en compréhension. On peut aussi l&#x27;écrire avec une boucle : <code>m = {}</code>, puis <code>for nom in somme: m[nom] = somme[nom] / nb[nom]</code>.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Deux plus grandes valeurs</h3><div class="md"><p>Écrire <code>deux_plus_grands(L)</code> qui renvoie le couple <code>(m1, m2)</code> des deux plus grandes valeurs d&#x27;une liste d&#x27;au moins deux éléments, avec <code>m1 &gt;= m2</code> (si le maximum apparaît deux fois, <code>m2 = m1</code>). Un seul parcours.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def deux_plus_grands(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Initialise <code>m1</code> et <code>m2</code> avec <code>L[0]</code> et <code>L[1]</code> rangés dans le bon ordre, puis parcours les éléments suivants avec les deux cas du cours.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def deux_plus_grands(L):
+    m1, m2 = L[0], L[1]
+    if m2 &gt; m1:
+        m1, m2 = m2, m1
+    for x in L[2:]:
+        if x &gt; m1:
+            m1, m2 = x, m1
+        elif x &gt; m2:
+            m2 = x
+    return m1, m2</code></pre></figure><p>L&#x27;affectation simultanée <code>m1, m2 = x, m1</code> fait passer l&#x27;ancien maximum en second. Le test <code>[-4, -8, -1]</code> vérifie qu&#x27;on n&#x27;a pas initialisé avec 0. La tranche <code>L[2:]</code> crée une copie : on peut l&#x27;éviter avec <code>for i in range(2, len(L))</code>.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Somme de deux éléments</h3><div class="md"><p>Écrire <code>deux_somme(L, s)</code> qui renvoie <code>True</code> s&#x27;il existe deux indices <strong>distincts</strong> <code>i</code> et <code>j</code> tels que <code>L[i] + L[j] == s</code>. Le coût doit être linéaire.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def deux_somme(L, s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>En parcourant <code>L</code>, pour chaque <code>x</code>, la question est : ai-je déjà vu <code>s - x</code> ? Garde les valeurs vues dans un dictionnaire, et teste <code>s - x</code> <strong>avant</strong> d&#x27;ajouter <code>x</code> : sinon, pour <code>[5]</code> et <code>s = 10</code>, on utiliserait deux fois le même élément.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def deux_somme(L, s):
+    vus = {}
+    for x in L:
+        if s - x in vus:
+            return True
+        vus[x] = True
+    return False</code></pre></figure><p>Ce qui se conserve : au moment de traiter <code>L[j]</code>, <code>vus</code> contient exactement les valeurs <code>L[0], …, L[j - 1]</code>. On trouve donc un couple <code>i &lt; j</code> dès qu&#x27;il existe. Dans le dernier test, tous les éléments sont pairs et <code>s</code> est impair : aucun couple, et il faut tout parcourir.</p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Anagrammes</h3><div class="md"><p>Deux mots sont des <strong>anagrammes</strong> s&#x27;ils sont formés des mêmes lettres, avec les mêmes multiplicités : « chien » et « niche ». Écrire <code>anagrammes(u, v)</code> en comparant les dictionnaires de comptage des deux mots.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def anagrammes(u, v):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Écris d&#x27;abord une fonction <code>compte(s)</code>. Deux dictionnaires sont égaux (<code>==</code>) s&#x27;ils ont les mêmes clés associées aux mêmes valeurs.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def compte(s):
+    c = {}
+    for x in s:
+        if x in c:
+            c[x] = c[x] + 1
+        else:
+            c[x] = 1
+    return c
+
+def anagrammes(u, v):
+    return compte(u) == compte(v)</code></pre></figure><p>Le coût est linéaire en la longueur des mots. Trier les lettres des deux mots et comparer marche aussi, mais coûte un peu plus cher (on le verra au chapitre sur les tris).</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Élément majoritaire</h3><div class="md"><p>Un élément est <strong>majoritaire</strong> dans une liste de longueur <span class="tx">n</span> s&#x27;il y apparaît strictement plus de <span class="tx">n/2</span> fois. Écrire <code>majoritaire(L)</code> qui renvoie l&#x27;élément majoritaire s&#x27;il existe, et <code>None</code> sinon, en temps linéaire.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def majoritaire(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Compte les occurrences, puis cherche une clé dont le compteur dépasse <code>len(L) / 2</code>. Il y en a au plus une : pourquoi ?</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Attention à « strictement plus de <span class="nobr"><span class="tx">n/2</span> » :</span> pour <code>[1, 1, 2, 2]</code>, 1 apparaît exactement <span class="tx">n/2</span> fois et n&#x27;est pas majoritaire. Compare avec <code>2 * c[x] &gt; n</code> pour rester en nombres entiers.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def majoritaire(L):
+    c = {}
+    for x in L:
+        if x in c:
+            c[x] = c[x] + 1
+        else:
+            c[x] = 1
+    for x in c:
+        if 2 * c[x] &gt; len(L):
+            return x
+    return None</code></pre></figure><p>Deux éléments majoritaires distincts représenteraient ensemble plus de <span class="tx">n</span> éléments : il y en a au plus un. Il existe un algorithme astucieux (celui de Boyer et Moore) qui trouve le majoritaire en temps linéaire sans dictionnaire, avec seulement deux variables.</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Fréquence des mots</h3><div class="md"><p>Écrire <code>mots_frequents(texte, k)</code> qui renvoie la liste des mots du texte apparaissant <strong>au moins</strong> <code>k</code> fois, triée par ordre alphabétique. Les mots sont séparés par des espaces : <code>texte.split()</code> donne la liste des mots.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def mots_frequents(texte, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Deux étapes : compter les occurrences de chaque mot de <code>texte.split()</code> dans un dictionnaire, puis sélectionner les mots.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>La liste des mots dont le compteur est au moins <code>k</code> s&#x27;écrit en compréhension sur les clés du dictionnaire ; <code>sorted(liste)</code> la renvoie triée par ordre alphabétique.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def mots_frequents(texte, k):
+    c = {}
+    for m in texte.split():
+        if m in c:
+            c[m] = c[m] + 1
+        else:
+            c[m] = 1
+    return sorted([m for m in c if c[m] &gt;= k])</code></pre></figure><p><code>split</code> sans argument découpe selon les espaces et ignore les espaces multiples. <code>sorted</code> renvoie une nouvelle liste triée ; on étudiera les algorithmes de tri dans un prochain chapitre.</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Index d&#x27;un texte</h3><div class="md"><p>Un texte est donné sous forme d&#x27;une liste de lignes. Écrire <code>index(lignes)</code> qui renvoie le dictionnaire associant à chaque mot la liste croissante, <strong>sans répétition</strong>, des numéros de lignes (à partir de 0) où il apparaît.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def index(lignes):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Parcours les lignes par indice <code>i</code> (il faut le numéro de ligne), puis les mots de chaque ligne avec <code>split</code>. C&#x27;est un regroupement : à la première rencontre d&#x27;un mot, crée sa liste.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour éviter les répétitions (un mot présent deux fois sur la même ligne), n&#x27;ajoute <code>i</code> que s&#x27;il n&#x27;est pas déjà le dernier élément de la liste du mot : les numéros arrivent dans l&#x27;ordre croissant.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def index(lignes):
+    d = {}
+    for i in range(len(lignes)):
+        for m in lignes[i].split():
+            if m not in d:
+                d[m] = [i]
+            elif d[m][len(d[m]) - 1] != i:
+                d[m].append(i)
+    return d</code></pre></figure><p>Comme on traite les lignes dans l&#x27;ordre, les numéros arrivent par ordre croissant, et une répétition ne peut venir que de la ligne en cours : il suffit de comparer au dernier numéro ajouté. Tester <code>i in d[m]</code> marcherait aussi, mais avec un coût linéaire à chaque fois.</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Plus longue tranche de somme nulle</h3><div class="md"><p>Écrire <code>tranche_nulle(L)</code> qui renvoie la longueur de la plus longue tranche <code>L[i:j]</code> (éléments consécutifs) de somme nulle, et <code>0</code> s&#x27;il n&#x27;y en a pas. Le coût doit être linéaire : la dernière liste a 20 000 éléments.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def tranche_nulle(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Note <span class="tx">S_k = L[0] + \dots + L[k - 1]</span> les sommes cumulées, avec <span class="nobr"><span class="tx">S_0 = 0</span>.</span> La tranche <code>L[i:j]</code> a pour somme <span class="nobr"><span class="tx">S_j - S_i</span> :</span> elle est nulle si et seulement si <span class="nobr"><span class="tx">S_i = S_j</span>.</span></p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour chaque valeur de somme cumulée, mémorise dans un dictionnaire le <strong>premier</strong> indice où elle apparaît. Quand une somme <span class="tx">S_j</span> a déjà été vue à l&#x27;indice <span class="nobr"><span class="tx">i</span>,</span> la tranche <code>L[i:j]</code> est de somme nulle et de longueur <span class="nobr"><span class="tx">j - i</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def tranche_nulle(L):
+    premier = {0: 0}
+    s = 0
+    meilleur = 0
+    for j in range(1, len(L) + 1):
+        s = s + L[j - 1]
+        if s in premier:
+            if j - premier[s] &gt; meilleur:
+                meilleur = j - premier[s]
+        else:
+            premier[s] = j
+    return meilleur</code></pre></figure><p>Ce qui se conserve : après le tour <code>j</code>, <code>premier</code> associe à chaque somme cumulée <span class="tx">S_0, \dots, S_j</span> le premier indice où elle apparaît, et <code>meilleur</code> est la longueur de la plus longue tranche nulle contenue dans <code>L[0:j]</code>. Pour une fin <code>j</code> fixée, la plus longue tranche nulle finissant en <code>j</code> commence au premier <code>i</code> tel que <span class="nobr"><span class="tx">S_i = S_j</span> :</span> d&#x27;où l&#x27;intérêt de ne garder que le premier indice. Essayer toutes les tranches coûterait de l&#x27;ordre de <span class="nobr"><span class="tx">n^2</span>,</span> voire <span class="tx">n^3</span> en recalculant chaque somme.</p></div></details></article><article class="exo" id="ex18"><div class="exo-h"><span class="exo-n">Exercice 18</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Nombre de couples de somme donnée</h3><div class="md"><p>Écrire <code>nb_couples(L, s)</code> qui renvoie le nombre de couples d&#x27;indices <span class="tx">(i, j)</span> avec <span class="tx">i &lt; j</span> et <span class="nobr"><span class="tx">L[i] + L[j] = s</span>.</span> Le coût doit être linéaire : la dernière liste a 20 000 éléments, soit 200 millions de couples.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_couples(L, s):
+    c = 0
+    for i in range(len(L)):
+        for j in range(i + 1, len(L)):
+            if L[i] + L[j] == s:
+                c = c + 1
+    return c</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>En parcourant la liste, l&#x27;élément <code>L[j]</code> forme un couple avec chaque <code>i &lt; j</code> tel que <code>L[i] == s - L[j]</code>. Combien y en a-t-il ? C&#x27;est le nombre d&#x27;apparitions de <code>s - L[j]</code> parmi les éléments déjà vus.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Garde un dictionnaire de comptage des éléments déjà vus. Pour chaque <code>x</code>, ajoute d&#x27;abord au total le compteur de <code>s - x</code> (s&#x27;il existe), <strong>puis</strong> compte <code>x</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_couples(L, s):
+    vus = {}
+    total = 0
+    for x in L:
+        if s - x in vus:
+            total = total + vus[s - x]
+        if x in vus:
+            vus[x] = vus[x] + 1
+        else:
+            vus[x] = 1
+    return total</code></pre></figure><p>Chaque couple <span class="tx">(i, j)</span> est compté exactement une fois, au moment où l&#x27;on traite <code>L[j]</code>. Pour <code>[1, 1, 1, 1]</code>, on ajoute successivement 0, 1, 2 et 3 : on trouve bien <span class="nobr"><span class="tx">\binom 42 = 6</span>.</span> L&#x27;ordre « compter, puis ajouter <code>x</code> » évite d&#x27;apparier un élément avec lui-même.</p></div></details></article></section>
+    <nav class="pn"><a href="../listes-chaines-et-tuples/"><small>← Chapitre précédent</small>Listes, chaînes et tuples</a><a class="nx" href="../boucles-imbriquees-et-complexite-quadratique/"><small>Chapitre suivant →</small>Boucles imbriquées et complexité quadratique</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/" aria-current="page">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

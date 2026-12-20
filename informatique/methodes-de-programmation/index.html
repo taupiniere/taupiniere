@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthodes de programmation : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Méthodes de programmation. Spécifier une fonction, vérifier ses entrées par des assertions, distinguer instruction, expression et effet de bord ; prouver une boucle (variant, invariant, correction partielle et totale) ; écrire des jeux de tests ; évaluer une complexité, y compris les…">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/methodes-de-programmation/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Méthodes de programmation : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Méthodes de programmation. Spécifier une fonction, vérifier ses entrées par des assertions, distinguer instruction, expression et effet de bord ; prouver une boucle (variant, invariant, correction partielle et totale) ; écrire des jeux de tests ; évaluer une complexité, y compris les…"><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/methodes-de-programmation/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Méthodes de programmation", "description": "Spécifier une fonction, vérifier ses entrées par des assertions, distinguer instruction, expression et effet de bord ; prouver une boucle (variant, invariant, correction partielle et totale) ; écrire des jeux de tests ; évaluer une complexité, y compris les coûts cachés.", "url": "https://taupiniere.github.io/taupiniere/informatique/methodes-de-programmation/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Méthodes de programmation", "item": "https://taupiniere.github.io/taupiniere/informatique/methodes-de-programmation/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.methodes">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Spécifier une fonction</a><a href="#p2"><span>2</span>Instructions, expressions, effets de bord</a><a href="#p3"><span>3</span>Assertions</a><a href="#p4"><span>4</span>Terminaison et correction</a><a href="#p5"><span>5</span>Jeux de tests</a><a href="#p6"><span>6</span>Complexité</a><a href="#p7"><span>7</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 11</div>
+    <h1>Méthodes de programmation</h1>
+    <p class="desc">Spécifier une fonction, vérifier ses entrées par des assertions, distinguer instruction, expression et effet de bord ; prouver une boucle (variant, invariant, correction partielle et totale) ; écrire des jeux de tests ; évaluer une complexité, y compris les coûts cachés.</p>
+    <a class="app" href="../#ch.methodes"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Spécifier une fonction</h2><p>Un programme n&#x27;est utile que si l&#x27;on sait <strong>ce qu&#x27;il doit faire</strong>. La spécification d&#x27;une fonction le dit précisément : ce qu&#x27;elle attend en entrée et ce qu&#x27;elle garantit en sortie.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Spécification</span></div><div class="md"><p>La <strong>spécification</strong> d&#x27;une fonction décrit :</p><ul><li>sa <strong>signature</strong> : son nom, ses paramètres et leurs types, le type du résultat ;</li><li>ses <strong>préconditions</strong> : les conditions que les arguments doivent vérifier (liste non vide, entier positif, liste triée) ;</li><li>ses <strong>postconditions</strong> : ce que la fonction garantit sur le résultat quand les préconditions sont vérifiées, et ses éventuels effets (modification d&#x27;une liste, affichage).</li></ul></div></div><p>En Python, on écrit la signature avec des <strong>annotations de type</strong>, et le reste dans une chaîne de documentation (la <em>docstring</em>), placée juste après la ligne <code>def</code> :</p><figure class="code"><pre><code>def indice_max(L: list[float]) -&gt; int:
+    &quot;&quot;&quot;Précondition : L est non vide.
+    Renvoie un indice i tel que L[i] est le plus grand élément de L (le premier en cas d&#x27;égalité).&quot;&quot;&quot;
+    m = 0
+    for i in range(1, len(L)):
+        if L[i] &gt; L[m]:
+            m = i
+    return m</code></pre></figure><p>Les annotations <code>list[float]</code>, <code>int</code>, <code>str</code>, <code>bool</code>, <code>dict[str, int]</code>, <code>tuple[int, int]</code> ne sont <strong>pas vérifiées</strong> par Python : elles documentent le code. La docstring s&#x27;affiche avec <code>help(indice_max)</code>.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Lire une spécification</div><pre><code>def indice_max(L: list[float]) -&gt; int:
+    &quot;&quot;&quot;Précondition : L est non vide.
+    Renvoie un indice i tel que L[i] est le plus grand élément de L (le premier en cas d&#x27;égalité).&quot;&quot;&quot;
+    m = 0
+    for i in range(1, len(L)):
+        if L[i] &gt; L[m]:
+            m = i
+    return m
+
+print(indice_max([3, 9, 2, 9]))
+print(indice_max.__annotations__)
+print(indice_max.__doc__)</code></pre></figure><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Écrire une spécification</span></div><div class="md"><ol><li>Choisir un nom qui dit ce que fait la fonction, et des noms de paramètres parlants.</li><li>Annoter les types des paramètres et du résultat.</li><li>Écrire les préconditions : que se passe-t-il pour une liste vide, un nombre négatif, une liste non triée ?</li><li>Écrire la postcondition en termes du résultat, sans décrire l&#x27;algorithme : « renvoie la somme des éléments », pas « parcourt la liste en ajoutant… ».</li><li>Préciser les cas d&#x27;égalité ou d&#x27;ambiguïté (premier indice, plus petit élément…).</li></ol></div></div></section><section class="part" id="p2"><h2><span class="n">2</span>Instructions, expressions, effets de bord</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Expression et instruction</span></div><div class="md"><p>Une <strong>expression</strong> a une valeur : <code>3 + 4</code>, <code>len(L)</code>, <code>x &gt; 0 and y &gt; 0</code>, <code>f(2)</code>. Une <strong>instruction</strong> est un ordre exécuté par Python, qui n&#x27;a pas de valeur : une affectation <code>x = 3</code>, une boucle, un <code>if</code>, un <code>return</code>.</p></div></div><p>En Python, l&#x27;affectation est une instruction : on ne peut pas écrire <code>if (x = 3):</code> ni <code>print(x = 5)</code>. C&#x27;est un choix des concepteurs du langage, qui évite une erreur fréquente dans d&#x27;autres langages : confondre <code>=</code> (affecter) et <code>==</code> (comparer).</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Effet de bord</span></div><div class="md"><p>Une fonction a un <strong>effet de bord</strong> si elle modifie quelque chose en dehors de ses variables locales : elle affiche un texte, modifie une liste reçue en argument, écrit dans un fichier, modifie une variable globale. Une fonction sans effet de bord, dont le résultat ne dépend que de ses arguments, est dite <strong>pure</strong>.</p></div></div><figure class="code"><pre><code>def ajoute_zero(L):          # effet de bord : modifie L, ne renvoie rien
+    L.append(0)
+
+def avec_zero(L):            # pure : renvoie une nouvelle liste, L est inchangée
+    return L + [0]</code></pre></figure><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Afficher n&#x27;est pas renvoyer</span></div><div class="md"><p>Une fonction qui <strong>affiche</strong> son résultat avec <code>print</code> renvoie <code>None</code> : on ne peut pas réutiliser le résultat dans un calcul. Sauf demande contraire, une fonction <strong>renvoie</strong> son résultat avec <code>return</code>, et c&#x27;est le programme principal qui l&#x27;affiche.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Effets de bord et alias</div><pre><code>def ajoute_zero(L):
+    L.append(0)
+
+def avec_zero(L):
+    return L + [0]
+
+A = [1, 2]
+B = A
+ajoute_zero(B)
+print(A, B)
+
+C = [1, 2]
+D = avec_zero(C)
+print(C, D)
+
+def affiche_double(x):
+    print(2 * x)
+
+r = affiche_double(5)
+print(&quot;résultat :&quot;, r)</code></pre></figure></section><section class="part" id="p3"><h2><span class="n">3</span>Assertions</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Assertion</span></div><div class="md"><p>L&#x27;instruction <code>assert condition, &quot;message&quot;</code> vérifie la condition : si elle est vraie, rien ne se passe ; si elle est fausse, le programme s&#x27;arrête avec une erreur <code>AssertionError</code> accompagnée du message.</p></div></div><p>On utilise les assertions pour <strong>vérifier les préconditions</strong> au début d&#x27;une fonction : une erreur claire et immédiate vaut mieux qu&#x27;un résultat faux qui se propage dans le reste du programme.</p><figure class="code"><pre><code>def moyenne(L: list[float]) -&gt; float:
+    &quot;&quot;&quot;Précondition : L non vide. Renvoie la moyenne des éléments de L.&quot;&quot;&quot;
+    assert len(L) &gt; 0, &quot;moyenne d&#x27;une liste vide&quot;
+    s = 0
+    for x in L:
+        s = s + x
+    return s / len(L)</code></pre></figure><figure class="code"><div class="code-cap">Exemple à exécuter : Une assertion qui échoue (erreur attendue)</div><pre><code>def moyenne(L):
+    assert len(L) &gt; 0, &quot;moyenne d&#x27;une liste vide&quot;
+    return sum(L) / len(L)
+
+print(moyenne([12, 15, 9]))
+print(moyenne([]))</code></pre></figure><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">À quoi servent les assertions</span></div><div class="md"><p>Les assertions servent aussi à vérifier un invariant en cours de mise au point (<code>assert est_trie(L[:i])</code> dans une boucle), ou le résultat d&#x27;un calcul. Elles signalent une <strong>erreur de programmation</strong> : un appel qui ne respecte pas la spécification. La définition et le rattrapage des exceptions (<code>try</code>, <code>except</code>, <code>raise</code>) ne sont pas au programme.</p></div></div></section><section class="part" id="p4"><h2><span class="n">4</span>Terminaison et correction</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Terminaison, correction partielle, correction totale</span></div><div class="md"><ul><li>Un algorithme <strong>termine</strong> si, pour toute entrée vérifiant les préconditions, il s&#x27;arrête après un nombre fini d&#x27;étapes.</li><li>Il est <strong>partiellement correct</strong> si, <strong>lorsqu&#x27;il s&#x27;arrête</strong>, le résultat vérifie la postcondition.</li><li>Il est <strong>totalement correct</strong> s&#x27;il est partiellement correct et s&#x27;il termine.</li></ul></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Variant et invariant de boucle</span></div><div class="md"><ul><li>Un <strong>variant</strong> d&#x27;une boucle <code>while</code> est une quantité entière, positive tant que la boucle tourne, et qui <strong>diminue strictement</strong> à chaque tour. Son existence prouve que la boucle termine.</li><li>Un <strong>invariant</strong> est une propriété vraie avant la boucle, et conservée par chaque tour (si elle est vraie au début d&#x27;un tour, elle est vraie à la fin). Elle est donc vraie à la sortie : combinée à la condition d&#x27;arrêt, elle prouve la correction.</li></ul></div></div><figure class="code"><pre><code>def division(a: int, b: int) -&gt; tuple[int, int]:
+    &quot;&quot;&quot;Précondition : a &gt;= 0 et b &gt; 0. Renvoie (q, r) tels que a = b * q + r et 0 &lt;= r &lt; b.&quot;&quot;&quot;
+    assert a &gt;= 0 and b &gt; 0
+    q, r = 0, a
+    while r &gt;= b:
+        q, r = q + 1, r - b
+    return q, r</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Correction de la division par soustractions</span></div><div class="md"><p>Pour <span class="tx">a \geqslant 0</span> et <span class="nobr"><span class="tx">b &gt; 0</span>,</span> <code>division(a, b)</code> termine et renvoie le quotient et le reste de la division euclidienne de <span class="tx">a</span> par <span class="nobr"><span class="tx">b</span>.</span></p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> L&#x27;invariant « <span class="tx">a = bq + r</span> et <span class="nobr"><span class="tx">r \geqslant 0</span> »</span> est conservé par chaque soustraction ; le variant <span class="tx">r</span> diminue de <span class="tx">b \geqslant 1</span> à chaque tour.</p><p><strong>Invariant.</strong> Avant la boucle, <span class="tx">q = 0</span> et <span class="nobr"><span class="tx">r = a</span> :</span> <span class="tx">a = b \times 0 + a</span> et <span class="nobr"><span class="tx">r = a \geqslant 0</span>.</span> Si <span class="tx">a = bq + r</span> et <span class="tx">r \geqslant 0</span> au début d&#x27;un tour, la condition <span class="tx">r \geqslant b</span> est vraie ; après le tour, <span class="nobr"><span class="tx">b(q + 1) + (r - b) = bq + r = a</span>,</span> et <span class="nobr"><span class="tx">r - b \geqslant 0</span>.</span> L&#x27;invariant est conservé.</p><p><strong>Terminaison.</strong> <span class="tx">r</span> est un entier, positif d&#x27;après l&#x27;invariant, et il diminue de <span class="tx">b \geqslant 1</span> à chaque tour : c&#x27;est un variant. La boucle s&#x27;arrête après au plus <span class="tx">a</span> tours.</p><p><strong>Correction.</strong> À la sortie, l&#x27;invariant donne <span class="tx">a = bq + r</span> et <span class="nobr"><span class="tx">r \geqslant 0</span>,</span> et la condition d&#x27;arrêt donne <span class="nobr"><span class="tx">r &lt; b</span> :</span> <span class="tx">(q, r)</span> est bien le couple quotient-reste.</p></div></details><div class="blk side"><div class="tag"><b>Exemple</b> <span class="tt">Un algorithme partiellement correct qui ne termine pas toujours</span></div><div class="md"><p>La fonction suivante cherche la racine carrée d&#x27;un entier :</p><figure class="code"><pre><code>def racine(n):
+    r = 0
+    while r * r != n:
+        r = r + 1
+    return r</code></pre></figure><p>Elle est partiellement correcte : si elle s&#x27;arrête, <span class="nobr"><span class="tx">r^2 = n</span>.</span> Mais pour <span class="nobr"><span class="tx">n = 2</span>,</span> <span class="tx">r^2</span> passe de 1 à 4 sans jamais valoir 2 : la boucle ne s&#x27;arrête jamais. Il manque un variant. Elle n&#x27;est totalement correcte que si la précondition impose que <span class="tx">n</span> est un carré parfait.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Pour la recherche du maximum, l&#x27;invariant dit que <code>m</code> est le maximum de la partie déjà parcourue ; à la fin, la partie parcourue est toute la liste.</p><p><strong>Le programme.</strong> <code>m = L[0]</code>, puis pour <code>i</code> de 1 à <span class="nobr"><span class="tx">n - 1</span> :</span> si <code>L[i] &gt; m</code>, alors <code>m = L[i]</code>.</p><p><strong>Invariant.</strong> Au début du tour d&#x27;indice <span class="nobr"><span class="tx">i</span>,</span> <code>m</code> est le plus grand élément de <code>L[0:i]</code>. C&#x27;est vrai pour <span class="nobr"><span class="tx">i = 1</span> :</span> <code>m = L[0]</code>. Si c&#x27;est vrai au début du tour <span class="nobr"><span class="tx">i</span>,</span> alors à la fin, <code>m</code> vaut <span class="nobr"><span class="tx">\max(\text{ancien } m, L[i])</span>,</span> c&#x27;est-à-dire le plus grand élément de <code>L[0:i+1]</code>.</p><p><strong>Terminaison.</strong> C&#x27;est une boucle <code>for</code> sur un <code>range</code> fini : elle termine toujours (<span class="tx">n - 1</span> tours).</p><p><strong>Correction.</strong> À la sortie, l&#x27;invariant pour <span class="tx">i = n</span> dit que <code>m</code> est le plus grand élément de <code>L[0:n]</code>, la liste entière.</p></div></details><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Une terminaison inconnue</span></div><div class="md"><p>Pour la suite de Syracuse (<span class="tx">n \mapsto n/2</span> si <span class="tx">n</span> est pair, <span class="tx">3n + 1</span> sinon), personne ne sait démontrer que la boucle <code>while n != 1</code> termine pour tout entier de départ : on l&#x27;a seulement vérifié pour tous les entiers jusqu&#x27;à plus de <span class="nobr"><span class="tx">10^{20}</span>.</span> Trouver un variant n&#x27;est pas toujours facile.</p></div></div></section><section class="part" id="p5"><h2><span class="n">5</span>Jeux de tests</h2><p>Prouver un programme est l&#x27;idéal ; le <strong>tester</strong> est indispensable. Un test donne une entrée et le résultat attendu, calculé à la main ou par une méthode sûre.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Jeu de tests</span></div><div class="md"><p>Un <strong>jeu de tests</strong> est une liste d&#x27;entrées accompagnées des sorties attendues. On le construit en <strong>partitionnant</strong> le domaine des entrées en classes de cas qui doivent se comporter de la même façon, en prenant un représentant de chaque classe, et en ajoutant les <strong>cas limites</strong> : liste vide, un seul élément, valeur aux bornes, éléments égaux, zéro, nombres négatifs.</p></div></div><div class="blk side"><div class="tag"><b>Exemple</b> <span class="tt">Tester une recherche dichotomique</span></div><div class="md"><p>Pour <code>recherche(L, x)</code> dans une liste triée, les classes sont : <code>x</code> présent (en première position, en dernière position, au milieu) ; <code>x</code> absent (plus petit que tout, plus grand que tout, entre deux éléments) ; et les cas limites : liste vide, liste à un élément, éléments répétés.</p></div></div><figure class="code"><pre><code>def teste_recherche(recherche):
+    L = [2, 5, 8, 12, 16]
+    assert recherche(L, 2) == 0
+    assert recherche(L, 16) == 4
+    assert recherche(L, 8) == 2
+    assert recherche(L, 1) is None
+    assert recherche(L, 20) is None
+    assert recherche(L, 9) is None
+    assert recherche([], 3) is None
+    assert recherche([7], 7) == 0
+    print(&quot;tous les tests passent&quot;)</code></pre></figure><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Concevoir un jeu de tests</span></div><div class="md"><ol><li>Lire la spécification et lister les classes d&#x27;entrées (selon le signe, la position, la présence…).</li><li>Choisir un représentant par classe, et écrire à la main le résultat attendu.</li><li>Ajouter les cas limites : vide, un élément, bornes, égalités, très grande taille.</li><li>Si possible, comparer à une version lente mais sûre sur beaucoup de petites entrées.</li><li>Relancer tous les tests après chaque modification du programme.</li></ol></div></div><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Des tests ne prouvent pas</span></div><div class="md"><p>Un jeu de tests ne peut montrer que la <strong>présence</strong> d&#x27;erreurs, jamais leur absence : un programme qui passe tous les tests peut encore être faux sur une entrée non testée. D&#x27;où l&#x27;intérêt de combiner tests et preuve (variant, invariant).</p></div></div></section><section class="part" id="p6"><h2><span class="n">6</span>Complexité</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Complexité temporelle dans le pire cas</span></div><div class="md"><p>La <strong>complexité</strong> d&#x27;un algorithme est le nombre d&#x27;opérations élémentaires qu&#x27;il effectue, exprimé en fonction de la taille <span class="tx">n</span> de l&#x27;entrée, <strong>dans le pire cas</strong>. On ne garde que l&#x27;<strong>ordre de grandeur</strong> : <span class="tx">O(1)</span> (constant), <span class="nobr"><span class="tx">O(\log n)</span>,</span> <span class="tx">O(n)</span> (linéaire), <span class="nobr"><span class="tx">O(n \log n)</span>,</span> <span class="tx">O(n^2)</span> (quadratique), <span class="tx">O(2^n)</span> (exponentiel).</p></div></div><div class="tbl"><table><thead><tr><th>Complexité</th><th><span class="tx">n = 10^3</span></th><th><span class="tx">n = 10^6</span></th><th>Exemple</th></tr></thead><tbody><tr><td><span class="tx">O(\log n)</span></td><td>10</td><td>20</td><td>recherche dichotomique</td></tr><tr><td><span class="tx">O(n)</span></td><td><span class="tx">10^3</span></td><td><span class="tx">10^6</span></td><td>maximum, recherche séquentielle</td></tr><tr><td><span class="tx">O(n \log n)</span></td><td><span class="tx">10^4</span></td><td><span class="tx">2 \times 10^7</span></td><td>tri fusion</td></tr><tr><td><span class="tx">O(n^2)</span></td><td><span class="tx">10^6</span></td><td><span class="tx">10^{12}</span></td><td>tri par insertion, deux boucles imbriquées</td></tr><tr><td><span class="tx">O(2^n)</span></td><td><span class="tx">10^{301}</span></td><td>—</td><td>énumération des sous-listes</td></tr></tbody></table></div><p>Python fait de l&#x27;ordre de <span class="tx">10^7</span> opérations élémentaires par seconde : un algorithme quadratique traite <span class="tx">10^4</span> éléments en quelques secondes, mais pas <span class="nobr"><span class="tx">10^6</span>.</span></p><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Les coûts cachés</span></div><div class="md"><p>Certaines opérations sur les listes, qui s&#x27;écrivent en une ligne, ne sont pas en temps constant :</p><ul><li><code>x in L</code>, <code>L.index(x)</code>, <code>L.count(x)</code>, <code>min(L)</code>, <code>sum(L)</code> : <span class="nobr"><span class="tx">O(n)</span> ;</span></li><li><code>L[a:b]</code> et <code>L + M</code> : coût proportionnel à la longueur du résultat ;</li><li><code>L.insert(0, x)</code> et <code>L.pop(0)</code> : <span class="nobr"><span class="tx">O(n)</span>,</span> car tous les éléments sont décalés ;</li><li>en revanche, <code>L.append(x)</code>, <code>L.pop()</code>, <code>L[i]</code>, <code>len(L)</code> et <code>x in D</code> pour un dictionnaire <code>D</code> sont en temps constant.</li></ul><p>Une boucle de <span class="tx">n</span> tours qui contient <code>x in L</code> coûte donc <span class="nobr"><span class="tx">O(n^2)</span>.</span></p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Un coût caché</div><pre><code>import time
+
+def sans_doublons_lent(L):
+    R = []
+    for x in L:
+        if x not in R:
+            R.append(x)
+    return R
+
+def sans_doublons_rapide(L):
+    vus = {}
+    R = []
+    for x in L:
+        if x not in vus:
+            vus[x] = True
+            R.append(x)
+    return R
+
+L = [(7 * i) % 5000 for i in range(20000)]
+for f in [sans_doublons_lent, sans_doublons_rapide]:
+    t = time.perf_counter()
+    f(L)
+    print(f.__name__, round(time.perf_counter() - t, 3), &quot;s&quot;)</code></pre></figure><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Complexité en espace</span></div><div class="md"><p>La <strong>complexité en espace</strong> est la quantité de mémoire utilisée en plus de l&#x27;entrée : les listes créées, et la pile des appels récursifs. Le tri par insertion est en <span class="tx">O(1)</span> en espace (en place), le tri fusion en <span class="nobr"><span class="tx">O(n)</span>.</span></p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Pour compter les tours de deux boucles imbriquées dont la seconde dépend de la première, on fait la somme, pour chaque tour de la boucle extérieure, du nombre de tours de la boucle intérieure.</p><p><strong>Exemple.</strong> Le programme <code>for i in range(n): for j in range(i, n): …</code> fait, pour chaque <span class="nobr"><span class="tx">i</span>,</span> exactement <span class="tx">n - i</span> tours intérieurs. Le total est <span class="nobr"><span class="tx">\sum_{i=0}^{n-1} (n - i) = n + (n - 1) + \dots + 1 = \frac{n(n+1)}{2}</span>,</span> de l&#x27;ordre de <span class="nobr"><span class="tx">\frac{n^2}{2}</span> :</span> la complexité est quadratique, même si la boucle intérieure est « de plus en plus courte ».</p><p><strong>Contre-exemple.</strong> Le programme <code>i = 1 ; while i &lt; n: … ; i = 2 * i</code> ne fait que <span class="tx">\lceil \log_2 n \rceil</span> tours, car <span class="tx">i</span> double à chaque tour : la complexité est logarithmique.</p></div></details></section><section class="part" id="p7"><h2><span class="n">7</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Spécification</td><td>signature annotée, préconditions, postconditions (et effets)</td></tr><tr><td>Annotations</td><td><code>def f(L: list[int]) -&gt; int:</code> ; non vérifiées par Python</td></tr><tr><td>Expression / instruction</td><td>une expression a une valeur ; l&#x27;affectation est une instruction</td></tr><tr><td>Effet de bord</td><td>affichage, modification d&#x27;un argument, d&#x27;une variable globale ; fonction pure sinon</td></tr><tr><td><code>print</code> / <code>return</code></td><td>une fonction qui affiche renvoie <code>None</code></td></tr><tr><td><code>assert c, &quot;msg&quot;</code></td><td>arrêt avec <code>AssertionError</code> si <code>c</code> est faux ; vérifie les préconditions</td></tr><tr><td>Variant</td><td>entier positif qui diminue strictement à chaque tour : terminaison</td></tr><tr><td>Invariant</td><td>vrai avant, conservé par chaque tour : avec la condition d&#x27;arrêt, correction</td></tr><tr><td>Correction totale</td><td>correction partielle + terminaison</td></tr><tr><td>Jeu de tests</td><td>partitionner les entrées, un représentant par classe, cas limites</td></tr><tr><td>Complexité</td><td>pire cas, ordre de grandeur ; coûts cachés : <code>in</code> (liste), tranches, <code>insert(0, …)</code>, <code>pop(0)</code></td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">17 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Vérifier les entrées</h3><div class="md"><p>Écrire <code>moyenne(L)</code> qui renvoie la moyenne d&#x27;une liste de nombres, en vérifiant par une assertion que la liste n&#x27;est pas vide, puis <code>racine(x)</code> qui renvoie <span class="tx">\sqrt{x}</span> (avec <code>x ** 0.5</code>) en vérifiant que <span class="nobr"><span class="tx">x \geqslant 0</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def moyenne(L):
+    return sum(L) / len(L)
+
+def racine(x):
+    return x ** 0.5</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Ajoute <code>assert len(L) &gt; 0, &quot;liste vide&quot;</code> en première ligne de <code>moyenne</code>, et une assertion semblable dans <code>racine</code>. Le test <code>erreur(f, x)</code> renvoie le nom de l&#x27;erreur provoquée par l&#x27;appel <code>f(x)</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def moyenne(L):
+    assert len(L) &gt; 0, &quot;moyenne d&#x27;une liste vide&quot;
+    return sum(L) / len(L)
+
+def racine(x):
+    assert x &gt;= 0, &quot;racine d&#x27;un nombre négatif&quot;
+    return x ** 0.5</code></pre></figure><p>Sans assertion, <code>moyenne([])</code> provoque une <code>ZeroDivisionError</code>, qui ne dit pas d&#x27;où vient le problème, et <code>racine(-1)</code> renvoie un nombre complexe sans prévenir : le résultat faux se propage dans la suite du programme.</p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Renvoyer, pas afficher</h3><div class="md"><p>Les deux fonctions ci-dessous affichent leur résultat au lieu de le renvoyer : on ne peut pas s&#x27;en servir dans un calcul. Les corriger pour qu&#x27;elles <strong>renvoient</strong> le résultat et n&#x27;affichent rien.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def carre(x):
+    print(x * x)
+
+def maximum(a, b):
+    if a &gt; b:
+        print(a)
+    else:
+        print(b)</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Remplace chaque <code>print(…)</code> par <code>return …</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def carre(x):
+    return x * x
+
+def maximum(a, b):
+    if a &gt; b:
+        return a
+    return b</code></pre></figure><p>Avec la version de départ, <code>carre(-2) + 1</code> provoque une erreur : <code>carre(-2)</code> vaut <code>None</code>, et l&#x27;on ne peut pas ajouter 1 à <code>None</code>. C&#x27;est le programme principal qui décide d&#x27;afficher, par exemple <code>print(carre(3))</code>.</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Avec ou sans effet de bord</h3><div class="md"><p>Écrire <code>double_en_place(L)</code> qui double chaque élément de la liste <code>L</code> <strong>en place</strong> et ne renvoie rien, puis <code>doubles(L)</code>, une fonction <strong>pure</strong> qui renvoie une nouvelle liste des doubles sans modifier <code>L</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def double_en_place(L):
+    pass
+
+def doubles(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>En place : <code>for i in range(len(L)): L[i] = 2 * L[i]</code>. Pure : construis une nouvelle liste (compréhension).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def double_en_place(L):
+    for i in range(len(L)):
+        L[i] = 2 * L[i]
+
+def doubles(L):
+    return [2 * x for x in L]</code></pre></figure><p>Écrire <code>for x in L: x = 2 * x</code> ne modifie pas la liste : <code>x</code> est une variable locale qui reçoit successivement les éléments. Pour modifier la liste en place, il faut passer par les indices.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Division euclidienne</h3><div class="md"><p>Écrire <code>division(a, b)</code> qui renvoie le couple <code>(q, r)</code> du quotient et du reste de la division euclidienne de <span class="tx">a</span> par <span class="nobr"><span class="tx">b</span>,</span> par soustractions successives (sans <code>//</code> ni <code>%</code>), en vérifiant les préconditions <span class="tx">a \geqslant 0</span> et <span class="tx">b &gt; 0</span> par une assertion.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def division(a, b):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pars de <code>q, r = 0, a</code> et, tant que <code>r &gt;= b</code>, augmente <code>q</code> de 1 et diminue <code>r</code> de <code>b</code>. Sans l&#x27;assertion <code>b &gt; 0</code>, <code>division(5, 0)</code> ne s&#x27;arrêterait jamais.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def division(a, b):
+    assert a &gt;= 0 and b &gt; 0, &quot;il faut a &gt;= 0 et b &gt; 0&quot;
+    q, r = 0, a
+    while r &gt;= b:
+        q = q + 1
+        r = r - b
+    return q, r</code></pre></figure><p>Invariant : <span class="tx">a = bq + r</span> et <span class="nobr"><span class="tx">r \geqslant 0</span> ;</span> variant : <span class="nobr"><span class="tx">r</span>.</span> Pour <span class="nobr"><span class="tx">b = 0</span>,</span> <span class="tx">r</span> ne diminue plus : il n&#x27;y a plus de variant, et la boucle ne s&#x27;arrêterait pas. La précondition <span class="tx">b &gt; 0</span> est exactement ce qui rend la preuve possible.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Docstring et annotations</h3><div class="md"><p>Écrire la fonction <code>compte(L, x)</code> qui renvoie le nombre d&#x27;occurrences de <code>x</code> dans la liste <code>L</code>, avec une signature annotée (<code>L</code> est une liste d&#x27;entiers, <code>x</code> un entier, le résultat un entier) et une docstring qui décrit le résultat.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def compte(L, x):
+    n = 0
+    for y in L:
+        if y == x:
+            n = n + 1
+    return n</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>La signature s&#x27;écrit <code>def compte(L: list[int], x: int) -&gt; int:</code>, et la docstring est une chaîne entre triples guillemets placée juste en dessous.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def compte(L: list[int], x: int) -&gt; int:
+    &quot;&quot;&quot;Renvoie le nombre d&#x27;indices i tels que L[i] == x.&quot;&quot;&quot;
+    n = 0
+    for y in L:
+        if y == x:
+            n = n + 1
+    return n</code></pre></figure><p>Les annotations sont rangées dans le dictionnaire <code>compte.__annotations__</code>, et la docstring dans <code>compte.__doc__</code> : des outils les utilisent pour afficher l&#x27;aide ou repérer des erreurs de type, mais Python lui-même ne les vérifie pas.</p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Un jeu de tests pour la valeur absolue</h3><div class="md"><p>Le code de départ contient quatre versions de la valeur absolue, dont trois sont fausses. Écrire <code>bon_abs(f)</code> qui renvoie <code>True</code> si la fonction <code>f</code> passe <strong>ton</strong> jeu de tests, et <code>False</code> sinon. Ton jeu doit accepter la version correcte et rejeter les trois autres, sans que tu les lises : pense aux classes d&#x27;entrées.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def v1(x):
+    return x if x &gt;= 0 else -x
+
+def v2(x):
+    return x if x &gt; 1 else -x
+
+def v3(x):
+    return -x if x &lt; 0 else 0
+
+def v4(x):
+    return x * x
+
+def bon_abs(f):
+    return True</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Les classes d&#x27;entrées : nombres strictement positifs (plus grands que 1, entre 0 et 1), zéro, nombres strictement négatifs. Teste un représentant de chacune, avec le résultat attendu : par exemple <code>f(5) <mark> 5</code>, <code>f(0.5) </mark> 0.5</code>, <code>f(0) <mark> 0</code>, <code>f(-3) </mark> 3</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def bon_abs(f):
+    return f(5) == 5 and f(0.5) == 0.5 and f(0) == 0 and f(-3) == 3 and f(1) == 1 and f(-0.25) == 0.25</code></pre></figure><p><code>v2</code> est fausse entre 0 et 1, <code>v3</code> pour les positifs, <code>v4</code> partout sauf en 0, 1 et <span class="nobr"><span class="tx">-1</span> :</span> un jeu de tests qui ne contiendrait que 0, 1 et <span class="tx">-1</span> accepterait <code>v4</code> ! Choisir des valeurs « ordinaires » dans chaque classe est aussi important que les cas limites.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Correction totale</h3><div class="md"><p>La fonction de départ est partiellement correcte, mais ne s&#x27;arrête pas quand <span class="tx">n</span> n&#x27;est pas un carré parfait. Écrire une version <strong>totalement correcte</strong> <code>racine_entiere(n)</code> qui renvoie le plus grand entier <span class="tx">r</span> tel que <span class="nobr"><span class="tx">r^2 \leqslant n</span>,</span> pour tout entier <span class="tx">n \geqslant 0</span> (vérifié par une assertion), puis <code>est_carre(n)</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def racine_entiere(n):
+    r = 0
+    while r * r != n:
+        r = r + 1
+    return r
+
+def est_carre(n):
+    return racine_entiere(n) ** 2 == n</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Remplace la condition <code>r * r != n</code> par une condition qui finit forcément par devenir fausse : continuer tant que <code>(r + 1) * (r + 1) &lt;= n</code>. Un variant est alors <span class="nobr"><span class="tx">n - r^2</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def racine_entiere(n):
+    assert n &gt;= 0
+    r = 0
+    while (r + 1) * (r + 1) &lt;= n:
+        r = r + 1
+    return r
+
+def est_carre(n):
+    return racine_entiere(n) ** 2 == n</code></pre></figure><p>Invariant : <span class="nobr"><span class="tx">r^2 \leqslant n</span>.</span> À la sortie, <span class="nobr"><span class="tx">(r + 1)^2 &gt; n</span> :</span> <span class="tx">r</span> est bien le plus grand entier dont le carré est au plus <span class="nobr"><span class="tx">n</span>.</span> Variant : <span class="nobr"><span class="tx">n - r^2 \geqslant 0</span>,</span> qui diminue strictement. Le coût est en <span class="nobr"><span class="tx">O(\sqrt n)</span> ;</span> la dichotomie fait mieux, en <span class="nobr"><span class="tx">O(\log n)</span>.</span></p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Supprimer un coût caché</h3><div class="md"><p>La fonction de départ est correcte, mais elle est quadratique à cause de <code>x not in R</code>. La réécrire en temps linéaire avec un dictionnaire, en gardant le même résultat (les éléments distincts, dans l&#x27;ordre de leur première apparition).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def sans_doublons(L):
+    R = []
+    for x in L:
+        if x not in R:
+            R.append(x)
+    return R</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Garde un dictionnaire <code>vus</code> dont les clés sont les éléments déjà ajoutés à <code>R</code> : le test <code>x in vus</code> est en temps constant.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def sans_doublons(L):
+    vus = {}
+    R = []
+    for x in L:
+        if x not in vus:
+            vus[x] = True
+            R.append(x)
+    return R</code></pre></figure><p>Avec 200 000 éléments dont 100 000 distincts, la version de départ fait environ <span class="tx">10^{10}</span> comparaisons, et dépasse la limite de 5 secondes. Le dictionnaire ramène chaque test à un temps constant (en moyenne) : coût total <span class="nobr"><span class="tx">O(n)</span>.</span></p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>File d&#x27;attente sans pop(0)</h3><div class="md"><p>La fonction de départ simule une file d&#x27;attente : <code>clients</code> est la liste des durées de service, dans l&#x27;ordre d&#x27;arrivée, et l&#x27;on veut la liste des instants de fin de service (le premier client commence à l&#x27;instant 0, chacun commence quand le précédent a fini). Elle utilise <code>pop(0)</code>, qui coûte <span class="nobr"><span class="tx">O(n)</span>.</span> La réécrire en temps linéaire, sans modifier la liste <code>clients</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def fins(clients):
+    F = []
+    file = clients[:]
+    t = 0
+    while len(file) &gt; 0:
+        d = file.pop(0)
+        t = t + d
+        F.append(t)
+    return F</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Inutile de retirer les éléments : parcours la liste avec une boucle <code>for</code>, ou avec un indice qui avance.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def fins(clients):
+    F = []
+    t = 0
+    for d in clients:
+        t = t + d
+        F.append(t)
+    return F</code></pre></figure><p><code>pop(0)</code> décale tous les éléments restants d&#x27;une case : avec 300 000 clients, cela fait environ <span class="tx">4,5 \times 10^{10}</span> décalages. Quand on a vraiment besoin d&#x27;une file (des éléments ajoutés pendant le parcours), on utilise <code>collections.deque</code>, dont <code>popleft()</code> est en temps constant (chapitre sur les parcours de graphes).</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Classer un triangle</h3><div class="md"><p>Écrire <code>triangle(a, b, c)</code> qui renvoie <code>&quot;impossible&quot;</code> si les trois longueurs strictement positives ne forment pas un triangle non aplati (l&#x27;une est supérieure ou égale à la somme des deux autres), et sinon <code>&quot;équilatéral&quot;</code>, <code>&quot;isocèle&quot;</code> ou <code>&quot;quelconque&quot;</code>. Vérifier par une assertion que les longueurs sont strictement positives.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def triangle(a, b, c):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Teste d&#x27;abord l&#x27;impossibilité (pour chacune des trois longueurs), puis l&#x27;égalité des trois, puis l&#x27;égalité de deux d&#x27;entre elles (trois paires possibles).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def triangle(a, b, c):
+    assert a &gt; 0 and b &gt; 0 and c &gt; 0, &quot;longueurs strictement positives&quot;
+    if a &gt;= b + c or b &gt;= a + c or c &gt;= a + b:
+        return &quot;impossible&quot;
+    if a == b == c:
+        return &quot;équilatéral&quot;
+    if a == b or b == c or a == c:
+        return &quot;isocèle&quot;
+    return &quot;quelconque&quot;</code></pre></figure><p>C&#x27;est l&#x27;exemple classique pour apprendre à tester : les tests couvrent chaque classe, la position de la longueur différente (trois tests isocèles), et le cas limite du triangle aplati <span class="nobr"><span class="tx">(2, 2, 4)</span>.</span> Un <code>a <mark> b </mark> c</code> teste les deux égalités à la fois.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Compter les tours</h3><div class="md"><p>Écrire, <strong>sans exécuter les boucles</strong>, des formules qui donnent le nombre de tours de chacun de ces trois programmes, pour un entier <span class="nobr"><span class="tx">n \geqslant 1</span> :</span></p><ul><li><code>nb1(n)</code> pour <code>for i in range(n): for j in range(i, n): …</code> ;</li><li><code>nb2(n)</code> pour <code>for i in range(n): for j in range(n): for k in range(3): …</code> ;</li><li><code>nb3(n)</code> pour <code>i = n</code> puis <code>while i &gt; 0: i = i // 2</code>.</li></ul><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb1(n):
+    pass
+
+def nb2(n):
+    pass
+
+def nb3(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>nb1</code> : <span class="nobr"><span class="tx">\sum_{i=0}^{n-1} (n - i)</span>.</span> <code>nb2</code> : produit des nombres de tours. <code>nb3</code> : le nombre de chiffres de <span class="tx">n</span> en binaire ; tu peux le calculer par une boucle sur <span class="tx">n</span> lui-même (elle ne fait que <span class="tx">\log_2 n</span> tours, ce n&#x27;est pas exécuter le programme de départ « à l&#x27;aveugle »).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb1(n):
+    return n * (n + 1) // 2
+
+def nb2(n):
+    return 3 * n * n
+
+def nb3(n):
+    k = 0
+    while n &gt; 0:
+        n = n // 2
+        k = k + 1
+    return k</code></pre></figure><p>Les deux premiers programmes sont quadratiques ; le facteur 3 de <code>nb2</code> disparaît dans l&#x27;ordre de grandeur <span class="nobr"><span class="tx">O(n^2)</span>.</span> Le troisième est logarithmique : 60 tours seulement pour <span class="nobr"><span class="tx">n = 10^{18}</span>.</span> Les tests avec <span class="tx">n = 10^9</span> empêchent d&#x27;exécuter les boucles pour compter.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Tester une recherche dichotomique</h3><div class="md"><p>Le code de départ contient cinq versions de la recherche dichotomique (qui renvoient un indice de <code>x</code> dans la liste triée <code>L</code>, ou <code>None</code>). Une seule est correcte. Écrire <code>bonne_recherche(f)</code> qui renvoie <code>True</code> si <code>f</code> passe ton jeu de tests, et <code>False</code> sinon.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def r1(L, x):
+    g, d = 0, len(L) - 1
+    while g &lt;= d:
+        m = (g + d) // 2
+        if L[m] == x:
+            return m
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return None
+
+def r2(L, x):
+    g, d = 0, len(L) - 1
+    while g &lt; d:
+        m = (g + d) // 2
+        if L[m] == x:
+            return m
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return None
+
+def r3(L, x):
+    g, d = 0, len(L)
+    while g &lt;= d:
+        m = (g + d) // 2
+        if L[m] == x:
+            return m
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return None
+
+def r4(L, x):
+    g, d = 0, len(L) - 1
+    while g &lt;= d:
+        m = (g + d) // 2
+        if L[m] == x:
+            return m
+        elif L[m] &gt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return None
+
+def r5(L, x):
+    g, d = 0, len(L) - 1
+    while g &lt;= d:
+        m = (g + d) // 2
+        if L[m] == x:
+            return m
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 2
+    return None
+
+def bonne_recherche(f):
+    return True</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Une version fausse peut provoquer une erreur (<code>IndexError</code>) au lieu de renvoyer un mauvais résultat : teste avec <code>erreur(f, L, x) == None</code> avant de comparer le résultat. Et pense à toutes les classes : présent en première, en dernière position, au milieu ; absent avant, après, entre deux ; liste vide ; un élément.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def bonne_recherche(f):
+    L = [2, 5, 8, 12, 16, 23, 38]
+    cas = [(L, 2, 0), (L, 38, 6), (L, 12, 3), (L, 5, 1), (L, 8, 2), (L, 16, 4), (L, 23, 5),
+           (L, 1, None), (L, 40, None), (L, 10, None), ([], 3, None), ([7], 7, 0), ([7], 8, None)]
+    for M, x, attendu in cas:
+        if erreur(f, M, x) is not None:
+            return False
+        if f(M, x) != attendu:
+            return False
+    return True</code></pre></figure><p><code>r2</code> manque la dernière case restante (<code>[7]</code> avec 7), <code>r3</code> sort de la liste quand <code>x</code> est plus grand que tout (<code>IndexError</code>), <code>r4</code> inverse les deux moitiés, <code>r5</code> saute des cases en allant à gauche (8 et 16 ne sont pas trouvés, alors que 2 et 5 le sont). Ranger les tests dans une liste de triplets (entrée, entrée, résultat attendu) rend le jeu facile à lire et à compléter.</p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Quelle complexité ?</h3><div class="md"><p>Chacune des fonctions <code>f1</code> à <code>f4</code> du code de départ renvoie le <strong>nombre d&#x27;opérations</strong> qu&#x27;elle effectue pour une entrée de taille <code>n</code>. Écrire <code>ordre(f)</code> qui renvoie, selon la façon dont <code>f(n)</code> évolue quand <span class="tx">n</span> double, l&#x27;une des chaînes <code>&quot;constant&quot;</code>, <code>&quot;logarithmique&quot;</code>, <code>&quot;linéaire&quot;</code>, <code>&quot;n log n&quot;</code>, <code>&quot;quadratique&quot;</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def f1(n):
+    c = 0
+    for i in range(n):
+        for j in range(i):
+            c = c + 1
+    return c
+
+def f2(n):
+    c, i = 0, n
+    while i &gt; 1:
+        i = i // 2
+        c = c + 1
+    return c
+
+def f3(n):
+    return 3 * n + 7
+
+def f4(n):
+    if n &lt;= 1:
+        return 1
+    return 2 * f4(n // 2) + n
+
+def f5(n):
+    return 12
+
+def ordre(f):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Calcule le rapport <span class="tx">\rho = f(2n) / f(n)</span> pour un <span class="tx">n</span> assez grand, par exemple <span class="nobr"><span class="tx">n = 1024</span> :</span> il vaut à peu près 1 pour un coût constant, 4 pour un coût quadratique, 2 pour un coût linéaire. Mais il vaut aussi à peu près 1 pour un coût logarithmique, et à peu près 2 pour <span class="nobr"><span class="tx">n \log n</span> !</span></p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour séparer les cas proches, regarde la <strong>différence</strong> <span class="nobr"><span class="tx">f(2n) - f(n)</span> :</span> elle est nulle pour un coût constant, et vaut à peu près une constante pour un coût logarithmique. Pour séparer linéaire et <span class="nobr"><span class="tx">n \log n</span>,</span> compare <span class="tx">\rho</span> à 2 : il vaut <span class="nobr"><span class="tx">2 \cdot \frac{\log 2n}{\log n}</span>,</span> nettement plus grand que 2 (environ 2,2 pour <span class="nobr"><span class="tx">n = 1024</span>).</span> Fixe des seuils entre les valeurs attendues.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def ordre(f):
+    n = 1024
+    a, b = f(n), f(2 * n)
+    if b == a:
+        return &quot;constant&quot;
+    rho = b / a
+    if rho &lt; 1.5:
+        return &quot;logarithmique&quot;
+    if rho &lt; 2.1:
+        return &quot;linéaire&quot;
+    if rho &lt; 3:
+        return &quot;n log n&quot;
+    return &quot;quadratique&quot;</code></pre></figure><p>Pour <code>f4</code>, <span class="nobr"><span class="tx">f(n) \approx n \log_2 n</span>,</span> et <span class="nobr"><span class="tx">\frac{f(2048)}{f(1024)} \approx \frac{2048 \times 12}{1024 \times 11} \approx 2{,}18</span>.</span> Pour <code>f3</code>, <span class="nobr"><span class="tx">\frac{6151}{3079} \approx 2{,}0</span>.</span> Cette méthode, appliquée à des temps mesurés, est ce que l&#x27;on fait en TP pour vérifier une complexité, avec la difficulté supplémentaire que les mesures de temps sont bruitées.</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Tester sur toutes les petites entrées</h3><div class="md"><p>Pour tester un tri, on peut le comparer à <code>sorted</code> sur <strong>toutes</strong> les listes de longueur au plus 5 à valeurs dans <span class="nobr"><span class="tx">\{0, 1, 2\}</span>.</span> Écrire <code>toutes_listes(n, k)</code>, la liste de toutes les listes de longueur <code>n</code> à valeurs dans <code>range(k)</code>, puis <code>teste_tri(tri)</code> qui renvoie le premier contre-exemple trouvé (une liste <code>L</code> telle que le tri en place de <code>L[:]</code> ne donne pas <code>sorted(L)</code>), ou <code>None</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def tri_ok(L):
+    L.sort()
+
+def tri_faux1(L):
+    for i in range(len(L) - 1):
+        if L[i] &gt; L[i + 1]:
+            L[i], L[i + 1] = L[i + 1], L[i]
+
+def tri_faux2(L):
+    for i in range(1, len(L)):
+        j = i
+        while j &gt; 1 and L[j - 1] &gt; L[j]:
+            L[j - 1], L[j] = L[j], L[j - 1]
+            j = j - 1
+
+def toutes_listes(n, k):
+    pass
+
+def teste_tri(tri):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p><code>toutes_listes</code> se programme récursivement : les listes de longueur <code>n</code> sont les listes de longueur <code>n - 1</code> auxquelles on ajoute une valeur <code>v</code> de <code>range(k)</code> à la fin. Cas de base : <code>[[]]</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Dans <code>teste_tri</code>, pour chaque longueur <code>n</code> de 0 à 5 et chaque liste <code>L</code> de <code>toutes_listes(n, 3)</code>, copie <code>L</code>, trie la copie avec <code>tri</code>, compare à <code>sorted(L)</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def toutes_listes(n, k):
+    if n == 0:
+        return [[]]
+    R = []
+    for L in toutes_listes(n - 1, k):
+        for v in range(k):
+            R.append(L + [v])
+    return R
+
+def teste_tri(tri):
+    for n in range(6):
+        for L in toutes_listes(n, 3):
+            M = L[:]
+            tri(M)
+            if M != sorted(L):
+                return L
+    return None</code></pre></figure><p><code>tri_faux1</code> ne fait qu&#x27;un passage du tri à bulles ; <code>tri_faux2</code> oublie de comparer avec la case 0 (<code>j &gt; 1</code> au lieu de <code>j &gt; 0</code>) : <code>[1, 0]</code> est un contre-exemple. Tester toutes les petites entrées attrape la plupart des erreurs d&#x27;indice, car elles se manifestent déjà sur de petites listes.</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Programmer défensivement</h3><div class="md"><p>Écrire <code>lire_date(s)</code> qui reçoit une chaîne de la forme <code>&quot;JJ/MM/AAAA&quot;</code> et renvoie le triplet d&#x27;entiers <code>(jour, mois, annee)</code>, en vérifiant par des assertions : le format (10 caractères, des <code>/</code> aux positions 2 et 5, des chiffres ailleurs), le mois entre 1 et 12, et le jour entre 1 et le nombre de jours du mois (février a 29 jours les années bissextiles : divisibles par 4, sauf les multiples de 100 qui ne sont pas multiples de 400).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def bissextile(a):
+    pass
+
+def lire_date(s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pour le format : <code>len(s) <mark> 10</code>, <code>s[2] </mark> &quot;/&quot;</code> et <code>s[5] == &quot;/&quot;</code>, et chaque autre caractère est dans <code>&quot;0123456789&quot;</code>. Ensuite, <code>int(s[0:2])</code>, <code>int(s[3:5])</code>, <code>int(s[6:10])</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Range les nombres de jours dans une liste <code>J = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]</code>, et remplace 28 par 29 si l&#x27;année est bissextile. Vérifie le mois <strong>avant</strong> d&#x27;utiliser <code>J[mois - 1]</code>, sinon un mois faux provoquerait une <code>IndexError</code> au lieu d&#x27;une <code>AssertionError</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def bissextile(a):
+    return (a % 4 == 0 and a % 100 != 0) or a % 400 == 0
+
+def lire_date(s):
+    assert len(s) == 10 and s[2] == &quot;/&quot; and s[5] == &quot;/&quot;, &quot;format JJ/MM/AAAA attendu&quot;
+    for i in [0, 1, 3, 4, 6, 7, 8, 9]:
+        assert s[i] in &quot;0123456789&quot;, &quot;chiffre attendu&quot;
+    j, m, a = int(s[0:2]), int(s[3:5]), int(s[6:10])
+    assert 1 &lt;= m &lt;= 12, &quot;mois invalide&quot;
+    J = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    if bissextile(a):
+        J[1] = 29
+    assert 1 &lt;= j &lt;= J[m - 1], &quot;jour invalide&quot;
+    return j, m, a</code></pre></figure><p>L&#x27;ordre des vérifications compte : chacune garantit les préconditions de la suivante (on ne convertit en entiers qu&#x27;après avoir vérifié que ce sont des chiffres). Les tests couvrent chaque façon d&#x27;être invalide, et les trois cas de la règle des années bissextiles.</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Le drapeau tricolore</h3><div class="md"><p>Une liste ne contient que des 0, des 1 et des 2. Écrire <code>drapeau(L)</code> qui la trie <strong>en place</strong>, en <strong>un seul parcours</strong> et en ne faisant que des échanges. On maintient trois indices <code>a</code>, <code>b</code>, <code>c</code> et l&#x27;invariant : <code>L[0:a]</code> ne contient que des 0, <code>L[a:b]</code> que des 1, <code>L[c:]</code> que des 2, et <code>L[b:c]</code> est la zone pas encore examinée.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def drapeau(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Au départ, <code>a = b = 0</code> et <code>c = len(L)</code> : toute la liste est à examiner. Tant que <code>b &lt; c</code>, on regarde <code>L[b]</code>. Si c&#x27;est un 1, il est déjà bien placé : <code>b</code> avance.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Si <code>L[b]</code> vaut 0, échange-le avec <code>L[a]</code> (qui est un 1, ou bien <code>a == b</code>) et avance <code>a</code> et <code>b</code>. Si <code>L[b]</code> vaut 2, échange-le avec <code>L[c - 1]</code> et diminue <code>c</code>, mais <strong>n&#x27;avance pas</strong> <code>b</code> : l&#x27;élément arrivé en position <code>b</code> n&#x27;a pas encore été examiné.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def drapeau(L):
+    a, b, c = 0, 0, len(L)
+    while b &lt; c:
+        if L[b] == 0:
+            L[a], L[b] = L[b], L[a]
+            a = a + 1
+            b = b + 1
+        elif L[b] == 1:
+            b = b + 1
+        else:
+            L[b], L[c - 1] = L[c - 1], L[b]
+            c = c - 1
+    return None</code></pre></figure><p>Variant : <span class="nobr"><span class="tx">c - b</span>,</span> la taille de la zone non examinée, diminue de 1 à chaque tour. Invariant : celui de l&#x27;énoncé ; chaque cas le conserve. À la sortie, <span class="nobr"><span class="tx">b = c</span> :</span> la zone inconnue est vide, et la liste est formée de 0, puis de 1, puis de 2. C&#x27;est le problème du <strong>drapeau hollandais</strong> de Dijkstra, qui sert aussi à partitionner autour d&#x27;un pivot en trois parties dans le tri rapide.</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Test différentiel</h3><div class="md"><p>On compare une fonction rapide à une version lente mais sûre sur des entrées pseudo-aléatoires. Écrire <code>aleatoires(graine, nb, n, vmax)</code> qui renvoie <code>nb</code> listes de longueur <code>n</code> à valeurs entières dans <code>range(-vmax, vmax + 1)</code>, produites par le générateur <span class="tx">u_{k+1} = (1103515245\,u_k + 12345) \bmod 2^{31}</span> à partir de <span class="tx">u_0</span> = <code>graine</code> (chaque valeur est <code>u % (2 * vmax + 1) - vmax</code>, en utilisant les termes <span class="tx">u_1, u_2, \dots</span> dans l&#x27;ordre). Puis <code>contre_exemple(f, g, graine)</code> qui renvoie la première liste (parmi 500 listes de longueur 6 avec <code>vmax = 5</code>) où <code>f</code> et <code>g</code> diffèrent, ou <code>None</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def somme_max_lente(L):
+    &quot;&quot;&quot;Plus grande somme d&#x27;une tranche L[i:j] non vide.&quot;&quot;&quot;
+    meilleur = L[0]
+    for i in range(len(L)):
+        s = 0
+        for j in range(i, len(L)):
+            s = s + L[j]
+            if s &gt; meilleur:
+                meilleur = s
+    return meilleur
+
+def somme_max_rapide(L):
+    meilleur, courant = 0, 0
+    for x in L:
+        courant = max(0, courant + x)
+        meilleur = max(meilleur, courant)
+    return meilleur
+
+def aleatoires(graine, nb, n, vmax):
+    pass
+
+def contre_exemple(f, g, graine):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Garde une variable <code>u</code> initialisée à <code>graine</code> ; pour chaque valeur à produire, remplace <code>u</code> par <code>(1103515245 * u + 12345) % 2 <em>* 31</code>, puis calcule <code>u % (2 </em> vmax + 1) - vmax</code>. Construis les listes l&#x27;une après l&#x27;autre avec le même <code>u</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour <code>contre_exemple</code>, parcours <code>aleatoires(graine, 500, 6, 5)</code> et renvoie la première liste <code>L</code> telle que <code>f(L) != g(L)</code>. Le dernier test indique où est l&#x27;erreur de <code>somme_max_rapide</code> : que renvoie-t-elle quand tous les nombres sont négatifs ?</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def aleatoires(graine, nb, n, vmax):
+    u = graine
+    R = []
+    for k in range(nb):
+        L = []
+        for i in range(n):
+            u = (1103515245 * u + 12345) % 2 ** 31
+            L.append(u % (2 * vmax + 1) - vmax)
+        R.append(L)
+    return R
+
+def contre_exemple(f, g, graine):
+    for L in aleatoires(graine, 500, 6, 5):
+        if f(L) != g(L):
+            return L
+    return None</code></pre></figure><p><code>somme_max_rapide</code> (algorithme de Kadane) renvoie 0 quand tous les nombres sont négatifs, alors qu&#x27;une tranche non vide a une somme négative : il faudrait initialiser <code>meilleur</code> à <code>L[0]</code> et ne pas remettre <code>courant</code> à 0 avant de l&#x27;avoir comparé. Le test différentiel trouve automatiquement ce cas limite, auquel on ne pense pas toujours. Le générateur, une <strong>suite congruentielle linéaire</strong>, fournit des valeurs qui semblent aléatoires mais sont reproductibles : on retrouve le même contre-exemple à chaque exécution.</p></div></details></article></section>
+    <nav class="pn"><a href="../algorithmes-de-tri/"><small>← Chapitre précédent</small>Algorithmes de tri</a><a class="nx" href="../representation-des-nombres/"><small>Chapitre suivant →</small>Représentation des nombres</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/" aria-current="page">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

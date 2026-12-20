@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plus courts chemins : Dijkstra et A : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Plus courts chemins : Dijkstra et A . Plus courts chemins dans un graphe pondéré à poids positifs : algorithme de Dijkstra avec une liste puis avec une file de priorité (module heapq), reconstruction de l&#x27;itinéraire, limites (poids négatifs), et algorithme A guidé par une…">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/plus-courts-chemins-dijkstra-et-a/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Plus courts chemins : Dijkstra et A : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Plus courts chemins : Dijkstra et A . Plus courts chemins dans un graphe pondéré à poids positifs : algorithme de Dijkstra avec une liste puis avec une file de priorité (module heapq), reconstruction de l&#x27;itinéraire, limites (poids négatifs), et algorithme A guidé par une…"><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/plus-courts-chemins-dijkstra-et-a/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Plus courts chemins : Dijkstra et A", "description": "Plus courts chemins dans un graphe pondéré à poids positifs : algorithme de Dijkstra avec une liste puis avec une file de priorité (module heapq), reconstruction de l'itinéraire, limites (poids négatifs), et algorithme A guidé par une heuristique.", "url": "https://taupiniere.github.io/taupiniere/informatique/plus-courts-chemins-dijkstra-et-a/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Plus courts chemins : Dijkstra et A", "item": "https://taupiniere.github.io/taupiniere/informatique/plus-courts-chemins-dijkstra-et-a/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.dijkstra">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Plus courts chemins dans un graphe pondéré</a><a href="#p2"><span>2</span>L&#x27;algorithme de Dijkstra</a><a href="#p3"><span>3</span>Files de priorité : le module heapq</a><a href="#p4"><span>4</span>L&#x27;algorithme A*</a><a href="#p5"><span>5</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 15</div>
+    <h1>Plus courts chemins : Dijkstra et A*</h1>
+    <p class="desc">Plus courts chemins dans un graphe pondéré à poids positifs : algorithme de Dijkstra avec une liste puis avec une file de priorité (module heapq), reconstruction de l&#x27;itinéraire, limites (poids négatifs), et algorithme A* guidé par une heuristique.</p>
+    <a class="app" href="../#ch.dijkstra"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Plus courts chemins dans un graphe pondéré</h2><p>Dans un réseau routier, on ne cherche pas le trajet qui traverse le moins de carrefours, mais le plus <strong>court en kilomètres</strong> (ou en minutes). Le graphe est <strong>pondéré</strong>, et le parcours en largeur ne suffit plus : un chemin à 3 arêtes peut être plus long qu&#x27;un chemin à 5 arêtes.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Distance dans un graphe pondéré</span></div><div class="md"><p>Dans un graphe pondéré dont les poids sont <strong>positifs ou nuls</strong>, le <strong>poids</strong> d&#x27;un chemin est la somme des poids de ses arêtes, et la <strong>distance</strong> <span class="tx">\delta(s, v)</span> est le plus petit poids d&#x27;un chemin de <span class="tx">s</span> à <span class="tx">v</span> (<span class="tx">+\infty</span> s&#x27;il n&#x27;y en a pas). Un chemin de poids <span class="tx">\delta(s, v)</span> est un <strong>plus court chemin</strong>.</p></div></div><p>Dans tout le chapitre, un graphe pondéré à <span class="tx">n</span> sommets est donné par ses listes d&#x27;adjacence : <code>G[u]</code> est la liste des couples <code>(v, w)</code>, où <code>w</code> est le poids de l&#x27;arête (ou de l&#x27;arc) de <code>u</code> vers <code>v</code>. L&#x27;exemple suivant sert de fil rouge.</p><figure class="code"><pre><code>#        7         15
+#   0 ------- 1 --------- 3
+#   | \       |         / |
+#   |   \ 9   |   11 /    |
+#  14     \   |10  /      | 6
+#   |       \ | /         |
+#   5 --2---- 2           4
+#   |                     |
+#   +---------9-----------+
+G = [[(1, 7), (2, 9), (5, 14)], [(0, 7), (2, 10), (3, 15)],
+     [(0, 9), (1, 10), (3, 11), (5, 2)], [(1, 15), (2, 11), (4, 6)],
+     [(3, 6), (5, 9)], [(0, 14), (2, 2), (4, 9)], []]</code></pre></figure><p>Depuis le sommet 0, les distances sont <span class="tx">0, 7, 9, 20, 20, 11</span> et <span class="tx">+\infty</span> pour le sommet 6, isolé. Par exemple, le plus court chemin de 0 à 4 est <span class="nobr"><span class="tx">0 - 2 - 5 - 4</span>,</span> de poids <span class="nobr"><span class="tx">9 + 2 + 9 = 20</span> :</span> il a trois arêtes, alors que <span class="tx">0 - 5 - 4</span> n&#x27;en a que deux mais pèse <span class="nobr"><span class="tx">23</span>.</span></p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Sous-chemins d&#x27;un plus court chemin</span></div><div class="md"><p>Tout morceau d&#x27;un plus court chemin est lui-même un plus court chemin entre ses extrémités. En particulier, si <span class="tx">s, \dots, u, v</span> est un plus court chemin de <span class="tx">s</span> à <span class="nobr"><span class="tx">v</span>,</span> alors <span class="nobr"><span class="tx">\delta(s, v) = \delta(s, u) + w(u, v)</span>.</span></p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Si un morceau pouvait être raccourci, on raccourcirait tout le chemin en le remplaçant.</p><p><strong>Raisonnement.</strong> Soit <span class="tx">c</span> un plus court chemin de <span class="tx">s</span> à <span class="nobr"><span class="tx">v</span>,</span> qui passe par <span class="tx">a</span> puis <span class="nobr"><span class="tx">b</span>.</span> S&#x27;il existait un chemin de <span class="tx">a</span> à <span class="tx">b</span> strictement plus léger que le morceau de <span class="tx">c</span> entre <span class="tx">a</span> et <span class="nobr"><span class="tx">b</span>,</span> on obtiendrait en le substituant un chemin de <span class="tx">s</span> à <span class="tx">v</span> strictement plus léger que <span class="nobr"><span class="tx">c</span> :</span> contradiction. Avec <span class="tx">a = s</span> et <span class="nobr"><span class="tx">b = u</span>,</span> on obtient la formule.</p></div></details></section><section class="part" id="p2"><h2><span class="n">2</span>L&#x27;algorithme de Dijkstra</h2><p>L&#x27;algorithme de <strong>Dijkstra</strong> (1959) calcule les distances depuis un sommet <span class="tx">s</span> à tous les autres, quand les poids sont positifs. Il ressemble au parcours en largeur, mais au lieu de traiter les sommets dans l&#x27;ordre de leur découverte, il traite à chaque étape le sommet <strong>le plus proche</strong> de <span class="tx">s</span> parmi ceux qui ne sont pas encore traités.</p><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Algorithme de Dijkstra depuis s</span></div><div class="md"><ol><li>Initialiser <code>dist[s] = 0</code> et <code>dist[v] = inf</code> pour les autres sommets ; aucun sommet n&#x27;est traité.</li><li>Tant qu&#x27;il reste un sommet non traité de distance finie : choisir le sommet non traité <code>u</code> de plus petite valeur <code>dist[u]</code>, et le marquer comme traité.</li><li><strong>Relâcher</strong> les arêtes qui partent de <code>u</code> : pour chaque couple <code>(v, w)</code> de <code>G[u]</code>, si <code>dist[u] + w &lt; dist[v]</code>, remplacer <code>dist[v]</code> par <code>dist[u] + w</code> et retenir <code>parent[v] = u</code>.</li><li>À la fin, <code>dist[v]</code> est la distance <span class="nobr"><span class="tx">\delta(s, v)</span>,</span> et les parents donnent les plus courts chemins.</li></ol></div></div><figure class="code"><pre><code>import math
+
+def dijkstra(G, s):
+    n = len(G)
+    dist = [math.inf] * n
+    dist[s] = 0
+    traite = [False] * n
+    for etape in range(n):
+        u = None
+        for v in range(n):                        # sommet non traité le plus proche
+            if not traite[v] and dist[v] &lt; math.inf and (u is None or dist[v] &lt; dist[u]):
+                u = v
+        if u is None:                             # les sommets restants sont inaccessibles
+            break
+        traite[u] = True
+        for (v, w) in G[u]:                       # relâchement
+            if dist[u] + w &lt; dist[v]:
+                dist[v] = dist[u] + w
+    return dist</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Correction de l&#x27;algorithme de Dijkstra</span></div><div class="md"><p>Si les poids sont positifs ou nuls, au moment où un sommet <span class="tx">u</span> est traité, <code>dist[u]</code> vaut <span class="nobr"><span class="tx">\delta(s, u)</span>.</span> À la fin, <code>dist[v]</code> <span class="tx">= \delta(s, v)</span> pour tout sommet <span class="nobr"><span class="tx">v</span>.</span></p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Le sommet choisi est le plus proche parmi les non traités ; un chemin plus court vers lui devrait sortir de la zone traitée par un sommet encore plus proche, ce qui est impossible avec des poids positifs.</p><p><strong>Deux invariants.</strong> (1) Pour tout sommet <span class="nobr"><span class="tx">v</span>,</span> <code>dist[v]</code> est le poids d&#x27;un chemin de <span class="tx">s</span> à <span class="tx">v</span> (ou <span class="nobr"><span class="tx">+\infty</span>),</span> donc <code>dist[v]</code> <span class="nobr"><span class="tx">\geqslant \delta(s, v)</span> :</span> c&#x27;est vrai au départ et conservé par le relâchement. (2) Pour tout sommet non traité <span class="nobr"><span class="tx">v</span>,</span> <code>dist[v]</code> est le plus petit poids d&#x27;un chemin de <span class="tx">s</span> à <span class="tx">v</span> dont tous les sommets, sauf <span class="nobr"><span class="tx">v</span>,</span> sont traités : le relâchement depuis le sommet qu&#x27;on vient de traiter le maintient.</p><p><strong>Le sommet choisi a la bonne distance.</strong> Soit <span class="tx">u</span> le sommet choisi, et <span class="tx">c</span> un plus court chemin de <span class="tx">s</span> à <span class="nobr"><span class="tx">u</span>.</span> Soit <span class="tx">y</span> le premier sommet non traité de <span class="nobr"><span class="tx">c</span>,</span> et <span class="tx">x</span> le sommet traité qui le précède. D&#x27;après (2), <code>dist[y]</code> <span class="tx">\leqslant</span> poids du début de <span class="tx">c</span> jusqu&#x27;à <span class="tx">y</span> <span class="tx">\leqslant</span> poids de <span class="nobr"><span class="tx">c = \delta(s, u)</span>,</span> car les poids de la fin de <span class="tx">c</span> sont positifs. Comme <span class="tx">u</span> minimise <code>dist</code> parmi les non traités, <code>dist[u]</code> <span class="tx">\leqslant</span> <code>dist[y]</code> <span class="nobr"><span class="tx">\leqslant \delta(s, u)</span>,</span> et avec (1), <code>dist[u]</code> <span class="nobr"><span class="tx">= \delta(s, u)</span>.</span></p><p><strong>Fin.</strong> Un sommet traité n&#x27;est plus modifié (sa distance est déjà minimale), et les sommets jamais traités sont ceux de distance infinie.</p></div></details><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Complexité de la version avec une liste</span></div><div class="md"><p>Avec des listes d&#x27;adjacence, la version ci-dessus coûte <span class="nobr"><span class="tx">O(n^2 + m)</span> :</span> <span class="tx">n</span> recherches du minimum en <span class="nobr"><span class="tx">O(n)</span>,</span> et chaque liste de voisins est parcourue une fois. C&#x27;est très bien pour un graphe dense (<span class="tx">m</span> de l&#x27;ordre de <span class="nobr"><span class="tx">n^2</span>),</span> trop lent pour un grand graphe creux.</p></div></div><p>Pour retrouver un itinéraire, on retient le <strong>parent</strong> de chaque sommet au moment où sa distance diminue, et l&#x27;on remonte les parents depuis l&#x27;arrivée, comme pour le parcours en largeur.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Dijkstra sur l&#x27;exemple</div><pre><code>import math
+
+G = [[(1, 7), (2, 9), (5, 14)], [(0, 7), (2, 10), (3, 15)],
+     [(0, 9), (1, 10), (3, 11), (5, 2)], [(1, 15), (2, 11), (4, 6)],
+     [(3, 6), (5, 9)], [(0, 14), (2, 2), (4, 9)], []]
+
+def dijkstra(G, s):
+    n = len(G)
+    dist = [math.inf] * n
+    parent = [None] * n
+    dist[s] = 0
+    traite = [False] * n
+    while True:
+        u = None
+        for v in range(n):
+            if not traite[v] and dist[v] &lt; math.inf and (u is None or dist[v] &lt; dist[u]):
+                u = v
+        if u is None:
+            return dist, parent
+        traite[u] = True
+        print(&quot;on traite&quot;, u, &quot;à distance&quot;, dist[u])
+        for (v, w) in G[u]:
+            if dist[u] + w &lt; dist[v]:
+                dist[v] = dist[u] + w
+                parent[v] = u
+
+dist, parent = dijkstra(G, 0)
+print(dist)
+ch = [4]
+while parent[ch[-1]] is not None:
+    ch.append(parent[ch[-1]])
+print(&quot;chemin de 0 à 4 :&quot;, ch[::-1])</code></pre></figure><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Poids négatifs</span></div><div class="md"><p>L&#x27;algorithme de Dijkstra est <strong>faux</strong> si certains poids sont négatifs : un sommet traité trop tôt peut ensuite être atteint par un chemin plus léger, passant par un arc négatif. Avec les arcs <span class="tx">0 \to 1</span> (poids 4), <span class="tx">0 \to 2</span> (poids 5) et <span class="tx">2 \to 1</span> (poids <span class="nobr"><span class="tx">-3</span>),</span> il traite 1 à la distance 4, alors que <span class="nobr"><span class="tx">\delta(0, 1) = 2</span>.</span> On utilise alors d&#x27;autres algorithmes, comme celui de Bellman-Ford.</p></div></div></section><section class="part" id="p3"><h2><span class="n">3</span>Files de priorité : le module heapq</h2><p>La recherche du minimum coûte <span class="tx">O(n)</span> à chaque étape. Une <strong>file de priorité</strong> permet d&#x27;ajouter un élément et de retirer le plus petit en <span class="nobr"><span class="tx">O(\log k)</span>,</span> pour une file de <span class="tx">k</span> éléments. En Python, le module <code>heapq</code> la réalise avec une simple liste, organisée en <strong>tas</strong> :</p><figure class="code"><pre><code>import heapq
+
+T = []                          # file de priorité vide
+heapq.heappush(T, (5, &quot;b&quot;))     # ajout en O(log k)
+heapq.heappush(T, (2, &quot;a&quot;))
+heapq.heappush(T, (9, &quot;c&quot;))
+p, x = heapq.heappop(T)         # retire le plus petit : (2, &quot;a&quot;), en O(log k)</code></pre></figure><figure class="code"><div class="code-cap">Exemple à exécuter : Une file de priorité en action</div><pre><code>import heapq
+
+T = []
+for (priorite, tache) in [(3, &quot;sport&quot;), (1, &quot;dormir&quot;), (4, &quot;jeux&quot;), (2, &quot;réviser&quot;), (1, &quot;manger&quot;)]:
+    heapq.heappush(T, (priorite, tache))
+    print(&quot;après ajout de&quot;, tache, &quot;:&quot;, T)
+print(&quot;le minimum, sans le retirer :&quot;, T[0])
+while len(T) &gt; 0:
+    print(&quot;on traite&quot;, heapq.heappop(T))</code></pre></figure><p>La liste <code>T</code> n&#x27;est pas triée : elle est rangée en <strong>tas</strong>, de sorte que <code>T[0]</code> soit toujours le minimum, et chaque opération ne déplace que <span class="tx">O(\log k)</span> éléments. Les couples sont comparés d&#x27;abord selon leur premier élément (la priorité), puis selon le second en cas d&#x27;égalité. Il ne faut pas trier ni modifier la liste à la main : on n&#x27;utilise que <code>heappush</code> et <code>heappop</code> (et <code>T[0]</code> pour lire le minimum sans le retirer).</p><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Dijkstra avec une file de priorité</span></div><div class="md"><ol><li><code>dist[s] = 0</code>, et la file contient <code>(0, s)</code>.</li><li>Tant que la file n&#x27;est pas vide : retirer le couple <code>(d, u)</code> de plus petite distance. Si <code>d &gt; dist[u]</code>, c&#x27;est une entrée <strong>périmée</strong> (on a trouvé mieux depuis) : l&#x27;ignorer.</li><li>Sinon, relâcher les arêtes de <code>u</code> : quand <code>dist[v]</code> diminue, ajouter <code>(dist[v], v)</code> à la file.</li><li>Un sommet peut être présent plusieurs fois dans la file, avec des distances différentes : seule la plus petite compte, les autres sont ignorées quand elles sortent.</li></ol></div></div><figure class="code"><pre><code>import heapq, math
+
+def dijkstra_tas(G, s):
+    dist = [math.inf] * len(G)
+    dist[s] = 0
+    T = [(0, s)]
+    while len(T) &gt; 0:
+        d, u = heapq.heappop(T)
+        if d &gt; dist[u]:
+            continue
+        for (v, w) in G[u]:
+            if d + w &lt; dist[v]:
+                dist[v] = d + w
+                heapq.heappush(T, (dist[v], v))
+    return dist</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Complexité avec un tas</span></div><div class="md"><p>L&#x27;algorithme de Dijkstra avec une file de priorité coûte <span class="nobr"><span class="tx">O((n + m) \log n)</span> :</span> chaque relâchement réussi ajoute au plus un élément à la file (au plus <span class="tx">m</span> ajouts), et chaque ajout ou retrait coûte <span class="nobr"><span class="tx">O(\log m) = O(\log n)</span>.</span></p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> On compte les opérations sur la file : il y en a au plus une par arête.</p><p><strong>Ajouts.</strong> Un couple n&#x27;est ajouté que lorsqu&#x27;une distance diminue, c&#x27;est-à-dire lors d&#x27;un relâchement réussi. Chaque arête n&#x27;est relâchée qu&#x27;une fois (quand son origine est traitée, une seule fois grâce au test <code>d &gt; dist[u]</code>) : au plus <span class="tx">m + 1</span> ajouts, donc au plus <span class="tx">m + 1</span> retraits.</p><p><strong>Coût.</strong> La file contient au plus <span class="tx">m + 1</span> éléments, et <span class="nobr"><span class="tx">\log(m + 1) \leqslant \log(n^2) = 2 \log n</span> :</span> chaque opération coûte <span class="nobr"><span class="tx">O(\log n)</span>.</span> Les parcours des listes de voisins coûtent <span class="nobr"><span class="tx">O(n + m)</span>.</span> Total : <span class="nobr"><span class="tx">O((n + m) \log n)</span>.</span></p></div></details><p>Pour un graphe creux (<span class="tx">m</span> de l&#x27;ordre de <span class="nobr"><span class="tx">n</span>),</span> on passe de <span class="tx">O(n^2)</span> à <span class="nobr"><span class="tx">O(n \log n)</span> :</span> pour un million de sommets, de <span class="tx">10^{12}</span> à environ <span class="tx">2 \times 10^7</span> opérations.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Liste ou tas : la différence de temps</div><pre><code>import heapq, math, random, time
+
+def dijkstra_liste(G, s):
+    n = len(G)
+    dist = [math.inf] * n
+    dist[s] = 0
+    traite = [False] * n
+    while True:
+        u = None
+        for v in range(n):
+            if not traite[v] and dist[v] &lt; math.inf and (u is None or dist[v] &lt; dist[u]):
+                u = v
+        if u is None:
+            return dist
+        traite[u] = True
+        for (v, w) in G[u]:
+            if dist[u] + w &lt; dist[v]:
+                dist[v] = dist[u] + w
+
+def dijkstra_tas(G, s):
+    dist = [math.inf] * len(G)
+    dist[s] = 0
+    T = [(0, s)]
+    while len(T) &gt; 0:
+        d, u = heapq.heappop(T)
+        if d &gt; dist[u]:
+            continue
+        for (v, w) in G[u]:
+            if d + w &lt; dist[v]:
+                dist[v] = d + w
+                heapq.heappush(T, (dist[v], v))
+    return dist
+
+random.seed(0)
+n = 2000
+G = [[] for i in range(n)]
+for k in range(6000):
+    u, v, w = random.randrange(n), random.randrange(n), random.randint(1, 50)
+    G[u].append((v, w))
+    G[v].append((u, w))
+for f in [dijkstra_liste, dijkstra_tas]:
+    t = time.perf_counter()
+    d = f(G, 0)
+    print(f.__name__, round(time.perf_counter() - t, 3), &quot;s ; distance de 0 à 1999 :&quot;, d[1999])</code></pre></figure></section><section class="part" id="p4"><h2><span class="n">4</span>L&#x27;algorithme A*</h2><p>Pour aller de <span class="tx">s</span> à <strong>une seule</strong> arrivée <span class="nobr"><span class="tx">t</span>,</span> l&#x27;algorithme de Dijkstra explore tous les sommets plus proches de <span class="tx">s</span> que <span class="nobr"><span class="tx">t</span>,</span> dans toutes les directions. Sur une carte, il explore un disque autour du départ, alors qu&#x27;on sait dans quelle direction se trouve l&#x27;arrivée.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Heuristique, algorithme A*</span></div><div class="md"><p>Une <strong>heuristique</strong> est une fonction <span class="tx">h</span> qui estime la distance de chaque sommet <span class="tx">v</span> à l&#x27;arrivée <span class="nobr"><span class="tx">t</span>.</span> L&#x27;algorithme <strong>A</strong>* est l&#x27;algorithme de Dijkstra dans lequel le sommet traité à chaque étape est celui qui minimise <span class="tx">f(v) = </span> <code>dist[v]</code> <span class="nobr"><span class="tx">+ h(v)</span> :</span> la distance déjà parcourue depuis <span class="nobr"><span class="tx">s</span>,</span> plus l&#x27;estimation de la distance restante. On s&#x27;arrête dès que <span class="tx">t</span> est traité.</p></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Heuristique admissible et cohérente</span></div><div class="md"><ul><li><span class="tx">h</span> est <strong>admissible</strong> si elle ne surestime jamais : <span class="tx">h(v) \leqslant \delta(v, t)</span> pour tout <span class="tx">v</span> (et <span class="nobr"><span class="tx">h(t) = 0</span>).</span></li><li><span class="tx">h</span> est <strong>cohérente</strong> (ou monotone) si <span class="tx">h(u) \leqslant w(u, v) + h(v)</span> pour toute arête <span class="nobr"><span class="tx">(u, v)</span> :</span> l&#x27;estimation ne baisse pas plus vite qu&#x27;on n&#x27;avance. Une heuristique cohérente avec <span class="tx">h(t) = 0</span> est admissible.</li></ul></div></div><p>Sur une grille où l&#x27;on se déplace d&#x27;une case vers le haut, le bas, la gauche ou la droite, la <strong>distance de Manhattan</strong> <span class="tx">h(i, j) = |i - i_t| + |j - j_t|</span> est cohérente : les murs ne peuvent qu&#x27;allonger les trajets. Sur une carte, la distance à vol d&#x27;oiseau joue le même rôle.</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">A* avec une heuristique cohérente</span></div><div class="md"><p>Si les poids sont positifs et l&#x27;heuristique <span class="tx">h</span> cohérente, l&#x27;algorithme A* trouve un plus court chemin de <span class="tx">s</span> à <span class="nobr"><span class="tx">t</span>.</span> Avec <span class="nobr"><span class="tx">h = 0</span>,</span> c&#x27;est exactement l&#x27;algorithme de Dijkstra.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Avec une heuristique cohérente, A* est l&#x27;algorithme de Dijkstra appliqué au graphe où chaque poids <span class="tx">w(u, v)</span> est remplacé par <span class="nobr"><span class="tx">w&#x27;(u, v) = w(u, v) + h(v) - h(u)</span>,</span> qui est positif.</p><p><strong>Les nouveaux poids.</strong> La cohérence dit exactement que <span class="nobr"><span class="tx">w&#x27;(u, v) \geqslant 0</span>.</span> Le long d&#x27;un chemin de <span class="tx">s</span> à <span class="nobr"><span class="tx">v</span>,</span> les termes en <span class="tx">h</span> se télescopent : le nouveau poids vaut l&#x27;ancien plus <span class="nobr"><span class="tx">h(v) - h(s)</span>.</span> Pour une même arrivée <span class="nobr"><span class="tx">t</span>,</span> tous les chemins sont décalés de la même quantité <span class="nobr"><span class="tx">h(t) - h(s)</span> :</span> les plus courts chemins de <span class="tx">s</span> à <span class="tx">t</span> sont les mêmes.</p><p><strong>Le même ordre de traitement.</strong> Dans le nouveau graphe, la distance provisoire de <span class="tx">v</span> est <code>dist[v]</code> <span class="nobr"><span class="tx">+ h(v) - h(s)</span> :</span> choisir le minimum revient à choisir le minimum de <code>dist[v]</code> <span class="nobr"><span class="tx">+ h(v)</span>.</span> Dijkstra étant correct pour des poids positifs, A* l&#x27;est aussi.</p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : A* contre Dijkstra sur une grille</div><pre><code>import heapq, math
+
+def chemin_grille(grille, dep, arr, h):
+    &quot;&quot;&quot;A* sur une grille (&#x27;#&#x27; = mur) ; renvoie la distance et le nombre de cases traitées.&quot;&quot;&quot;
+    H, W = len(grille), len(grille[0])
+    dist = {dep: 0}
+    T = [(h(dep), h(dep), dep)]
+    traitees = set()
+    while len(T) &gt; 0:
+        f, hu, u = heapq.heappop(T)
+        if u in traitees:
+            continue
+        traitees.add(u)
+        if u == arr:
+            return dist[u], len(traitees)
+        i, j = u
+        for v in [(i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)]:
+            a, b = v
+            if 0 &lt;= a &lt; H and 0 &lt;= b &lt; W and grille[a][b] == &quot;.&quot; and dist[u] + 1 &lt; dist.get(v, math.inf):
+                dist[v] = dist[u] + 1
+                heapq.heappush(T, (dist[v] + h(v), h(v), v))
+    return None, len(traitees)
+
+grille = [&quot;.&quot; * 60] * 60
+arr = (59, 59)
+print(&quot;Dijkstra :&quot;, chemin_grille(grille, (0, 0), arr, lambda v: 0))
+print(&quot;A*       :&quot;, chemin_grille(grille, (0, 0), arr, lambda v: abs(v[0] - arr[0]) + abs(v[1] - arr[1])))</code></pre></figure><p>Dijkstra traite les 3600 cases avant d&#x27;atteindre le coin opposé ; A* n&#x27;en traite qu&#x27;une centaine, en allant droit au but. En cas d&#x27;égalité de <span class="nobr"><span class="tx">f</span>,</span> on départage par la plus petite valeur de <span class="tx">h</span> (la case la plus proche du but) : d&#x27;où les triplets <code>(f, h, case)</code> dans la file.</p><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Choisir l&#x27;heuristique</span></div><div class="md"><p>Plus l&#x27;heuristique est proche de la vraie distance, moins A* explore de sommets ; avec la distance exacte, il n&#x27;explorerait que le plus court chemin. Mais une heuristique qui surestime peut faire manquer le plus court chemin. A* sert dans les GPS, les jeux vidéo (déplacement des personnages) et la résolution de casse-têtes.</p></div></div></section><section class="part" id="p5"><h2><span class="n">5</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Distance pondérée</td><td>plus petit poids d&#x27;un chemin ; poids positifs ; le parcours en largeur ne suffit plus</td></tr><tr><td>Sous-chemins</td><td>un morceau de plus court chemin est un plus court chemin</td></tr><tr><td>Dijkstra</td><td>traiter le non traité de plus petite <code>dist</code>, puis relâcher : <code>dist[v] = min(dist[v], dist[u] + w)</code></td></tr><tr><td>Correction</td><td>quand <span class="tx">u</span> est traité, <code>dist[u]</code> <span class="tx">= \delta(s, u)</span> (poids positifs)</td></tr><tr><td>Version liste</td><td>minimum en <span class="tx">O(n)</span> à chaque étape : <span class="tx">O(n^2 + m)</span></td></tr><tr><td>Version tas</td><td><code>heapq.heappush(T, (d, v))</code>, <code>heapq.heappop(T)</code> ; ignorer les entrées périmées ; <span class="tx">O((n + m) \log n)</span></td></tr><tr><td>Itinéraire</td><td><code>parent[v] = u</code> à chaque amélioration, puis remonter depuis l&#x27;arrivée</td></tr><tr><td>Poids négatifs</td><td>Dijkstra peut se tromper</td></tr><tr><td>A*</td><td>traiter le sommet qui minimise <code>dist[v]</code> <span class="nobr"><span class="tx">+ h(v)</span> ;</span> s&#x27;arrêter à l&#x27;arrivée</td></tr><tr><td>Heuristique</td><td>admissible : ne surestime pas ; cohérente : <span class="nobr"><span class="tx">h(u) \leqslant w(u, v) + h(v)</span> ;</span> Manhattan sur une grille</td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">18 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Le sommet suivant</h3><div class="md"><p>Écrire <code>suivant(dist, traite)</code> qui renvoie l&#x27;indice du sommet <strong>non traité</strong> de plus petite distance finie (le plus petit indice en cas d&#x27;égalité), ou <code>None</code> s&#x27;il n&#x27;y en a pas. C&#x27;est l&#x27;étape de choix de l&#x27;algorithme de Dijkstra.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import math
+
+def suivant(dist, traite):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours les indices en gardant le meilleur candidat <code>u</code> (au départ <code>None</code>) ; <code>v</code> le remplace s&#x27;il n&#x27;est pas traité, si <code>dist[v] &lt; math.inf</code>, et si <code>u is None or dist[v] &lt; dist[u]</code> (inégalité stricte, pour garder le premier en cas d&#x27;égalité).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def suivant(dist, traite):
+    u = None
+    for v in range(len(dist)):
+        if not traite[v] and dist[v] &lt; math.inf and (u is None or dist[v] &lt; dist[u]):
+            u = v
+    return u</code></pre></figure><p>Cette recherche coûte <span class="nobr"><span class="tx">O(n)</span> ;</span> répétée <span class="tx">n</span> fois, elle donne le coût <span class="tx">O(n^2)</span> de la version simple de l&#x27;algorithme de Dijkstra.</p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Relâcher les arêtes</h3><div class="md"><p>Écrire <code>relacher(G, u, dist, parent)</code> qui relâche toutes les arêtes partant de <code>u</code> : pour chaque couple <code>(v, w)</code> de <code>G[u]</code>, si passer par <code>u</code> améliore <code>dist[v]</code>, mettre à jour <code>dist[v]</code> et <code>parent[v]</code>. La fonction modifie les listes en place et ne renvoie rien.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def relacher(G, u, dist, parent):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour chaque <code>(v, w)</code> de <code>G[u]</code> : si <code>dist[u] + w &lt; dist[v]</code>, alors <code>dist[v] = dist[u] + w</code> et <code>parent[v] = u</code>. Comme les listes sont modifiées en place, l&#x27;appelant voit les changements.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def relacher(G, u, dist, parent):
+    for (v, w) in G[u]:
+        if dist[u] + w &lt; dist[v]:
+            dist[v] = dist[u] + w
+            parent[v] = u</code></pre></figure><p>Depuis 2, la distance de 5 passe de 14 à 11 (par <span class="nobr"><span class="tx">0 - 2 - 5</span>),</span> celle de 3 de l&#x27;infini à 20, mais celle de 1 reste 7 : <span class="tx">9 + 10 = 19</span> n&#x27;améliore rien.</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Reconstruire l&#x27;itinéraire</h3><div class="md"><p>La liste <code>parent</code> a été remplie par l&#x27;algorithme de Dijkstra depuis <code>s</code> (<code>parent[s]</code> vaut <code>None</code>, ainsi que le parent des sommets inaccessibles). Écrire <code>itineraire(parent, s, t)</code> qui renvoie la liste des sommets du plus court chemin de <code>s</code> à <code>t</code>, ou <code>None</code> si <code>t</code> est inaccessible.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def itineraire(parent, s, t):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Si <code>t != s</code> et <code>parent[t] is None</code>, <code>t</code> est inaccessible. Sinon, pars de <code>t</code>, ajoute les parents successifs jusqu&#x27;à <code>s</code>, puis renverse la liste.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def itineraire(parent, s, t):
+    if t != s and parent[t] is None:
+        return None
+    ch = [t]
+    while ch[-1] != s:
+        ch.append(parent[ch[-1]])
+    ch.reverse()
+    return ch</code></pre></figure><p>Renverser une fois à la fin coûte <span class="tx">O(k)</span> pour un chemin de <span class="tx">k</span> sommets ; insérer chaque sommet en tête (<code>insert(0, …)</code>) coûterait <span class="nobr"><span class="tx">O(k^2)</span>,</span> ce que le dernier test (100 000 sommets) rendrait très lent.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>La file de priorité</h3><div class="md"><p>Avec le module <code>heapq</code> uniquement, écrire <code>k_plus_petits(L, k)</code>, la liste croissante des <code>k</code> plus petits éléments de <code>L</code> (<span class="tx">k \leqslant</span> <code>len(L)</code>), puis <code>ordre_des_taches(T)</code>, qui reçoit une liste de couples <code>(priorite, nom)</code> et renvoie la liste des noms dans l&#x27;ordre où on les traite (priorités croissantes, puis ordre alphabétique en cas d&#x27;égalité).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import heapq
+
+def k_plus_petits(L, k):
+    pass
+
+def ordre_des_taches(T):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Ajoute tous les éléments dans un tas avec <code>heapq.heappush(T, x)</code>, puis retire <code>k</code> fois le minimum avec <code>heapq.heappop(T)</code>. Les couples <code>(priorite, nom)</code> se comparent d&#x27;abord par la priorité, puis par le nom.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import heapq
+
+def k_plus_petits(L, k):
+    T = []
+    for x in L:
+        heapq.heappush(T, x)
+    return [heapq.heappop(T) for i in range(k)]
+
+def ordre_des_taches(T):
+    H = []
+    for t in T:
+        heapq.heappush(H, t)
+    R = []
+    while len(H) &gt; 0:
+        p, nom = heapq.heappop(H)
+        R.append(nom)
+    return R</code></pre></figure><p>Chaque opération coûte <span class="nobr"><span class="tx">O(\log n)</span> :</span> <span class="tx">n</span> ajouts et <span class="tx">k</span> retraits font <span class="nobr"><span class="tx">O((n + k) \log n)</span>.</span> Retirer tous les éléments un par un donne un tri, le <strong>tri par tas</strong>, en <span class="nobr"><span class="tx">O(n \log n)</span>.</span></p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Estimer la distance restante</h3><div class="md"><p>Écrire, pour deux cases <code>a = (i, j)</code> et <code>b = (k, l)</code>, <code>manhattan(a, b)</code> <span class="nobr"><span class="tx">= |i - k| + |j - l|</span>,</span> <code>vol_oiseau(a, b)</code>, la distance euclidienne, et <code>tchebychev(a, b)</code> <span class="nobr"><span class="tx">= \max(|i - k|, |j - l|)</span>.</span> Puis <code>admissible(h, dist)</code> qui teste si l&#x27;heuristique <code>h</code> (liste) ne surestime jamais la vraie distance à l&#x27;arrivée <code>dist</code> (liste, avec <code>math.inf</code> pour les sommets qui ne l&#x27;atteignent pas).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import math
+
+def manhattan(a, b):
+    pass
+
+def vol_oiseau(a, b):
+    pass
+
+def tchebychev(a, b):
+    pass
+
+def admissible(h, dist):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>abs</code>, <code>math.sqrt</code> et <code>max</code> suffisent. Pour <code>admissible</code>, il faut <code>h[v] &lt;= dist[v]</code> pour chaque sommet <code>v</code> ; la comparaison avec <code>math.inf</code> fonctionne directement.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def manhattan(a, b):
+    return abs(a[0] - b[0]) + abs(a[1] - b[1])
+
+def vol_oiseau(a, b):
+    return math.sqrt((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2)
+
+def tchebychev(a, b):
+    return max(abs(a[0] - b[0]), abs(a[1] - b[1]))
+
+def admissible(h, dist):
+    for v in range(len(h)):
+        if h[v] &gt; dist[v]:
+            return False
+    return True</code></pre></figure><p>Sur une grille à 4 directions, les trois heuristiques sont admissibles, et Manhattan est la plus précise : <span class="nobr"><span class="tx">\text{tchebychev} \leqslant \text{vol\_oiseau} \leqslant \text{manhattan} \leqslant \delta</span>.</span> Si les déplacements en diagonale sont permis (au même coût), Manhattan surestime, et c&#x27;est Tchebychev qui convient.</p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Le moins d&#x27;arêtes n&#x27;est pas le plus court</h3><div class="md"><p>Le graphe pondéré <code>G</code> est donné par listes de couples. Écrire <code>poids(G, ch)</code>, le poids du chemin <code>ch</code> (supposé valide), <code>le_plus_leger(G, chemins)</code>, le chemin de plus petit poids parmi une liste de chemins, et <code>le_moins_d_aretes(chemins)</code>, celui qui a le moins d&#x27;arêtes (le premier en cas d&#x27;égalité).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def poids(G, ch):
+    pass
+
+def le_plus_leger(G, chemins):
+    pass
+
+def le_moins_d_aretes(chemins):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour le poids, cherche le poids de chaque arête <code>(ch[i], ch[i + 1])</code> dans la liste <code>G[ch[i]]</code>. Pour les deux autres fonctions, parcours les chemins en gardant le meilleur, avec une comparaison stricte.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def poids(G, ch):
+    total = 0
+    for i in range(len(ch) - 1):
+        for (v, w) in G[ch[i]]:
+            if v == ch[i + 1]:
+                total = total + w
+    return total
+
+def le_plus_leger(G, chemins):
+    meilleur = chemins[0]
+    for c in chemins:
+        if poids(G, c) &lt; poids(G, meilleur):
+            meilleur = c
+    return meilleur
+
+def le_moins_d_aretes(chemins):
+    meilleur = chemins[0]
+    for c in chemins:
+        if len(c) &lt; len(meilleur):
+            meilleur = c
+    return meilleur</code></pre></figure><p>Le chemin <span class="tx">0 - 5 - 4</span> n&#x27;a que 2 arêtes, mais pèse 23 ; <span class="tx">0 - 2 - 5 - 4</span> en a 3 et pèse 20. Le parcours en largeur trouverait le premier : il faut l&#x27;algorithme de Dijkstra.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>L&#x27;algorithme de Dijkstra</h3><div class="md"><p>Écrire <code>dijkstra(G, s)</code> (version avec une liste : recherche du minimum à chaque étape) qui renvoie la liste des distances depuis <code>s</code>, avec <code>math.inf</code> pour les sommets inaccessibles. Le graphe peut être orienté.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import math
+
+def dijkstra(G, s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>dist</code> à <code>math.inf</code> partout sauf <code>dist[s] = 0</code>, et <code>traite</code> à <code>False</code>. Répète : choisis le non traité de plus petite distance finie (s&#x27;il n&#x27;y en a pas, c&#x27;est fini), marque-le, relâche ses arêtes.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def dijkstra(G, s):
+    n = len(G)
+    dist = [math.inf] * n
+    dist[s] = 0
+    traite = [False] * n
+    while True:
+        u = None
+        for v in range(n):
+            if not traite[v] and dist[v] &lt; math.inf and (u is None or dist[v] &lt; dist[u]):
+                u = v
+        if u is None:
+            return dist
+        traite[u] = True
+        for (v, w) in G[u]:
+            if dist[u] + w &lt; dist[v]:
+                dist[v] = dist[u] + w</code></pre></figure><p>Le dernier test est une chaîne de 2000 sommets : <span class="tx">2000^2 = 4 \times 10^6</span> examens pour la recherche des minimums, encore raisonnable. Pour <span class="tx">10^5</span> sommets, il faudra une file de priorité. Les poids nuls ne posent pas de problème.</p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Distance et itinéraire</h3><div class="md"><p>Écrire <code>plus_court(G, s, t)</code> qui renvoie le couple <code>(d, ch)</code> : la distance de <code>s</code> à <code>t</code> et la liste des sommets d&#x27;un plus court chemin, ou <code>(math.inf, None)</code> si <code>t</code> est inaccessible. On peut s&#x27;arrêter dès que <code>t</code> est traité.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import math
+
+def plus_court(G, s, t):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Reprends l&#x27;algorithme de Dijkstra en ajoutant une liste <code>parent</code>, mise à jour à chaque amélioration. Quand le sommet choisi est <code>t</code>, remonte les parents de <code>t</code> à <code>s</code> et renverse.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def plus_court(G, s, t):
+    n = len(G)
+    dist = [math.inf] * n
+    parent = [None] * n
+    dist[s] = 0
+    traite = [False] * n
+    while True:
+        u = None
+        for v in range(n):
+            if not traite[v] and dist[v] &lt; math.inf and (u is None or dist[v] &lt; dist[u]):
+                u = v
+        if u is None:
+            return math.inf, None
+        if u == t:
+            ch = [t]
+            while ch[-1] != s:
+                ch.append(parent[ch[-1]])
+            ch.reverse()
+            return dist[t], ch
+        traite[u] = True
+        for (v, w) in G[u]:
+            if dist[u] + w &lt; dist[v]:
+                dist[v] = dist[u] + w
+                parent[v] = u</code></pre></figure><p>S&#x27;arrêter dès que <code>t</code> est choisi est correct : sa distance est alors définitive. On évite de traiter les sommets plus lointains que <code>t</code>.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Avec une matrice</h3><div class="md"><p>Le graphe est donné par sa matrice des poids <code>M</code> (<code>math.inf</code> en l&#x27;absence d&#x27;arête, 0 sur la diagonale). Écrire <code>dijkstra_matrice(M, s)</code>, qui renvoie la liste des distances depuis <code>s</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import math
+
+def dijkstra_matrice(M, s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Même algorithme ; les voisins de <code>u</code> sont les <code>v</code> tels que <code>M[u][v] &lt; math.inf</code> (et <code>v != u</code>). Relâcher une arête : <code>dist[u] + M[u][v] &lt; dist[v]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def dijkstra_matrice(M, s):
+    n = len(M)
+    dist = [math.inf] * n
+    dist[s] = 0
+    traite = [False] * n
+    while True:
+        u = None
+        for v in range(n):
+            if not traite[v] and dist[v] &lt; math.inf and (u is None or dist[v] &lt; dist[u]):
+                u = v
+        if u is None:
+            return dist
+        traite[u] = True
+        for v in range(n):
+            if dist[u] + M[u][v] &lt; dist[v]:
+                dist[v] = dist[u] + M[u][v]</code></pre></figure><p>Avec une matrice, relâcher les arêtes de <code>u</code> coûte <span class="nobr"><span class="tx">O(n)</span> :</span> le total reste <span class="nobr"><span class="tx">O(n^2)</span>,</span> comme la recherche des minimums. Le test <code>dist[u] + M[u][v] &lt; dist[v]</code> est faux automatiquement quand <code>M[u][v]</code> est infini.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Avec un tas</h3><div class="md"><p>Écrire <code>dijkstra_tas(G, s)</code> avec une file de priorité (<code>heapq</code>), en ignorant les entrées périmées. Elle doit traiter un graphe de 20 000 sommets et 60 000 arêtes en moins d&#x27;une seconde : la version avec une liste est trop lente ici.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import heapq, math
+
+def dijkstra_tas(G, s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>File <code>T = [(0, s)]</code>. Tant qu&#x27;elle n&#x27;est pas vide : <code>d, u = heapq.heappop(T)</code> ; si <code>d &gt; dist[u]</code>, passe au suivant (<code>continue</code>). Sinon, pour chaque <code>(v, w)</code> de <code>G[u]</code> qui améliore <code>dist[v]</code>, mets à jour et ajoute <code>(dist[v], v)</code> à la file.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import heapq, math
+
+def dijkstra_tas(G, s):
+    dist = [math.inf] * len(G)
+    dist[s] = 0
+    T = [(0, s)]
+    while len(T) &gt; 0:
+        d, u = heapq.heappop(T)
+        if d &gt; dist[u]:
+            continue
+        for (v, w) in G[u]:
+            if d + w &lt; dist[v]:
+                dist[v] = d + w
+                heapq.heappush(T, (dist[v], v))
+    return dist</code></pre></figure><p>Les deux derniers tests vérifient le résultat sans le connaître à l&#x27;avance : <code>dist[s] = 0</code>, aucune arête ne permet d&#x27;améliorer une distance, et chaque distance finie est atteinte par une arête depuis un voisin. Avec des poids strictement positifs, ces conditions garantissent que ce sont les vraies distances : c&#x27;est un <strong>certificat</strong> de correction.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Le plus proche hôpital</h3><div class="md"><p>Dans un réseau routier <code>G</code> (listes de couples, non orienté), plusieurs sommets abritent un hôpital. Écrire <code>distance_hopital(G, H)</code> qui renvoie, pour chaque sommet, la distance à l&#x27;hôpital <strong>le plus proche</strong> (<code>math.inf</code> s&#x27;il n&#x27;y en a aucun d&#x27;accessible), en un seul appel de l&#x27;algorithme de Dijkstra.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import heapq, math
+
+def distance_hopital(G, H):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Au lieu de partir d&#x27;un seul sommet, mets <strong>tous</strong> les hôpitaux dans la file au départ, avec la distance 0. Tout se passe comme si l&#x27;on ajoutait un sommet fictif relié à chaque hôpital par une arête de poids 0.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import heapq, math
+
+def distance_hopital(G, H):
+    dist = [math.inf] * len(G)
+    T = []
+    for h in H:
+        dist[h] = 0
+        heapq.heappush(T, (0, h))
+    while len(T) &gt; 0:
+        d, u = heapq.heappop(T)
+        if d &gt; dist[u]:
+            continue
+        for (v, w) in G[u]:
+            if d + w &lt; dist[v]:
+                dist[v] = d + w
+                heapq.heappush(T, (dist[v], v))
+    return dist</code></pre></figure><p>Lancer l&#x27;algorithme depuis chaque hôpital puis prendre le minimum coûterait autant de fois plus cher qu&#x27;il y a d&#x27;hôpitaux. La version à sources multiples sert aussi à calculer des zones d&#x27;influence (quel hôpital, quelle école, quel entrepôt est le plus proche de chaque adresse).</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Le chemin le plus fiable</h3><div class="md"><p>Dans un réseau de communication, chaque liaison <code>(v, p)</code> de <code>G[u]</code> fonctionne avec une probabilité <code>p</code> comprise entre 0 et 1 (exclu pour 0), indépendamment des autres. La fiabilité d&#x27;un chemin est le <strong>produit</strong> des probabilités de ses liaisons. Écrire <code>plus_fiable(G, s, t)</code> qui renvoie la plus grande fiabilité d&#x27;un chemin de <code>s</code> à <code>t</code> (0 si <code>t</code> est inaccessible), en adaptant l&#x27;algorithme de Dijkstra.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import heapq
+
+def plus_fiable(G, s, t):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Garde pour chaque sommet la meilleure fiabilité connue <code>f[v]</code> (0 au départ, 1 pour <code>s</code>), et traite à chaque étape le sommet non traité de <strong>plus grande</strong> fiabilité : <code>heapq</code> retirant le plus petit, range <code>(-f[v], v)</code>. Relâcher : si <code>f[u] * p &gt; f[v]</code>, alors <code>f[v] = f[u] * p</code>. Les probabilités étant au plus 1, prolonger un chemin ne peut pas augmenter sa fiabilité : c&#x27;est l&#x27;équivalent des poids positifs.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import heapq
+
+def plus_fiable(G, s, t):
+    f = [0] * len(G)
+    f[s] = 1
+    T = [(-1, s)]
+    while len(T) &gt; 0:
+        m, u = heapq.heappop(T)
+        if -m &lt; f[u]:
+            continue
+        if u == t:
+            return f[u]
+        for (v, p) in G[u]:
+            if f[u] * p &gt; f[v]:
+                f[v] = f[u] * p
+                heapq.heappush(T, (-f[v], v))
+    return f[t]</code></pre></figure><p>Le meilleur chemin de 0 à 3 est <span class="nobr"><span class="tx">0 - 1 - 2 - 3</span>,</span> de fiabilité <span class="nobr"><span class="tx">0{,}9 \times 0{,}9 \times 0{,}95 = 0{,}7695</span>,</span> avec plus de liaisons que <span class="tx">0 - 1 - 3</span> (<span class="nobr"><span class="tx">0{,}54</span>).</span> Autre méthode : avec les poids <span class="nobr"><span class="tx">-\ln p \geqslant 0</span>,</span> le produit devient une somme, et l&#x27;on applique l&#x27;algorithme de Dijkstra tel quel.</p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>La grille des coûts</h3><div class="md"><p>Une grille de chiffres de 1 à 9 donne le coût d&#x27;entrée dans chaque case. On part de la case en haut à gauche (son coût ne compte pas) et l&#x27;on va à la case en bas à droite en se déplaçant vers les quatre cases voisines. Écrire <code>cout_min(grille)</code> (liste de chaînes) qui renvoie le coût total minimal, sans construire le graphe à l&#x27;avance.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import heapq, math
+
+def cout_min(grille):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Les sommets sont les cases <code>(i, j)</code>, et l&#x27;arête vers la case voisine <code>(a, b)</code> a pour poids <code>int(grille[a][b])</code>. Garde les distances dans un dictionnaire (ou une matrice) et mets des triplets <code>(cout, i, j)</code> dans le tas.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Tu peux t&#x27;arrêter dès que la case d&#x27;arrivée sort du tas. Pense à ignorer les entrées périmées (<code>c &gt; dist[(i, j)]</code>). La grille <span class="tx">120 \times 120</span> a 14 400 cases : la version avec une liste ferait environ <span class="tx">2 \times 10^8</span> examens.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import heapq, math
+
+def cout_min(grille):
+    h, w = len(grille), len(grille[0])
+    dist = {(0, 0): 0}
+    T = [(0, 0, 0)]
+    while len(T) &gt; 0:
+        c, i, j = heapq.heappop(T)
+        if c &gt; dist[(i, j)]:
+            continue
+        if (i, j) == (h - 1, w - 1):
+            return c
+        for (a, b) in [(i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)]:
+            if 0 &lt;= a &lt; h and 0 &lt;= b &lt; w:
+                nc = c + int(grille[a][b])
+                if nc &lt; dist.get((a, b), math.inf):
+                    dist[(a, b)] = nc
+                    heapq.heappush(T, (nc, a, b))</code></pre></figure><p>Dans <code>[&quot;19&quot;, &quot;11&quot;]</code>, le chemin direct vers la droite coûte <span class="nobr"><span class="tx">9 + 1 = 10</span>,</span> le détour par le bas <span class="nobr"><span class="tx">1 + 1 = 2</span> :</span> un plus court chemin n&#x27;est pas forcément « monotone ». <code>dist.get((a, b), math.inf)</code> lit la distance, ou l&#x27;infini si la case n&#x27;a pas encore été atteinte.</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Combien de plus courts chemins ?</h3><div class="md"><p>Écrire <code>nb_plus_courts(G, s)</code> qui renvoie, pour chaque sommet <code>v</code>, le <strong>nombre</strong> de plus courts chemins de <code>s</code> à <code>v</code> (0 si <code>v</code> est inaccessible, 1 pour <code>s</code>). Les poids sont strictement positifs. On adapte l&#x27;algorithme de Dijkstra : quand on traite <code>u</code>, on connaît déjà le nombre de plus courts chemins jusqu&#x27;à <code>u</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import heapq, math
+
+def nb_plus_courts(G, s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Garde <code>dist</code> et <code>nb</code>. Quand on traite <code>u</code> et qu&#x27;une arête <code>(v, w)</code> donne <code>dist[u] + w &lt; dist[v]</code>, les plus courts chemins de <code>v</code> passent tous par <code>u</code> : <code>nb[v] = nb[u]</code>. Si <code>dist[u] + w == dist[v]</code>, on a trouvé d&#x27;autres plus courts chemins : <code>nb[v] += nb[u]</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Cela n&#x27;est juste que si <code>nb[u]</code> est définitif au moment où l&#x27;on traite <code>u</code> : c&#x27;est le cas car tous les prédécesseurs de <code>u</code> sur un plus court chemin sont plus proches de <code>s</code> (poids strictement positifs), donc traités avant. Utilise un tas et ignore les entrées périmées pour ne traiter chaque sommet qu&#x27;une fois.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import heapq, math
+
+def nb_plus_courts(G, s):
+    n = len(G)
+    dist = [math.inf] * n
+    nb = [0] * n
+    dist[s], nb[s] = 0, 1
+    traite = [False] * n
+    T = [(0, s)]
+    while len(T) &gt; 0:
+        d, u = heapq.heappop(T)
+        if traite[u]:
+            continue
+        traite[u] = True
+        for (v, w) in G[u]:
+            if d + w &lt; dist[v]:
+                dist[v] = d + w
+                nb[v] = nb[u]
+                heapq.heappush(T, (dist[v], v))
+            elif d + w == dist[v]:
+                nb[v] = nb[v] + nb[u]
+    return nb</code></pre></figure><p>Sur la grille <span class="tx">15 \times 15</span> à poids 1, un plus court chemin d&#x27;un coin au coin opposé fait 14 pas vers le bas et 14 vers la droite, dans un ordre quelconque : il y en a <span class="nobr"><span class="tx">\binom{28}{14} = 40\,116\,600</span>.</span> Énumérer les chemins serait impossible ; les compter se fait en <span class="nobr"><span class="tx">O((n + m) \log n)</span>.</span></p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Des poids négatifs</h3><div class="md"><p>Quand certains arcs ont un poids négatif, l&#x27;algorithme de <strong>Bellman-Ford</strong> relâche <strong>tous</strong> les arcs, <span class="tx">n - 1</span> fois de suite : un plus court chemin a au plus <span class="tx">n - 1</span> arcs. Si un <span class="tx">n</span>-ième passage améliore encore une distance, il existe un cycle de poids négatif accessible, et les distances n&#x27;existent pas. Écrire <code>bellman_ford(n, arcs, s)</code> (arcs : triplets <code>(u, v, w)</code> d&#x27;un graphe orienté) qui renvoie la liste des distances, ou <code>None</code> en cas de cycle négatif accessible depuis <code>s</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import math
+
+def bellman_ford(n, arcs, s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p><code>dist</code> à l&#x27;infini sauf <code>dist[s] = 0</code>. Répète <span class="tx">n - 1</span> fois : pour chaque arc <code>(u, v, w)</code>, si <code>dist[u] + w &lt; dist[v]</code>, mets à jour. Attention : <code>math.inf + (-1)</code> vaut encore <code>math.inf</code>, mais ne relâche que depuis un sommet atteint (<code>dist[u] &lt; math.inf</code>) pour plus de clarté.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Après les <span class="tx">n - 1</span> passages, fais un passage de plus : si un arc améliore encore une distance, renvoie <code>None</code>. Pour gagner du temps, tu peux t&#x27;arrêter dès qu&#x27;un passage ne change rien.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def bellman_ford(n, arcs, s):
+    dist = [math.inf] * n
+    dist[s] = 0
+    for k in range(n - 1):
+        change = False
+        for (u, v, w) in arcs:
+            if dist[u] &lt; math.inf and dist[u] + w &lt; dist[v]:
+                dist[v] = dist[u] + w
+                change = True
+        if not change:
+            break
+    for (u, v, w) in arcs:
+        if dist[u] &lt; math.inf and dist[u] + w &lt; dist[v]:
+            return None
+    return dist</code></pre></figure><p>Le coût est <span class="nobr"><span class="tx">O(nm)</span>,</span> bien plus que Dijkstra. Dans le premier test, Dijkstra donnerait 4 pour le sommet 1 au lieu de 2. Le dernier test (arcs donnés à l&#x27;envers) montre pourquoi il faut jusqu&#x27;à <span class="tx">n - 1</span> passages : chaque passage ne fait avancer l&#x27;information que d&#x27;un arc.</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>A* sur une grille</h3><div class="md"><p>Écrire <code>a_etoile(grille, dep, arr, h)</code> qui applique l&#x27;algorithme A* sur une grille (<code>&quot;#&quot;</code> mur, <code>&quot;.&quot;</code> libre, déplacements de coût 1 vers les quatre voisines) avec l&#x27;heuristique <code>h</code> (une fonction d&#x27;une case), et renvoie le couple <code>(distance, nb)</code>, où <code>nb</code> est le nombre de cases traitées (retirées du tas pour la première fois), arrivée comprise. La distance vaut <code>None</code> si l&#x27;arrivée est inaccessible. Dans le tas, on range des triplets <code>(dist + h, h, case)</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import heapq, math
+
+def a_etoile(grille, dep, arr, h):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>C&#x27;est l&#x27;algorithme de Dijkstra avec un tas, avec deux différences : la priorité d&#x27;une case <code>v</code> est <code>dist[v] + h(v)</code>, et l&#x27;on s&#x27;arrête quand l&#x27;arrivée est traitée. Garde l&#x27;ensemble des cases déjà traitées pour les compter et ignorer les entrées périmées.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Départ : <code>dist = {dep: 0}</code>, tas <code>[(h(dep), h(dep), dep)]</code>. Quand on retire <code>(f, hu, u)</code> : si <code>u</code> est déjà traité, on l&#x27;ignore ; sinon on l&#x27;ajoute aux traitées ; si c&#x27;est l&#x27;arrivée, on renvoie <code>(dist[u], len(traitees))</code>. Sinon on relâche les quatre voisines libres.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import heapq, math
+
+def a_etoile(grille, dep, arr, h):
+    H, W = len(grille), len(grille[0])
+    dist = {dep: 0}
+    T = [(h(dep), h(dep), dep)]
+    traitees = set()
+    while len(T) &gt; 0:
+        f, hu, u = heapq.heappop(T)
+        if u in traitees:
+            continue
+        traitees.add(u)
+        if u == arr:
+            return dist[u], len(traitees)
+        i, j = u
+        for v in [(i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)]:
+            a, b = v
+            if 0 &lt;= a &lt; H and 0 &lt;= b &lt; W and grille[a][b] == &quot;.&quot; and dist[u] + 1 &lt; dist.get(v, math.inf):
+                dist[v] = dist[u] + 1
+                heapq.heappush(T, (dist[v] + h(v), h(v), v))
+    return None, len(traitees)</code></pre></figure><p>Sur la grille vide, A* traite environ 120 cases, Dijkstra (heuristique nulle) les 3600. Avec des murs, A* doit contourner, mais reste guidé. Départager les égalités de <code>f</code> par le plus petit <code>h</code> évite d&#x27;explorer les nombreuses cases de même priorité.</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Le bon de réduction</h3><div class="md"><p>Des routes à péage <code>(u, v, prix)</code> relient <code>n</code> villes (dans les deux sens). On possède <strong>un</strong> bon de réduction, utilisable sur une seule route : son prix devient <code>prix // 2</code>. Écrire <code>trajet_avec_bon(n, routes, s, t)</code> qui renvoie le coût minimal d&#x27;un trajet de <code>s</code> à <code>t</code>, ou <code>None</code>. L&#x27;idée : un <strong>graphe d&#x27;états</strong> dont les sommets sont les couples (ville, bon déjà utilisé ou non).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import heapq, math
+
+def trajet_avec_bon(n, routes, s, t):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>L&#x27;état <code>(v, 0)</code> signifie « en <code>v</code>, bon encore disponible », <code>(v, 1)</code> « bon déjà utilisé ». Depuis <code>(u, k)</code>, une route <code>(u, v, p)</code> mène à <code>(v, k)</code> pour le prix <code>p</code>, et, si <code>k == 0</code>, aussi à <code>(v, 1)</code> pour le prix <code>p // 2</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Applique l&#x27;algorithme de Dijkstra avec un tas sur ces <span class="tx">2n</span> états, depuis <code>(s, 0)</code>, et arrête-toi au premier état <code>(t, k)</code> retiré du tas (avec ou sans bon). Construis d&#x27;abord les listes d&#x27;adjacence à partir des routes.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import heapq, math
+
+def trajet_avec_bon(n, routes, s, t):
+    G = [[] for i in range(n)]
+    for (u, v, p) in routes:
+        G[u].append((v, p))
+        G[v].append((u, p))
+    dist = {(s, 0): 0}
+    T = [(0, s, 0)]
+    while len(T) &gt; 0:
+        c, u, k = heapq.heappop(T)
+        if c &gt; dist[(u, k)]:
+            continue
+        if u == t:
+            return c
+        for (v, p) in G[u]:
+            options = [(k, c + p)]
+            if k == 0:
+                options.append((1, c + p // 2))
+            for (nk, nc) in options:
+                if nc &lt; dist.get((v, nk), math.inf):
+                    dist[(v, nk)] = nc
+                    heapq.heappush(T, (nc, v, nk))
+    return None</code></pre></figure><p>Sans bon, le meilleur trajet du premier test coûte 20 (<span class="nobr"><span class="tx">0 - 1 - 3</span>) ;</span> avec le bon, il vaut mieux passer par 1 et réduire une route de 10, pour 15, plutôt que de réduire la route de 30 (<span class="nobr"><span class="tx">3 + 15 = 18</span>).</span> Le graphe d&#x27;états a deux « étages » reliés par les routes réduites, toujours de l&#x27;étage 0 vers l&#x27;étage 1 : le bon ne sert qu&#x27;une fois.</p></div></details></article><article class="exo" id="ex18"><div class="exo-h"><span class="exo-n">Exercice 18</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Le taquin</h3><div class="md"><p>Le taquin <span class="tx">3 \times 3</span> a 8 pièces numérotées et une case vide (0) ; un coup fait glisser dans la case vide une pièce voisine. Un état est le tuple des 9 cases ligne par ligne ; le but est <code>(1, 2, 3, 4, 5, 6, 7, 8, 0)</code>. Écrire <code>voisins(e)</code> (la liste des états atteints en un coup, dans un ordre quelconque), <code>h_manhattan(e)</code> (somme, pour chaque pièce, de la distance de Manhattan entre sa case et sa case dans le but) et <code>taquin(e)</code>, le nombre minimal de coups pour atteindre le but, par l&#x27;algorithme A*.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import heapq, math
+
+BUT = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+
+def voisins(e):
+    pass
+
+def h_manhattan(e):
+    pass
+
+def taquin(e):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p><code>voisins</code> : trouve l&#x27;indice <code>k</code> de 0, ses coordonnées <code>(i, j) = divmod(k, 3)</code>, et pour chaque case voisine <code>(a, b)</code> dans la grille, échange les cases <code>k</code> et <code>3 * a + b</code> dans une copie (liste), convertie en tuple. Pour <code>h_manhattan</code>, la pièce <code>x</code> doit aller en <code>divmod(x - 1, 3)</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p><code>taquin</code> : A* sur le graphe implicite des états (tous les coups coûtent 1), avec <code>dist</code> dans un dictionnaire, des couples <code>(dist + h, état)</code> dans le tas, un ensemble des états traités, et arrêt quand on retire <code>BUT</code>. L&#x27;heuristique de Manhattan est cohérente : un coup ne déplace qu&#x27;une pièce d&#x27;une case.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import heapq, math
+
+BUT = (1, 2, 3, 4, 5, 6, 7, 8, 0)
+
+def voisins(e):
+    k = e.index(0)
+    i, j = divmod(k, 3)
+    R = []
+    for (a, b) in [(i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)]:
+        if 0 &lt;= a &lt; 3 and 0 &lt;= b &lt; 3:
+            L = list(e)
+            L[k], L[3 * a + b] = L[3 * a + b], L[k]
+            R.append(tuple(L))
+    return R
+
+def h_manhattan(e):
+    s = 0
+    for k in range(9):
+        x = e[k]
+        if x != 0:
+            i, j = divmod(k, 3)
+            a, b = divmod(x - 1, 3)
+            s = s + abs(i - a) + abs(j - b)
+    return s
+
+def taquin(e):
+    dist = {e: 0}
+    T = [(h_manhattan(e), e)]
+    traites = set()
+    while len(T) &gt; 0:
+        f, u = heapq.heappop(T)
+        if u in traites:
+            continue
+        traites.add(u)
+        if u == BUT:
+            return dist[u]
+        for v in voisins(u):
+            if dist[u] + 1 &lt; dist.get(v, math.inf):
+                dist[v] = dist[u] + 1
+                heapq.heappush(T, (dist[v] + h_manhattan(v), v))
+    return None</code></pre></figure><p>Le taquin a <span class="tx">9!/2 = 181\,440</span> états accessibles, et les plus difficiles demandent 31 coups. Pour ceux-là, A* avec Manhattan ne traite que quelques milliers d&#x27;états, alors qu&#x27;un parcours en largeur les explorerait presque tous. Les tuples servent de clés de dictionnaire. La moitié des positions (par exemple avec 7 et 8 échangés) ne peut pas atteindre le but : A* les explorerait toutes avant de renvoyer <code>None</code>.</p></div></details></article></section>
+    <nav class="pn"><a href="../parcours-de-graphes/"><small>← Chapitre précédent</small>Parcours de graphes</a><a class="nx" href="../bases-de-donnees-requetes-simples/"><small>Chapitre suivant →</small>Bases de données : requêtes simples</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/" aria-current="page">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

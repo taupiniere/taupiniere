@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apprentissage : k plus proches voisins et k-moyennes : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Apprentissage : k plus proches voisins et k-moyennes. Données représentées par des points, distance euclidienne, normalisation ; apprentissage supervisé : algorithme des k plus proches voisins, vote majoritaire, jeux d&#x27;apprentissage et de test, matrice de confusion ; apprentissage…">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/apprentissage-k-plus-proches-voisins-et-k-moyennes/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Apprentissage : k plus proches voisins et k-moyennes : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Apprentissage : k plus proches voisins et k-moyennes. Données représentées par des points, distance euclidienne, normalisation ; apprentissage supervisé : algorithme des k plus proches voisins, vote majoritaire, jeux d&#x27;apprentissage et de test, matrice de confusion ; apprentissage…"><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/apprentissage-k-plus-proches-voisins-et-k-moyennes/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Apprentissage : k plus proches voisins et k-moyennes", "description": "Données représentées par des points, distance euclidienne, normalisation ; apprentissage supervisé : algorithme des k plus proches voisins, vote majoritaire, jeux d'apprentissage et de test, matrice de confusion ; apprentissage non supervisé : algorithme des k-moyennes, inertie, dépendance à l'initialisation.", "url": "https://taupiniere.github.io/taupiniere/informatique/apprentissage-k-plus-proches-voisins-et-k-moyennes/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Apprentissage : k plus proches voisins et k-moyennes", "item": "https://taupiniere.github.io/taupiniere/informatique/apprentissage-k-plus-proches-voisins-et-k-moyennes/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.apprentissage">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Données, points et distances</a><a href="#p2"><span>2</span>Les k plus proches voisins</a><a href="#p3"><span>3</span>Évaluer un classifieur</a><a href="#p4"><span>4</span>L&#x27;algorithme des k-moyennes</a><a href="#p5"><span>5</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 20</div>
+    <h1>Apprentissage : k plus proches voisins et k-moyennes</h1>
+    <p class="desc">Données représentées par des points, distance euclidienne, normalisation ; apprentissage supervisé : algorithme des k plus proches voisins, vote majoritaire, jeux d&#x27;apprentissage et de test, matrice de confusion ; apprentissage non supervisé : algorithme des k-moyennes, inertie, dépendance à l&#x27;initialisation.</p>
+    <a class="app" href="../#ch.apprentissage"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Données, points et distances</h2><p>L&#x27;<strong>apprentissage automatique</strong> consiste à faire « apprendre » à un programme une tâche à partir d&#x27;exemples, plutôt qu&#x27;à lui en donner les règles. On étudie ici deux algorithmes simples, qui reposent sur la même idée : des objets <strong>proches</strong> se ressemblent.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Données, attributs</span></div><div class="md"><p>Chaque objet étudié est décrit par <span class="tx">d</span> nombres, ses <strong>attributs</strong> (des mesures) : c&#x27;est un point de <span class="nobr"><span class="tx">\mathbb{R}^d</span>,</span> représenté en Python par un tuple de <span class="tx">d</span> nombres. Un <strong>jeu de données</strong> est une liste de tels points. Quand les objets sont <strong>étiquetés</strong>, on utilise une liste de couples <code>(point, etiquette)</code>, l&#x27;étiquette étant la <strong>classe</strong> de l&#x27;objet.</p></div></div><p>Dans ce chapitre, la fonction <code>animaux()</code>, disponible dans tous les éditeurs, renvoie 60 mesures <strong>fictives</strong> de petits mammifères : pour chacun, la longueur du corps et celle de la queue (en mm), et l&#x27;espèce (<code>&quot;taupe&quot;</code>, <code>&quot;campagnol&quot;</code> ou <code>&quot;musaraigne&quot;</code>).</p><figure class="code"><div class="code-cap">Exemple à exécuter : Le nuage des mesures</div><pre><code>import matplotlib.pyplot as plt
+
+D = animaux()
+print(len(D), &quot;animaux ; les trois premiers :&quot;, D[:3])
+for espece in [&quot;taupe&quot;, &quot;campagnol&quot;, &quot;musaraigne&quot;]:
+    X = [p[0] for (p, e) in D if e == espece]
+    Y = [p[1] for (p, e) in D if e == espece]
+    plt.scatter(X, Y, label=espece)
+plt.xlabel(&quot;longueur du corps (mm)&quot;)
+plt.ylabel(&quot;longueur de la queue (mm)&quot;)
+plt.legend()
+plt.show()</code></pre></figure><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Distance euclidienne</span></div><div class="md"><p>La <strong>distance euclidienne</strong> entre deux points <span class="tx">p = (p_1, \dots, p_d)</span> et <span class="tx">q = (q_1, \dots, q_d)</span> est <span class="tx d">\mathrm{d}(p, q) = \sqrt{(p_1 - q_1)^2 + \dots + (p_d - q_d)^2}.</span></p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Distance et plus proches voisins</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    s = 0
+    for i in range(len(p)):
+        s = s + (p[i] - q[i]) ** 2
+    return sqrt(s)
+
+D = animaux()
+q = (120, 40)
+proches = sorted(D, key=lambda x: distance(x[0], q))
+for (p, e) in proches[:5]:
+    print(p, e, round(distance(p, q), 2))</code></pre></figure><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Des attributs d&#x27;échelles différentes</span></div><div class="md"><p>Si un attribut varie entre 200 et 400 (une masse en grammes) et un autre entre 2 et 10 (une longueur en millimètres), le premier écrase le second dans le calcul de la distance, même s&#x27;il est moins pertinent. On <strong>normalise</strong> alors les attributs avant de calculer des distances, par exemple en ramenant chacun dans <span class="nobr"><span class="tx">[0, 1]</span> :</span> <span class="nobr"><span class="tx">x \mapsto \dfrac{x - \min}{\max - \min}</span>,</span> les bornes étant calculées sur le jeu de données.</p></div></div></section><section class="part" id="p2"><h2><span class="n">2</span>Les k plus proches voisins</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Apprentissage supervisé, classification</span></div><div class="md"><p>En <strong>apprentissage supervisé</strong>, on dispose d&#x27;exemples étiquetés (le <strong>jeu d&#x27;apprentissage</strong>) et l&#x27;on veut prédire l&#x27;étiquette d&#x27;un nouvel objet. Quand les étiquettes sont des classes en nombre fini, on parle de <strong>classification</strong>.</p></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Algorithme des k plus proches voisins</span></div><div class="md"><p>Pour prédire la classe d&#x27;un point <span class="tx">q</span> à l&#x27;aide d&#x27;un jeu d&#x27;apprentissage et d&#x27;un entier <span class="nobr"><span class="tx">k \geqslant 1</span> :</span></p><ol><li>calculer la distance de <span class="tx">q</span> à chaque point du jeu d&#x27;apprentissage ;</li><li>garder les <span class="tx">k</span> points les plus proches de <span class="nobr"><span class="tx">q</span>,</span> ses <strong><span class="tx">k</span> plus proches voisins</strong> ;</li><li>prédire la classe <strong>majoritaire</strong> parmi ces <span class="tx">k</span> voisins.</li></ol></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Classer par vote majoritaire</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    return sqrt(sum((p[i] - q[i]) ** 2 for i in range(len(p))))
+
+def majoritaire(etiquettes):
+    compte = {}
+    for e in etiquettes:
+        if e in compte:
+            compte[e] = compte[e] + 1
+        else:
+            compte[e] = 1
+    m = max(compte.values())
+    for e in etiquettes:
+        if compte[e] == m:
+            return e
+
+def knn(donnees, q, k):
+    voisins = sorted(donnees, key=lambda x: distance(x[0], q))[:k]
+    return majoritaire([e for (p, e) in voisins])
+
+D = animaux()
+for q in [(150, 30), (120, 40), (90, 50)]:
+    print(q, [knn(D, q, k) for k in [1, 3, 5]])</code></pre></figure><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Égalités et choix de k</span></div><div class="md"><p>En cas d&#x27;égalité au vote, il faut une règle : ci-dessus, on choisit la classe du plus proche des voisins à égalité (les étiquettes sont rangées par distance croissante). Avec deux classes, un <span class="tx">k</span> <strong>impair</strong> évite les égalités au vote. Un petit <span class="tx">k</span> rend la prédiction sensible aux points isolés ; un grand <span class="tx">k</span> la rend moins précise près des frontières entre classes, et, à l&#x27;extrême, <span class="tx">k</span> égal au nombre de données prédit toujours la classe la plus nombreuse.</p></div></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Coût d&#x27;une prédiction</span></div><div class="md"><p>Pour <span class="tx">n</span> données de dimension <span class="nobr"><span class="tx">d</span>,</span> une prédiction coûte <span class="tx">O(nd)</span> pour les distances, plus <span class="tx">O(n \log n)</span> pour le tri (ou <span class="tx">O(nk)</span> en ne gardant que les <span class="tx">k</span> meilleurs). Il n&#x27;y a pas de phase d&#x27;apprentissage : tout le calcul a lieu au moment de la prédiction, et il faut conserver toutes les données.</p></div></div></section><section class="part" id="p3"><h2><span class="n">3</span>Évaluer un classifieur</h2><p>Pour savoir si un classifieur est fiable, on le teste sur des objets dont on connaît la classe… mais qui ne font <strong>pas</strong> partie du jeu d&#x27;apprentissage : avec <span class="nobr"><span class="tx">k = 1</span>,</span> chaque point d&#x27;apprentissage est son propre plus proche voisin, et la prédiction sur ces points est toujours juste, ce qui ne prouve rien.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Jeu de test, taux de réussite</span></div><div class="md"><p>On sépare les données étiquetées en un <strong>jeu d&#x27;apprentissage</strong>, qui sert à prédire, et un <strong>jeu de test</strong>, sur lequel on compare les prédictions aux vraies classes. Le <strong>taux de réussite</strong> est la proportion de prédictions justes sur le jeu de test.</p></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Matrice de confusion</span></div><div class="md"><p>Pour des classes <span class="nobr"><span class="tx">c_0, \dots, c_{m-1}</span>,</span> la <strong>matrice de confusion</strong> est la matrice <span class="tx">M</span> de taille <span class="tx">m \times m</span> où <span class="tx">M[i][j]</span> est le nombre d&#x27;objets du jeu de test de classe réelle <span class="tx">c_i</span> dont la classe prédite est <span class="nobr"><span class="tx">c_j</span>.</span> Les prédictions justes sont sur la <strong>diagonale</strong> ; le taux de réussite est la somme des coefficients diagonaux divisée par la somme de tous les coefficients.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Apprentissage et test : la matrice de confusion</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    return sqrt(sum((p[i] - q[i]) ** 2 for i in range(len(p))))
+
+def knn(donnees, q, k):
+    voisins = sorted(donnees, key=lambda x: distance(x[0], q))[:k]
+    E = [e for (p, e) in voisins]
+    return max(E, key=E.count)
+
+D = animaux()
+app = [D[i] for i in range(len(D)) if i % 4 != 0]
+test = [D[i] for i in range(len(D)) if i % 4 == 0]
+classes = [&quot;taupe&quot;, &quot;campagnol&quot;, &quot;musaraigne&quot;]
+for k in [1, 5]:
+    M = [[0, 0, 0] for c in classes]
+    for (p, e) in test:
+        M[classes.index(e)][classes.index(knn(app, p, k))] += 1
+    justes = M[0][0] + M[1][1] + M[2][2]
+    print(&quot;k =&quot;, k, &quot;:&quot;, M, &quot;taux&quot;, justes, &quot;/&quot;, len(test))</code></pre></figure><p>Pour <span class="nobr"><span class="tx">k = 1</span>,</span> la matrice montre qu&#x27;une taupe est prise pour un campagnol, et deux musaraignes aussi : les campagnols, de taille intermédiaire, sont confondus avec leurs deux voisins. Le choix de <span class="tx">k</span> se fait en comparant les taux de réussite obtenus sur des données de test.</p><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Ne pas choisir k sur le jeu de test final</span></div><div class="md"><p>Si l&#x27;on essaie beaucoup de valeurs de <span class="tx">k</span> et qu&#x27;on garde la meilleure sur le jeu de test, le taux obtenu est optimiste : <span class="tx">k</span> a été ajusté sur ces données. En pratique, on choisit <span class="tx">k</span> sur une partie des données (validation), puis on mesure le taux sur des données restées à l&#x27;écart.</p></div></div></section><section class="part" id="p4"><h2><span class="n">4</span>L&#x27;algorithme des k-moyennes</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Apprentissage non supervisé, partitionnement</span></div><div class="md"><p>En <strong>apprentissage non supervisé</strong>, les données ne sont pas étiquetées : on cherche à les regrouper en <strong>groupes</strong> (ou classes) de points proches, sans savoir à l&#x27;avance à quoi correspondent ces groupes. On fixe le nombre <span class="tx">k</span> de groupes.</p></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Barycentre, inertie</span></div><div class="md"><p>Le <strong>barycentre</strong> (ou centre) d&#x27;un groupe de points est le point dont chaque coordonnée est la moyenne des coordonnées des points du groupe. L&#x27;<strong>inertie</strong> d&#x27;un partage des points en groupes, de centres <span class="nobr"><span class="tx">c_0, \dots, c_{k-1}</span>,</span> est la somme des carrés des distances de chaque point au centre de son groupe.</p></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Algorithme des k-moyennes</span></div><div class="md"><p>À partir de <span class="tx">k</span> centres initiaux (par exemple <span class="tx">k</span> points des données) :</p><ol><li><strong>affecter</strong> chaque point au groupe du centre le plus proche ;</li><li><strong>recentrer</strong> : remplacer chaque centre par le barycentre de son groupe ;</li><li>recommencer tant que les groupes changent.</li></ol></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Les k-moyennes pas à pas</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    return sqrt(sum((p[i] - q[i]) ** 2 for i in range(len(p))))
+
+def affecter(points, centres):
+    groupes = []
+    for p in points:
+        j = 0
+        for i in range(1, len(centres)):
+            if distance(p, centres[i]) &lt; distance(p, centres[j]):
+                j = i
+        groupes.append(j)
+    return groupes
+
+def recentrer(points, groupes, k):
+    C = []
+    for j in range(k):
+        G = [points[i] for i in range(len(points)) if groupes[i] == j]
+        C.append(tuple(sum(p[d] for p in G) / len(G) for d in range(len(points[0]))))
+    return C
+
+points = [(0, 0), (1, 0), (10, 0), (11, 0), (20, 0), (21, 0)]
+for centres in [[(0, 0), (10, 0), (20, 0)], [(0, 0), (1, 0), (10, 0)]]:
+    groupes = affecter(points, centres)
+    while True:
+        centres = recentrer(points, groupes, 3)
+        nouveaux = affecter(points, centres)
+        if nouveaux == groupes:
+            break
+        groupes = nouveaux
+    print(&quot;groupes&quot;, groupes, &quot;centres&quot;, centres)</code></pre></figure><p>Le premier départ trouve les trois paires de points ; le second reste bloqué avec un groupe <span class="nobr"><span class="tx">\{10, 11, 20, 21\}</span> :</span> chaque point est bien affecté au centre le plus proche, et chaque centre est bien le barycentre de son groupe, mais ce partage n&#x27;est pas le meilleur.</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">L&#x27;inertie diminue</span></div><div class="md"><p>Aucune des deux étapes ne fait augmenter l&#x27;inertie. Comme il n&#x27;y a qu&#x27;un nombre fini de façons de partager les points en <span class="tx">k</span> groupes, l&#x27;algorithme s&#x27;arrête (avec une règle d&#x27;égalité qui laisse un point dans son groupe quand deux centres sont à la même distance). Mais il s&#x27;arrête sur un <strong>minimum local</strong> de l&#x27;inertie, qui dépend des centres initiaux.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> L&#x27;affectation rapproche chaque point de son centre ; le recentrage remplace chaque centre par le point qui minimise la somme des carrés des distances au groupe : le barycentre.</p><p><strong>L&#x27;affectation.</strong> Chaque point est affecté au centre le plus proche : sa distance à son centre ne peut que diminuer, donc l&#x27;inertie aussi.</p><p><strong>Le barycentre minimise.</strong> Pour un groupe <span class="tx">G</span> de <span class="tx">n</span> points de barycentre <span class="tx">g</span> et un point <span class="tx">c</span> quelconque, on développe <span class="tx">\|p - c\|^2 = \|p - g\|^2 + 2\langle p - g, g - c\rangle + \|g - c\|^2</span> et l&#x27;on somme sur <span class="nobr"><span class="tx">p \in G</span> :</span> la somme des <span class="tx">p - g</span> est nulle par définition du barycentre, donc <span class="tx d">\sum_{p \in G} \|p - c\|^2 = \sum_{p \in G} \|p - g\|^2 + n\,\|g - c\|^2 \geqslant \sum_{p \in G} \|p - g\|^2.</span></p><p><strong>Le recentrage.</strong> Remplacer le centre <span class="tx">c</span> de chaque groupe par son barycentre <span class="tx">g</span> ne peut donc que diminuer l&#x27;inertie de ce groupe, et donc l&#x27;inertie totale.</p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : Les k-moyennes sur les mesures</div><pre><code>import matplotlib.pyplot as plt
+from math import sqrt
+
+def distance(p, q):
+    return sqrt(sum((p[i] - q[i]) ** 2 for i in range(len(p))))
+
+def kmoyennes(points, centres):
+    k = len(centres)
+    groupes = None
+    while True:
+        nouveaux = [min(range(k), key=lambda j: distance(p, centres[j])) for p in points]
+        if nouveaux == groupes:
+            return centres, groupes
+        groupes = nouveaux
+        centres = []
+        for j in range(k):
+            G = [points[i] for i in range(len(points)) if groupes[i] == j]
+            centres.append((sum(p[0] for p in G) / len(G), sum(p[1] for p in G) / len(G)))
+
+P = [p for (p, e) in animaux()]
+centres, groupes = kmoyennes(P, [P[0], P[1], P[2]])
+inertie = sum(distance(P[i], centres[groupes[i]]) ** 2 for i in range(len(P)))
+print(&quot;centres :&quot;, [(round(x), round(y)) for (x, y) in centres], &quot;inertie :&quot;, round(inertie))
+for j in range(3):
+    plt.scatter([P[i][0] for i in range(len(P)) if groupes[i] == j], [P[i][1] for i in range(len(P)) if groupes[i] == j])
+plt.scatter([c[0] for c in centres], [c[1] for c in centres], marker=&quot;x&quot;, s=120, color=&quot;black&quot;)
+plt.xlabel(&quot;longueur du corps (mm)&quot;)
+plt.ylabel(&quot;longueur de la queue (mm)&quot;)
+plt.show()</code></pre></figure><p>Les trois groupes trouvés ne coïncident pas avec les trois espèces : l&#x27;algorithme ne connaît pas les espèces, il découpe le nuage en trois paquets compacts. Ici, le découpage obtenu a même une inertie plus faible que le partage par espèces.</p><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Utiliser les k-moyennes</span></div><div class="md"><ol><li>Normaliser les attributs s&#x27;ils ne sont pas de même échelle.</li><li>Lancer l&#x27;algorithme depuis plusieurs initialisations, et garder le résultat d&#x27;inertie minimale.</li><li>Interpréter les groupes obtenus (ils n&#x27;ont pas de nom a priori) ; essayer plusieurs valeurs de <span class="nobr"><span class="tx">k</span>,</span> sachant que l&#x27;inertie diminue toujours quand <span class="tx">k</span> augmente.</li></ol></div></div><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Deux k différents</span></div><div class="md"><p>Le <span class="tx">k</span> des <span class="tx">k</span> plus proches voisins est un nombre de <strong>voisins</strong> consultés pour un vote ; le <span class="tx">k</span> des <span class="tx">k</span>-moyennes est un nombre de <strong>groupes</strong>. Une itération des <span class="tx">k</span>-moyennes coûte <span class="tx">O(nkd)</span> pour <span class="tx">n</span> points de dimension <span class="nobr"><span class="tx">d</span>.</span></p></div></div></section><section class="part" id="p5"><h2><span class="n">5</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Données</td><td>points de <span class="tx">\mathbb{R}^d</span> (tuples), étiquetés : couples <code>(point, etiquette)</code></td></tr><tr><td>Distance euclidienne</td><td><span class="nobr"><span class="tx">\sqrt{\sum (p_i - q_i)^2}</span> ;</span> normaliser les attributs d&#x27;échelles différentes</td></tr><tr><td>Supervisé / non supervisé</td><td>exemples étiquetés, prédire une classe / données sans étiquette, former des groupes</td></tr><tr><td>k plus proches voisins</td><td>trier par distance, garder <span class="tx">k</span> voisins, vote majoritaire (règle d&#x27;égalité) ; <span class="tx">O(nd + n \log n)</span> par prédiction</td></tr><tr><td>Choix de k</td><td>impair pour 2 classes ; petit <span class="tx">k</span> sensible au bruit, grand <span class="tx">k</span> trop lissé</td></tr><tr><td>Évaluation</td><td>jeu d&#x27;apprentissage et jeu de test séparés ; taux de réussite</td></tr><tr><td>Matrice de confusion</td><td><span class="tx">M[i][j]</span> = nombre d&#x27;objets de classe réelle <span class="tx">i</span> prédits <span class="nobr"><span class="tx">j</span> ;</span> diagonale = prédictions justes</td></tr><tr><td>k-moyennes</td><td>affecter au centre le plus proche, recentrer au barycentre, jusqu&#x27;à stabilité</td></tr><tr><td>Inertie</td><td>somme des carrés des distances au centre ; ne fait que diminuer ; minimum local</td></tr><tr><td>Initialisation</td><td>le résultat en dépend : plusieurs départs, garder la plus petite inertie</td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">17 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>La distance euclidienne</h3><div class="md"><p>Écrire <code>distance(p, q)</code>, la distance euclidienne entre deux points de même dimension, donnés par des tuples.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Accumule les carrés des différences des coordonnées dans une boucle sur les indices, puis prends la racine carrée.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from math import sqrt
+
+def distance(p, q):
+    s = 0
+    for i in range(len(p)):
+        s = s + (p[i] - q[i]) ** 2
+    return sqrt(s)</code></pre></figure><p>La fonction marche dans toutes les dimensions, ce qui sert dès qu&#x27;on décrit les objets par plus de deux attributs.</p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Le point le plus proche</h3><div class="md"><p>Écrire <code>plus_proche(points, q)</code>, l&#x27;indice du point de la liste non vide <code>points</code> le plus proche de <code>q</code> (le plus petit indice en cas d&#x27;égalité). La fonction <code>distance</code> est fournie.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    return sqrt(sum((p[i] - q[i]) ** 2 for i in range(len(p))))
+
+def plus_proche(points, q):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Recherche d&#x27;un minimum : garde l&#x27;indice du meilleur point vu, et ne le remplace que si un point est <strong>strictement</strong> plus proche (pour garder le plus petit indice en cas d&#x27;égalité).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def plus_proche(points, q):
+    meilleur = 0
+    for i in range(1, len(points)):
+        if distance(points[i], q) &lt; distance(points[meilleur], q):
+            meilleur = i
+    return meilleur</code></pre></figure><p>C&#x27;est l&#x27;algorithme des plus proches voisins avec <span class="nobr"><span class="tx">k = 1</span> ;</span> c&#x27;est aussi l&#x27;étape d&#x27;affectation des <span class="tx">k</span>-moyennes, où l&#x27;on cherche le centre le plus proche de chaque point.</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Le barycentre</h3><div class="md"><p>Écrire <code>barycentre(points)</code>, le tuple des moyennes des coordonnées des points de la liste non vide <code>points</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def barycentre(points):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour chaque coordonnée <span class="nobr"><span class="tx">j</span>,</span> calcule la somme des <code>p[j]</code> sur tous les points et divise par le nombre de points ; rassemble les résultats dans une liste, puis convertis-la avec <code>tuple</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def barycentre(points):
+    n = len(points)
+    B = []
+    for j in range(len(points[0])):
+        s = 0
+        for p in points:
+            s = s + p[j]
+        B.append(s / n)
+    return tuple(B)</code></pre></figure><p>C&#x27;est le calcul de l&#x27;étape de recentrage des <span class="tx">k</span>-moyennes, appliqué à chaque groupe.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Centrer et réduire</h3><div class="md"><p>Une autre façon de normaliser les attributs : on remplace chaque coordonnée <span class="tx">x</span> par <span class="nobr"><span class="tx">\dfrac{x - m}{\sigma}</span>,</span> où <span class="tx">m</span> et <span class="tx">\sigma</span> sont la moyenne et l&#x27;écart type de cette coordonnée sur tous les points (<span class="tx">\sigma^2</span> est la moyenne des carrés des écarts à <span class="nobr"><span class="tx">m</span>).</span> Écrire <code>centrer_reduire(points)</code>, qui renvoie la liste des points transformés (des tuples). On suppose qu&#x27;aucune coordonnée n&#x27;est constante.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from math import sqrt
+
+def centrer_reduire(points):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Calcule d&#x27;abord, pour chaque coordonnée <span class="nobr"><span class="tx">j</span>,</span> la moyenne <span class="tx">m_j</span> puis l&#x27;écart type <span class="tx">\sigma_j</span> (deux listes) ; construis ensuite chaque point transformé.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def centrer_reduire(points):
+    n, d = len(points), len(points[0])
+    M = []
+    S = []
+    for j in range(d):
+        m = sum(p[j] for p in points) / n
+        v = sum((p[j] - m) ** 2 for p in points) / n
+        M.append(m)
+        S.append(sqrt(v))
+    return [tuple((p[j] - M[j]) / S[j] for j in range(d)) for p in points]</code></pre></figure><p>Après transformation, chaque coordonnée a une moyenne nulle et un écart type égal à 1 : toutes ont le même poids dans le calcul des distances. Pour classer un nouveau point, il faut lui appliquer la <strong>même</strong> transformation (avec les <span class="tx">m_j</span> et <span class="tx">\sigma_j</span> des données d&#x27;apprentissage).</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Le vote majoritaire</h3><div class="md"><p>Écrire <code>majoritaire(L)</code>, l&#x27;étiquette la plus fréquente de la liste non vide <code>L</code> ; en cas d&#x27;égalité, celle des étiquettes à égalité qui apparaît <strong>en premier</strong> dans <code>L</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def majoritaire(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Compte les étiquettes dans un dictionnaire et calcule le plus grand compte ; parcours ensuite <code>L</code> dans l&#x27;ordre et renvoie la première étiquette qui atteint ce compte.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def majoritaire(L):
+    compte = {}
+    for e in L:
+        if e in compte:
+            compte[e] = compte[e] + 1
+        else:
+            compte[e] = 1
+    m = max(compte.values())
+    for e in L:
+        if compte[e] == m:
+            return e</code></pre></figure><p>Si <code>L</code> contient les étiquettes des voisins rangés par distance croissante, la règle d&#x27;égalité choisit la classe du plus proche des voisins à égalité.</p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Les k plus proches</h3><div class="md"><p>Écrire <code>k_voisins(donnees, q, k)</code> qui renvoie la liste des <span class="tx">k</span> couples <code>(point, etiquette)</code> de <code>donnees</code> dont les points sont les plus proches de <code>q</code>, rangés par distance croissante ; à distance égale, dans l&#x27;ordre de <code>donnees</code>. La fonction <code>distance</code> est fournie.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    return sqrt(sum((p[i] - q[i]) ** 2 for i in range(len(p))))
+
+def k_voisins(donnees, q, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Trie les données selon la distance de leur point à <code>q</code> : <code>sorted(donnees, key=lambda x: distance(x[0], q))</code>, puis garde les <span class="tx">k</span> premiers éléments. Le tri de Python est <strong>stable</strong> : à distance égale, l&#x27;ordre de départ est conservé.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def k_voisins(donnees, q, k):
+    tries = sorted(donnees, key=lambda x: distance(x[0], q))
+    return tries[:k]</code></pre></figure><p>Le coût est <span class="tx">O(n \log n)</span> pour <span class="tx">n</span> données. Avec <code>key</code>, chaque distance n&#x27;est calculée qu&#x27;une fois. On peut aussi trier la liste des couples <code>(distance, indice)</code>, ce qui revient au même.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Prédire une classe</h3><div class="md"><p>Écrire <code>knn(donnees, q, k)</code>, la classe prédite pour le point <code>q</code> par l&#x27;algorithme des <span class="tx">k</span> plus proches voisins, avec la règle d&#x27;égalité de <code>majoritaire</code> (fournie, comme <code>distance</code>).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    return sqrt(sum((p[i] - q[i]) ** 2 for i in range(len(p))))
+
+def majoritaire(L):
+    compte = {}
+    for e in L:
+        compte[e] = compte.get(e, 0) + 1
+    m = max(compte.values())
+    for e in L:
+        if compte[e] == m:
+            return e
+
+def knn(donnees, q, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Trie les données par distance à <code>q</code>, garde les <span class="tx">k</span> premières, extrais leurs étiquettes (dans cet ordre) et applique <code>majoritaire</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def knn(donnees, q, k):
+    voisins = sorted(donnees, key=lambda x: distance(x[0], q))[:k]
+    etiquettes = []
+    for (p, e) in voisins:
+        etiquettes.append(e)
+    return majoritaire(etiquettes)</code></pre></figure><p>Le deuxième test montre l&#x27;effet d&#x27;un trop grand <span class="nobr"><span class="tx">k</span> :</span> avec les 5 points, la classe la plus nombreuse l&#x27;emporte, alors que le point est au milieu des « a ». Pour l&#x27;animal de mesures (90, 50), le plus proche voisin est un campagnol, mais la majorité des 3 ou 5 voisins sont des musaraignes.</p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Le taux de réussite</h3><div class="md"><p>Écrire <code>taux(reels, predits)</code>, la proportion d&#x27;indices <span class="tx">i</span> tels que <code>reels[i] == predits[i]</code>, pour deux listes non vides de même longueur.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def taux(reels, predits):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Compte les indices où les deux listes coïncident, puis divise par la longueur.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def taux(reels, predits):
+    justes = 0
+    for i in range(len(reels)):
+        if reels[i] == predits[i]:
+            justes = justes + 1
+    return justes / len(reels)</code></pre></figure><p>Le taux ne dit pas <strong>quelles</strong> classes sont confondues : c&#x27;est le rôle de la matrice de confusion.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>La matrice de confusion</h3><div class="md"><p>Écrire <code>confusion(reels, predits, classes)</code> qui renvoie la matrice de confusion (liste de listes) : la case <code>[i][j]</code> compte les indices où la classe réelle est <code>classes[i]</code> et la classe prédite <code>classes[j]</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def confusion(reels, predits, classes):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Crée une matrice nulle <code>[[0] * m for i in range(m)]</code> ; pour chaque indice, trouve les positions <code>i</code> et <code>j</code> des classes réelle et prédite (avec <code>classes.index</code>) et ajoute 1 à <code>M[i][j]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def confusion(reels, predits, classes):
+    m = len(classes)
+    M = [[0] * m for i in range(m)]
+    for t in range(len(reels)):
+        i = classes.index(reels[t])
+        j = classes.index(predits[t])
+        M[i][j] = M[i][j] + 1
+    return M</code></pre></figure><p><code>classes.index</code> coûte <span class="nobr"><span class="tx">O(m)</span> ;</span> pour beaucoup de classes, on construirait d&#x27;abord un dictionnaire classe → indice. La somme de la ligne <span class="tx">i</span> est le nombre d&#x27;objets de classe <span class="tx">c_i</span> dans le jeu de test.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Affecter les points</h3><div class="md"><p>Écrire <code>affecter(points, centres)</code> qui renvoie la liste des indices des centres les plus proches de chaque point (le plus petit indice en cas d&#x27;égalité). La fonction <code>distance</code> est fournie.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    return sqrt(sum((p[i] - q[i]) ** 2 for i in range(len(p))))
+
+def affecter(points, centres):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour chaque point, recherche l&#x27;indice du centre le plus proche, comme dans « Le point le plus proche », et ajoute-le à la liste résultat.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def affecter(points, centres):
+    groupes = []
+    for p in points:
+        j = 0
+        for i in range(1, len(centres)):
+            if distance(p, centres[i]) &lt; distance(p, centres[j]):
+                j = i
+        groupes.append(j)
+    return groupes</code></pre></figure><p>Avec les centres « théoriques » de chaque espèce, les groupes obtenus n&#x27;ont pas 20 points chacun : les mesures des espèces se chevauchent.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Recentrer</h3><div class="md"><p>Écrire <code>recentrer(points, groupes, k)</code> qui renvoie la liste des <span class="tx">k</span> barycentres (des tuples) : le <span class="tx">j</span>-ième est le barycentre des points <code>points[i]</code> tels que <code>groupes[i] == j</code>. On suppose qu&#x27;aucun groupe n&#x27;est vide.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def recentrer(points, groupes, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour chaque groupe <span class="nobr"><span class="tx">j</span>,</span> accumule la somme des coordonnées et le nombre de ses points en un parcours (ou extrais la liste de ses points), puis divise.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def recentrer(points, groupes, k):
+    d = len(points[0])
+    sommes = [[0] * d for j in range(k)]
+    nombres = [0] * k
+    for i in range(len(points)):
+        j = groupes[i]
+        nombres[j] = nombres[j] + 1
+        for c in range(d):
+            sommes[j][c] = sommes[j][c] + points[i][c]
+    return [tuple(sommes[j][c] / nombres[j] for c in range(d)) for j in range(k)]</code></pre></figure><p>Un seul parcours des points suffit : <span class="nobr"><span class="tx">O(nd + kd)</span>.</span> Si un groupe devenait vide, la division par zéro échouerait : une variante consiste alors à garder son ancien centre.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>L&#x27;inertie</h3><div class="md"><p>Écrire <code>inertie(points, centres, groupes)</code>, la somme des carrés des distances de chaque point <code>points[i]</code> au centre <code>centres[groupes[i]]</code> de son groupe.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def inertie(points, centres, groupes):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pas besoin de racine carrée : le carré de la distance est directement la somme des carrés des différences des coordonnées.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def inertie(points, centres, groupes):
+    total = 0
+    for i in range(len(points)):
+        c = centres[groupes[i]]
+        for j in range(len(c)):
+            total = total + (points[i][j] - c[j]) ** 2
+    return total</code></pre></figure><p>Calculer <code>distance(...) ** 2</code> donnerait le même résultat aux arrondis près, mais prendre une racine carrée pour l&#x27;élever ensuite au carré est inutile.</p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Choisir k</h3><div class="md"><p>Écrire <code>meilleur_k(app, test, ks)</code> qui renvoie la valeur de <span class="tx">k</span> de la liste <code>ks</code> pour laquelle les <span class="tx">k</span> plus proches voisins, calculés dans le jeu d&#x27;apprentissage <code>app</code>, donnent le meilleur taux de réussite sur le jeu de test <code>test</code> (la plus petite valeur en cas d&#x27;égalité). La fonction <code>knn</code> est fournie.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    return sqrt(sum((p[i] - q[i]) ** 2 for i in range(len(p))))
+
+def knn(donnees, q, k):
+    voisins = sorted(donnees, key=lambda x: distance(x[0], q))[:k]
+    E = [e for (p, e) in voisins]
+    compte = {}
+    for e in E:
+        compte[e] = compte.get(e, 0) + 1
+    m = max(compte.values())
+    for e in E:
+        if compte[e] == m:
+            return e
+
+def meilleur_k(app, test, ks):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pour un <span class="tx">k</span> donné, compte les points <code>(p, e)</code> du jeu de test tels que <code>knn(app, p, k) == e</code> : c&#x27;est le nombre de réussites (diviser par la taille du test est inutile pour comparer).</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Parcours <code>ks</code> en gardant le meilleur <span class="tx">k</span> et son nombre de réussites ; remplace-le si le nombre est strictement plus grand, ou égal avec un <span class="tx">k</span> plus petit (la liste <code>ks</code> n&#x27;est pas forcément triée).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def meilleur_k(app, test, ks):
+    meilleur = None
+    score_max = -1
+    for k in ks:
+        score = 0
+        for (p, e) in test:
+            if knn(app, p, k) == e:
+                score = score + 1
+        if score &gt; score_max or (score == score_max and k &lt; meilleur):
+            meilleur = k
+            score_max = score
+    return meilleur</code></pre></figure><p>Ici, <span class="tx">k = 5</span> donne 14 réussites sur 15. Comme le cours le souligne, ce taux est optimiste puisque <span class="tx">k</span> a été choisi sur ce même jeu de test ; avec si peu de données, l&#x27;écart entre les valeurs de <span class="tx">k</span> (une ou deux erreurs) est d&#x27;ailleurs peu significatif.</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Évaluer sur un jeu de test</h3><div class="md"><p>Écrire <code>evaluer(app, test, k, classes)</code> qui renvoie la matrice de confusion des prédictions des <span class="tx">k</span> plus proches voisins (calculés dans <code>app</code>) sur les éléments du jeu de test <code>test</code>. La fonction <code>knn</code> est fournie.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    return sqrt(sum((p[i] - q[i]) ** 2 for i in range(len(p))))
+
+def knn(donnees, q, k):
+    voisins = sorted(donnees, key=lambda x: distance(x[0], q))[:k]
+    E = [e for (p, e) in voisins]
+    compte = {}
+    for e in E:
+        compte[e] = compte.get(e, 0) + 1
+    m = max(compte.values())
+    for e in E:
+        if compte[e] == m:
+            return e
+
+def evaluer(app, test, k, classes):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Crée une matrice nulle de taille <span class="tx">m \times m</span> pour les <span class="tx">m</span> classes.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour chaque élément <code>(p, e)</code> du jeu de test, calcule la prédiction <code>knn(app, p, k)</code> et incrémente la case (indice de la classe réelle <code>e</code>, indice de la classe prédite).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def evaluer(app, test, k, classes):
+    m = len(classes)
+    M = [[0] * m for i in range(m)]
+    for (p, e) in test:
+        prediction = knn(app, p, k)
+        M[classes.index(e)][classes.index(prediction)] += 1
+    return M</code></pre></figure><p>Avec <span class="nobr"><span class="tx">k = 9</span>,</span> deux campagnols sont pris pour des musaraignes : les voisins sont trop nombreux, et la classe des musaraignes, voisine, l&#x27;emporte. Avec <span class="nobr"><span class="tx">k = 1</span>,</span> ce sont des musaraignes qui sont prises pour des campagnols. La matrice montre quelles confusions apparaissent, ce que le taux seul ne dit pas.</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>L&#x27;algorithme des k-moyennes</h3><div class="md"><p>Écrire <code>kmoyennes(points, centres)</code> qui applique l&#x27;algorithme des <span class="tx">k</span>-moyennes à partir de la liste <code>centres</code> des centres initiaux, et renvoie le couple <code>(centres, groupes)</code> final : la liste des centres (des tuples) et la liste des indices de groupe des points. On s&#x27;arrête quand l&#x27;affectation ne change plus. La fonction <code>distance</code> est fournie ; on suppose qu&#x27;aucun groupe ne devient vide.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    return sqrt(sum((p[i] - q[i]) ** 2 for i in range(len(p))))
+
+def kmoyennes(points, centres):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Écris (ou réécris) deux fonctions auxiliaires : <code>affecter(points, centres)</code> et <code>recentrer(points, groupes, k)</code>. L&#x27;algorithme commence par une affectation.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Boucle : recentrer, réaffecter ; si la nouvelle affectation est égale à l&#x27;ancienne, renvoyer les centres et les groupes ; sinon, recommencer.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def affecter(points, centres):
+    groupes = []
+    for p in points:
+        j = 0
+        for i in range(1, len(centres)):
+            if distance(p, centres[i]) &lt; distance(p, centres[j]):
+                j = i
+        groupes.append(j)
+    return groupes
+
+def recentrer(points, groupes, k):
+    C = []
+    for j in range(k):
+        G = [points[i] for i in range(len(points)) if groupes[i] == j]
+        C.append(tuple(sum(p[c] for p in G) / len(G) for c in range(len(points[0]))))
+    return C
+
+def kmoyennes(points, centres):
+    groupes = affecter(points, centres)
+    while True:
+        centres = recentrer(points, groupes, len(centres))
+        nouveaux = affecter(points, centres)
+        if nouveaux == groupes:
+            return (centres, groupes)
+        groupes = nouveaux</code></pre></figure><p>Les centres renvoyés sont les barycentres des groupes finaux, et chaque point est bien affecté au centre le plus proche. Le troisième test est le départ « bloqué » du cours ; sur les mesures, partir des trois premiers animaux (trois taupes) conduit à trois groupes de 12, 20 et 28 points.</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>La validation croisée</h3><div class="md"><p>Pour estimer le taux de réussite des <span class="tx">k</span> plus proches voisins <strong>sans sacrifier de données</strong>, on retire tour à tour chaque élément du jeu de données, on le classe à l&#x27;aide de tous les autres, et l&#x27;on compte la proportion de prédictions justes : c&#x27;est la validation croisée « un contre tous ». Écrire <code>validation(donnees, k)</code>. La fonction <code>knn</code> est fournie.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    return sqrt(sum((p[i] - q[i]) ** 2 for i in range(len(p))))
+
+def knn(donnees, q, k):
+    voisins = sorted(donnees, key=lambda x: distance(x[0], q))[:k]
+    E = [e for (p, e) in voisins]
+    compte = {}
+    for e in E:
+        compte[e] = compte.get(e, 0) + 1
+    m = max(compte.values())
+    for e in E:
+        if compte[e] == m:
+            return e
+
+def validation(donnees, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pour l&#x27;indice <span class="nobr"><span class="tx">i</span>,</span> la liste des autres éléments est <code>donnees[:i] + donnees[i + 1:]</code> : elle ne contient pas l&#x27;élément <span class="nobr"><span class="tx">i</span>,</span> et <code>donnees</code> n&#x27;est pas modifiée.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Classe le point de l&#x27;élément <span class="tx">i</span> avec <code>knn</code> dans cette liste, compare à son étiquette, et compte les réussites ; divise à la fin par le nombre d&#x27;éléments.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def validation(donnees, k):
+    justes = 0
+    n = len(donnees)
+    for i in range(n):
+        autres = donnees[:i] + donnees[i + 1:]
+        (p, e) = donnees[i]
+        if knn(autres, p, k) == e:
+            justes = justes + 1
+    return justes / n</code></pre></figure><p>Si l&#x27;on laissait l&#x27;élément <span class="tx">i</span> parmi les données, il serait son propre plus proche voisin et la validation avec <span class="tx">k = 1</span> donnerait toujours 100 %. Le coût est celui de <span class="tx">n</span> prédictions, soit <span class="nobr"><span class="tx">O(n^2 \log n)</span> :</span> acceptable pour de petits jeux de données.</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Les voisins sans tri complet</h3><div class="md"><p>Trier toutes les données coûte <span class="nobr"><span class="tx">O(n \log n)</span>,</span> alors qu&#x27;on ne veut que <span class="tx">k</span> voisins, avec <span class="tx">k</span> souvent très petit devant <span class="nobr"><span class="tx">n</span>.</span> Écrire <code>k_voisins(donnees, q, k)</code>, qui renvoie le même résultat que <code>sorted(donnees, key=lambda x: distance(x[0], q))[:k]</code>, <strong>sans trier</strong> : on parcourt les données une fois en maintenant la liste triée des <span class="tx">k</span> meilleurs voisins rencontrés.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from math import sqrt
+
+def distance(p, q):
+    return sqrt(sum((p[i] - q[i]) ** 2 for i in range(len(p))))
+
+def k_voisins(donnees, q, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Liste <code>R</code> des meilleurs, triée par distance croissante. Pour un nouvel élément de distance <span class="nobr"><span class="tx">\delta</span>,</span> cherche sa place en partant de la fin de <code>R</code> et en reculant tant que l&#x27;élément précédent est <strong>strictement</strong> plus loin (pour respecter l&#x27;ordre des données à distance égale).</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Insère l&#x27;élément à sa place (<code>R.insert(i, x)</code>), puis, si <code>R</code> a plus de <span class="tx">k</span> éléments, supprime le dernier (<code>R.pop()</code>).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def k_voisins(donnees, q, k):
+    R = []
+    for x in donnees:
+        dx = distance(x[0], q)
+        i = len(R)
+        while i &gt; 0 and distance(R[i - 1][0], q) &gt; dx:
+            i = i - 1
+        R.insert(i, x)
+        if len(R) &gt; k:
+            R.pop()
+    return R</code></pre></figure><p>Chaque élément coûte <span class="tx">O(k)</span> (recherche de la place et insertion dans une liste d&#x27;au plus <span class="tx">k + 1</span> éléments) : <span class="tx">O(nk)</span> au total, mieux que <span class="tx">O(n \log n)</span> quand <span class="tx">k</span> est petit. Reculer seulement devant les éléments <strong>strictement</strong> plus loin place un élément après ceux qui sont à la même distance, comme le tri stable de Python.</p></div></details></article></section>
+    <nav class="pn"><a href="../programmation-dynamique/"><small>← Chapitre précédent</small>Programmation dynamique</a><a class="nx" href="../jeux-sur-un-graphe-et-algorithme-min-max/"><small>Chapitre suivant →</small>Jeux sur un graphe et algorithme min-max</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/" aria-current="page">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

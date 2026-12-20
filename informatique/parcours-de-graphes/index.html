@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcours de graphes : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Parcours de graphes. Piles et files (collections.deque) ; parcours en largeur et distances dans un graphe non pondéré ; parcours en profondeur récursif et itératif ; composantes connexes, reconstruction d&#x27;un plus court chemin, détection de cycles, graphes d&#x27;états. Cours complet avec…">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/parcours-de-graphes/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Parcours de graphes : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Parcours de graphes. Piles et files (collections.deque) ; parcours en largeur et distances dans un graphe non pondéré ; parcours en profondeur récursif et itératif ; composantes connexes, reconstruction d&#x27;un plus court chemin, détection de cycles, graphes d&#x27;états. Cours complet avec…"><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/parcours-de-graphes/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Parcours de graphes", "description": "Piles et files (collections.deque) ; parcours en largeur et distances dans un graphe non pondéré ; parcours en profondeur récursif et itératif ; composantes connexes, reconstruction d'un plus court chemin, détection de cycles, graphes d'états.", "url": "https://taupiniere.github.io/taupiniere/informatique/parcours-de-graphes/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Parcours de graphes", "item": "https://taupiniere.github.io/taupiniere/informatique/parcours-de-graphes/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.parcours">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Piles et files</a><a href="#p2"><span>2</span>Parcours en largeur</a><a href="#p3"><span>3</span>Parcours en profondeur</a><a href="#p4"><span>4</span>Composantes connexes et plus courts chemins</a><a href="#p5"><span>5</span>Détection de cycles</a><a href="#p6"><span>6</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 14</div>
+    <h1>Parcours de graphes</h1>
+    <p class="desc">Piles et files (collections.deque) ; parcours en largeur et distances dans un graphe non pondéré ; parcours en profondeur récursif et itératif ; composantes connexes, reconstruction d&#x27;un plus court chemin, détection de cycles, graphes d&#x27;états.</p>
+    <a class="app" href="../#ch.parcours"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Piles et files</h2><p>Parcourir un graphe, c&#x27;est visiter tous les sommets accessibles depuis un sommet de départ, en suivant les arêtes. Il faut retenir les sommets <strong>découverts mais pas encore traités</strong> : on les range dans une pile ou dans une file.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Pile et file</span></div><div class="md"><ul><li>Une <strong>pile</strong> est une structure où le dernier élément ajouté est le premier retiré (<em>dernier entré, premier sorti</em>, comme une pile d&#x27;assiettes). En Python, une liste fait une pile : <code>P.append(x)</code> empile, <code>P.pop()</code> dépile, en temps constant.</li><li>Une <strong>file</strong> est une structure où le premier élément ajouté est le premier retiré (<em>premier entré, premier sorti</em>, comme une file d&#x27;attente). En Python, on utilise <code>deque</code> du module <code>collections</code> : <code>F.append(x)</code> ajoute à la fin, <code>F.popleft()</code> retire au début, en temps constant.</li></ul></div></div><figure class="code"><pre><code>from collections import deque
+
+F = deque()          # file vide (ou deque([s]) : file contenant s)
+F.append(3)
+F.append(5)
+x = F.popleft()      # x vaut 3
+len(F) &gt; 0           # la file n&#x27;est pas vide</code></pre></figure><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Ne pas faire une file avec une liste</span></div><div class="md"><p><code>L.pop(0)</code> retire le premier élément d&#x27;une liste, mais il décale tous les autres : il coûte <span class="nobr"><span class="tx">O(n)</span>.</span> Un parcours qui l&#x27;utilise devient quadratique sur un grand graphe. Avec <code>deque</code>, <code>popleft()</code> est en <span class="nobr"><span class="tx">O(1)</span>.</span></p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Pile et file</div><pre><code>from collections import deque
+
+P = []
+for x in [1, 2, 3]:
+    P.append(x)
+print(&quot;pile :&quot;, P.pop(), P.pop(), P.pop())
+
+F = deque()
+for x in [1, 2, 3]:
+    F.append(x)
+print(&quot;file :&quot;, F.popleft(), F.popleft(), F.popleft())
+
+import time
+n = 100000
+L = list(range(n))
+t = time.perf_counter()
+while len(L) &gt; 0:
+    L.pop(0)
+print(&quot;liste.pop(0) :&quot;, round(time.perf_counter() - t, 3), &quot;s&quot;)
+D = deque(range(n))
+t = time.perf_counter()
+while len(D) &gt; 0:
+    D.popleft()
+print(&quot;deque.popleft() :&quot;, round(time.perf_counter() - t, 3), &quot;s&quot;)</code></pre></figure></section><section class="part" id="p2"><h2><span class="n">2</span>Parcours en largeur</h2><p>Le <strong>parcours en largeur</strong> (<em>breadth-first search</em>, BFS) explore le graphe par « vagues » : d&#x27;abord le sommet de départ, puis ses voisins, puis les voisins de ses voisins, et ainsi de suite. Il utilise une <strong>file</strong>.</p><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Parcours en largeur depuis s</span></div><div class="md"><ol><li>Marquer <code>s</code> comme découvert, avec la distance 0, et le mettre dans la file.</li><li>Tant que la file n&#x27;est pas vide : retirer le premier sommet <code>u</code> de la file ; pour chaque voisin <code>v</code> de <code>u</code> qui n&#x27;est pas encore découvert, le marquer comme découvert, avec <code>dist[v] = dist[u] + 1</code> et <code>parent[v] = u</code>, et l&#x27;ajouter à la file.</li><li>À la fin, les sommets découverts sont exactement ceux accessibles depuis <code>s</code>.</li></ol></div></div><figure class="code"><pre><code>from collections import deque
+
+def largeur(G, s):
+    n = len(G)
+    dist = [None] * n
+    dist[s] = 0
+    F = deque([s])
+    while len(F) &gt; 0:
+        u = F.popleft()
+        for v in G[u]:
+            if dist[v] is None:
+                dist[v] = dist[u] + 1
+                F.append(v)
+    return dist</code></pre></figure><p>Le tableau <code>dist</code> sert aussi de marquage : <code>dist[v] is None</code> signifie que <code>v</code> n&#x27;a pas encore été découvert. On marque un sommet <strong>au moment où on l&#x27;ajoute à la file</strong>, pour ne pas l&#x27;ajouter deux fois.</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Complexité du parcours en largeur</span></div><div class="md"><p>Avec des listes d&#x27;adjacence, le parcours en largeur coûte <span class="nobr"><span class="tx">O(n + m)</span> :</span> chaque sommet accessible entre une fois dans la file, et chaque liste de voisins est parcourue une fois.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Un sommet n&#x27;entre dans la file qu&#x27;une fois, car il est marqué au moment où il y entre ; on parcourt donc chaque liste de voisins une seule fois.</p><p><strong>Une seule entrée par sommet.</strong> Un sommet <code>v</code> n&#x27;est ajouté à la file que si <code>dist[v] is None</code>, et <code>dist[v]</code> reçoit aussitôt une valeur : il ne peut plus être ajouté ensuite. Chaque sommet est donc retiré de la file au plus une fois.</p><p><strong>Coût.</strong> Quand <code>u</code> est retiré de la file, on parcourt sa liste de voisins en <span class="nobr"><span class="tx">O(1 + \deg u)</span>.</span> Au total : <span class="nobr"><span class="tx">\sum_u O(1 + \deg u) = O(n + 2m) = O(n + m)</span>,</span> par le lemme des poignées de main, auxquels s&#x27;ajoute la création du tableau <code>dist</code> en <span class="nobr"><span class="tx">O(n)</span>.</span></p><p><strong>Avec une matrice.</strong> Parcourir les voisins de <code>u</code> coûte alors <span class="nobr"><span class="tx">O(n)</span> :</span> le parcours coûte <span class="nobr"><span class="tx">O(n^2)</span>.</span></p></div></details><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Le parcours en largeur calcule les distances</span></div><div class="md"><p>Dans un graphe non pondéré, à la fin du parcours en largeur depuis <span class="nobr"><span class="tx">s</span>,</span> <code>dist[v]</code> est la <strong>distance</strong> de <span class="tx">s</span> à <span class="tx">v</span> (la longueur d&#x27;un plus court chemin), et <code>None</code> si <span class="tx">v</span> n&#x27;est pas accessible.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Les sommets sortent de la file par distances croissantes : tous les sommets à distance <span class="tx">d</span> sont découverts avant ceux à distance <span class="nobr"><span class="tx">d + 1</span>.</span></p><p><strong>La file est rangée par distances.</strong> Invariant : à tout moment, les valeurs <code>dist</code> des sommets de la file, du premier au dernier, sont croissantes et diffèrent d&#x27;au plus 1 (elles valent <span class="nobr"><span class="tx">d, \dots, d, d + 1, \dots, d + 1</span>).</span> Retirer le premier sommet (de valeur <span class="nobr"><span class="tx">d</span>)</span> et ajouter à la fin des sommets de valeur <span class="tx">d + 1</span> conserve cette forme.</p><p><strong><code>dist[v]</code> est la longueur d&#x27;un chemin.</strong> Si <code>parent[v] = u</code>, alors <code>dist[v] = dist[u] + 1</code> : en remontant les parents jusqu&#x27;à <span class="nobr"><span class="tx">s</span>,</span> on obtient un chemin de longueur <code>dist[v]</code>. Donc <code>dist[v]</code> est au moins la distance <span class="nobr"><span class="tx">\delta(v)</span>.</span></p><p><strong>C&#x27;est la plus courte.</strong> Supposons qu&#x27;un sommet <span class="tx">v</span> vérifie <code>dist[v]</code> <span class="nobr"><span class="tx">&gt; \delta(v)</span>,</span> et prenons-le avec <span class="tx">\delta(v)</span> minimal. Sur un plus court chemin de <span class="tx">s</span> à <span class="nobr"><span class="tx">v</span>,</span> l&#x27;avant-dernier sommet <span class="tx">w</span> vérifie <span class="nobr"><span class="tx">\delta(w) = \delta(v) - 1</span>,</span> donc <code>dist[w]</code> <span class="nobr"><span class="tx">= \delta(w)</span>.</span> Quand <span class="tx">w</span> sort de la file, <span class="tx">v</span> est découvert à ce moment (avec <code>dist[v]</code> <span class="nobr"><span class="tx">= \delta(v)</span>)</span> s&#x27;il ne l&#x27;était pas déjà ; et s&#x27;il l&#x27;était, c&#x27;est par un sommet sorti avant <span class="nobr"><span class="tx">w</span>,</span> de valeur <code>dist</code> au plus <span class="nobr"><span class="tx">\delta(w)</span> :</span> dans les deux cas <code>dist[v]</code> <span class="nobr"><span class="tx">\leqslant \delta(v)</span>,</span> contradiction.</p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : Distances depuis un sommet</div><pre><code>from collections import deque
+
+def largeur(G, s):
+    dist = [None] * len(G)
+    dist[s] = 0
+    F = deque([s])
+    ordre = []
+    while len(F) &gt; 0:
+        u = F.popleft()
+        ordre.append(u)
+        for v in G[u]:
+            if dist[v] is None:
+                dist[v] = dist[u] + 1
+                F.append(v)
+    return ordre, dist
+
+#      0
+#     / \
+#    2   1
+#   / \   \
+#  4   5   3
+#       \ /
+#        6       7 (isolé)
+G = [[2, 1], [0, 3], [0, 4, 5], [1, 6], [2], [2, 6], [3, 5], []]
+ordre, dist = largeur(G, 0)
+print(&quot;ordre de visite :&quot;, ordre)
+print(&quot;distances :&quot;, dist)</code></pre></figure></section><section class="part" id="p3"><h2><span class="n">3</span>Parcours en profondeur</h2><p>Le <strong>parcours en profondeur</strong> (<em>depth-first search</em>, DFS) avance le plus loin possible, puis revient en arrière quand il n&#x27;y a plus de voisin nouveau, comme on explore un labyrinthe en gardant une main sur le mur. Il s&#x27;écrit naturellement de façon récursive.</p><figure class="code"><pre><code>def profondeur(G, s):
+    vus = [False] * len(G)
+    ordre = []
+    def explore(u):
+        vus[u] = True
+        ordre.append(u)
+        for v in G[u]:
+            if not vus[v]:
+                explore(v)
+    explore(s)
+    return ordre</code></pre></figure><p>La fonction <code>explore</code> est définie <strong>à l&#x27;intérieur</strong> de <code>profondeur</code> : elle a accès aux variables <code>vus</code>, <code>ordre</code> et <code>G</code>, qu&#x27;elle modifie en place sans les recevoir en argument.</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Sommets visités</span></div><div class="md"><p>Le parcours en profondeur depuis <span class="tx">s</span> visite exactement les sommets accessibles depuis <span class="nobr"><span class="tx">s</span>,</span> chacun une fois, en <span class="tx">O(n + m)</span> avec des listes d&#x27;adjacence.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Si un sommet accessible n&#x27;était pas visité, le premier sommet non visité sur un chemin depuis <span class="tx">s</span> aurait un prédécesseur visité, qui l&#x27;aurait exploré.</p><p><strong>Une visite par sommet.</strong> <code>explore(u)</code> n&#x27;est appelée que si <code>vus[u]</code> est faux, et le met aussitôt à vrai : chaque sommet est exploré au plus une fois, et sa liste de voisins parcourue une fois. D&#x27;où le coût <span class="nobr"><span class="tx">O(n + m)</span>.</span></p><p><strong>Tous les sommets accessibles.</strong> Soit <span class="tx">s = s_0, s_1, \dots, s_k = v</span> un chemin, et supposons <span class="tx">v</span> non visité. Soit <span class="tx">s_i</span> le premier sommet non visité du chemin (<span class="nobr"><span class="tx">i \geqslant 1</span>,</span> car <span class="tx">s</span> est visité). Alors <span class="tx">s_{i-1}</span> a été exploré, et pendant cette exploration, la boucle a examiné son voisin <span class="nobr"><span class="tx">s_i</span> :</span> s&#x27;il n&#x27;était pas encore vu, <code>explore(s_i)</code> a été appelée. Contradiction.</p></div></details><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Profondeur de récursion</span></div><div class="md"><p>Sur un graphe en forme de longue chaîne, la version récursive empile autant d&#x27;appels que la chaîne a de sommets : au-delà d&#x27;environ 1000, Python s&#x27;arrête avec une <code>RecursionError</code>. On utilise alors une version <strong>itérative</strong>, avec une pile explicite.</p></div></div><figure class="code"><pre><code>def profondeur_iterative(G, s):
+    vus = [False] * len(G)
+    ordre = []
+    P = [s]
+    while len(P) &gt; 0:
+        u = P.pop()
+        if not vus[u]:
+            vus[u] = True
+            ordre.append(u)
+            for v in reversed(G[u]):
+                if not vus[v]:
+                    P.append(v)
+    return ordre</code></pre></figure><p>Dans la version itérative, un sommet peut être empilé plusieurs fois : on le marque quand on le <strong>dépile</strong>, et l&#x27;on ignore les copies suivantes. Empiler les voisins dans l&#x27;ordre inverse (<code>reversed</code>) permet de les traiter dans le même ordre que la version récursive.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Profondeur récursive et itérative</div><pre><code>G = [[2, 1], [0, 3], [0, 4, 5], [1, 6], [2], [2, 6], [3, 5], []]
+
+def profondeur(G, s):
+    vus = [False] * len(G)
+    ordre = []
+    def explore(u):
+        vus[u] = True
+        ordre.append(u)
+        for v in G[u]:
+            if not vus[v]:
+                explore(v)
+    explore(s)
+    return ordre
+
+def profondeur_iterative(G, s):
+    vus = [False] * len(G)
+    ordre = []
+    P = [s]
+    while len(P) &gt; 0:
+        u = P.pop()
+        if not vus[u]:
+            vus[u] = True
+            ordre.append(u)
+            for v in reversed(G[u]):
+                if not vus[v]:
+                    P.append(v)
+    return ordre
+
+print(profondeur(G, 0))
+print(profondeur_iterative(G, 0))
+chaine = [[1]] + [[i - 1, i + 1] for i in range(1, 4999)] + [[4998]]
+print(len(profondeur_iterative(chaine, 0)), &quot;sommets visités sans récursion&quot;)</code></pre></figure></section><section class="part" id="p4"><h2><span class="n">4</span>Composantes connexes et plus courts chemins</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Composante connexe</span></div><div class="md"><p>La <strong>composante connexe</strong> d&#x27;un sommet <span class="tx">s</span> dans un graphe non orienté est l&#x27;ensemble des sommets accessibles depuis <span class="nobr"><span class="tx">s</span>.</span> Les composantes connexes forment une partition des sommets ; le graphe est connexe s&#x27;il n&#x27;a qu&#x27;une composante.</p></div></div><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Composantes connexes</span></div><div class="md"><ol><li>Créer un tableau <code>comp</code> de <span class="tx">n</span> cases à <code>None</code>, et un compteur <code>c = 0</code>.</li><li>Pour chaque sommet <code>s</code> dans l&#x27;ordre : s&#x27;il n&#x27;a pas encore de composante, lancer un parcours (largeur ou profondeur) depuis <code>s</code>, qui donne le numéro <code>c</code> à tous les sommets atteints, puis augmenter <code>c</code>.</li><li>Le coût total est <span class="nobr"><span class="tx">O(n + m)</span> :</span> chaque sommet n&#x27;est parcouru qu&#x27;une fois, sur l&#x27;ensemble des parcours.</li></ol></div></div><p>Pour retrouver un plus court chemin, et non seulement sa longueur, on retient pendant le parcours en largeur le <strong>parent</strong> de chaque sommet découvert : le sommet depuis lequel on l&#x27;a découvert. On remonte ensuite les parents depuis l&#x27;arrivée.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Reconstruire un plus court chemin</div><pre><code>from collections import deque
+
+def chemin(G, s, t):
+    parent = [None] * len(G)
+    vus = [False] * len(G)
+    vus[s] = True
+    F = deque([s])
+    while len(F) &gt; 0:
+        u = F.popleft()
+        for v in G[u]:
+            if not vus[v]:
+                vus[v] = True
+                parent[v] = u
+                F.append(v)
+    if not vus[t]:
+        return None
+    ch = [t]
+    while ch[-1] != s:
+        ch.append(parent[ch[-1]])
+    ch.reverse()
+    return ch
+
+G = [[2, 1], [0, 3], [0, 4, 5], [1, 6], [2], [2, 6], [3, 5], []]
+print(chemin(G, 0, 6), chemin(G, 4, 3), chemin(G, 0, 7))</code></pre></figure><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Graphes implicites</span></div><div class="md"><p>Le graphe n&#x27;a pas besoin d&#x27;être construit à l&#x27;avance : il suffit de savoir calculer les voisins d&#x27;un sommet. C&#x27;est le cas d&#x27;une grille (les voisins d&#x27;une case sont les cases adjacentes libres), d&#x27;un échiquier (les cases atteintes par un cavalier), ou d&#x27;un <strong>graphe d&#x27;états</strong> d&#x27;un jeu ou d&#x27;un casse-tête (les états atteints en un coup). Le parcours en largeur trouve alors le nombre minimal de coups ; les sommets découverts se retiennent dans un dictionnaire ou un ensemble.</p></div></div></section><section class="part" id="p5"><h2><span class="n">5</span>Détection de cycles</h2><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Cycle dans un graphe non orienté</span></div><div class="md"><p>Pendant un parcours d&#x27;un graphe non orienté, si l&#x27;on rencontre un voisin <code>v</code> de <code>u</code> déjà découvert qui n&#x27;est pas le parent de <code>u</code>, le graphe contient un cycle ; si cela n&#x27;arrive jamais (en parcourant toutes les composantes), il n&#x27;en contient pas.</p></div></div><p>Une autre caractérisation : un graphe non orienté à <span class="tx">n</span> sommets, <span class="tx">m</span> arêtes et <span class="tx">c</span> composantes connexes est <strong>sans cycle</strong> si et seulement si <span class="nobr"><span class="tx">m = n - c</span>.</span> En particulier, un graphe connexe sans cycle, un <strong>arbre</strong>, a exactement <span class="tx">n - 1</span> arêtes.</p><p>Dans un graphe <strong>orienté</strong>, rencontrer un sommet déjà vu ne suffit pas : dans le graphe <span class="nobr"><span class="tx">0 \to 1</span>,</span> <span class="nobr"><span class="tx">0 \to 2</span>,</span> <span class="nobr"><span class="tx">1 \to 2</span>,</span> le sommet 2 est rencontré deux fois sans cycle. On distingue trois états pendant un parcours en profondeur :</p><ul><li><strong>blanc</strong> : pas encore découvert ;</li><li><strong>gris</strong> : en cours d&#x27;exploration (son appel <code>explore</code> n&#x27;est pas terminé) ;</li><li><strong>noir</strong> : exploration terminée.</li></ul><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Cycle dans un graphe orienté</span></div><div class="md"><p>Un graphe orienté contient un cycle si et seulement si, lors d&#x27;un parcours en profondeur (relancé depuis chaque sommet blanc), on rencontre un arc vers un sommet <strong>gris</strong>.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Les sommets gris forment le chemin de la pile d&#x27;appels, de la racine du parcours jusqu&#x27;au sommet en cours : un arc vers un sommet gris referme ce chemin en cycle.</p><p><strong>Un arc vers un gris donne un cycle.</strong> Si l&#x27;on explore <code>u</code> et qu&#x27;un arc mène à <code>v</code> gris, alors <code>v</code> est un ancêtre de <code>u</code> dans la pile d&#x27;appels : il existe un chemin de <code>v</code> à <code>u</code> (les appels successifs), et l&#x27;arc <span class="tx">(u, v)</span> le referme.</p><p><strong>Un cycle donne un arc vers un gris.</strong> Soit un cycle, et <span class="tx">v</span> son premier sommet découvert. Quand <span class="tx">v</span> devient gris, les autres sommets du cycle sont blancs et accessibles depuis <span class="nobr"><span class="tx">v</span> :</span> ils seront tous découverts avant que <span class="tx">v</span> devienne noir. En particulier, le prédécesseur <span class="tx">u</span> de <span class="tx">v</span> sur le cycle est exploré pendant que <span class="tx">v</span> est gris, et l&#x27;arc <span class="tx">(u, v)</span> est alors un arc vers un sommet gris.</p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : Détecter un cycle orienté</div><pre><code>def a_un_cycle(G):
+    etat = [&quot;blanc&quot;] * len(G)
+    def explore(u):
+        etat[u] = &quot;gris&quot;
+        for v in G[u]:
+            if etat[v] == &quot;gris&quot;:
+                return True
+            if etat[v] == &quot;blanc&quot; and explore(v):
+                return True
+        etat[u] = &quot;noir&quot;
+        return False
+    for s in range(len(G)):
+        if etat[s] == &quot;blanc&quot; and explore(s):
+            return True
+    return False
+
+print(a_un_cycle([[1, 2], [2], []]))
+print(a_un_cycle([[1], [2], [0]]))</code></pre></figure></section><section class="part" id="p6"><h2><span class="n">6</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Pile</td><td>liste : <code>append</code>, <code>pop()</code> ; dernier entré, premier sorti</td></tr><tr><td>File</td><td><code>deque</code> : <code>append</code>, <code>popleft()</code> ; premier entré, premier sorti ; jamais <code>pop(0)</code></td></tr><tr><td>Largeur</td><td>file ; marquer à l&#x27;ajout ; <code>dist[v] = dist[u] + 1</code> ; distances dans un graphe non pondéré</td></tr><tr><td>Profondeur</td><td>récursif (<code>explore</code> interne) ou pile ; marquer à l&#x27;entrée (au dépilement en itératif)</td></tr><tr><td>Coût</td><td><span class="tx">O(n + m)</span> avec des listes, <span class="tx">O(n^2)</span> avec une matrice</td></tr><tr><td>Composantes</td><td>relancer un parcours depuis chaque sommet non vu ; <span class="tx">O(n + m)</span> au total</td></tr><tr><td>Plus court chemin</td><td>parents pendant le parcours en largeur, puis remonter depuis l&#x27;arrivée</td></tr><tr><td>Cycle non orienté</td><td>voisin déjà vu qui n&#x27;est pas le parent ; ou <span class="tx">m \neq n - c</span></td></tr><tr><td>Cycle orienté</td><td>profondeur avec trois états ; arc vers un sommet gris</td></tr><tr><td>Graphe implicite</td><td>calculer les voisins à la demande (grille, échiquier, états d&#x27;un jeu)</td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">19 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Parenthèses bien formées</h3><div class="md"><p>Écrire <code>bien_parenthesee(s)</code> qui teste si les parenthèses <code>()</code>, crochets <code>[]</code> et accolades <code>{}</code> de la chaîne <code>s</code> sont correctement imbriquées (les autres caractères sont ignorés), à l&#x27;aide d&#x27;une pile.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def bien_parenthesee(s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Empile chaque symbole ouvrant. Pour un symbole fermant, la pile ne doit pas être vide et son sommet doit être le symbole ouvrant correspondant (un dictionnaire <code>{&quot;)&quot;: &quot;(&quot;, &quot;]&quot;: &quot;[&quot;, &quot;}&quot;: &quot;{&quot;}</code> aide) : on le dépile. À la fin, la pile doit être vide.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def bien_parenthesee(s):
+    paire = {&quot;)&quot;: &quot;(&quot;, &quot;]&quot;: &quot;[&quot;, &quot;}&quot;: &quot;{&quot;}
+    P = []
+    for c in s:
+        if c in &quot;([{&quot;:
+            P.append(c)
+        elif c in paire:
+            if len(P) == 0 or P.pop() != paire[c]:
+                return False
+    return len(P) == 0</code></pre></figure><p>La pile retient les symboles ouverts mais pas encore fermés ; le dernier ouvert doit être le premier fermé. Compter seulement les parenthèses ouvertes ne suffirait pas pour <code>&quot;([)]&quot;</code>. C&#x27;est ainsi que les éditeurs de code et les interpréteurs vérifient l&#x27;imbrication.</p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Le tourniquet</h3><div class="md"><p>Des joueurs numérotés de 1 à <code>n</code> sont assis en cercle. En partant du joueur 1, on compte jusqu&#x27;à <code>k</code> en tournant, et le joueur sur lequel on tombe est éliminé ; on recommence à compter à partir du suivant. Écrire <code>eliminations(n, k)</code>, la liste des joueurs dans l&#x27;ordre de leur élimination, à l&#x27;aide d&#x27;une file <code>deque</code> : faire passer un joueur au bout de la file, c&#x27;est le retirer au début et le remettre à la fin.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def eliminations(n, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Mets les joueurs <code>1, …, n</code> dans une <code>deque</code>. Tant qu&#x27;elle n&#x27;est pas vide : fais passer <code>k - 1</code> joueurs du début à la fin (<code>F.append(F.popleft())</code>), puis retire le joueur suivant et ajoute-le à la liste des éliminés.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def eliminations(n, k):
+    F = deque(range(1, n + 1))
+    R = []
+    while len(F) &gt; 0:
+        for i in range(k - 1):
+            F.append(F.popleft())
+        R.append(F.popleft())
+    return R</code></pre></figure><p>C&#x27;est le problème de Josèphe. Avec une liste et <code>pop(0)</code>, chaque retrait coûterait <span class="nobr"><span class="tx">O(n)</span> :</span> pour <span class="nobr"><span class="tx">n = 10^5</span>,</span> environ <span class="tx">10^{10}</span> décalages. Avec <code>deque</code>, le coût total est <span class="nobr"><span class="tx">O(nk)</span>.</span></p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Ordre du parcours en largeur</h3><div class="md"><p>Écrire <code>ordre_largeur(G, s)</code> qui renvoie la liste des sommets dans l&#x27;ordre où le parcours en largeur depuis <code>s</code> les retire de la file (les voisins étant examinés dans l&#x27;ordre de leur liste).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def ordre_largeur(G, s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Un tableau <code>vus</code> de booléens, une file <code>F = deque([s])</code> avec <code>vus[s] = True</code>. Tant que la file n&#x27;est pas vide : retire <code>u</code>, ajoute-le à l&#x27;ordre, puis ajoute à la file chaque voisin non vu, en le marquant.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def ordre_largeur(G, s):
+    vus = [False] * len(G)
+    vus[s] = True
+    F = deque([s])
+    ordre = []
+    while len(F) &gt; 0:
+        u = F.popleft()
+        ordre.append(u)
+        for v in G[u]:
+            if not vus[v]:
+                vus[v] = True
+                F.append(v)
+    return ordre</code></pre></figure><p>Le dernier test est une étoile à 200 000 branches : la file contient jusqu&#x27;à 200 000 sommets. Avec <code>L.pop(0)</code> sur une liste, il faudrait environ <span class="tx">2 \times 10^{10}</span> décalages.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Ordre du parcours en profondeur</h3><div class="md"><p>Écrire <code>ordre_profondeur(G, s)</code> qui renvoie la liste des sommets dans l&#x27;ordre où le parcours en profondeur <strong>récursif</strong> depuis <code>s</code> les visite (voisins examinés dans l&#x27;ordre de leur liste).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def ordre_profondeur(G, s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Définis à l&#x27;intérieur de <code>ordre_profondeur</code> une fonction <code>explore(u)</code> qui marque <code>u</code>, l&#x27;ajoute à l&#x27;ordre, puis s&#x27;appelle sur chaque voisin non encore vu.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def ordre_profondeur(G, s):
+    vus = [False] * len(G)
+    ordre = []
+    def explore(u):
+        vus[u] = True
+        ordre.append(u)
+        for v in G[u]:
+            if not vus[v]:
+                explore(v)
+    explore(s)
+    return ordre</code></pre></figure><p>Depuis 0, le parcours descend par 2, puis 4 (cul-de-sac), revient à 2, descend par 5, 6, 3, 1 : il ne revient vers 0 qu&#x27;à la fin. En largeur, 1 aurait été visité juste après 2.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Sommets accessibles</h3><div class="md"><p>Écrire <code>accessibles(G, s)</code> qui renvoie la liste <strong>croissante</strong> des sommets accessibles depuis <code>s</code>, puis <code>est_connexe(G)</code> pour un graphe non orienté (avec au moins un sommet).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def accessibles(G, s):
+    pass
+
+def est_connexe(G):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Fais un parcours (en largeur, avec une file) en marquant les sommets vus ; les sommets accessibles sont ceux marqués, dans l&#x27;ordre des numéros. Le graphe est connexe si tous les sommets sont accessibles depuis le sommet 0.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def accessibles(G, s):
+    vus = [False] * len(G)
+    vus[s] = True
+    F = deque([s])
+    while len(F) &gt; 0:
+        u = F.popleft()
+        for v in G[u]:
+            if not vus[v]:
+                vus[v] = True
+                F.append(v)
+    return [v for v in range(len(G)) if vus[v]]
+
+def est_connexe(G):
+    return len(accessibles(G, 0)) == len(G)</code></pre></figure><p>Le dernier test est une chaîne de <span class="tx">10^5</span> sommets : un parcours en profondeur récursif y provoquerait une <code>RecursionError</code>, pas le parcours en largeur. Dans un graphe orienté, les sommets accessibles depuis <code>s</code> ne sont pas forcément ceux depuis lesquels on peut atteindre <code>s</code>.</p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Tous les sommets à distance k</h3><div class="md"><p>Écrire <code>couche(G, s, k)</code> qui renvoie la liste croissante des sommets à distance exactement <code>k</code> de <code>s</code>, puis <code>nb_a_distance_au_plus(G, s, k)</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def couche(G, s, k):
+    pass
+
+def nb_a_distance_au_plus(G, s, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Calcule les distances par un parcours en largeur (<code>dist[v] = dist[u] + 1</code> à la découverte), puis filtre les sommets selon leur distance (attention aux sommets inaccessibles, de distance <code>None</code>).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def distances(G, s):
+    dist = [None] * len(G)
+    dist[s] = 0
+    F = deque([s])
+    while len(F) &gt; 0:
+        u = F.popleft()
+        for v in G[u]:
+            if dist[v] is None:
+                dist[v] = dist[u] + 1
+                F.append(v)
+    return dist
+
+def couche(G, s, k):
+    d = distances(G, s)
+    return [v for v in range(len(G)) if d[v] == k]
+
+def nb_a_distance_au_plus(G, s, k):
+    d = distances(G, s)
+    return len([v for v in range(len(G)) if d[v] is not None and d[v] &lt;= k])</code></pre></figure><p>Le test <code>d[v] is not None</code> doit précéder <code>d[v] &lt;= k</code> : comparer <code>None</code> à un entier provoque une <code>TypeError</code>. Dans un réseau social, la couche 2 d&#x27;une personne est celle des amis d&#x27;amis.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Les distances</h3><div class="md"><p>Écrire <code>distances(G, s)</code> qui renvoie la liste des distances de <code>s</code> à chaque sommet (<code>None</code> pour les sommets inaccessibles), puis <code>excentricite(G, s)</code>, la plus grande distance de <code>s</code> à un sommet accessible.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def distances(G, s):
+    pass
+
+def excentricite(G, s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours en largeur avec une <code>deque</code>, en utilisant le tableau <code>dist</code> comme marquage : un sommet est nouveau si <code>dist[v] is None</code>. Pour l&#x27;excentricité, prends le maximum des distances qui ne sont pas <code>None</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def distances(G, s):
+    dist = [None] * len(G)
+    dist[s] = 0
+    F = deque([s])
+    while len(F) &gt; 0:
+        u = F.popleft()
+        for v in G[u]:
+            if dist[v] is None:
+                dist[v] = dist[u] + 1
+                F.append(v)
+    return dist
+
+def excentricite(G, s):
+    return max(d for d in distances(G, s) if d is not None)</code></pre></figure><p>Le troisième-dernier test est un graphe orienté (le cycle <span class="nobr"><span class="tx">0 \to 1 \to 2 \to 0</span>) :</span> le parcours en largeur fonctionne de la même façon. Le maximum des excentricités est le <strong>diamètre</strong> du graphe.</p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Un plus court chemin</h3><div class="md"><p>Écrire <code>plus_court_chemin(G, s, t)</code> qui renvoie la liste des sommets d&#x27;un plus court chemin de <code>s</code> à <code>t</code> (de <code>s</code> inclus à <code>t</code> inclus), ou <code>None</code> si <code>t</code> n&#x27;est pas accessible.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def plus_court_chemin(G, s, t):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pendant le parcours en largeur depuis <code>s</code>, retiens <code>parent[v] = u</code> quand tu découvres <code>v</code> depuis <code>u</code>. Ensuite, si <code>t</code> a été vu, pars de <code>t</code> et remonte les parents jusqu&#x27;à <code>s</code>, puis renverse la liste.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def plus_court_chemin(G, s, t):
+    parent = [None] * len(G)
+    vus = [False] * len(G)
+    vus[s] = True
+    F = deque([s])
+    while len(F) &gt; 0:
+        u = F.popleft()
+        if u == t:
+            break
+        for v in G[u]:
+            if not vus[v]:
+                vus[v] = True
+                parent[v] = u
+                F.append(v)
+    if not vus[t]:
+        return None
+    ch = [t]
+    while ch[-1] != s:
+        ch.append(parent[ch[-1]])
+    ch.reverse()
+    return ch</code></pre></figure><p>On peut arrêter le parcours dès que <code>t</code> sort de la file. Les parents forment un <strong>arbre des plus courts chemins</strong> enraciné en <code>s</code>. Ajouter en tête (<code>insert(0, …)</code>) au lieu de renverser à la fin coûterait <span class="tx">O(k^2)</span> pour un chemin de <span class="tx">k</span> sommets.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Composantes connexes</h3><div class="md"><p>Écrire <code>composantes(G)</code> qui renvoie la liste <code>comp</code>, où <code>comp[u]</code> est le numéro de la composante connexe de <code>u</code>, les composantes étant numérotées <span class="tx">0, 1, 2, \dots</span> dans l&#x27;ordre de leur plus petit sommet. Puis <code>nb_composantes(G)</code> et <code>taille_max(G)</code>, le nombre de sommets de la plus grande composante.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def composantes(G):
+    pass
+
+def nb_composantes(G):
+    pass
+
+def taille_max(G):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours les sommets <code>s</code> dans l&#x27;ordre ; si <code>comp[s]</code> vaut encore <code>None</code>, lance un parcours en largeur depuis <code>s</code> qui donne le numéro <code>c</code> à tous les sommets atteints, puis augmente <code>c</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def composantes(G):
+    comp = [None] * len(G)
+    c = 0
+    for s in range(len(G)):
+        if comp[s] is None:
+            comp[s] = c
+            F = deque([s])
+            while len(F) &gt; 0:
+                u = F.popleft()
+                for v in G[u]:
+                    if comp[v] is None:
+                        comp[v] = c
+                        F.append(v)
+            c = c + 1
+    return comp
+
+def nb_composantes(G):
+    comp = composantes(G)
+    return max(comp) + 1 if len(comp) &gt; 0 else 0
+
+def taille_max(G):
+    comp = composantes(G)
+    taille = [0] * (max(comp) + 1)
+    for x in comp:
+        taille[x] = taille[x] + 1
+    return max(taille)</code></pre></figure><p>Même si l&#x27;on lance jusqu&#x27;à <span class="tx">n</span> parcours, le coût total reste <span class="nobr"><span class="tx">O(n + m)</span> :</span> chaque sommet n&#x27;est ajouté à une file qu&#x27;une seule fois, sur l&#x27;ensemble des parcours. Relancer un parcours complet depuis chaque sommet coûterait <span class="nobr"><span class="tx">O(n(n + m))</span>.</span></p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Profondeur sans récursion</h3><div class="md"><p>Écrire <code>profondeur_iterative(G, s)</code>, le parcours en profondeur avec une <strong>pile</strong> explicite (une liste), qui visite les sommets dans le même ordre que la version récursive. Elle doit fonctionner sur une chaîne de <span class="tx">10^5</span> sommets.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def profondeur_iterative(G, s):
+    vus = [False] * len(G)
+    ordre = []
+    def explore(u):
+        vus[u] = True
+        ordre.append(u)
+        for v in G[u]:
+            if not vus[v]:
+                explore(v)
+    explore(s)
+    return ordre</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pile <code>P = [s]</code>. Tant qu&#x27;elle n&#x27;est pas vide : dépile <code>u</code> ; s&#x27;il est déjà vu, ignore-le ; sinon marque-le, ajoute-le à l&#x27;ordre, et empile ses voisins non vus <strong>dans l&#x27;ordre inverse</strong> (<code>reversed(G[u])</code>), pour que le premier voisin soit dépilé en premier.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def profondeur_iterative(G, s):
+    vus = [False] * len(G)
+    ordre = []
+    P = [s]
+    while len(P) &gt; 0:
+        u = P.pop()
+        if not vus[u]:
+            vus[u] = True
+            ordre.append(u)
+            for v in reversed(G[u]):
+                if not vus[v]:
+                    P.append(v)
+    return ordre</code></pre></figure><p>La version de départ, récursive, s&#x27;arrête sur la chaîne avec une <code>RecursionError</code>. Ici, un même sommet peut être empilé plusieurs fois (par plusieurs voisins) : on ne le marque qu&#x27;au dépilement, sinon l&#x27;ordre ne serait plus celui de la profondeur. La pile contient au plus <span class="tx">m</span> éléments.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Sortir du labyrinthe</h3><div class="md"><p>Le labyrinthe est une liste de chaînes (<code>&quot;#&quot;</code> mur, <code>&quot;.&quot;</code> libre). On part de la case en haut à gauche et l&#x27;on veut atteindre la case en bas à droite, en se déplaçant d&#x27;une case vers le haut, le bas, la gauche ou la droite. Écrire <code>sortie_labyrinthe(grille)</code> qui renvoie le nombre minimal de déplacements, ou <code>None</code> si c&#x27;est impossible (y compris si le départ ou l&#x27;arrivée est un mur), sans construire le graphe à l&#x27;avance.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def sortie_labyrinthe(grille):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Les sommets sont les couples <code>(i, j)</code>. Garde les distances dans une matrice <code>dist</code> de même taille que la grille (<code>None</code> pour « pas encore vu »), et une file de couples. Les voisins de <code>(i, j)</code> sont les quatre cases adjacentes, à condition d&#x27;être dans la grille et libres.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def sortie_labyrinthe(grille):
+    h, w = len(grille), len(grille[0])
+    if grille[0][0] == &quot;#&quot; or grille[h - 1][w - 1] == &quot;#&quot;:
+        return None
+    dist = [[None] * w for i in range(h)]
+    dist[0][0] = 0
+    F = deque([(0, 0)])
+    while len(F) &gt; 0:
+        (i, j) = F.popleft()
+        for (a, b) in [(i - 1, j), (i + 1, j), (i, j - 1), (i, j + 1)]:
+            if 0 &lt;= a &lt; h and 0 &lt;= b &lt; w and grille[a][b] == &quot;.&quot; and dist[a][b] is None:
+                dist[a][b] = dist[i][j] + 1
+                F.append((a, b))
+    return dist[h - 1][w - 1]</code></pre></figure><p>Le graphe est <strong>implicite</strong> : les voisins sont calculés à la demande. Dans la grille vide <span class="nobr"><span class="tx">300 \times 300</span>,</span> il faut <span class="tx">299 + 299 = 598</span> déplacements. La matrice <code>dist</code> donne en plus la distance de chaque case au départ, ce qui permet de dessiner les « vagues » du parcours.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Y a-t-il un cycle ?</h3><div class="md"><p>Écrire <code>a_un_cycle(G)</code> qui teste si le graphe <strong>non orienté</strong> <code>G</code> contient un cycle, en <span class="nobr"><span class="tx">O(n + m)</span>,</span> sans récursion. Une méthode : parcourir chaque composante en largeur en retenant le parent de chaque sommet ; il y a un cycle si un voisin déjà vu n&#x27;est pas le parent.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def a_un_cycle(G):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Tableau <code>parent</code> (avec <code>-1</code> pour la racine d&#x27;un parcours) et tableau <code>vus</code>. Relance un parcours depuis chaque sommet non vu (le cycle peut être dans une autre composante que celle du sommet 0). Quand tu examines un voisin <code>v</code> de <code>u</code> : s&#x27;il n&#x27;est pas vu, c&#x27;est un nouveau sommet ; s&#x27;il est vu et <code>v != parent[u]</code>, il y a un cycle.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def a_un_cycle(G):
+    n = len(G)
+    vus = [False] * n
+    parent = [-1] * n
+    for s in range(n):
+        if not vus[s]:
+            vus[s] = True
+            F = deque([s])
+            while len(F) &gt; 0:
+                u = F.popleft()
+                for v in G[u]:
+                    if not vus[v]:
+                        vus[v] = True
+                        parent[v] = u
+                        F.append(v)
+                    elif v != parent[u]:
+                        return True
+    return False</code></pre></figure><p>Autre méthode : compter les composantes <span class="tx">c</span> et les arêtes <span class="nobr"><span class="tx">m</span> ;</span> il y a un cycle si et seulement si <span class="nobr"><span class="tx">m &gt; n - c</span>.</span> Le test <code>v != parent[u]</code> évite de prendre l&#x27;arête par laquelle on est arrivé à <code>u</code> pour un cycle (il suppose qu&#x27;il n&#x27;y a pas d&#x27;arêtes multiples).</p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Graphe biparti</h3><div class="md"><p>Un graphe non orienté est <strong>biparti</strong> si l&#x27;on peut colorier ses sommets en deux couleurs, 0 et 1, de sorte que chaque arête relie deux sommets de couleurs différentes. Écrire <code>deux_couleurs(G)</code> qui renvoie une telle coloration (liste de 0 et de 1), ou <code>None</code> si le graphe n&#x27;est pas biparti.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def deux_couleurs(G):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours chaque composante en largeur : la racine reçoit la couleur 0, et chaque sommet découvert depuis <code>u</code> reçoit la couleur <code>1 - couleur[u]</code>. Si un voisin déjà colorié a la <strong>même</strong> couleur que <code>u</code>, le graphe n&#x27;est pas biparti.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def deux_couleurs(G):
+    n = len(G)
+    c = [None] * n
+    for s in range(n):
+        if c[s] is None:
+            c[s] = 0
+            F = deque([s])
+            while len(F) &gt; 0:
+                u = F.popleft()
+                for v in G[u]:
+                    if c[v] is None:
+                        c[v] = 1 - c[u]
+                        F.append(v)
+                    elif c[v] == c[u]:
+                        return None
+    return c</code></pre></figure><p>Dans chaque composante, la couleur d&#x27;un sommet est la parité de sa distance à la racine : la coloration est imposée, et elle échoue exactement quand le graphe contient un cycle de longueur impaire. Un cycle de <span class="tx">10^5</span> sommets est biparti, un cycle de <span class="tx">99\,999</span> sommets ne l&#x27;est pas.</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Cycle dans un graphe orienté</h3><div class="md"><p>Écrire <code>a_un_cycle_oriente(G)</code> qui teste si le graphe <strong>orienté</strong> <code>G</code> (listes de successeurs) contient un cycle, par un parcours en profondeur avec trois états, relancé depuis chaque sommet non encore découvert.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def a_un_cycle_oriente(G):
+    vus = [False] * len(G)
+    def explore(u):
+        vus[u] = True
+        for v in G[u]:
+            if vus[v]:
+                return True
+            if explore(v):
+                return True
+        return False
+    for s in range(len(G)):
+        if not vus[s] and explore(s):
+            return True
+    return False</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>La version de départ confond « déjà vu » et « en cours d&#x27;exploration » : dans le graphe <code>0 → 1, 0 → 2, 1 → 2</code>, le sommet 2 est rencontré deux fois sans cycle. Utilise trois états : 0 (pas vu), 1 (en cours), 2 (terminé).</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Dans <code>explore(u)</code> : passe <code>u</code> à l&#x27;état 1 ; pour chaque successeur <code>v</code>, s&#x27;il est à l&#x27;état 1, il y a un cycle ; s&#x27;il est à l&#x27;état 0, explore-le (et propage <code>True</code>). À la fin, passe <code>u</code> à l&#x27;état 2. Un successeur à l&#x27;état 2 ne signale rien.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def a_un_cycle_oriente(G):
+    etat = [0] * len(G)
+    def explore(u):
+        etat[u] = 1
+        for v in G[u]:
+            if etat[v] == 1:
+                return True
+            if etat[v] == 0 and explore(v):
+                return True
+        etat[u] = 2
+        return False
+    for s in range(len(G)):
+        if etat[s] == 0 and explore(s):
+            return True
+    return False</code></pre></figure><p>Les sommets à l&#x27;état 1 sont exactement ceux de la pile d&#x27;appels : un arc vers l&#x27;un d&#x27;eux referme un cycle. Le graphe en couches des derniers tests (5000 sommets, 24 500 arcs) a une profondeur de 50 seulement, d&#x27;où une récursion sans risque.</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Ordonner des tâches</h3><div class="md"><p>Des tâches numérotées de 0 à <span class="tx">n - 1</span> ont des contraintes : un arc <code>u → v</code> signifie que <code>u</code> doit être faite avant <code>v</code>. Un <strong>ordre topologique</strong> est une liste de toutes les tâches où chaque arc va de gauche à droite. Écrire <code>ordre_topologique(G)</code> qui en renvoie un, ou <code>None</code> s&#x27;il y a un cycle. Méthode de Kahn : on place à chaque étape une tâche dont tous les prédécesseurs sont déjà placés.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def ordre_topologique(G):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Calcule les degrés entrants. Mets dans une file toutes les tâches de degré entrant 0. Quand tu retires une tâche <code>u</code> de la file, place-la dans l&#x27;ordre, et diminue de 1 le degré entrant de chacun de ses successeurs ; ceux qui tombent à 0 entrent dans la file.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>S&#x27;il reste des tâches non placées à la fin (l&#x27;ordre contient moins de <span class="tx">n</span> tâches), c&#x27;est qu&#x27;elles sont bloquées par un cycle : renvoie <code>None</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def ordre_topologique(G):
+    n = len(G)
+    d = [0] * n
+    for u in range(n):
+        for v in G[u]:
+            d[v] = d[v] + 1
+    F = deque([u for u in range(n) if d[u] == 0])
+    ordre = []
+    while len(F) &gt; 0:
+        u = F.popleft()
+        ordre.append(u)
+        for v in G[u]:
+            d[v] = d[v] - 1
+            if d[v] == 0:
+                F.append(v)
+    if len(ordre) &lt; n:
+        return None
+    return ordre</code></pre></figure><p>Le coût est <span class="nobr"><span class="tx">O(n + m)</span>,</span> sans récursion. C&#x27;est ce que fait un logiciel de compilation pour décider dans quel ordre compiler des fichiers qui dépendent les uns des autres, ou un tableur pour recalculer des cellules ; un cycle de dépendances y est une erreur (« référence circulaire »).</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>L&#x27;échelle de mots</h3><div class="md"><p>On passe d&#x27;un mot à un autre en changeant une lettre à la fois, chaque mot intermédiaire devant être dans la liste <code>mots</code>. Écrire <code>echelle(mots, a, b)</code> qui renvoie le nombre minimal de changements pour aller de <code>a</code> à <code>b</code> (deux mots de la liste), ou <code>None</code>. La fonction <code>graphe_mots</code> du chapitre précédent est fournie.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def graphe_mots(mots):
+    paquets = {}
+    for m in mots:
+        for i in range(len(m)):
+            motif = m[:i] + &quot;_&quot; + m[i + 1:]
+            if motif not in paquets:
+                paquets[motif] = []
+            paquets[motif].append(m)
+    G = {}
+    for m in mots:
+        V = []
+        for i in range(len(m)):
+            for x in paquets[m[:i] + &quot;_&quot; + m[i + 1:]]:
+                if x != m:
+                    V.append(x)
+        V.sort()
+        G[m] = V
+    return G
+
+def echelle(mots, a, b):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Construis le graphe avec <code>graphe_mots(mots)</code> (un dictionnaire), puis fais un parcours en largeur depuis <code>a</code> avec un <strong>dictionnaire</strong> des distances (les sommets sont des chaînes, pas des numéros).</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p><code>dist = {a: 0}</code> ; un mot <code>v</code> est nouveau si <code>v not in dist</code>. Renvoie <code>dist[b]</code> si <code>b</code> a été atteint, <code>None</code> sinon (<code>dist.get(b)</code> fait les deux).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def echelle(mots, a, b):
+    G = graphe_mots(mots)
+    dist = {a: 0}
+    F = deque([a])
+    while len(F) &gt; 0:
+        u = F.popleft()
+        if u == b:
+            return dist[u]
+        for v in G[u]:
+            if v not in dist:
+                dist[v] = dist[u] + 1
+                F.append(v)
+    return None</code></pre></figure><p>Un dictionnaire remplace le tableau <code>dist</code> quand les sommets ne sont pas numérotés de <span class="tx">0</span> à <span class="nobr"><span class="tx">n - 1</span>.</span> Le parcours s&#x27;arrête dès que <code>b</code> sort de la file. Pour aller de <code>&quot;aaaaa&quot;</code> à <code>&quot;eeeee&quot;</code>, il faut changer chacune des 5 lettres : 5 étapes au moins, et 5 suffisent.</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Le cavalier</h3><div class="md"><p>Sur un échiquier <span class="nobr"><span class="tx">n \times n</span>,</span> un cavalier se déplace de deux cases dans une direction et d&#x27;une case dans la direction perpendiculaire. Écrire <code>cavalier(n, depart, arrivee)</code> qui renvoie le nombre minimal de coups pour aller de la case <code>depart</code> à la case <code>arrivee</code> (des couples <code>(ligne, colonne)</code> entre 0 et <span class="nobr"><span class="tx">n - 1</span>),</span> ou <code>None</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def cavalier(n, depart, arrivee):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Les sommets sont les cases ; les huit voisins de <code>(i, j)</code> sont <code>(i + a, j + b)</code> pour les huit couples <span class="tx">(a, b)</span> de la forme <span class="tx">(\pm 1, \pm 2)</span> ou <span class="nobr"><span class="tx">(\pm 2, \pm 1)</span>,</span> à condition de rester sur l&#x27;échiquier.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Parcours en largeur depuis <code>depart</code> avec un dictionnaire (ou une matrice <span class="nobr"><span class="tx">n \times n</span>)</span> des distances. Sur l&#x27;échiquier <span class="nobr"><span class="tx">3 \times 3</span>,</span> la case centrale n&#x27;a aucun voisin : elle est inaccessible.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def cavalier(n, depart, arrivee):
+    sauts = [(1, 2), (2, 1), (-1, 2), (-2, 1), (1, -2), (2, -1), (-1, -2), (-2, -1)]
+    dist = {depart: 0}
+    F = deque([depart])
+    while len(F) &gt; 0:
+        (i, j) = F.popleft()
+        if (i, j) == arrivee:
+            return dist[(i, j)]
+        for (a, b) in sauts:
+            v = (i + a, j + b)
+            if 0 &lt;= v[0] &lt; n and 0 &lt;= v[1] &lt; n and v not in dist:
+                dist[v] = dist[(i, j)] + 1
+                F.append(v)
+    return None</code></pre></figure><p>Les couples sont des clés de dictionnaire valides (ils ne sont pas modifiables). Le graphe a <span class="tx">n^2</span> sommets et au plus <span class="tx">8n^2</span> arcs : le parcours de l&#x27;échiquier <span class="tx">200 \times 200</span> traite au plus <span class="tx">40\,000</span> cases.</p></div></details></article><article class="exo" id="ex18"><div class="exo-h"><span class="exo-n">Exercice 18</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Les deux seaux</h3><div class="md"><p>On dispose de deux seaux de capacités <code>a</code> et <code>b</code> litres, d&#x27;abord vides. Une opération consiste à remplir complètement un seau, à le vider complètement, ou à verser l&#x27;un dans l&#x27;autre jusqu&#x27;à ce que le premier soit vide ou que le second soit plein. Écrire <code>suivants(a, b, e)</code>, la liste triée sans doublon des états <code>(x, y)</code> (contenus des deux seaux) atteignables en une opération depuis l&#x27;état <code>e</code>, différents de <code>e</code>, puis <code>seaux(a, b, c)</code>, le nombre minimal d&#x27;opérations pour qu&#x27;un des seaux contienne exactement <code>c</code> litres, ou <code>None</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def suivants(a, b, e):
+    pass
+
+def seaux(a, b, c):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Depuis <code>(x, y)</code>, les six opérations donnent <code>(a, y)</code>, <code>(x, b)</code>, <code>(0, y)</code>, <code>(x, 0)</code>, et deux transvasements : de A vers B, on verse <code>t = min(x, b - y)</code> litres, ce qui donne <code>(x - t, y + t)</code> ; de B vers A, de même. Range-les dans un ensemble, retire <code>e</code>, puis trie.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Les états forment un graphe implicite : parcours en largeur depuis <code>(0, 0)</code> avec un dictionnaire des distances, et arrête-toi au premier état <code>(x, y)</code> tel que <code>x <mark> c</code> ou <code>y </mark> c</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def suivants(a, b, e):
+    x, y = e
+    S = {(a, y), (x, b), (0, y), (x, 0)}
+    t = min(x, b - y)
+    S.add((x - t, y + t))
+    t = min(y, a - x)
+    S.add((x + t, y - t))
+    S.discard(e)
+    return sorted(S)
+
+def seaux(a, b, c):
+    dist = {(0, 0): 0}
+    F = deque([(0, 0)])
+    while len(F) &gt; 0:
+        e = F.popleft()
+        if e[0] == c or e[1] == c:
+            return dist[e]
+        for v in suivants(a, b, e):
+            if v not in dist:
+                dist[v] = dist[e] + 1
+                F.append(v)
+    return None</code></pre></figure><p>Pour 3 et 5 litres et l&#x27;objectif 4 : remplir B <span class="nobr"><span class="tx">(0, 5)</span>,</span> verser dans A <span class="nobr"><span class="tx">(3, 2)</span>,</span> vider A <span class="nobr"><span class="tx">(0, 2)</span>,</span> verser <span class="nobr"><span class="tx">(2, 0)</span>,</span> remplir B <span class="nobr"><span class="tx">(2, 5)</span>,</span> verser <span class="nobr"><span class="tx">(3, 4)</span>.</span> Les contenus atteignables sont des multiples du PGCD de <span class="tx">a</span> et <span class="nobr"><span class="tx">b</span> :</span> avec 2 et 4 litres, on n&#x27;obtient jamais 3 litres, et le parcours s&#x27;arrête après avoir exploré tous les états accessibles.</p></div></details></article><article class="exo" id="ex19"><div class="exo-h"><span class="exo-n">Exercice 19</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Le passeur</h3><div class="md"><p>Un passeur doit faire traverser une rivière à un loup, une chèvre et un chou. Sa barque ne transporte que lui et au plus un passager. Laissés sans lui, le loup mange la chèvre, et la chèvre mange le chou. Un état est un quadruplet <code>(p, l, c, x)</code> donnant la rive (0 ou 1) du passeur, du loup, de la chèvre et du chou. Écrire <code>sur(e)</code>, <code>suivants(e)</code> (la liste triée des états sûrs atteignables en une traversée) et <code>solution()</code>, une liste d&#x27;états de longueur minimale de <code>(0, 0, 0, 0)</code> à <code>(1, 1, 1, 1)</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>from collections import deque
+
+def sur(e):
+    pass
+
+def suivants(e):
+    pass
+
+def solution():
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Un état est dangereux si le loup et la chèvre sont sur la même rive sans le passeur, ou la chèvre et le chou. Depuis <code>(p, l, c, x)</code>, le passeur traverse seul (sa rive devient <code>1 - p</code>), ou avec un passager qui est <strong>sur sa rive</strong> : ce passager change aussi de rive.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour la solution : parcours en largeur depuis <code>(0, 0, 0, 0)</code> avec un dictionnaire <code>parent</code> ; quand <code>(1, 1, 1, 1)</code> est atteint, remonte les parents et renverse la liste.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from collections import deque
+
+def sur(e):
+    p, l, c, x = e
+    return not ((l == c and p != c) or (c == x and p != c))
+
+def suivants(e):
+    R = []
+    q = 1 - e[0]
+    f = (q,) + e[1:]
+    if sur(f):
+        R.append(f)
+    for k in range(1, 4):
+        if e[k] == e[0]:
+            L = list(e)
+            L[0] = q
+            L[k] = q
+            f = tuple(L)
+            if sur(f):
+                R.append(f)
+    return sorted(R)
+
+def solution():
+    depart, but = (0, 0, 0, 0), (1, 1, 1, 1)
+    parent = {depart: None}
+    F = deque([depart])
+    while len(F) &gt; 0:
+        u = F.popleft()
+        if u == but:
+            break
+        for v in suivants(u):
+            if v not in parent:
+                parent[v] = u
+                F.append(v)
+    ch = [but]
+    while parent[ch[-1]] is not None:
+        ch.append(parent[ch[-1]])
+    ch.reverse()
+    return ch</code></pre></figure><p>Il faut 7 traversées : emmener la chèvre, revenir, emmener le loup, <strong>ramener la chèvre</strong>, emmener le chou, revenir, emmener la chèvre. Le graphe n&#x27;a que 16 états, dont 10 sûrs : la difficulté du casse-tête n&#x27;est pas la taille, mais l&#x27;idée contre-intuitive de ramener un passager. La modélisation par un graphe d&#x27;états la trouve automatiquement.</p></div></details></article></section>
+    <nav class="pn"><a href="../graphes-vocabulaire-et-representations/"><small>← Chapitre précédent</small>Graphes : vocabulaire et représentations</a><a class="nx" href="../plus-courts-chemins-dijkstra-et-a/"><small>Chapitre suivant →</small>Plus courts chemins : Dijkstra et A*</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/" aria-current="page">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

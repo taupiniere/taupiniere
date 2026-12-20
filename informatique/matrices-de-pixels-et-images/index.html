@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrices de pixels et images : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Matrices de pixels et images. Une image est un tableau à deux dimensions de pixels : transformations pixel par pixel, symétries et rotations, réduction et agrandissement, convolution (flou, netteté, contours), remplissage d&#x27;une zone. Cours complet avec démonstrations, 19 exercices…">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/matrices-de-pixels-et-images/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Matrices de pixels et images : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Matrices de pixels et images. Une image est un tableau à deux dimensions de pixels : transformations pixel par pixel, symétries et rotations, réduction et agrandissement, convolution (flou, netteté, contours), remplissage d&#x27;une zone. Cours complet avec démonstrations, 19 exercices…"><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/matrices-de-pixels-et-images/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Matrices de pixels et images", "description": "Une image est un tableau à deux dimensions de pixels : transformations pixel par pixel, symétries et rotations, réduction et agrandissement, convolution (flou, netteté, contours), remplissage d'une zone.", "url": "https://taupiniere.github.io/taupiniere/informatique/matrices-de-pixels-et-images/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Matrices de pixels et images", "item": "https://taupiniere.github.io/taupiniere/informatique/matrices-de-pixels-et-images/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.images">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Images et matrices de pixels</a><a href="#p2"><span>2</span>Transformations pixel par pixel</a><a href="#p3"><span>3</span>Symétries et rotations</a><a href="#p4"><span>4</span>Réduire et agrandir</a><a href="#p5"><span>5</span>Convolution : flou, netteté, contours</a><a href="#p6"><span>6</span>Remplir une zone</a><a href="#p7"><span>7</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 9</div>
+    <h1>Matrices de pixels et images</h1>
+    <p class="desc">Une image est un tableau à deux dimensions de pixels : transformations pixel par pixel, symétries et rotations, réduction et agrandissement, convolution (flou, netteté, contours), remplissage d&#x27;une zone.</p>
+    <a class="app" href="../#ch.images"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Images et matrices de pixels</h2><p>Une image numérique est une grille de petits carrés de couleur uniforme, les <strong>pixels</strong>. On la représente par un tableau à deux dimensions : une liste de lignes, chaque ligne étant une liste de pixels.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Image en niveaux de gris</span></div><div class="md"><p>Une image de hauteur <span class="tx">h</span> et de largeur <span class="tx">w</span> est une liste <code>M</code> de <span class="tx">h</span> lignes, chacune de longueur <span class="nobr"><span class="tx">w</span>.</span> Le pixel de la ligne <code>i</code> et de la colonne <code>j</code> est <code>M[i][j]</code>, avec <span class="tx">0 \leqslant i &lt; h</span> (de haut en bas) et <span class="tx">0 \leqslant j &lt; w</span> (de gauche à droite). En niveaux de gris, c&#x27;est un entier de 0 (noir) à 255 (blanc).</p></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Image en couleurs</span></div><div class="md"><p>En couleurs, chaque pixel est un triplet <code>(r, g, b)</code> d&#x27;entiers de 0 à 255 : les intensités de rouge, de vert et de bleu. <code>(0, 0, 0)</code> est le noir, <code>(255, 255, 255)</code> le blanc, <code>(255, 0, 0)</code> le rouge, <code>(255, 255, 0)</code> le jaune.</p></div></div><p>On obtient les dimensions par <code>h = len(M)</code> et <code>w = len(M[0])</code>. Pour créer une image, on construit <strong>chaque ligne séparément</strong> :</p><figure class="code"><pre><code>M = [[0] * w for i in range(h)]     # correct : h lignes distinctes
+M = [[0] * w] * h                   # FAUX : h fois la même ligne</code></pre></figure><p>Avec la seconde écriture, les <span class="tx">h</span> lignes sont une seule et même liste (chapitre sur les listes, alias) : modifier <code>M[0][0]</code> modifie aussi <code>M[1][0]</code>, <code>M[2][0]</code>, etc.</p><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Sur ce site</span></div><div class="md"><p>Deux fonctions sont disponibles dans tous les éditeurs du site : <code>montre(M)</code> affiche l&#x27;image <code>M</code> sous le code, et <code>paysage(n)</code> renvoie une image de test de <span class="tx">n \times n</span> pixels en niveaux de gris (en couleurs avec <code>paysage(n, True)</code>). Elles n&#x27;existent pas en Python standard : en TP, on lit et on affiche les images avec une bibliothèque comme matplotlib.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Créer et afficher des images</div><pre><code>h, w = 40, 60
+degrade = [[255 * j // (w - 1) for j in range(w)] for i in range(h)]
+montre(degrade)
+
+P = paysage(64)
+print(len(P), &quot;lignes de&quot;, len(P[0]), &quot;pixels ; pixel en haut à gauche :&quot;, P[0][0])
+montre(P)
+montre(paysage(64, True))</code></pre></figure><p>Pour parcourir tous les pixels, on utilise deux boucles imbriquées, sur les lignes puis sur les colonnes. Un traitement qui fait un nombre borné d&#x27;opérations par pixel coûte <span class="nobr"><span class="tx">O(hw)</span> :</span> il est linéaire en le nombre de pixels.</p></section><section class="part" id="p2"><h2><span class="n">2</span>Transformations pixel par pixel</h2><p>Les transformations les plus simples calculent chaque pixel de la nouvelle image à partir du <strong>seul</strong> pixel correspondant de l&#x27;ancienne.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Transformations ponctuelles</span></div><div class="md"><ul><li><strong>Négatif</strong> : <span class="nobr"><span class="tx">p \mapsto 255 - p</span>.</span></li><li><strong>Seuillage</strong> (noir et blanc) : <span class="tx">p \mapsto 255</span> si <span class="nobr"><span class="tx">p \geqslant s</span>,</span> 0 sinon.</li><li><strong>Luminosité</strong> : <span class="nobr"><span class="tx">p \mapsto p + d</span>,</span> en <strong>écrêtant</strong> : un résultat négatif devient 0, un résultat supérieur à 255 devient 255.</li><li><strong>Niveaux de gris</strong> d&#x27;un pixel couleur : la moyenne <span class="nobr"><span class="tx">\frac{r + g + b}{3}</span>,</span> ou mieux la luminance <span class="nobr"><span class="tx">0{,}299\,r + 0{,}587\,g + 0{,}114\,b</span>,</span> qui tient compte de la sensibilité de l&#x27;œil (plus grande au vert).</li></ul></div></div><figure class="code"><pre><code>def negatif(M):
+    return [[255 - p for p in ligne] for ligne in M]
+
+def ecrete(x):
+    return max(0, min(255, x))</code></pre></figure><figure class="code"><div class="code-cap">Exemple à exécuter : Négatif, seuillage, luminosité</div><pre><code>def negatif(M):
+    return [[255 - p for p in ligne] for ligne in M]
+
+def seuil(M, s):
+    return [[255 if p &gt;= s else 0 for p in ligne] for ligne in M]
+
+def plus_clair(M, d):
+    return [[max(0, min(255, p + d)) for p in ligne] for ligne in M]
+
+P = paysage(64)
+montre(negatif(P))
+montre(seuil(P, 150))
+montre(plus_clair(P, 80))</code></pre></figure><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Modifier ou créer</span></div><div class="md"><p>Une fonction qui « renvoie l&#x27;image transformée » doit créer une <strong>nouvelle</strong> image et laisser l&#x27;ancienne intacte. Pour modifier l&#x27;image en place, on écrit <code>M[i][j] = …</code> dans une double boucle, et la fonction ne renvoie rien. Les deux sont utiles, mais il faut savoir lequel on fait.</p></div></div></section><section class="part" id="p3"><h2><span class="n">3</span>Symétries et rotations</h2><p>Les transformations géométriques déplacent les pixels sans changer leurs valeurs : il s&#x27;agit de trouver <strong>où va</strong> chaque pixel, c&#x27;est-à-dire une formule sur les indices.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Symétries et rotation d&#x27;un quart de tour</span></div><div class="md"><p>Pour une image <code>M</code> de hauteur <span class="tx">h</span> et de largeur <span class="nobr"><span class="tx">w</span> :</span></p><ul><li><strong>miroir</strong> (symétrie gauche-droite) : <code>N[i][j] = M[i][w - 1 - j]</code> ;</li><li><strong>retournement</strong> (symétrie haut-bas) : <code>N[i][j] = M[h - 1 - i][j]</code> ;</li><li><strong>transposition</strong> (symétrie par rapport à la diagonale) : image <span class="tx">w \times h</span> avec <code>N[j][i] = M[i][j]</code> ;</li><li><strong>rotation d&#x27;un quart de tour dans le sens horaire</strong> : image de hauteur <span class="tx">w</span> et de largeur <span class="nobr"><span class="tx">h</span>,</span> avec <code>N[j][h - 1 - i] = M[i][j]</code>.</li></ul></div></div><figure class="code"><pre><code>def rotation(M):
+    h, w = len(M), len(M[0])
+    N = [[0] * h for j in range(w)]
+    for i in range(h):
+        for j in range(w):
+            N[j][h - 1 - i] = M[i][j]
+    return N</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Rotation d&#x27;un quart de tour</span></div><div class="md"><p>La fonction <code>rotation</code> fait tourner l&#x27;image d&#x27;un quart de tour dans le sens des aiguilles d&#x27;une montre. Appliquée quatre fois, elle redonne l&#x27;image de départ. Son coût est <span class="nobr"><span class="tx">O(hw)</span>.</span></p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> On suit un pixel : la ligne où il se trouve donne sa distance au bord du haut, qui devient, après rotation horaire, sa distance au bord de <strong>droite</strong>.</p><p><strong>Formule.</strong> Dans la rotation horaire, le haut de l&#x27;image va à droite, la gauche va en haut. Le pixel <code>M[i][j]</code> est à <span class="tx">i</span> lignes du bord du haut et à <span class="tx">j</span> colonnes du bord de gauche. Après rotation, il est à <span class="tx">i</span> colonnes du bord de droite, donc en colonne <span class="tx">h - 1 - i</span> (la nouvelle largeur est <span class="nobr"><span class="tx">h</span>),</span> et à <span class="tx">j</span> lignes du bord du haut, donc en ligne <span class="nobr"><span class="tx">j</span>.</span> D&#x27;où <code>N[j][h - 1 - i] = M[i][j]</code>. Les indices sont bien valides : <span class="tx">0 \leqslant j &lt; w</span> = nouvelle hauteur, <span class="tx">0 \leqslant h - 1 - i &lt; h</span> = nouvelle largeur.</p><p><strong>Quatre rotations.</strong> Notons <span class="tx">\rho</span> l&#x27;application <span class="tx">(i, j) \mapsto (j, h - 1 - i)</span> sur les positions, l&#x27;image passant de <span class="tx">h \times w</span> à <span class="nobr"><span class="tx">w \times h</span>.</span> Deux rotations envoient <span class="tx">(i, j)</span> sur <span class="tx">(j, h - 1 - i)</span> puis sur <span class="nobr"><span class="tx">(h - 1 - i, w - 1 - j)</span> :</span> c&#x27;est le demi-tour. Deux demi-tours envoient <span class="tx">(i, j)</span> sur <span class="nobr"><span class="tx">(h - 1 - (h - 1 - i), w - 1 - (w - 1 - j)) = (i, j)</span> :</span> on retrouve l&#x27;image de départ.</p><p><strong>Coût.</strong> Chaque pixel est copié une fois, en temps constant : <span class="nobr"><span class="tx">O(hw)</span>.</span></p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : Tourner et retourner</div><pre><code>def rotation(M):
+    h, w = len(M), len(M[0])
+    N = [[0] * h for j in range(w)]
+    for i in range(h):
+        for j in range(w):
+            N[j][h - 1 - i] = M[i][j]
+    return N
+
+def miroir(M):
+    return [ligne[::-1] for ligne in M]
+
+P = [ligne[:48] for ligne in paysage(64)]    # 64 lignes, 48 colonnes
+montre(P)
+montre(rotation(P))
+montre(miroir(P))
+print(rotation(rotation(rotation(rotation(P)))) == P)</code></pre></figure></section><section class="part" id="p4"><h2><span class="n">4</span>Réduire et agrandir</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Agrandissement et réduction</span></div><div class="md"><ul><li><strong>Agrandir</strong> d&#x27;un facteur entier <span class="nobr"><span class="tx">k</span> :</span> chaque pixel devient un carré de <span class="tx">k \times k</span> pixels identiques ; <code>N[i][j] = M[i // k][j // k]</code>, pour une image <span class="nobr"><span class="tx">kh \times kw</span>.</span></li><li><strong>Réduire</strong> d&#x27;un facteur <span class="tx">k</span> (dimensions multiples de <span class="nobr"><span class="tx">k</span>) :</span> chaque bloc de <span class="tx">k \times k</span> pixels est remplacé par <strong>un</strong> pixel, la moyenne des pixels du bloc. On peut aussi garder un pixel sur <span class="tx">k</span> dans chaque direction (<code>N[i][j] = M[k * i][k * j]</code>) : c&#x27;est plus rapide, mais les détails fins disparaissent ou se déforment.</li></ul></div></div><figure class="code"><pre><code>def agrandit(M, k):
+    return [[M[i // k][j // k] for j in range(k * len(M[0]))] for i in range(k * len(M))]
+
+def reduit(M):
+    &quot;&quot;&quot;Réduction de moitié par moyenne des blocs 2 x 2 (dimensions paires).&quot;&quot;&quot;
+    return [[(M[2 * i][2 * j] + M[2 * i][2 * j + 1] + M[2 * i + 1][2 * j] + M[2 * i + 1][2 * j + 1]) // 4
+             for j in range(len(M[0]) // 2)] for i in range(len(M) // 2)]</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Agrandir puis réduire</span></div><div class="md"><p>Pour toute image <code>M</code> en niveaux de gris, <code>reduit(agrandit(M, 2)) == M</code>. En revanche, <code>agrandit(reduit(M), 2)</code> est en général différente de <code>M</code> : la réduction perd de l&#x27;information.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> L&#x27;agrandissement recopie chaque pixel dans un bloc <span class="nobr"><span class="tx">2 \times 2</span> ;</span> la réduction fait la moyenne de ce même bloc, qui vaut donc le pixel de départ.</p><p><strong>Calcul.</strong> Notons <span class="tx">A</span> = <code>agrandit(M, 2)</code>. Pour <span class="tx">i &lt; h</span> et <span class="nobr"><span class="tx">j &lt; w</span>,</span> les quatre pixels <span class="nobr"><span class="tx">A[2i][2j]</span>,</span> <span class="nobr"><span class="tx">A[2i][2j + 1]</span>,</span> <span class="nobr"><span class="tx">A[2i + 1][2j]</span>,</span> <span class="tx">A[2i + 1][2j + 1]</span> valent tous <span class="nobr"><span class="tx">M[i][j]</span>,</span> car <span class="nobr"><span class="tx">\lfloor (2i + 1)/2 \rfloor = i</span>.</span> Leur somme est <span class="nobr"><span class="tx">4 M[i][j]</span>,</span> et la division entière par 4 redonne exactement <span class="nobr"><span class="tx">M[i][j]</span>.</span></p><p><strong>Perte d&#x27;information.</strong> La réduction envoie les <span class="tx">2^{4 \times 8}</span> blocs possibles de quatre pixels sur seulement 256 valeurs : elle ne peut pas être inversée. Par exemple, les blocs <code>0, 0, 0, 255</code> et <code>63, 64, 64, 64</code> ont la même moyenne entière, 63.</p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : Réduire puis agrandir</div><pre><code>def agrandit(M, k):
+    return [[M[i // k][j // k] for j in range(k * len(M[0]))] for i in range(k * len(M))]
+
+def reduit(M):
+    return [[(M[2 * i][2 * j] + M[2 * i][2 * j + 1] + M[2 * i + 1][2 * j] + M[2 * i + 1][2 * j + 1]) // 4
+             for j in range(len(M[0]) // 2)] for i in range(len(M) // 2)]
+
+P = paysage(64)
+petit = reduit(reduit(reduit(P)))
+print(len(petit), &quot;x&quot;, len(petit[0]))
+montre(agrandit(petit, 8))
+print(reduit(agrandit(P, 2)) == P)</code></pre></figure></section><section class="part" id="p5"><h2><span class="n">5</span>Convolution : flou, netteté, contours</h2><p>Dans une <strong>convolution</strong>, chaque nouveau pixel est une combinaison des pixels <strong>voisins</strong> dans l&#x27;image de départ, avec des coefficients donnés par un petit tableau, le <strong>noyau</strong>.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Convolution par un noyau 3 × 3</span></div><div class="md"><p>Soit <span class="tx">K</span> un tableau <span class="tx">3 \times 3</span> de coefficients, indicé de 0 à 2. Le pixel <span class="tx">(i, j)</span> de l&#x27;image convoluée est <span class="tx d">N[i][j] = \sum_{a=0}^{2} \sum_{b=0}^{2} K[a][b] \times M[i + a - 1][j + b - 1],</span> arrondi à l&#x27;entier le plus proche et écrêté entre 0 et 255. Les pixels du bord, qui n&#x27;ont pas tous leurs voisins, sont laissés inchangés.</p></div></div><div class="tbl"><table><thead><tr><th>Noyau</th><th>Coefficients</th><th>Effet</th></tr></thead><tbody><tr><td>Flou (moyenne)</td><td>tous égaux à <span class="tx">\frac19</span></td><td>chaque pixel devient la moyenne de ses 9 voisins</td></tr><tr><td>Flou gaussien</td><td><span class="tx">\frac{1}{16}</span> × lignes <span class="nobr"><span class="tx">(1, 2, 1)</span>,</span> <span class="nobr"><span class="tx">(2, 4, 2)</span>,</span> <span class="tx">(1, 2, 1)</span></td><td>flou plus doux, le centre compte davantage</td></tr><tr><td>Netteté</td><td>lignes <span class="nobr"><span class="tx">(0, -1, 0)</span>,</span> <span class="nobr"><span class="tx">(-1, 5, -1)</span>,</span> <span class="tx">(0, -1, 0)</span></td><td>renforce les différences avec les voisins</td></tr><tr><td>Contours</td><td>lignes <span class="nobr"><span class="tx">(-1, -1, -1)</span>,</span> <span class="nobr"><span class="tx">(-1, 8, -1)</span>,</span> <span class="tx">(-1, -1, -1)</span></td><td>noir dans les zones uniformes, clair sur les bords</td></tr></tbody></table></div><figure class="code"><pre><code>def convolution(M, K):
+    h, w = len(M), len(M[0])
+    N = [ligne[:] for ligne in M]          # copie : les bords restent inchangés
+    for i in range(1, h - 1):
+        for j in range(1, w - 1):
+            s = 0
+            for a in range(3):
+                for b in range(3):
+                    s = s + K[a][b] * M[i + a - 1][j + b - 1]
+            N[i][j] = max(0, min(255, round(s)))
+    return N</code></pre></figure><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Lire dans l&#x27;ancienne image</span></div><div class="md"><p>Les sommes se calculent toujours avec les pixels de l&#x27;image <strong>de départ</strong> <code>M</code>, et les résultats s&#x27;écrivent dans la <strong>nouvelle</strong> image <code>N</code>. Si l&#x27;on écrivait dans <code>M</code> au fur et à mesure, les pixels déjà modifiés serviraient au calcul de leurs voisins, et le résultat serait faux.</p></div></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Somme des coefficients du noyau</span></div><div class="md"><p>Si la somme des coefficients du noyau vaut 1 (flou, netteté), une zone de couleur uniforme est inchangée par la convolution. Si elle vaut 0 (contours), une zone uniforme devient noire. Le coût de la convolution par un noyau <span class="tx">k \times k</span> est <span class="nobr"><span class="tx">O(hwk^2)</span>.</span></p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Dans une zone uniforme, tous les voisins valent la même chose : la somme pondérée vaut cette valeur multipliée par la somme des coefficients.</p><p><strong>Zone uniforme.</strong> Supposons que les 9 voisins du pixel <span class="tx">(i, j)</span> valent tous <span class="nobr"><span class="tx">c</span>.</span> Alors <span class="tx d">N[i][j] = \sum_{a,b} K[a][b] \times c = c \sum_{a,b} K[a][b].</span> Si la somme des coefficients vaut 1, on obtient <span class="nobr"><span class="tx">c</span> :</span> le pixel est inchangé. Si elle vaut 0, on obtient 0 : le pixel devient noir. L&#x27;arrondi et l&#x27;écrêtage ne changent rien, puisque <span class="tx">c</span> et 0 sont des entiers entre 0 et 255.</p><p><strong>Interprétation.</strong> Un noyau de somme 0 ne réagit qu&#x27;aux <strong>variations</strong> de l&#x27;image : c&#x27;est pourquoi il détecte les contours, là où l&#x27;intensité change brusquement.</p><p><strong>Coût.</strong> Pour chacun des <span class="tx">O(hw)</span> pixels, on fait <span class="tx">k^2</span> multiplications et additions : <span class="nobr"><span class="tx">O(hwk^2)</span>.</span></p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : Flou, netteté, contours</div><pre><code>def convolution(M, K):
+    h, w = len(M), len(M[0])
+    N = [ligne[:] for ligne in M]
+    for i in range(1, h - 1):
+        for j in range(1, w - 1):
+            s = 0
+            for a in range(3):
+                for b in range(3):
+                    s = s + K[a][b] * M[i + a - 1][j + b - 1]
+            N[i][j] = max(0, min(255, round(s)))
+    return N
+
+flou = [[1 / 16, 2 / 16, 1 / 16], [2 / 16, 4 / 16, 2 / 16], [1 / 16, 2 / 16, 1 / 16]]
+nettete = [[0, -1, 0], [-1, 5, -1], [0, -1, 0]]
+contours = [[-1, -1, -1], [-1, 8, -1], [-1, -1, -1]]
+
+P = paysage(64)
+F = P
+for k in range(4):
+    F = convolution(F, flou)
+montre(F)
+montre(convolution(P, nettete))
+montre(convolution(P, contours))</code></pre></figure><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Le gradient de Sobel</span></div><div class="md"><p>Une détection de contours plus robuste calcule séparément la variation horizontale <span class="tx">g_x</span> et la variation verticale <span class="nobr"><span class="tx">g_y</span>,</span> par deux convolutions avec les noyaux de <strong>Sobel</strong> (lignes <span class="nobr"><span class="tx">(-1, 0, 1)</span>,</span> <span class="nobr"><span class="tx">(-2, 0, 2)</span>,</span> <span class="tx">(-1, 0, 1)</span> pour <span class="nobr"><span class="tx">g_x</span>,</span> et leur transposé pour <span class="nobr"><span class="tx">g_y</span>),</span> puis prend l&#x27;intensité <span class="nobr"><span class="tx">\sqrt{g_x^2 + g_y^2}</span>,</span> écrêtée à 255.</p></div></div></section><section class="part" id="p6"><h2><span class="n">6</span>Remplir une zone</h2><p>L&#x27;outil « pot de peinture » d&#x27;un logiciel de dessin colorie toute la zone d&#x27;une même couleur autour du pixel cliqué. Les pixels de la zone sont ceux qu&#x27;on peut atteindre depuis le pixel de départ en passant d&#x27;un pixel à un <strong>voisin</strong> (haut, bas, gauche, droite) de même couleur.</p><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Remplissage avec une pile</span></div><div class="md"><p>On garde une liste <code>a_traiter</code> des positions à colorier, utilisée comme une <strong>pile</strong> : on ajoute à la fin (<code>append</code>), on retire à la fin (<code>pop</code>).</p><ol><li>Mémoriser la couleur de départ <code>c</code> ; si elle est déjà égale à la nouvelle couleur <code>v</code>, il n&#x27;y a rien à faire.</li><li>Mettre la position de départ dans la pile.</li><li>Tant que la pile n&#x27;est pas vide : retirer une position ; si elle est dans l&#x27;image et de couleur <code>c</code>, la colorier en <code>v</code> et ajouter ses quatre voisins à la pile.</li></ol></div></div><figure class="code"><pre><code>def remplissage(M, i0, j0, v):
+    c = M[i0][j0]
+    if c == v:
+        return
+    a_traiter = [(i0, j0)]
+    while len(a_traiter) &gt; 0:
+        i, j = a_traiter.pop()
+        if 0 &lt;= i &lt; len(M) and 0 &lt;= j &lt; len(M[0]) and M[i][j] == c:
+            M[i][j] = v
+            a_traiter.extend([(i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)])</code></pre></figure><p>Chaque pixel n&#x27;est colorié qu&#x27;une fois (ensuite, il n&#x27;a plus la couleur <code>c</code>), et ajoute au plus 4 positions à la pile : le coût est <span class="nobr"><span class="tx">O(hw)</span>.</span> Une version récursive est plus courte à écrire, mais elle dépasse la taille de la pile d&#x27;appels dès que la zone compte plus d&#x27;un millier de pixels. Ce parcours est un premier exemple de <strong>parcours de graphe</strong> (second semestre) : les pixels sont les sommets, et les voisins de même couleur sont reliés.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Pot de peinture</div><pre><code>def remplissage(M, i0, j0, v):
+    c = M[i0][j0]
+    if c == v:
+        return
+    a_traiter = [(i0, j0)]
+    while len(a_traiter) &gt; 0:
+        i, j = a_traiter.pop()
+        if 0 &lt;= i &lt; len(M) and 0 &lt;= j &lt; len(M[0]) and M[i][j] == c:
+            M[i][j] = v
+            a_traiter.extend([(i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)])
+
+P = paysage(64)
+remplissage(P, 2, 2, 40)        # le ciel devient sombre
+montre(P)</code></pre></figure><p>Le ciel de l&#x27;image de test est un dégradé : seule la bande de pixels de même valeur que le pixel cliqué est coloriée. C&#x27;est exactement ce que fait un pot de peinture sans « tolérance ».</p></section><section class="part" id="p7"><h2><span class="n">7</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Image</td><td>liste de <span class="tx">h</span> lignes de <span class="tx">w</span> pixels ; <code>M[i][j]</code> : ligne <code>i</code>, colonne <code>j</code></td></tr><tr><td>Pixel</td><td>gris : entier 0 (noir) à 255 (blanc) ; couleur : triplet <code>(r, g, b)</code></td></tr><tr><td>Créer</td><td><code>[[0] * w for i in range(h)]</code>, jamais <code>[[0] * w] * h</code></td></tr><tr><td>Parcours</td><td>deux boucles imbriquées ; coût <span class="tx">O(hw)</span></td></tr><tr><td>Ponctuel</td><td>négatif <span class="nobr"><span class="tx">255 - p</span> ;</span> seuillage ; luminosité écrêtée entre 0 et 255</td></tr><tr><td>Miroir</td><td><code>N[i][j] = M[i][w - 1 - j]</code></td></tr><tr><td>Rotation horaire</td><td>image <span class="nobr"><span class="tx">w \times h</span>,</span> <code>N[j][h - 1 - i] = M[i][j]</code></td></tr><tr><td>Agrandir de <span class="tx">k</span></td><td><code>N[i][j] = M[i // k][j // k]</code></td></tr><tr><td>Réduire</td><td>moyenne des blocs ; perte d&#x27;information</td></tr><tr><td>Convolution</td><td>somme pondérée des voisins dans l&#x27;image <strong>de départ</strong> ; <span class="tx">O(hwk^2)</span></td></tr><tr><td>Noyaux</td><td>somme 1 : flou, netteté (zones uniformes inchangées) ; somme 0 : contours</td></tr><tr><td>Remplissage</td><td>pile de positions à traiter ; <span class="nobr"><span class="tx">O(hw)</span> ;</span> pas de récursion pour les grandes zones</td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">19 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Une image unie</h3><div class="md"><p>Écrire <code>image_unie(h, w, v)</code> qui renvoie une nouvelle image de <code>h</code> lignes et <code>w</code> colonnes dont tous les pixels valent <code>v</code>, et <code>dimensions(M)</code> qui renvoie le couple <code>(hauteur, largeur)</code> d&#x27;une image non vide.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def image_unie(h, w, v):
+    pass
+
+def dimensions(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Construis chaque ligne séparément : <code>[[v] * w for i in range(h)]</code>. Le dernier test vérifie que les lignes ne sont pas une seule et même liste.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def image_unie(h, w, v):
+    return [[v] * w for i in range(h)]
+
+def dimensions(M):
+    return len(M), len(M[0])</code></pre></figure><p>Avec <code>[[v] * w] * h</code>, le dernier test échouerait : modifier <code>M[0][0]</code> changerait aussi <code>M[1][0]</code>.</p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Négatif</h3><div class="md"><p>Écrire <code>negatif(M)</code> qui renvoie une <strong>nouvelle</strong> image, négatif de l&#x27;image en niveaux de gris <code>M</code>, sans modifier <code>M</code>. Pour voir le résultat, ajoute <code>montre(negatif(paysage(64)))</code> à la fin.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def negatif(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Construis une nouvelle liste de lignes, en remplaçant chaque pixel <code>p</code> par <code>255 - p</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def negatif(M):
+    N = []
+    for ligne in M:
+        N.append([255 - p for p in ligne])
+    return N
+
+montre(negatif(paysage(64)))</code></pre></figure><p>On peut aussi l&#x27;écrire en une ligne : <code>[[255 - p for p in ligne] for ligne in M]</code>. Appliquer deux fois le négatif redonne l&#x27;image de départ.</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Noir et blanc</h3><div class="md"><p>Écrire <code>seuil(M, s)</code> qui renvoie l&#x27;image où chaque pixel devient 255 s&#x27;il est supérieur ou égal à <code>s</code>, et 0 sinon, puis <code>proportion_blanc(M)</code> qui renvoie la proportion de pixels égaux à 255 dans l&#x27;image.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def seuil(M, s):
+    pass
+
+def proportion_blanc(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour le seuil, une compréhension avec une expression conditionnelle : <code>255 if p &gt;= s else 0</code>. Pour la proportion, compte les pixels blancs avec deux boucles et divise par le nombre total de pixels.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def seuil(M, s):
+    return [[255 if p &gt;= s else 0 for p in ligne] for ligne in M]
+
+def proportion_blanc(M):
+    n = 0
+    for ligne in M:
+        for p in ligne:
+            if p == 255:
+                n = n + 1
+    return n / (len(M) * len(M[0]))</code></pre></figure><p>Le seuillage sert à séparer un objet du fond (texte scanné, pièces sur un tapis) avant de le compter ou de le mesurer.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Miroirs</h3><div class="md"><p>Écrire <code>miroir(M)</code> (symétrie gauche-droite) et <code>retourne(M)</code> (symétrie haut-bas), qui renvoient de nouvelles images.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def miroir(M):
+    pass
+
+def retourne(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Miroir : <code>N[i][j] = M[i][w - 1 - j]</code>. Retournement : la ligne <code>i</code> de la nouvelle image est une copie de la ligne <code>h - 1 - i</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def miroir(M):
+    w = len(M[0])
+    return [[ligne[w - 1 - j] for j in range(w)] for ligne in M]
+
+def retourne(M):
+    h = len(M)
+    return [M[h - 1 - i][:] for i in range(h)]</code></pre></figure><p>Dans <code>retourne</code>, la copie <code>[:]</code> évite que la nouvelle image partage ses lignes avec l&#x27;ancienne. Avec les tranches, on peut aussi écrire <code>ligne[::-1]</code> pour renverser une ligne.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Damier</h3><div class="md"><p>Écrire <code>damier(n, c)</code> qui renvoie une image <span class="tx">n \times n</span> formée de cases carrées de <span class="tx">c \times c</span> pixels, alternativement blanches (255) et noires (0), la case en haut à gauche étant blanche.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def damier(n, c):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Le pixel <code>(i, j)</code> est dans la case de ligne <code>i // c</code> et de colonne <code>j // c</code>. La case est blanche si la somme de ces deux numéros est paire.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def damier(n, c):
+    return [[255 if (i // c + j // c) % 2 == 0 else 0 for j in range(n)] for i in range(n)]
+
+montre(damier(80, 10))</code></pre></figure><p>Calculer chaque pixel directement par une formule évite de dessiner les cases une par une.</p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Passer en niveaux de gris</h3><div class="md"><p>Écrire <code>gris(M)</code> qui transforme une image en couleurs (pixels <code>(r, g, b)</code>) en image en niveaux de gris, chaque pixel devenant la moyenne entière <code>(r + g + b) // 3</code>, puis <code>luminance(M)</code>, avec la formule <span class="tx">0{,}299\,r + 0{,}587\,g + 0{,}114\,b</span> arrondie à l&#x27;entier le plus proche.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def gris(M):
+    pass
+
+def luminance(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Un pixel couleur est un triplet : <code>r, g, b = p</code> le décompose. <code>round(x)</code> arrondit à l&#x27;entier le plus proche.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def gris(M):
+    N = []
+    for ligne in M:
+        L = []
+        for r, g, b in ligne:
+            L.append((r + g + b) // 3)
+        N.append(L)
+    return N
+
+def luminance(M):
+    return [[round(0.299 * r + 0.587 * g + 0.114 * b) for (r, g, b) in ligne] for ligne in M]</code></pre></figure><p>Avec la luminance, le vert pur paraît bien plus clair (150) que le bleu pur (29), comme pour l&#x27;œil humain ; la simple moyenne leur donne la même valeur, 85. Le dernier test montre que <code>paysage(n)</code> est la luminance de <code>paysage(n, True)</code>.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Histogramme</h3><div class="md"><p>L&#x27;histogramme d&#x27;une image en niveaux de gris est la liste <code>H</code> de longueur 256 où <code>H[v]</code> est le nombre de pixels de valeur <code>v</code>. Écrire <code>histogramme(M)</code>, puis <code>valeur_frequente(M)</code>, la valeur de pixel la plus fréquente (la plus petite en cas d&#x27;égalité).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def histogramme(M):
+    pass
+
+def valeur_frequente(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Initialise <code>H = [0] * 256</code>, puis pour chaque pixel <code>p</code>, augmente <code>H[p]</code> de 1. Pour la valeur fréquente, cherche l&#x27;indice du maximum de <code>H</code> (premier rencontré).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def histogramme(M):
+    H = [0] * 256
+    for ligne in M:
+        for p in ligne:
+            H[p] = H[p] + 1
+    return H
+
+def valeur_frequente(M):
+    H = histogramme(M)
+    meilleur = 0
+    for v in range(256):
+        if H[v] &gt; H[meilleur]:
+            meilleur = v
+    return meilleur</code></pre></figure><p>La liste <code>H</code> joue le rôle d&#x27;un dictionnaire dont les clés sont les entiers de 0 à 255. Les logiciels de retouche affichent l&#x27;histogramme pour régler la luminosité et le contraste.</p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Quart de tour</h3><div class="md"><p>Écrire <code>rotation(M)</code> qui renvoie l&#x27;image tournée d&#x27;un quart de tour dans le sens <strong>horaire</strong>, puis <code>rotation_anti(M)</code> dans le sens <strong>anti-horaire</strong>, sans appeler <code>rotation</code> trois fois.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def rotation(M):
+    pass
+
+def rotation_anti(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Rotation horaire : crée une image de <code>w</code> lignes et <code>h</code> colonnes, puis <code>N[j][h - 1 - i] = M[i][j]</code>. Dans le sens anti-horaire, le bord de gauche va en bas : <code>N[w - 1 - j][i] = M[i][j]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def rotation(M):
+    h, w = len(M), len(M[0])
+    N = [[0] * h for j in range(w)]
+    for i in range(h):
+        for j in range(w):
+            N[j][h - 1 - i] = M[i][j]
+    return N
+
+def rotation_anti(M):
+    h, w = len(M), len(M[0])
+    N = [[0] * h for j in range(w)]
+    for i in range(h):
+        for j in range(w):
+            N[w - 1 - j][i] = M[i][j]
+    return N</code></pre></figure><p>Pour retrouver une formule, suivre un coin : dans le sens anti-horaire, le coin en haut à gauche <code>(0, 0)</code> va en bas à gauche, en position <code>(w - 1, 0)</code>. Le quatrième test utilise une image non carrée, où une erreur entre <code>h</code> et <code>w</code> se voit tout de suite.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Agrandir</h3><div class="md"><p>Écrire <code>agrandit(M, k)</code> qui agrandit l&#x27;image d&#x27;un facteur entier <span class="nobr"><span class="tx">k \geqslant 1</span>,</span> chaque pixel devenant un carré de <span class="tx">k \times k</span> pixels identiques.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def agrandit(M, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>La nouvelle image a <code>k * h</code> lignes et <code>k * w</code> colonnes, et <code>N[i][j] = M[i // k][j // k]</code>. Le dernier test vérifie que les lignes sont indépendantes.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def agrandit(M, k):
+    h, w = len(M), len(M[0])
+    return [[M[i // k][j // k] for j in range(k * w)] for i in range(k * h)]
+
+montre(agrandit(paysage(16), 4))</code></pre></figure><p>On voit apparaître les gros pixels carrés : c&#x27;est l&#x27;agrandissement <strong>au plus proche voisin</strong>. Les logiciels lissent le résultat en interpolant entre les pixels voisins.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Réduire de moitié</h3><div class="md"><p>Écrire <code>reduit(M)</code> qui réduit de moitié une image de dimensions paires, chaque bloc de <span class="tx">2 \times 2</span> pixels devenant la moyenne entière (division <code>//</code>) de ses quatre pixels, puis <code>echantillonne(M)</code> qui garde seulement les pixels d&#x27;indices pairs (une ligne sur deux, une colonne sur deux).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def reduit(M):
+    pass
+
+def echantillonne(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Le pixel <code>(i, j)</code> de la réduction correspond au bloc formé des lignes <code>2 * i</code>, <code>2 * i + 1</code> et des colonnes <code>2 * j</code>, <code>2 * j + 1</code>. Pour l&#x27;échantillonnage, <code>N[i][j] = M[2 * i][2 * j]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def reduit(M):
+    h, w = len(M) // 2, len(M[0]) // 2
+    N = [[0] * w for i in range(h)]
+    for i in range(h):
+        for j in range(w):
+            s = M[2 * i][2 * j] + M[2 * i][2 * j + 1] + M[2 * i + 1][2 * j] + M[2 * i + 1][2 * j + 1]
+            N[i][j] = s // 4
+    return N
+
+def echantillonne(M):
+    return [[M[2 * i][2 * j] for j in range(len(M[0]) // 2)] for i in range(len(M) // 2)]
+
+montre(reduit(paysage(64)))
+montre(echantillonne(paysage(64)))</code></pre></figure><p>Sur un damier de cases d&#x27;un pixel, la réduction donne un gris uniforme (127), alors que l&#x27;échantillonnage donne une image toute blanche : les détails plus fins qu&#x27;un pixel de la nouvelle image se déforment. C&#x27;est le phénomène de <strong>repliement</strong>.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Luminosité et contraste</h3><div class="md"><p>Écrire <code>luminosite(M, d)</code> qui ajoute <code>d</code> à chaque pixel en écrêtant entre 0 et 255, puis <code>contraste(M)</code> qui étire les valeurs pour qu&#x27;elles occupent tout l&#x27;intervalle de 0 à 255 : si <span class="tx">m</span> et <span class="tx">M_{\max}</span> sont le plus petit et le plus grand pixel, chaque pixel <span class="tx">p</span> devient <code>(p - m) * 255 // (Mmax - m)</code> (l&#x27;image est renvoyée inchangée si elle est uniforme).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def luminosite(M, d):
+    pass
+
+def contraste(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour l&#x27;écrêtage : <code>max(0, min(255, p + d))</code>. Pour le contraste, calcule d&#x27;abord le minimum et le maximum de tous les pixels (deux boucles, ou <code>min</code> et <code>max</code> sur chaque ligne).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def luminosite(M, d):
+    return [[max(0, min(255, p + d)) for p in ligne] for ligne in M]
+
+def contraste(M):
+    m = min(min(ligne) for ligne in M)
+    x = max(max(ligne) for ligne in M)
+    if m == x:
+        return [ligne[:] for ligne in M]
+    return [[(p - m) * 255 // (x - m) for p in ligne] for ligne in M]
+
+montre(contraste(paysage(64)))</code></pre></figure><p>Le contraste applique une fonction affine croissante qui envoie <span class="tx">m</span> sur 0 et <span class="tx">M_{\max}</span> sur 255. Écrire <code>(p - m) // (x - m) * 255</code> serait faux : la division entière donnerait presque toujours 0.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Flou</h3><div class="md"><p>Écrire <code>flou(M)</code> qui renvoie l&#x27;image où chaque pixel qui n&#x27;est pas sur le bord est remplacé par la moyenne entière (division <code>//</code> par 9) des 9 pixels du carré <span class="tx">3 \times 3</span> centré sur lui, dans l&#x27;image de départ. Les pixels du bord sont inchangés.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def flou(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Commence par une copie <code>N = [ligne[:] for ligne in M]</code>, puis pour <code>i</code> de 1 à <code>h - 2</code> et <code>j</code> de 1 à <code>w - 2</code>, calcule la somme des <code>M[i + a][j + b]</code> pour <code>a</code> et <code>b</code> dans <code>-1, 0, 1</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def flou(M):
+    h, w = len(M), len(M[0])
+    N = [ligne[:] for ligne in M]
+    for i in range(1, h - 1):
+        for j in range(1, w - 1):
+            s = 0
+            for a in [-1, 0, 1]:
+                for b in [-1, 0, 1]:
+                    s = s + M[i + a][j + b]
+            N[i][j] = s // 9
+    return N
+
+F = paysage(64)
+for k in range(3):
+    F = flou(F)
+montre(F)</code></pre></figure><p>Le deuxième test vérifie que les sommes sont lues dans l&#x27;image de départ : si l&#x27;on écrivait dans <code>M</code>, le pixel <code>(1, 2)</code> serait calculé avec le pixel <code>(1, 1)</code> déjà flouté. Appliquer le flou plusieurs fois l&#x27;accentue.</p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Disque</h3><div class="md"><p>Écrire <code>disque(n, r)</code> qui renvoie une image <span class="tx">n \times n</span> blanche (255) avec un disque noir (0) de rayon <code>r</code> centré au milieu de l&#x27;image : le pixel <code>(i, j)</code> est noir si <span class="nobr"><span class="tx">(i - c)^2 + (j - c)^2 \leqslant r^2</span>,</span> avec <span class="nobr"><span class="tx">c = \frac{n - 1}{2}</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def disque(n, r):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Calcule <code>c = (n - 1) / 2</code>, puis construis l&#x27;image par une double compréhension avec la condition sur la distance au centre.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def disque(n, r):
+    c = (n - 1) / 2
+    return [[0 if (i - c) ** 2 + (j - c) ** 2 &lt;= r ** 2 else 255 for j in range(n)] for i in range(n)]
+
+montre(disque(64, 20))</code></pre></figure><p>Le nombre de pixels noirs est proche de l&#x27;aire <span class="nobr"><span class="tx">\pi r^2</span> :</span> compter les pixels d&#x27;un disque donne une valeur approchée de <span class="nobr"><span class="tx">\pi</span>.</span> Pour <span class="tx">n</span> pair, le centre tombe entre quatre pixels, d&#x27;où le <span class="nobr"><span class="tx">\frac{n - 1}{2}</span>.</span></p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Incruster une image</h3><div class="md"><p>Écrire <code>incruste(M, P, i0, j0)</code> qui renvoie une copie de l&#x27;image <code>M</code> dans laquelle la petite image <code>P</code> est collée avec son coin en haut à gauche en position <code>(i0, j0)</code>. Les pixels de <code>P</code> qui dépasseraient de <code>M</code> sont ignorés, et <code>M</code> n&#x27;est pas modifiée.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def incruste(M, P, i0, j0):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Copie <code>M</code> ligne par ligne, puis parcours les pixels <code>(a, b)</code> de <code>P</code> : la position d&#x27;arrivée est <code>(i0 + a, j0 + b)</code>, à n&#x27;écrire que si elle est dans l&#x27;image.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def incruste(M, P, i0, j0):
+    N = [ligne[:] for ligne in M]
+    for a in range(len(P)):
+        for b in range(len(P[0])):
+            i, j = i0 + a, j0 + b
+            if i &lt; len(N) and j &lt; len(N[0]):
+                N[i][j] = P[a][b]
+    return N
+
+montre(incruste(paysage(64), [[0] * 12 for k in range(12)], 40, 40))</code></pre></figure><p><code>[ligne[:] for ligne in M]</code> copie chaque ligne : <code>M[:]</code> seul ne suffirait pas, car il copierait la liste des lignes mais pas les lignes elles-mêmes.</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Convolution générale</h3><div class="md"><p>Écrire <code>convolution(M, K)</code> pour un noyau carré <code>K</code> de taille <span class="nobr"><span class="tx">k \times k</span>,</span> avec <span class="tx">k</span> impair : chaque pixel à distance au moins <span class="tx">r = k // 2</span> de tous les bords devient <span class="nobr"><span class="tx">\sum_{a,b} K[a][b] \times M[i + a - r][j + b - r]</span>,</span> arrondi avec <code>round</code> et écrêté entre 0 et 255 ; les autres pixels sont inchangés.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def convolution(M, K):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Calcule <code>r = len(K) // 2</code>. Les pixels traités sont ceux pour lesquels <code>r &lt;= i &lt; h - r</code> et <code>r &lt;= j &lt; w - r</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour chacun, quatre boucles imbriquées en tout : <code>i</code>, <code>j</code>, puis <code>a</code> et <code>b</code> de 0 à <code>k - 1</code>. Lis dans <code>M</code>, écris dans une copie <code>N</code>, et écrête avec <code>max(0, min(255, round(s)))</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def convolution(M, K):
+    h, w, k = len(M), len(M[0]), len(K)
+    r = k // 2
+    N = [ligne[:] for ligne in M]
+    for i in range(r, h - r):
+        for j in range(r, w - r):
+            s = 0
+            for a in range(k):
+                for b in range(k):
+                    s = s + K[a][b] * M[i + a - r][j + b - r]
+            N[i][j] = max(0, min(255, round(s)))
+    return N
+
+flou5 = [[1 / 25] * 5 for a in range(5)]
+montre(convolution(paysage(64), flou5))</code></pre></figure><p>Le deuxième test montre l&#x27;écrêtage : le centre vaudrait <span class="nobr"><span class="tx">0 - 400</span>,</span> il devient 0. Le coût est <span class="nobr"><span class="tx">O(hwk^2)</span> :</span> un flou <span class="tx">5 \times 5</span> coûte près de trois fois plus cher qu&#x27;un flou <span class="nobr"><span class="tx">3 \times 3</span>.</span> Avec la convolution générale, tous les effets du cours ne sont plus qu&#x27;un choix de noyau.</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Contours de Sobel</h3><div class="md"><p>Écrire <code>sobel(M)</code> qui renvoie l&#x27;image des contours : pour chaque pixel qui n&#x27;est pas sur le bord, on calcule <span class="tx">g_x</span> et <span class="nobr"><span class="tx">g_y</span>,</span> les sommes pondérées des 9 voisins avec les noyaux <code>KX = [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]</code> et <code>KY = [[-1, -2, -1], [0, 0, 0], [1, 2, 1]]</code>, et le nouveau pixel vaut <code>min(255, int(sqrt(gx <strong> 2 + gy </strong> 2)))</code>. Les pixels du bord valent 0.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def sobel(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Crée une image <code>N</code> remplie de 0. Pour chaque pixel intérieur, calcule <code>gx</code> et <code>gy</code> avec deux boucles sur <code>a</code> et <code>b</code> de 0 à 2, en lisant <code>M[i + a - 1][j + b - 1]</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p><code>sqrt</code> se trouve dans le module <code>math</code> : <code>from math import sqrt</code> en tête du programme. Une zone uniforme donne <span class="nobr"><span class="tx">g_x = g_y = 0</span>,</span> car chacun des deux noyaux a des coefficients de somme nulle.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>from math import sqrt
+
+KX = [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]
+KY = [[-1, -2, -1], [0, 0, 0], [1, 2, 1]]
+
+def sobel(M):
+    h, w = len(M), len(M[0])
+    N = [[0] * w for i in range(h)]
+    for i in range(1, h - 1):
+        for j in range(1, w - 1):
+            gx, gy = 0, 0
+            for a in range(3):
+                for b in range(3):
+                    p = M[i + a - 1][j + b - 1]
+                    gx = gx + KX[a][b] * p
+                    gy = gy + KY[a][b] * p
+            N[i][j] = min(255, int(sqrt(gx ** 2 + gy ** 2)))
+    return N
+
+montre(sobel(paysage(64)))</code></pre></figure><p>Pour le dernier test : <span class="tx">g_x = 2 \times 10 + 10 = 30</span> et <span class="nobr"><span class="tx">g_y = 10 + 2 \times 10 = 30</span>,</span> d&#x27;où <span class="nobr"><span class="tx">\sqrt{1800} \approx 42{,}4</span>.</span> <span class="tx">g_x</span> réagit aux bords verticaux, <span class="tx">g_y</span> aux bords horizontaux ; la norme détecte les bords dans toutes les directions.</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Pot de peinture</h3><div class="md"><p>Écrire <code>remplissage(M, i0, j0, v)</code> qui colorie <strong>en place</strong> avec la valeur <code>v</code> tous les pixels de la zone du pixel <code>(i0, j0)</code> : ceux qu&#x27;on atteint depuis lui en passant d&#x27;un pixel à l&#x27;un de ses quatre voisins (haut, bas, gauche, droite) de même valeur. La fonction doit fonctionner pour une zone d&#x27;un million de pixels.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def remplissage(M, i0, j0, v):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Une version récursive dépasserait la limite de la pile d&#x27;appels pour une grande zone. Utilise une liste <code>a_traiter</code> comme pile : <code>append</code> pour ajouter une position, <code>pop()</code> pour retirer la dernière.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Mémorise la couleur de départ <code>c = M[i0][j0]</code> et arrête-toi tout de suite si <code>c == v</code> (sinon, les pixels coloriés auraient encore la couleur <code>c</code> et la boucle ne s&#x27;arrêterait pas). Quand tu retires une position, vérifie qu&#x27;elle est dans l&#x27;image et de couleur <code>c</code> avant de la colorier et d&#x27;empiler ses voisins.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def remplissage(M, i0, j0, v):
+    c = M[i0][j0]
+    if c == v:
+        return
+    a_traiter = [(i0, j0)]
+    while len(a_traiter) &gt; 0:
+        i, j = a_traiter.pop()
+        if 0 &lt;= i &lt; len(M) and 0 &lt;= j &lt; len(M[0]) and M[i][j] == c:
+            M[i][j] = v
+            a_traiter.append((i + 1, j))
+            a_traiter.append((i - 1, j))
+            a_traiter.append((i, j + 1))
+            a_traiter.append((i, j - 1))</code></pre></figure><p>Le quatrième test vérifie que les diagonales ne comptent pas. Le dernier traite un million de pixels : une récursion s&#x27;arrêterait vers mille appels imbriqués. Chaque pixel est colorié une seule fois et empile au plus quatre positions, d&#x27;où un coût en <span class="nobr"><span class="tx">O(hw)</span>.</span></p></div></details></article><article class="exo" id="ex18"><div class="exo-h"><span class="exo-n">Exercice 18</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Rotation d&#x27;un angle quelconque</h3><div class="md"><p>Écrire <code>rotation_angle(M, theta, fond=255)</code> qui renvoie l&#x27;image de même taille tournée d&#x27;un angle <code>theta</code> (en radians, sens <strong>anti-horaire</strong>) autour de son centre <span class="nobr"><span class="tx">(c_i, c_j) = \left(\frac{h - 1}{2}, \frac{w - 1}{2}\right)</span>.</span> Pour chaque pixel <code>(i, j)</code> de la nouvelle image, on cherche le pixel de départ dont il est l&#x27;image, on arrondit ses coordonnées à l&#x27;entier le plus proche, et on recopie sa valeur ; s&#x27;il est hors de l&#x27;image, le pixel vaut <code>fond</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import math
+
+def rotation_angle(M, theta, fond=255):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Travaille dans un repère centré, avec l&#x27;axe vertical vers le haut : pour le pixel <code>(i, j)</code> de la nouvelle image, <span class="tx">x = j - c_j</span> et <span class="nobr"><span class="tx">y = c_i - i</span>.</span> Le point de départ s&#x27;obtient en tournant de <span class="nobr"><span class="tx">-\theta</span> :</span> <span class="tx">x_0 = x \cos\theta + y \sin\theta</span> et <span class="nobr"><span class="tx">y_0 = -x \sin\theta + y \cos\theta</span>.</span></p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Reviens aux indices : <code>j0 = round(x0 + cj)</code> et <code>i0 = round(ci - y0)</code>. Si <code>0 &lt;= i0 &lt; h</code> et <code>0 &lt;= j0 &lt; w</code>, le pixel vaut <code>M[i0][j0]</code>, sinon <code>fond</code>. On parcourt les pixels <strong>d&#x27;arrivée</strong> : ainsi chaque pixel reçoit exactement une valeur, sans trou.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def rotation_angle(M, theta, fond=255):
+    h, w = len(M), len(M[0])
+    ci, cj = (h - 1) / 2, (w - 1) / 2
+    co, si = math.cos(theta), math.sin(theta)
+    N = [[fond] * w for i in range(h)]
+    for i in range(h):
+        for j in range(w):
+            x, y = j - cj, ci - i
+            x0 = x * co + y * si
+            y0 = -x * si + y * co
+            i0, j0 = round(ci - y0), round(x0 + cj)
+            if 0 &lt;= i0 &lt; h and 0 &lt;= j0 &lt; w:
+                N[i][j] = M[i0][j0]
+    return N
+
+montre(rotation_angle(paysage(64), math.pi / 6))</code></pre></figure><p>Si l&#x27;on partait des pixels de départ pour calculer leur point d&#x27;arrivée, certains pixels d&#x27;arrivée ne recevraient aucune valeur (des trous) et d&#x27;autres plusieurs : c&#x27;est pourquoi on calcule la transformation <strong>inverse</strong>. Pour un quart de tour, on retrouve exactement <code>rotation_anti</code>.</p></div></details></article><article class="exo" id="ex19"><div class="exo-h"><span class="exo-n">Exercice 19</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Compter les taches</h3><div class="md"><p>Une image en noir (0) et blanc (255) représente des taches noires sur fond blanc. Deux pixels noirs voisins (haut, bas, gauche, droite) appartiennent à la même tache. Écrire <code>nb_taches(M)</code> qui renvoie le nombre de taches, sans modifier <code>M</code>, puis <code>plus_grande_tache(M)</code>, le nombre de pixels de la plus grande tache (0 s&#x27;il n&#x27;y en a pas).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_taches(M):
+    pass
+
+def plus_grande_tache(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Garde une matrice de booléens <code>vu</code>, de même taille que l&#x27;image. Parcours tous les pixels : chaque pixel noir non encore vu est le début d&#x27;une nouvelle tache ; explore-la entièrement avec une pile (comme le pot de peinture), en marquant ses pixels dans <code>vu</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Écris une fonction auxiliaire <code>tailles(M)</code> qui renvoie la liste des tailles de toutes les taches (en comptant les pixels marqués pendant chaque exploration) : <code>nb_taches</code> est sa longueur, et <code>plus_grande_tache</code> son maximum.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def tailles(M):
+    h, w = len(M), len(M[0])
+    vu = [[False] * w for i in range(h)]
+    T = []
+    for i in range(h):
+        for j in range(w):
+            if M[i][j] == 0 and not vu[i][j]:
+                taille = 0
+                pile = [(i, j)]
+                vu[i][j] = True
+                while len(pile) &gt; 0:
+                    a, b = pile.pop()
+                    taille = taille + 1
+                    for x, y in [(a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)]:
+                        if 0 &lt;= x &lt; h and 0 &lt;= y &lt; w and M[x][y] == 0 and not vu[x][y]:
+                            vu[x][y] = True
+                            pile.append((x, y))
+                T.append(taille)
+    return T
+
+def nb_taches(M):
+    return len(tailles(M))
+
+def plus_grande_tache(M):
+    T = tailles(M)
+    if len(T) == 0:
+        return 0
+    return max(T)</code></pre></figure><p>Ici, on marque un pixel au moment où on l&#x27;empile : chaque pixel entre au plus une fois dans la pile, ce qui permet de compter exactement la taille. Le coût total est <span class="nobr"><span class="tx">O(hw)</span> :</span> chaque pixel est exploré une fois, quelle que soit la tache. C&#x27;est le calcul des <strong>composantes connexes</strong> d&#x27;un graphe, étudié au second semestre.</p></div></details></article></section>
+    <nav class="pn"><a href="../algorithmes-gloutons/"><small>← Chapitre précédent</small>Algorithmes gloutons</a><a class="nx" href="../algorithmes-de-tri/"><small>Chapitre suivant →</small>Algorithmes de tri</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/" aria-current="page">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

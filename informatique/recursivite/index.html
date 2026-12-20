@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Récursivité : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Récursivité. Fonctions qui s&#x27;appellent elles-mêmes : cas de base, pile d&#x27;appels, terminaison ; dichotomie récursive, figures et fractales, énumération des sous-listes et des permutations. Cours complet avec démonstrations, 21 exercices corrigés avec indices.">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/recursivite/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Récursivité : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Récursivité. Fonctions qui s&#x27;appellent elles-mêmes : cas de base, pile d&#x27;appels, terminaison ; dichotomie récursive, figures et fractales, énumération des sous-listes et des permutations. Cours complet avec démonstrations, 21 exercices corrigés avec indices."><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/recursivite/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Récursivité", "description": "Fonctions qui s'appellent elles-mêmes : cas de base, pile d'appels, terminaison ; dichotomie récursive, figures et fractales, énumération des sous-listes et des permutations.", "url": "https://taupiniere.github.io/taupiniere/informatique/recursivite/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Récursivité", "item": "https://taupiniere.github.io/taupiniere/informatique/recursivite/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.recursivite">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Fonctions récursives</a><a href="#p2"><span>2</span>La pile d&#x27;appels</a><a href="#p3"><span>3</span>Terminaison, correction, complexité</a><a href="#p4"><span>4</span>Dichotomie récursive</a><a href="#p5"><span>5</span>Figures et fractales</a><a href="#p6"><span>6</span>Énumérer les sous-listes et les permutations</a><a href="#p7"><span>7</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 7</div>
+    <h1>Récursivité</h1>
+    <p class="desc">Fonctions qui s&#x27;appellent elles-mêmes : cas de base, pile d&#x27;appels, terminaison ; dichotomie récursive, figures et fractales, énumération des sous-listes et des permutations.</p>
+    <a class="app" href="../#ch.recursivite"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Fonctions récursives</h2><p>Beaucoup de problèmes se décrivent naturellement à partir d&#x27;une version <strong>plus petite</strong> d&#x27;eux-mêmes. Pour compter les éléments d&#x27;une liste, on compte le premier, puis on compte les éléments du reste. Pour dessiner un flocon, on dessine quatre flocons plus petits.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Fonction récursive</span></div><div class="md"><p>Une fonction est <strong>récursive</strong> si elle s&#x27;appelle elle-même. Elle comporte toujours :</p><ul><li>un ou plusieurs <strong>cas de base</strong>, traités directement, sans appel récursif ;</li><li>un ou plusieurs <strong>appels récursifs</strong>, sur des arguments « plus petits », qui se rapprochent d&#x27;un cas de base.</li></ul></div></div><figure class="code"><pre><code>def somme(L, i):
+    &quot;&quot;&quot;Somme des éléments L[i], L[i + 1], …, L[len(L) - 1].&quot;&quot;&quot;
+    if i == len(L):
+        return 0
+    return L[i] + somme(L, i + 1)</code></pre></figure><p>La spécification est essentielle : on fait <strong>confiance</strong> à l&#x27;appel <code>somme(L, i + 1)</code> pour renvoyer la somme du reste de la liste, exactement comme le dit la spécification, et on en déduit le résultat pour <code>i</code>. On n&#x27;essaie pas de dérouler mentalement tous les appels.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Une première fonction récursive</div><pre><code>def compte_a_rebours(n):
+    if n == 0:
+        print(&quot;décollage&quot;)
+    else:
+        print(n)
+        compte_a_rebours(n - 1)
+
+def somme(L, i):
+    if i == len(L):
+        return 0
+    return L[i] + somme(L, i + 1)
+
+compte_a_rebours(5)
+print(somme([3, 1, 4, 1, 5], 0))</code></pre></figure><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Écrire une fonction récursive</span></div><div class="md"><ol><li>Écrire la <strong>spécification</strong> : ce que la fonction renvoie, en fonction de ses arguments.</li><li>Choisir ce qui « diminue » : un entier <span class="nobr"><span class="tx">n</span>,</span> une longueur, un indice qui se rapproche de la fin, la largeur d&#x27;un intervalle.</li><li>Traiter le <strong>cas de base</strong> (le plus petit cas : <span class="nobr"><span class="tx">n = 0</span>,</span> liste vide, intervalle vide).</li><li>Pour le cas général, supposer que l&#x27;appel sur le problème plus petit renvoie le bon résultat, et en déduire le résultat cherché.</li></ol></div></div><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Le cas de base oublié</span></div><div class="md"><p>Sans cas de base, ou si les arguments ne s&#x27;en rapprochent pas, la fonction s&#x27;appelle indéfiniment. Python s&#x27;arrête alors avec une erreur <code>RecursionError: maximum recursion depth exceeded</code>.</p></div></div><p>On évite d&#x27;écrire <code>somme(L[1:])</code> : la tranche <code>L[1:]</code> recopie presque toute la liste à chaque appel, ce qui donne un coût total quadratique. Passer un indice <code>i</code> évite toute copie.</p></section><section class="part" id="p2"><h2><span class="n">2</span>La pile d&#x27;appels</h2><p>Quand une fonction en appelle une autre (ou s&#x27;appelle elle-même), l&#x27;exécution de la première est <strong>suspendue</strong> : Python mémorise où elle en était et les valeurs de ses variables locales, puis il exécute l&#x27;appel. Quand l&#x27;appel renvoie son résultat, l&#x27;exécution suspendue reprend.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Pile d&#x27;appels</span></div><div class="md"><p>Les appels en cours d&#x27;exécution sont mémorisés dans une <strong>pile</strong> : chaque nouvel appel est empilé au sommet, et il est dépilé quand il se termine. La <strong>profondeur</strong> de la récursion est le nombre maximal d&#x27;appels empilés en même temps.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Voir la pile se remplir et se vider</div><pre><code>def factorielle(n, decalage=&quot;&quot;):
+    print(decalage + &quot;appel factorielle(&quot; + str(n) + &quot;)&quot;)
+    if n == 0:
+        r = 1
+    else:
+        r = n * factorielle(n - 1, decalage + &quot;    &quot;)
+    print(decalage + &quot;factorielle(&quot; + str(n) + &quot;) renvoie &quot; + str(r))
+    return r
+
+factorielle(4)</code></pre></figure><p>Le décalage du texte montre la pile : chaque appel attend, plus à gauche, que l&#x27;appel suivant lui renvoie son résultat. Les multiplications ne sont faites qu&#x27;<strong>au retour</strong>, de l&#x27;appel le plus profond vers le premier.</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Dépassement de la pile</span></div><div class="md"><p>La taille de la pile est limitée. En Python, la profondeur est limitée par défaut à environ 1000 appels : au-delà, le programme s&#x27;arrête avec une <code>RecursionError</code>, même si la fonction est correcte. Une fonction récursive de profondeur <span class="tx">n</span> ne peut donc traiter que des <span class="tx">n</span> de l&#x27;ordre de quelques centaines ; pour des tailles plus grandes, on écrit une version <strong>itérative</strong> (avec une boucle).</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Dépasser la pile : erreur attendue</div><pre><code>def longueur(L, i):
+    if i == len(L):
+        return 0
+    return 1 + longueur(L, i + 1)
+
+print(longueur(list(range(500)), 0))
+print(longueur(list(range(5000)), 0))</code></pre></figure><p>La mémoire utilisée par la pile fait partie du coût d&#x27;un algorithme récursif : une fonction de profondeur <span class="tx">n</span> utilise une mémoire proportionnelle à <span class="nobr"><span class="tx">n</span>,</span> même si elle ne crée aucune liste. On parle de <strong>complexité en espace</strong>.</p></section><section class="part" id="p3"><h2><span class="n">3</span>Terminaison, correction, complexité</h2><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Prouver une fonction récursive</span></div><div class="md"><p>Pour prouver qu&#x27;une fonction récursive termine et renvoie le bon résultat, on fait une <strong>récurrence</strong> sur la quantité qui diminue (un entier <span class="nobr"><span class="tx">n</span>,</span> une longueur) :</p><ul><li><strong>cas de base</strong> : la fonction renvoie directement le bon résultat ;</li><li><strong>hérédité</strong> : si tous les appels sur des arguments plus petits terminent et renvoient le bon résultat, alors l&#x27;appel courant termine et renvoie le bon résultat.</li></ul></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> On démontre la correction de <code>somme(L, i)</code> par récurrence sur la quantité <span class="nobr"><span class="tx">k = n - i</span>,</span> le nombre d&#x27;éléments restants, avec <span class="tx">n</span> = <code>len(L)</code>.</p><p><strong>Énoncé.</strong> Pour tout <span class="nobr"><span class="tx">k \geqslant 0</span>,</span> <span class="nobr"><span class="tx">\mathcal P(k)</span> :</span> « pour <span class="nobr"><span class="tx">i = n - k</span>,</span> l&#x27;appel <code>somme(L, i)</code> termine et renvoie <span class="tx">L[i] + \dots + L[n - 1]</span> (somme vide égale à 0) ».</p><p><strong>Initialisation.</strong> Pour <span class="nobr"><span class="tx">k = 0</span>,</span> on a <span class="nobr"><span class="tx">i = n</span> :</span> la fonction renvoie 0 sans appel récursif, et la somme est vide.</p><p><strong>Hérédité.</strong> Supposons <span class="tx">\mathcal P(k)</span> et prenons <span class="nobr"><span class="tx">i = n - (k + 1)</span>.</span> Comme <span class="nobr"><span class="tx">i &lt; n</span>,</span> la fonction calcule <code>L[i] + somme(L, i + 1)</code>. Or <span class="nobr"><span class="tx">i + 1 = n - k</span> :</span> par hypothèse, l&#x27;appel termine et renvoie <span class="nobr"><span class="tx">L[i + 1] + \dots + L[n - 1]</span>.</span> Le résultat est donc <span class="nobr"><span class="tx">L[i] + \dots + L[n - 1]</span> :</span> c&#x27;est <span class="nobr"><span class="tx">\mathcal P(k + 1)</span>.</span></p><p><strong>Coût.</strong> L&#x27;appel avec <span class="tx">k</span> éléments restants fait une addition et un appel avec <span class="tx">k - 1</span> éléments restants : en notant <span class="tx">C(k)</span> le nombre d&#x27;additions, <span class="tx">C(0) = 0</span> et <span class="nobr"><span class="tx">C(k) = C(k - 1) + 1</span>,</span> d&#x27;où <span class="nobr"><span class="tx">C(n) = n</span>.</span> Le coût est linéaire, et la profondeur de récursion vaut <span class="nobr"><span class="tx">n + 1</span>.</span></p></div></details><p>Pour calculer le coût d&#x27;une fonction récursive, on écrit une <strong>relation de récurrence</strong> sur le nombre d&#x27;opérations <span class="nobr"><span class="tx">C(n)</span>,</span> puis on la résout. Les deux cas les plus fréquents :</p><ul><li><span class="tx">C(n) = C(n - 1) + O(1)</span> donne <span class="nobr"><span class="tx">C(n) = O(n)</span> ;</span></li><li><span class="tx">C(n) = C(n / 2) + O(1)</span> (on divise par deux) donne <span class="nobr"><span class="tx">C(n) = O(\log n)</span>.</span></li></ul><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">La récursion qui explose</span></div><div class="md"><p>La suite de Fibonacci se programme directement par <code>fibo(n) = fibo(n - 1) + fibo(n - 2)</code>, mais cette version recalcule sans cesse les mêmes valeurs : <code>fibo(n - 2)</code> est calculé une fois par <code>fibo(n)</code>, une autre fois par <code>fibo(n - 1)</code>, et ainsi de suite. Le nombre d&#x27;appels croît comme <span class="nobr"><span class="tx">\varphi^n</span>,</span> avec <span class="nobr"><span class="tx">\varphi \approx 1{,}618</span> :</span> <code>fibo(40)</code> demande plus de 300 millions d&#x27;appels. Une simple boucle calcule <span class="tx">F_n</span> en <span class="tx">n</span> étapes.</p></div></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Nombre d&#x27;appels de Fibonacci naïf</span></div><div class="md"><p>Notons <span class="tx">A(n)</span> le nombre d&#x27;appels effectués par <code>fibo(n)</code> (version récursive naïve, avec <code>fibo(0) = 0</code> et <code>fibo(1) = 1</code> comme cas de base). Alors <span class="tx">A(n) \geqslant F_{n+1}</span> pour tout <span class="nobr"><span class="tx">n</span> :</span> le nombre d&#x27;appels croît au moins aussi vite que la suite de Fibonacci elle-même, de façon exponentielle.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Le nombre d&#x27;appels vérifie presque la même relation de récurrence que la suite de Fibonacci, avec un <span class="tx">+1</span> en plus.</p><p><strong>Relation.</strong> <code>fibo(0)</code> et <code>fibo(1)</code> font un seul appel : <span class="nobr"><span class="tx">A(0) = A(1) = 1</span>.</span> Pour <span class="nobr"><span class="tx">n \geqslant 2</span>,</span> l&#x27;appel <code>fibo(n)</code> compte lui-même, plus les appels de <code>fibo(n - 1)</code> et de <code>fibo(n - 2)</code> : <span class="nobr"><span class="tx">A(n) = 1 + A(n - 1) + A(n - 2)</span>.</span></p><p><strong>Récurrence.</strong> On a <span class="tx">A(0) = 1 = F_1</span> et <span class="nobr"><span class="tx">A(1) = 1 = F_2</span>.</span> Si <span class="tx">A(n - 1) \geqslant F_n</span> et <span class="nobr"><span class="tx">A(n - 2) \geqslant F_{n-1}</span>,</span> alors <span class="nobr"><span class="tx">A(n) \geqslant F_n + F_{n-1} = F_{n+1}</span>.</span></p><p><strong>Conclusion.</strong> Comme <span class="tx">F_n</span> est de l&#x27;ordre de <span class="nobr"><span class="tx">\varphi^n</span>,</span> le coût est exponentiel. Le problème vient de ce que les deux appels se recouvrent ; la <strong>mémoïsation</strong> (deuxième année) mémorise les résultats déjà calculés et ramène le coût à <span class="nobr"><span class="tx">O(n)</span>.</span></p></div></details></section><section class="part" id="p4"><h2><span class="n">4</span>Dichotomie récursive</h2><p>La recherche dichotomique se décrit très naturellement de façon récursive : chercher dans <code>L[g..d]</code>, c&#x27;est comparer au milieu, puis chercher dans une moitié.</p><figure class="code"><pre><code>def dicho(L, x, g, d):
+    &quot;&quot;&quot;Indice de x dans L[g..d] (liste triée), ou None.&quot;&quot;&quot;
+    if g &gt; d:
+        return None
+    m = (g + d) // 2
+    if L[m] == x:
+        return m
+    elif L[m] &lt; x:
+        return dicho(L, x, m + 1, d)
+    else:
+        return dicho(L, x, g, m - 1)</code></pre></figure><p>On l&#x27;appelle avec <code>dicho(L, x, 0, len(L) - 1)</code>. La profondeur de récursion est au plus <span class="nobr"><span class="tx">\lfloor \log_2 n \rfloor + 1</span> :</span> aucun risque de dépasser la pile, même pour un milliard d&#x27;éléments.</p><p>De même, l&#x27;exponentiation rapide s&#x27;écrit récursivement à partir de <span class="tx">a^n = (a^{n/2})^2</span> si <span class="tx">n</span> est pair, et <span class="tx">a^n = a \times (a^{(n-1)/2})^2</span> si <span class="tx">n</span> est impair :</p><figure class="code"><pre><code>def puissance(a, n):
+    if n == 0:
+        return 1
+    p = puissance(a, n // 2)
+    if n % 2 == 0:
+        return p * p
+    return a * p * p</code></pre></figure><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Un appel, pas deux</span></div><div class="md"><p>Écrire <code>return puissance(a, n // 2) * puissance(a, n // 2)</code> donne le bon résultat, mais fait <strong>deux</strong> appels récursifs au lieu d&#x27;un : le coût passe de <span class="tx">O(\log n)</span> à <span class="nobr"><span class="tx">O(n)</span>.</span> On range le résultat de l&#x27;appel dans une variable.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Comparer les nombres d&#x27;appels</div><pre><code>appels = 0
+
+def puissance(a, n):
+    global appels
+    appels = appels + 1
+    if n == 0:
+        return 1
+    p = puissance(a, n // 2)
+    if n % 2 == 0:
+        return p * p
+    return a * p * p
+
+def puissance_lente(a, n):
+    global appels
+    appels = appels + 1
+    if n == 0:
+        return 1
+    if n % 2 == 0:
+        return puissance_lente(a, n // 2) * puissance_lente(a, n // 2)
+    return a * puissance_lente(a, n // 2) * puissance_lente(a, n // 2)
+
+for f in [puissance, puissance_lente]:
+    appels = 0
+    r = f(3, 1000)
+    print(f.__name__, &quot;appels :&quot;, appels)</code></pre></figure><p>Le mot-clé <code>global</code> permet ici à la fonction de modifier une variable du programme principal ; on ne s&#x27;en sert que pour ce genre de mesure.</p></section><section class="part" id="p5"><h2><span class="n">5</span>Figures et fractales</h2><p>La récursivité permet de produire très simplement des figures qui se répètent à différentes échelles.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Une figure en étoiles</div><pre><code>def triangle(n):
+    if n &gt; 0:
+        triangle(n - 1)
+        print(&quot;*&quot; * n)
+
+def sablier(n):
+    if n &gt; 0:
+        print(&quot;*&quot; * n)
+        sablier(n - 1)
+        print(&quot;*&quot; * n)
+
+triangle(4)
+sablier(3)</code></pre></figure><p>L&#x27;ordre des instructions compte : dans <code>triangle</code>, l&#x27;appel récursif est fait <strong>avant</strong> le <code>print</code>, donc les petites lignes s&#x27;affichent d&#x27;abord. Dans <code>sablier</code>, une ligne est affichée avant l&#x27;appel et une autre après : la figure est symétrique.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Fractale</span></div><div class="md"><p>Une <strong>fractale</strong> est une figure dont chaque partie ressemble à la figure entière. Le <strong>flocon de Koch</strong> s&#x27;obtient en remplaçant chaque segment <span class="tx">[PQ]</span> par quatre segments de longueur <span class="nobr"><span class="tx">\frac13 PQ</span> :</span> on coupe le segment en trois, et on remplace le tiers du milieu par deux côtés d&#x27;un triangle équilatéral. On recommence sur chacun des quatre nouveaux segments.</p></div></div><figure class="code"><pre><code>def koch(p, q, n):
+    &quot;&quot;&quot;Liste des points de la courbe de Koch d&#x27;ordre n de p à q, sans le point q.&quot;&quot;&quot;
+    if n == 0:
+        return [p]
+    (x1, y1), (x2, y2) = p, q
+    dx, dy = (x2 - x1) / 3, (y2 - y1) / 3
+    a = (x1 + dx, y1 + dy)
+    b = (x1 + 2 * dx, y1 + 2 * dy)
+    c = (a[0] + dx / 2 - dy * 3 ** 0.5 / 2, a[1] + dy / 2 + dx * 3 ** 0.5 / 2)
+    return koch(p, a, n - 1) + koch(a, c, n - 1) + koch(c, b, n - 1) + koch(b, q, n - 1)</code></pre></figure><p>Le point <code>c</code>, sommet du triangle, s&#x27;obtient en tournant le vecteur <span class="tx">\vec{ab}</span> de <span class="tx">60°</span> autour de <code>a</code>. À chaque niveau, le nombre de segments est multiplié par 4 : la courbe d&#x27;ordre <span class="tx">n</span> a <span class="tx">4^n</span> segments.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Tracer le flocon de Koch</div><pre><code>import matplotlib.pyplot as plt
+
+def koch(p, q, n):
+    if n == 0:
+        return [p]
+    (x1, y1), (x2, y2) = p, q
+    dx, dy = (x2 - x1) / 3, (y2 - y1) / 3
+    a = (x1 + dx, y1 + dy)
+    b = (x1 + 2 * dx, y1 + 2 * dy)
+    c = (a[0] + dx / 2 - dy * 3 ** 0.5 / 2, a[1] + dy / 2 + dx * 3 ** 0.5 / 2)
+    return koch(p, a, n - 1) + koch(a, c, n - 1) + koch(c, b, n - 1) + koch(b, q, n - 1)
+
+A, B, C = (0, 0), (0.5, -(3 ** 0.5) / 2), (1, 0)
+P = koch(A, B, 4) + koch(B, C, 4) + koch(C, A, 4) + [A]
+plt.figure(figsize=(5, 5))
+plt.plot([x for x, y in P], [y for x, y in P])
+plt.axis(&quot;equal&quot;)
+plt.show()</code></pre></figure></section><section class="part" id="p6"><h2><span class="n">6</span>Énumérer les sous-listes et les permutations</h2><p>La récursivité est l&#x27;outil naturel pour <strong>énumérer</strong> toutes les configurations possibles : choisir un premier élément, puis énumérer récursivement le reste.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Sous-liste</span></div><div class="md"><p>Une <strong>sous-liste</strong> de <code>L</code> est une liste obtenue en gardant certains éléments de <code>L</code> (éventuellement aucun ou tous), dans le même ordre. Pour chaque élément, on a deux choix : le garder ou non.</p></div></div><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Énumérer les sous-listes</span></div><div class="md"><p>Les sous-listes de <code>L[i:]</code> sont :</p><ul><li>celles qui ne contiennent pas <code>L[i]</code> : les sous-listes de <code>L[i + 1:]</code> ;</li><li>celles qui contiennent <code>L[i]</code> : <code>L[i]</code> suivi d&#x27;une sous-liste de <code>L[i + 1:]</code>.</li></ul><figure class="code"><pre><code>def sous_listes(L, i):
+    if i == len(L):
+        return [[]]
+    R = sous_listes(L, i + 1)
+    return R + [[L[i]] + S for S in R]</code></pre></figure></div></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Nombre de sous-listes</span></div><div class="md"><p>Une liste de <span class="tx">n</span> éléments a <span class="tx">2^n</span> sous-listes, et <code>sous_listes(L, 0)</code> les énumère toutes, chacune une fois.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Chaque élément est gardé ou non, indépendamment des autres : deux choix pour chacun des <span class="tx">n</span> éléments.</p><p><strong>Récurrence sur <span class="nobr"><span class="tx">k = n - i</span>.</span></strong> Montrons que <code>sous_listes(L, i)</code> renvoie toutes les sous-listes de <span class="nobr"><span class="tx">L[i], \dots, L[n - 1]</span>,</span> chacune une fois, et qu&#x27;il y en a <span class="nobr"><span class="tx">2^k</span>.</span> Pour <span class="nobr"><span class="tx">k = 0</span>,</span> la seule sous-liste de la liste vide est la liste vide : on renvoie <code>[[]]</code>, qui en contient <span class="nobr"><span class="tx">2^0 = 1</span>.</span></p><p><strong>Hérédité.</strong> Supposons le résultat pour <span class="nobr"><span class="tx">i + 1</span>,</span> et notons <span class="tx">R</span> la liste renvoyée. Une sous-liste de <span class="tx">L[i], \dots, L[n - 1]</span> soit ne contient pas <span class="nobr"><span class="tx">L[i]</span>,</span> et c&#x27;est alors une sous-liste de <span class="nobr"><span class="tx">L[i + 1], \dots</span>,</span> donc un élément de <span class="nobr"><span class="tx">R</span> ;</span> soit commence par <span class="nobr"><span class="tx">L[i]</span>,</span> suivi d&#x27;une sous-liste de <span class="nobr"><span class="tx">L[i + 1], \dots</span>.</span> Ces deux familles sont disjointes et chacune a <span class="tx">2^{k-1}</span> éléments : on obtient chaque sous-liste une fois, et <span class="tx">2 \times 2^{k-1} = 2^k</span> au total.</p><p><strong>Coût.</strong> Le résultat contient <span class="tx">2^n</span> listes : aucun algorithme qui les produit toutes ne peut coûter moins que <span class="nobr"><span class="tx">2^n</span>.</span> L&#x27;énumération n&#x27;est praticable que pour <span class="tx">n</span> de l&#x27;ordre de 20 ou 25.</p></div></details><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Permutation</span></div><div class="md"><p>Une <strong>permutation</strong> de <code>L</code> est une liste contenant les mêmes éléments, dans un ordre quelconque. Une liste de <span class="tx">n</span> éléments distincts a <span class="tx">n! = 1 \times 2 \times \dots \times n</span> permutations.</p></div></div><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Énumérer les permutations</span></div><div class="md"><p>On choisit l&#x27;élément placé en tête de toutes les façons possibles, et on le fait suivre de chacune des permutations des éléments restants :</p><figure class="code"><pre><code>def permutations(L):
+    if len(L) == 0:
+        return [[]]
+    R = []
+    for i in range(len(L)):
+        reste = L[:i] + L[i + 1:]
+        for P in permutations(reste):
+            R.append([L[i]] + P)
+    return R</code></pre></figure></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Énumérer</div><pre><code>def sous_listes(L, i):
+    if i == len(L):
+        return [[]]
+    R = sous_listes(L, i + 1)
+    return R + [[L[i]] + S for S in R]
+
+def permutations(L):
+    if len(L) == 0:
+        return [[]]
+    R = []
+    for i in range(len(L)):
+        for P in permutations(L[:i] + L[i + 1:]):
+            R.append([L[i]] + P)
+    return R
+
+print(sous_listes([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], 0))
+print(permutations([1, 2, 3]))
+print(len(permutations(list(range(6)))), &quot;permutations de 6 éléments&quot;)</code></pre></figure><p>La factorielle croît encore plus vite que <span class="nobr"><span class="tx">2^n</span> :</span> <span class="tx">10! \approx 3{,}6</span> millions, <span class="nobr"><span class="tx">20! \approx 2{,}4 \times 10^{18}</span>.</span> Énumérer toutes les permutations (pour trouver le meilleur ordre de visite de villes, par exemple) devient impossible dès quelques dizaines d&#x27;éléments : c&#x27;est ce qui motive les algorithmes gloutons et la programmation dynamique.</p></section><section class="part" id="p7"><h2><span class="n">7</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Fonction récursive</td><td>cas de base sans appel ; appel(s) sur un argument plus petit</td></tr><tr><td>Écrire</td><td>spécification d&#x27;abord ; faire confiance à l&#x27;appel récursif</td></tr><tr><td>Éviter les copies</td><td>passer un indice <code>i</code> plutôt qu&#x27;une tranche <code>L[1:]</code></td></tr><tr><td>Pile d&#x27;appels</td><td>chaque appel en attente est empilé ; profondeur limitée (environ 1000 en Python)</td></tr><tr><td><code>RecursionError</code></td><td>cas de base oublié, argument qui ne diminue pas, ou récursion trop profonde</td></tr><tr><td>Preuve</td><td>récurrence sur la quantité qui diminue</td></tr><tr><td>Coût</td><td>relation de récurrence : <span class="tx">C(n) = C(n - 1) + O(1)</span> donne <span class="nobr"><span class="tx">O(n)</span> ;</span> <span class="tx">C(n/2) + O(1)</span> donne <span class="tx">O(\log n)</span></td></tr><tr><td>Fibonacci naïf</td><td>appels qui se recouvrent : coût exponentiel</td></tr><tr><td>Dichotomie, puissance</td><td>un seul appel sur la moitié : <span class="nobr"><span class="tx">O(\log n)</span> ;</span> ranger le résultat dans une variable</td></tr><tr><td>Énumération</td><td>sous-listes : garder ou non chaque élément, <span class="nobr"><span class="tx">2^n</span> ;</span> permutations : choisir la tête, <span class="tx">n!</span></td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">21 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Compte à rebours</h3><div class="md"><p>Écrire une fonction <strong>récursive</strong> <code>rebours(n)</code> qui affiche les entiers de <code>n</code> à 1 (un par ligne), puis <code>&quot;Partez !&quot;</code>. Aucune boucle n&#x27;est permise.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def rebours(n):
+    pass
+
+rebours(3)</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Cas de base : <code>n == 0</code>, on affiche <code>&quot;Partez !&quot;</code>. Sinon, on affiche <code>n</code>, puis on appelle <code>rebours(n - 1)</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def rebours(n):
+    if n == 0:
+        print(&quot;Partez !&quot;)
+    else:
+        print(n)
+        rebours(n - 1)
+
+rebours(3)</code></pre></figure><p>La récursion remplace ici la boucle ; en pratique, une boucle serait plus simple pour ce problème.</p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Longueur d&#x27;une chaîne</h3><div class="md"><p>Écrire une fonction récursive <code>longueur(s)</code> qui renvoie le nombre de caractères de la chaîne <code>s</code>, sans <code>len</code> ni boucle. On peut tester si une chaîne est vide avec <code>s == &quot;&quot;</code>, et <code>s[1:]</code> est la chaîne privée de son premier caractère.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def longueur(s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>La longueur de <code>s</code> non vide vaut 1 de plus que celle de <code>s[1:]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def longueur(s):
+    if s == &quot;&quot;:
+        return 0
+    return 1 + longueur(s[1:])</code></pre></figure><p>Ici la tranche <code>s[1:]</code> recopie la chaîne à chaque appel : le coût est quadratique, ce qui reste acceptable pour de petites chaînes. Pour une liste, on préfère passer un indice.</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Somme récursive</h3><div class="md"><p>Écrire une fonction récursive <code>somme(L, i)</code> qui renvoie <span class="tx">L[i] + L[i + 1] + \dots + L[n - 1]</span> (et 0 si <code>i == len(L)</code>), puis <code>somme_liste(L)</code> qui renvoie la somme de toute la liste.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def somme(L, i):
+    pass
+
+def somme_liste(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Cas de base : <code>i == len(L)</code>. Sinon, <code>L[i]</code> plus la somme à partir de <code>i + 1</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def somme(L, i):
+    if i == len(L):
+        return 0
+    return L[i] + somme(L, i + 1)
+
+def somme_liste(L):
+    return somme(L, 0)</code></pre></figure><p><code>somme_liste</code> cache le paramètre technique <code>i</code> : c&#x27;est une <strong>fonction enveloppe</strong>. La profondeur vaut <code>len(L) + 1</code> : 501 appels pour le dernier test, sous la limite de 1000.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Maximum récursif</h3><div class="md"><p>Écrire une fonction récursive <code>maximum(L, i)</code> qui renvoie le plus grand élément de <code>L[i], …, L[n - 1]</code> pour <code>i &lt; len(L)</code> (liste non vide).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def maximum(L, i):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Cas de base : <code>i == len(L) - 1</code>, un seul élément. Sinon, compare <code>L[i]</code> au maximum du reste, calculé <strong>une seule fois</strong> et rangé dans une variable.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def maximum(L, i):
+    if i == len(L) - 1:
+        return L[i]
+    m = maximum(L, i + 1)
+    if L[i] &gt; m:
+        return L[i]
+    return m</code></pre></figure><p>Si l&#x27;on écrivait <code>maximum(L, i + 1)</code> deux fois (une dans le test, une dans le <code>return</code>), chaque appel en ferait deux : <span class="tx">2^n</span> appels au total. Le cas de base est ici une liste à un élément, car le maximum d&#x27;une liste vide n&#x27;existe pas.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Palindrome récursif</h3><div class="md"><p>Écrire une fonction récursive <code>palindrome(s, g, d)</code> qui teste si la tranche <code>s[g..d]</code> (indices <code>g</code> à <code>d</code> inclus) se lit de la même façon dans les deux sens, puis <code>est_palindrome(s)</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def palindrome(s, g, d):
+    pass
+
+def est_palindrome(s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Cas de base : <code>g &gt;= d</code> (zéro ou un caractère). Sinon, les extrémités doivent être égales <strong>et</strong> l&#x27;intérieur doit être un palindrome.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def palindrome(s, g, d):
+    if g &gt;= d:
+        return True
+    return s[g] == s[d] and palindrome(s, g + 1, d - 1)
+
+def est_palindrome(s):
+    return palindrome(s, 0, len(s) - 1)</code></pre></figure><p>Grâce à l&#x27;évaluation paresseuse de <code>and</code>, l&#x27;appel récursif n&#x27;a lieu que si les extrémités sont égales : la fonction s&#x27;arrête dès la première différence.</p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Nombre de chiffres</h3><div class="md"><p>Écrire une fonction récursive <code>nb_chiffres(n)</code> qui renvoie le nombre de chiffres de l&#x27;entier <span class="tx">n \geqslant 0</span> (<code>0</code> a un chiffre), puis <code>somme_chiffres(n)</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_chiffres(n):
+    pass
+
+def somme_chiffres(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Un entier <span class="tx">n &lt; 10</span> a un chiffre ; sinon, il a un chiffre de plus que <code>n // 10</code>. Pour la somme : <code>n % 10</code> plus la somme des chiffres de <code>n // 10</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_chiffres(n):
+    if n &lt; 10:
+        return 1
+    return 1 + nb_chiffres(n // 10)
+
+def somme_chiffres(n):
+    if n == 0:
+        return 0
+    return n % 10 + somme_chiffres(n // 10)</code></pre></figure><p>Les deux fonctions n&#x27;ont pas le même cas de base : <code>nb_chiffres(0)</code> doit valoir 1, alors que la somme des chiffres de 0 vaut 0. La profondeur est le nombre de chiffres : 50 appels pour le dernier test.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Écriture binaire</h3><div class="md"><p>Écrire une fonction récursive <code>binaire(n)</code> qui renvoie la chaîne de l&#x27;écriture en base 2 de l&#x27;entier <span class="nobr"><span class="tx">n \geqslant 0</span> :</span> <code>binaire(13)</code> vaut <code>&quot;1101&quot;</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def binaire(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Le dernier chiffre binaire de <span class="tx">n</span> est <code>n % 2</code>, et les autres chiffres sont l&#x27;écriture binaire de <code>n // 2</code>. Cas de base : <span class="nobr"><span class="tx">n &lt; 2</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def binaire(n):
+    if n &lt; 2:
+        return str(n)
+    return binaire(n // 2) + str(n % 2)</code></pre></figure><p>L&#x27;appel récursif est fait <strong>avant</strong> d&#x27;ajouter le dernier chiffre : on obtient les chiffres dans le bon ordre, du poids fort au poids faible, sans avoir à renverser la chaîne. Le chapitre sur la représentation des nombres reprendra cette idée.</p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Puissance rapide récursive</h3><div class="md"><p>Écrire une fonction récursive <code>puissance(a, n)</code> qui calcule <span class="tx">a^n</span> en <span class="tx">O(\log n)</span> multiplications, à partir de <span class="tx">a^n = (a^{n//2})^2</span> ou <span class="nobr"><span class="tx">a \times (a^{n//2})^2</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def puissance(a, n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Calcule <code>p = puissance(a, n // 2)</code> <strong>une seule fois</strong>, puis renvoie <code>p * p</code> si <code>n</code> est pair, <code>a * p * p</code> sinon.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def puissance(a, n):
+    if n == 0:
+        return 1
+    p = puissance(a, n // 2)
+    if n % 2 == 0:
+        return p * p
+    return a * p * p</code></pre></figure><p>La profondeur est le nombre de chiffres binaires de <span class="nobr"><span class="tx">n</span> :</span> 10 appels pour <span class="nobr"><span class="tx">n = 1000</span>.</span> Le test <code>2 ** 1000</code> est permis dans les tests, qui ne sont pas soumis aux interdictions.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Dichotomie récursive</h3><div class="md"><p>Écrire une fonction récursive <code>dicho(L, x, g, d)</code> qui renvoie un indice de <code>x</code> dans la portion <code>L[g..d]</code> de la liste triée <code>L</code>, ou <code>None</code>, puis <code>cherche(L, x)</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def dicho(L, x, g, d):
+    pass
+
+def cherche(L, x):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Cas de base : <code>g &gt; d</code> (zone vide), on renvoie <code>None</code>. Sinon, milieu <code>m</code> ; si <code>L[m] == x</code>, c&#x27;est fini ; sinon, un appel récursif sur la bonne moitié, dont on <strong>renvoie</strong> le résultat.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def dicho(L, x, g, d):
+    if g &gt; d:
+        return None
+    m = (g + d) // 2
+    if L[m] == x:
+        return m
+    elif L[m] &lt; x:
+        return dicho(L, x, m + 1, d)
+    else:
+        return dicho(L, x, g, m - 1)
+
+def cherche(L, x):
+    return dicho(L, x, 0, len(L) - 1)</code></pre></figure><p>Oublier le <code>return</code> devant l&#x27;appel récursif est une erreur fréquente : l&#x27;appel calcule le bon résultat, mais la fonction renvoie <code>None</code>. Pour une liste d&#x27;un million d&#x27;éléments, la profondeur ne dépasse pas 20.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>PGCD récursif</h3><div class="md"><p>Écrire une fonction récursive <code>pgcd(a, b)</code> par l&#x27;algorithme d&#x27;Euclide : <span class="tx">\operatorname{pgcd}(a, 0) = a</span> et <span class="nobr"><span class="tx">\operatorname{pgcd}(a, b) = \operatorname{pgcd}(b, a \bmod b)</span>.</span> Puis <code>nb_appels(a, b)</code> qui renvoie le nombre d&#x27;appels effectués.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def pgcd(a, b):
+    pass
+
+def nb_appels(a, b):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Traduis directement les deux égalités. Pour compter les appels : 1 dans le cas de base, et 1 de plus que l&#x27;appel récursif sinon.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def pgcd(a, b):
+    if b == 0:
+        return a
+    return pgcd(b, a % b)
+
+def nb_appels(a, b):
+    if b == 0:
+        return 1
+    return 1 + nb_appels(b, a % b)</code></pre></figure><p>Terminaison : le second argument est un entier positif qui diminue strictement (<span class="nobr"><span class="tx">0 \leqslant a \bmod b &lt; b</span>).</span> Correction : récurrence sur <span class="nobr"><span class="tx">b</span>,</span> avec <span class="nobr"><span class="tx">\operatorname{pgcd}(a, b) = \operatorname{pgcd}(b, a \bmod b)</span>.</span> La version récursive est la traduction directe de la définition mathématique.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Figure en étoiles</h3><div class="md"><p>Écrire une fonction récursive <code>pyramide(n)</code> qui affiche <span class="tx">n</span> lignes : la première avec <code>n</code> étoiles, puis <code>n - 1</code>, …, jusqu&#x27;à 1, puis de nouveau 2, 3, …, <code>n</code> étoiles (la ligne d&#x27;une étoile n&#x27;apparaît qu&#x27;une fois). On peut utiliser <code>&quot;<em>&quot; </em> k</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def pyramide(n):
+    pass
+
+pyramide(3)</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Affiche la ligne de <code>n</code> étoiles, puis la figure pour <code>n - 1</code>, puis de nouveau la ligne de <code>n</code> étoiles. Le cas <code>n == 1</code> est particulier : une seule ligne.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def pyramide(n):
+    if n == 1:
+        print(&quot;*&quot;)
+    else:
+        print(&quot;*&quot; * n)
+        pyramide(n - 1)
+        print(&quot;*&quot; * n)
+
+pyramide(3)</code></pre></figure><p>Les instructions placées après l&#x27;appel récursif s&#x27;exécutent au retour, dans l&#x27;ordre inverse des appels : c&#x27;est ce qui donne la symétrie de la figure.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Compter les appels de Fibonacci</h3><div class="md"><p>Écrire <code>fibo(n)</code>, la version récursive naïve (<span class="nobr"><span class="tx">F_0 = 0</span>,</span> <span class="nobr"><span class="tx">F_1 = 1</span>,</span> <span class="nobr"><span class="tx">F_n = F_{n-1} + F_{n-2}</span>),</span> puis <code>nb_appels(n)</code>, une fonction récursive qui renvoie le nombre d&#x27;appels effectués par <code>fibo(n)</code>, et enfin <code>fibo_iter(n)</code>, une version avec une boucle qui calcule <span class="tx">F_{1000}</span> instantanément.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def fibo(n):
+    pass
+
+def nb_appels(n):
+    pass
+
+def fibo_iter(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>nb_appels(n)</code> vaut 1 pour les cas de base, et <code>1 + nb_appels(n - 1) + nb_appels(n - 2)</code> sinon.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def fibo(n):
+    if n &lt; 2:
+        return n
+    return fibo(n - 1) + fibo(n - 2)
+
+def nb_appels(n):
+    if n &lt; 2:
+        return 1
+    return 1 + nb_appels(n - 1) + nb_appels(n - 2)
+
+def fibo_iter(n):
+    a, b = 0, 1
+    for k in range(n):
+        a, b = b, a + b
+    return a</code></pre></figure><p><code>nb_appels(20)</code> vaut déjà 21 891, et <code>nb_appels(40)</code> dépasse 300 millions : c&#x27;est la démonstration expérimentale du coût exponentiel. La version itérative garde seulement les deux derniers termes. On peut vérifier que <code>nb_appels(n)</code> vaut <span class="nobr"><span class="tx">2F_{n+1} - 1</span>.</span></p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Toutes les sous-listes</h3><div class="md"><p>Écrire une fonction récursive <code>sous_listes(L, i)</code> qui renvoie la liste de toutes les sous-listes de <code>L[i:]</code>, puis <code>parties(L)</code>. L&#x27;ordre des sous-listes n&#x27;a pas d&#x27;importance.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def sous_listes(L, i):
+    pass
+
+def parties(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Cas de base : <code>i == len(L)</code>, la seule sous-liste est <code>[]</code>, donc on renvoie <code>[[]]</code>. Sinon, calcule <code>R = sous_listes(L, i + 1)</code> : ce sont les sous-listes sans <code>L[i]</code> ; celles avec <code>L[i]</code> sont <code>[L[i]] + S</code> pour <code>S</code> dans <code>R</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def sous_listes(L, i):
+    if i == len(L):
+        return [[]]
+    R = sous_listes(L, i + 1)
+    return R + [[L[i]] + S for S in R]
+
+def parties(L):
+    return sous_listes(L, 0)</code></pre></figure><p>Renvoyer <code>[]</code> dans le cas de base serait une erreur subtile : il n&#x27;y aurait alors aucune sous-liste à compléter, et le résultat serait vide. Le nombre de sous-listes double à chaque niveau : <span class="nobr"><span class="tx">2^n</span>.</span></p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Somme d&#x27;une liste imbriquée</h3><div class="md"><p>Une liste <strong>imbriquée</strong> contient des nombres et d&#x27;autres listes imbriquées : <code>[1, [2, [3, 4]], 5]</code>. Écrire <code>somme_imbriquee(L)</code>, qui renvoie la somme de tous les nombres, et <code>profondeur(L)</code>, le nombre maximal de crochets imbriqués (1 pour une liste sans sous-liste). On teste si <code>x</code> est une liste avec <code>type(x) == list</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def somme_imbriquee(L):
+    pass
+
+def profondeur(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours les éléments de <code>L</code> avec une boucle : si l&#x27;élément est une liste, ajoute sa somme calculée récursivement ; sinon, ajoute-le directement. La récursion et la boucle se combinent.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def somme_imbriquee(L):
+    s = 0
+    for x in L:
+        if type(x) == list:
+            s = s + somme_imbriquee(x)
+        else:
+            s = s + x
+    return s
+
+def profondeur(L):
+    p = 0
+    for x in L:
+        if type(x) == list:
+            q = profondeur(x)
+            if q &gt; p:
+                p = q
+    return 1 + p</code></pre></figure><p>Il n&#x27;y a pas de cas de base explicite : une liste sans sous-liste ne provoque aucun appel récursif. Une telle structure, définie à partir d&#x27;elle-même, s&#x27;appelle une structure <strong>récursive</strong> ; les arbres en sont l&#x27;exemple le plus important.</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Les permutations</h3><div class="md"><p>Écrire une fonction récursive <code>permutations(L)</code> qui renvoie la liste de toutes les permutations de la liste <code>L</code> (d&#x27;éléments distincts). L&#x27;ordre des permutations n&#x27;a pas d&#x27;importance.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def permutations(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pour chaque indice <code>i</code>, l&#x27;élément <code>L[i]</code> peut être mis en tête : le reste est <code>L[:i] + L[i + 1:]</code>, dont on énumère récursivement les permutations.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Cas de base : la liste vide a une seule permutation, la liste vide : <code>[[]]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def permutations(L):
+    if len(L) == 0:
+        return [[]]
+    R = []
+    for i in range(len(L)):
+        reste = L[:i] + L[i + 1:]
+        for P in permutations(reste):
+            R.append([L[i]] + P)
+    return R</code></pre></figure><p>Chaque permutation est produite une fois : son premier élément détermine <code>i</code>, et le reste est une permutation de <code>reste</code>. Le nombre de permutations vérifie <span class="nobr"><span class="tx">P(n) = n \times P(n - 1)</span>,</span> d&#x27;où <span class="nobr"><span class="tx">n!</span>.</span></p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Tours de Hanoï</h3><div class="md"><p>On dispose de trois piquets numérotés 1, 2, 3, et de <code>n</code> disques de tailles différentes empilés sur le piquet 1, du plus grand en bas au plus petit en haut. On veut les déplacer sur le piquet 3, en ne déplaçant qu&#x27;un disque à la fois et sans jamais poser un disque sur un plus petit. Écrire une fonction récursive <code>hanoi(n, depart, arrivee, inter)</code> qui renvoie la liste des déplacements, chacun étant un couple <code>(piquet de départ, piquet d&#x27;arrivée)</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def hanoi(n, depart, arrivee, inter):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pour déplacer <code>n</code> disques de <code>depart</code> vers <code>arrivee</code> : déplacer les <code>n - 1</code> disques du haut vers <code>inter</code>, puis le grand disque vers <code>arrivee</code>, puis les <code>n - 1</code> disques de <code>inter</code> vers <code>arrivee</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Cas de base : <code>n == 0</code>, aucun déplacement. La liste des déplacements est la concaténation des trois parties.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def hanoi(n, depart, arrivee, inter):
+    if n == 0:
+        return []
+    return (hanoi(n - 1, depart, inter, arrivee)
+            + [(depart, arrivee)]
+            + hanoi(n - 1, inter, arrivee, depart))</code></pre></figure><p>Le nombre de déplacements vérifie <span class="nobr"><span class="tx">D(n) = 2D(n - 1) + 1</span>,</span> <span class="nobr"><span class="tx">D(0) = 0</span>,</span> d&#x27;où <span class="nobr"><span class="tx">D(n) = 2^n - 1</span> :</span> on peut montrer que c&#x27;est le minimum possible. Les parenthèses permettent d&#x27;écrire une expression sur plusieurs lignes.</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Triangle de Sierpiński</h3><div class="md"><p>Le triangle de Sierpiński d&#x27;ordre <span class="tx">n</span> est formé de trois triangles d&#x27;ordre <span class="nobr"><span class="tx">n - 1</span> :</span> un en haut, deux côte à côte en bas. Écrire une fonction récursive <code>sierpinski(n)</code> qui renvoie la liste des lignes de la figure : l&#x27;ordre 0 est <code>[&quot;*&quot;]</code> ; pour l&#x27;ordre <span class="nobr"><span class="tx">n</span>,</span> si <code>T</code> est la figure d&#x27;ordre <span class="tx">n - 1</span> et <code>k = len(T)</code>, le haut est formé des lignes de <code>T</code> entourées de <code>k</code> espaces de chaque côté, et le bas des lignes <code>l + &quot; &quot; + l</code> pour <code>l</code> dans <code>T</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def sierpinski(n):
+    pass
+
+for ligne in sierpinski(3):
+    print(ligne)</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Calcule <code>T = sierpinski(n - 1)</code> <strong>une seule fois</strong>, puis construis les deux moitiés avec des compréhensions.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Vérifie sur l&#x27;ordre 1 : <code>T = [&quot;<em>&quot;]</code> et <code>k = 1</code>, le haut est <code>[&quot; </em> &quot;]</code> et le bas <code>[&quot;* *&quot;]</code>. Le résultat est la concaténation <code>haut + bas</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def sierpinski(n):
+    if n == 0:
+        return [&quot;*&quot;]
+    T = sierpinski(n - 1)
+    k = len(T)
+    haut = [&quot; &quot; * k + l + &quot; &quot; * k for l in T]
+    bas = [l + &quot; &quot; + l for l in T]
+    return haut + bas
+
+for ligne in sierpinski(3):
+    print(ligne)</code></pre></figure><p>La figure d&#x27;ordre <span class="tx">n</span> a <span class="tx">2^n</span> lignes de largeur <span class="nobr"><span class="tx">2^{n+1} - 1</span>,</span> et <span class="tx">3^n</span> étoiles. Comme l&#x27;appel récursif est fait une seule fois, le coût est proportionnel à la taille de la figure produite.</p></div></details></article><article class="exo" id="ex18"><div class="exo-h"><span class="exo-n">Exercice 18</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Mots sans deux 1 consécutifs</h3><div class="md"><p>Écrire une fonction récursive <code>mots(n)</code> qui renvoie la liste, <strong>dans l&#x27;ordre alphabétique</strong>, des mots de longueur <code>n</code> formés de <code>0</code> et de <code>1</code> ne contenant jamais deux <code>1</code> consécutifs. Par exemple, <code>mots(3)</code> vaut <code>[&quot;000&quot;, &quot;001&quot;, &quot;010&quot;, &quot;100&quot;, &quot;101&quot;]</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def mots(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Un tel mot de longueur <span class="tx">n \geqslant 2</span> commence soit par <code>0</code> suivi d&#x27;un mot valide de longueur <span class="nobr"><span class="tx">n - 1</span>,</span> soit par <code>10</code> suivi d&#x27;un mot valide de longueur <span class="nobr"><span class="tx">n - 2</span>.</span> Il faut deux cas de base.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Cas de base : <code>mots(0)</code> vaut <code>[&quot;&quot;]</code> (un seul mot, le mot vide) et <code>mots(1)</code> vaut <code>[&quot;0&quot;, &quot;1&quot;]</code>. L&#x27;ordre alphabétique vient tout seul si l&#x27;on place d&#x27;abord les mots qui commencent par <code>0</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def mots(n):
+    if n == 0:
+        return [&quot;&quot;]
+    if n == 1:
+        return [&quot;0&quot;, &quot;1&quot;]
+    return [&quot;0&quot; + m for m in mots(n - 1)] + [&quot;10&quot; + m for m in mots(n - 2)]</code></pre></figure><p>Le nombre de mots vérifie <span class="nobr"><span class="tx">M(n) = M(n - 1) + M(n - 2)</span> :</span> c&#x27;est encore la suite de Fibonacci, <span class="nobr"><span class="tx">M(n) = F_{n+2}</span>.</span> Ici, chaque appel en fait deux autres, mais le résultat a lui-même une taille exponentielle : on ne peut pas faire mieux.</p></div></details></article><article class="exo" id="ex19"><div class="exo-h"><span class="exo-n">Exercice 19</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Combinaisons</h3><div class="md"><p>Écrire une fonction récursive <code>combinaisons(L, k)</code> qui renvoie la liste des sous-listes de <code>L</code> ayant exactement <code>k</code> éléments (dans l&#x27;ordre de <code>L</code>), sans passer par toutes les sous-listes.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def combinaisons(L, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Si <code>k == 0</code>, la seule combinaison est <code>[]</code>. Si <code>L</code> est vide (et <code>k &gt; 0</code>), il n&#x27;y en a aucune. Sinon, une combinaison contient le premier élément (et <code>k - 1</code> éléments du reste) ou ne le contient pas (et <code>k</code> éléments du reste).</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour éviter de recopier <code>L[1:]</code> à chaque appel, tu peux ajouter un paramètre <code>i</code> (début de la partie restante) dans une fonction auxiliaire.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def comb(L, i, k):
+    if k == 0:
+        return [[]]
+    if i == len(L):
+        return []
+    avec = [[L[i]] + C for C in comb(L, i + 1, k - 1)]
+    sans = comb(L, i + 1, k)
+    return avec + sans
+
+def combinaisons(L, k):
+    return comb(L, 0, k)</code></pre></figure><p>C&#x27;est la relation de Pascal <span class="nobr"><span class="tx">\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}</span>,</span> traduite en programme : avec ou sans le premier élément. Passer par les <span class="tx">2^{30}</span> sous-listes pour garder celles à 2 éléments serait impossible ; ici on n&#x27;en construit que 435.</p></div></details></article><article class="exo" id="ex20"><div class="exo-h"><span class="exo-n">Exercice 20</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Courbe de Koch</h3><div class="md"><p>Écrire une fonction récursive <code>koch(p, q, n)</code> qui renvoie la liste des points de la courbe de Koch d&#x27;ordre <code>n</code> allant du point <code>p</code> au point <code>q</code> (tuples de flottants), <strong>sans</strong> le point <code>q</code> (pour pouvoir concaténer des morceaux sans doublon). Le sommet du triangle construit sur le tiers central doit être à <strong>gauche</strong> du segment orienté de <code>p</code> vers <code>q</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def koch(p, q, n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Avec <span class="nobr"><span class="tx">\vec u = \frac13 \vec{pq} = (d_x, d_y)</span> :</span> <span class="nobr"><span class="tx">a = p + \vec u</span>,</span> <span class="nobr"><span class="tx">b = p + 2\vec u</span>,</span> et le sommet <span class="tx">c = a + R(\vec u)</span> où <span class="tx">R</span> est la rotation de <span class="nobr"><span class="tx">+60°</span> :</span> <span class="nobr"><span class="tx">R(d_x, d_y) = \left(\frac{d_x}{2} - \frac{\sqrt3}{2} d_y, \frac{\sqrt3}{2} d_x + \frac{d_y}{2}\right)</span>.</span></p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Cas de base <code>n == 0</code> : <code>[p]</code>. Sinon, concatène les quatre courbes d&#x27;ordre <code>n - 1</code> sur <span class="nobr"><span class="tx">[pa]</span>,</span> <span class="nobr"><span class="tx">[ac]</span>,</span> <span class="nobr"><span class="tx">[cb]</span>,</span> <span class="nobr"><span class="tx">[bq]</span>.</span> Pour tracer : ajoute <code>q</code> à la fin de la liste, puis <code>plt.plot</code> des abscisses et des ordonnées (dans la console Python).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def koch(p, q, n):
+    if n == 0:
+        return [p]
+    (x1, y1), (x2, y2) = p, q
+    dx, dy = (x2 - x1) / 3, (y2 - y1) / 3
+    a = (x1 + dx, y1 + dy)
+    b = (x1 + 2 * dx, y1 + 2 * dy)
+    c = (a[0] + dx / 2 - dy * 3 ** 0.5 / 2, a[1] + dy / 2 + dx * 3 ** 0.5 / 2)
+    return koch(p, a, n - 1) + koch(a, c, n - 1) + koch(c, b, n - 1) + koch(b, q, n - 1)</code></pre></figure><p>La courbe d&#x27;ordre <span class="tx">n</span> a <span class="tx">4^n</span> segments, donc <span class="tx">4^n</span> points sans le dernier. Sa hauteur maximale est atteinte au sommet du premier triangle, <span class="tx">\frac{\sqrt 3}{6}</span> pour un segment de longueur 1 : les petits triangles ajoutés ensuite ne dépassent jamais ce sommet. La longueur totale est multipliée par <span class="tx">\frac43</span> à chaque ordre : elle tend vers l&#x27;infini, alors que la courbe reste dans un domaine borné.</p></div></details></article><article class="exo" id="ex21"><div class="exo-h"><span class="exo-n">Exercice 21</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Le problème des reines</h3><div class="md"><p>On veut placer <code>n</code> reines sur un échiquier <span class="tx">n \times n</span> sans qu&#x27;aucune ne puisse en prendre une autre : jamais deux sur la même ligne, la même colonne ou la même diagonale. Écrire <code>nb_solutions(n)</code> qui compte les placements possibles, par <strong>retour sur trace</strong> : on place une reine par ligne, en essayant chaque colonne compatible avec les reines déjà placées, et on revient en arrière quand on est bloqué.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_solutions(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Représente un placement partiel par la liste <code>C</code> des colonnes des reines déjà placées : la reine de la ligne <code>i</code> est en colonne <code>C[i]</code>. Une nouvelle reine en ligne <code>r = len(C)</code>, colonne <code>c</code>, est compatible si pour tout <code>i</code>, <code>C[i] != c</code> et <code>abs(C[i] - c) != r - i</code> (diagonales).</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Fonction récursive <code>place(C)</code> : si <code>len(C) == n</code>, on a une solution (renvoyer 1). Sinon, pour chaque colonne <code>c</code> compatible, ajouter <code>c</code> à <code>C</code>, compter les solutions de <code>place(C)</code>, puis retirer <code>c</code> (<code>C.pop()</code>) avant d&#x27;essayer la colonne suivante.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def compatible(C, c):
+    r = len(C)
+    for i in range(r):
+        if C[i] == c or abs(C[i] - c) == r - i:
+            return False
+    return True
+
+def nb_solutions(n):
+    def place(C):
+        if len(C) == n:
+            return 1
+        total = 0
+        for c in range(n):
+            if compatible(C, c):
+                C.append(c)
+                total = total + place(C)
+                C.pop()
+        return total
+    return place([])</code></pre></figure><p>Le retour sur trace explore les placements partiels en abandonnant au plus tôt ceux qui ne peuvent pas aboutir : pour <span class="nobr"><span class="tx">n = 8</span>,</span> on examine environ 15 000 placements partiels au lieu des <span class="tx">8^8 \approx 16</span> millions de placements possibles. La même liste <code>C</code> sert à tous les appels : on la remet dans son état initial (<code>pop</code>) après chaque essai.</p></div></details></article></section>
+    <nav class="pn"><a href="../algorithmes-dichotomiques/"><small>← Chapitre précédent</small>Algorithmes dichotomiques</a><a class="nx" href="../algorithmes-gloutons/"><small>Chapitre suivant →</small>Algorithmes gloutons</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/" aria-current="page">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

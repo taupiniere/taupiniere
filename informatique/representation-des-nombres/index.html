@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Représentation des nombres : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Représentation des nombres. Comment la machine stocke les nombres : entiers en binaire sur des mots de taille fixe, complément à deux, entiers multi-précision de Python, flottants (mantisse et exposant) et limites de précision des calculs. Cours complet avec démonstrations, 17…">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/representation-des-nombres/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Représentation des nombres : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Représentation des nombres. Comment la machine stocke les nombres : entiers en binaire sur des mots de taille fixe, complément à deux, entiers multi-précision de Python, flottants (mantisse et exposant) et limites de précision des calculs. Cours complet avec démonstrations, 17…"><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/representation-des-nombres/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Représentation des nombres", "description": "Comment la machine stocke les nombres : entiers en binaire sur des mots de taille fixe, complément à deux, entiers multi-précision de Python, flottants (mantisse et exposant) et limites de précision des calculs.", "url": "https://taupiniere.github.io/taupiniere/informatique/representation-des-nombres/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Représentation des nombres", "item": "https://taupiniere.github.io/taupiniere/informatique/representation-des-nombres/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.nombres">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Entiers positifs en binaire</a><a href="#p2"><span>2</span>Entiers signés : le complément à deux</a><a href="#p3"><span>3</span>Les entiers de Python</a><a href="#p4"><span>4</span>Réels, décimaux, flottants</a><a href="#p5"><span>5</span>Précision des calculs</a><a href="#p6"><span>6</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 12</div>
+    <h1>Représentation des nombres</h1>
+    <p class="desc">Comment la machine stocke les nombres : entiers en binaire sur des mots de taille fixe, complément à deux, entiers multi-précision de Python, flottants (mantisse et exposant) et limites de précision des calculs.</p>
+    <a class="app" href="../#ch.nombres"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Entiers positifs en binaire</h2><p>Un ordinateur ne manipule que des <strong>bits</strong>, valant 0 ou 1. Un groupe de 8 bits est un <strong>octet</strong> ; les processeurs calculent sur des <strong>mots</strong> de taille fixe, en général 32 ou 64 bits.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Écriture en base 2</span></div><div class="md"><p>Tout entier <span class="tx">n \geqslant 0</span> s&#x27;écrit de façon unique <span class="tx">n = \sum_{k=0}^{p-1} b_k 2^k</span> avec des chiffres binaires <span class="tx">b_k \in \{0, 1\}</span> et <span class="tx">b_{p-1} = 1</span> si <span class="nobr"><span class="tx">n &gt; 0</span>.</span> On note <span class="nobr"><span class="tx">n = \overline{b_{p-1} \dots b_1 b_0}^{\,2}</span>.</span> Par exemple <span class="nobr"><span class="tx">13 = 8 + 4 + 1 = \overline{1101}^{\,2}</span>.</span></p></div></div><p>Les chiffres s&#x27;obtiennent par divisions successives par 2 : le reste donne le dernier chiffre <span class="nobr"><span class="tx">b_0</span>,</span> et l&#x27;on recommence avec le quotient. En sens inverse, la méthode de Horner calcule la valeur d&#x27;une écriture binaire en lisant les chiffres de gauche à droite : <span class="nobr"><span class="tx">v \leftarrow 2v + b</span>.</span></p><figure class="code"><pre><code>def binaire(n: int) -&gt; str:
+    if n == 0:
+        return &quot;0&quot;
+    s = &quot;&quot;
+    while n &gt; 0:
+        s = str(n % 2) + s
+        n = n // 2
+    return s
+
+def valeur(s: str) -&gt; int:
+    v = 0
+    for c in s:
+        v = 2 * v + int(c)
+    return v</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Entiers sur <span class="tx">n</span> bits</span></div><div class="md"><p>Avec un mot de <span class="tx">n</span> bits, on représente exactement les entiers de <span class="tx">0</span> à <span class="nobr"><span class="tx">2^n - 1</span>,</span> soit <span class="tx">2^n</span> valeurs. Sur 8 bits : de 0 à 255 ; sur 32 bits : jusqu&#x27;à environ <span class="nobr"><span class="tx">4{,}3 \times 10^9</span> ;</span> sur 64 bits : jusqu&#x27;à environ <span class="nobr"><span class="tx">1{,}8 \times 10^{19}</span>.</span></p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> L&#x27;existence vient des divisions successives par 2, l&#x27;unicité de ce que le dernier chiffre est imposé par la parité.</p><p><strong>Existence.</strong> Par récurrence forte sur <span class="nobr"><span class="tx">n</span> :</span> <span class="tx">0</span> et <span class="tx">1</span> s&#x27;écrivent avec un chiffre. Pour <span class="nobr"><span class="tx">n \geqslant 2</span>,</span> on écrit <span class="tx">n = 2q + r</span> avec <span class="tx">r \in \{0, 1\}</span> et <span class="nobr"><span class="tx">q &lt; n</span> ;</span> si <span class="nobr"><span class="tx">q = \overline{c_{p-1} \dots c_0}^{\,2}</span>,</span> alors <span class="nobr"><span class="tx">n = \overline{c_{p-1} \dots c_0 \, r}^{\,2}</span>.</span></p><p><strong>Unicité.</strong> Si <span class="nobr"><span class="tx">n = \sum b_k 2^k = \sum b&#x27;_k 2^k</span>,</span> le chiffre <span class="tx">b_0</span> est le reste de <span class="tx">n</span> modulo 2, donc <span class="nobr"><span class="tx">b_0 = b&#x27;_0</span> ;</span> en retranchant et en divisant par 2, on recommence avec les chiffres suivants.</p><p><strong>Plage.</strong> Sur <span class="tx">n</span> bits, le plus grand entier est <span class="nobr"><span class="tx">\overline{1 \dots 1}^{\,2} = 1 + 2 + \dots + 2^{n-1} = 2^n - 1</span>.</span></p></div></details><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Dépassement de capacité</span></div><div class="md"><p>Sur un mot de <span class="tx">n</span> bits, le résultat d&#x27;une opération est réduit <strong>modulo <span class="tx">2^n</span></strong> : la retenue qui sortirait du mot est perdue. On parle de <strong>dépassement de capacité</strong>. Sur 8 bits, <span class="tx">200 + 100</span> donne <span class="nobr"><span class="tx">300 - 256 = 44</span>.</span></p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Écritures binaires</div><pre><code>print(bin(13), int(&quot;1101&quot;, 2), format(13, &quot;08b&quot;))
+print(hex(255), int(&quot;ff&quot;, 16))
+
+def binaire(n):
+    if n == 0:
+        return &quot;0&quot;
+    s = &quot;&quot;
+    while n &gt; 0:
+        s = str(n % 2) + s
+        n = n // 2
+    return s
+
+for n in [0, 5, 13, 255, 256]:
+    print(n, binaire(n))
+print(&quot;200 + 100 sur 8 bits :&quot;, (200 + 100) % 256)</code></pre></figure><p>La base 16 (<strong>hexadécimale</strong>), avec les chiffres <code>0</code>–<code>9</code> et <code>a</code>–<code>f</code>, regroupe les bits par paquets de 4 : un octet s&#x27;écrit avec deux chiffres hexadécimaux, de <code>00</code> à <code>ff</code>.</p></section><section class="part" id="p2"><h2><span class="n">2</span>Entiers signés : le complément à deux</h2><p>Pour représenter aussi des entiers négatifs sur <span class="tx">n</span> bits, on utilise le <strong>complément à deux</strong>.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Complément à deux</span></div><div class="md"><p>Sur <span class="tx">n</span> bits, on représente les entiers <span class="tx">x</span> de <span class="tx">-2^{n-1}</span> à <span class="nobr"><span class="tx">2^{n-1} - 1</span>.</span> Un entier <span class="tx">x \geqslant 0</span> est représenté par son écriture binaire sur <span class="tx">n</span> bits ; un entier <span class="tx">x &lt; 0</span> est représenté par l&#x27;écriture binaire de <span class="nobr"><span class="tx">2^n + x</span>.</span> Le bit de gauche, dit <strong>bit de signe</strong>, vaut 1 exactement pour les nombres négatifs.</p></div></div><div class="tbl"><table><thead><tr><th><span class="tx">x</span> (sur 8 bits)</th><th>représentation</th><th>valeur non signée</th></tr></thead><tbody><tr><td><span class="tx">5</span></td><td><code>00000101</code></td><td>5</td></tr><tr><td><span class="tx">127</span></td><td><code>01111111</code></td><td>127</td></tr><tr><td><span class="tx">-1</span></td><td><code>11111111</code></td><td>255</td></tr><tr><td><span class="tx">-5</span></td><td><code>11111011</code></td><td>251</td></tr><tr><td><span class="tx">-128</span></td><td><code>10000000</code></td><td>128</td></tr></tbody></table></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Calculer l&#x27;opposé</span></div><div class="md"><p>En complément à deux, on obtient la représentation de <span class="tx">-x</span> en <strong>inversant tous les bits</strong> de celle de <span class="nobr"><span class="tx">x</span>,</span> puis en <strong>ajoutant 1</strong> (modulo <span class="nobr"><span class="tx">2^n</span>).</span> L&#x27;addition et la soustraction se font comme pour les entiers positifs, en ignorant la retenue finale : c&#x27;est pourquoi les processeurs utilisent ce codage.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Inverser les bits de <span class="tx">x</span> donne <span class="nobr"><span class="tx">2^n - 1 - x</span> ;</span> en ajoutant 1, on obtient <span class="nobr"><span class="tx">2^n - x</span>,</span> qui est exactement la représentation de <span class="nobr"><span class="tx">-x</span>.</span></p><p><strong>Inversion des bits.</strong> Si <span class="tx">x</span> s&#x27;écrit <span class="tx">\overline{b_{n-1} \dots b_0}^{\,2}</span> sur <span class="tx">n</span> bits, le mot obtenu en inversant les bits s&#x27;écrit <span class="nobr"><span class="tx">\overline{(1 - b_{n-1}) \dots (1 - b_0)}^{\,2}</span>,</span> de valeur <span class="nobr"><span class="tx">\sum (1 - b_k) 2^k = (2^n - 1) - x</span>.</span></p><p><strong>Ajout de 1.</strong> On obtient <span class="nobr"><span class="tx">2^n - x</span>.</span> Pour <span class="nobr"><span class="tx">0 &lt; x \leqslant 2^{n-1}</span>,</span> c&#x27;est la représentation de <span class="tx">-x</span> (définition, avec <span class="nobr"><span class="tx">2^n + (-x)</span>).</span> Pour <span class="nobr"><span class="tx">x &lt; 0</span>,</span> représenté par <span class="nobr"><span class="tx">2^n + x</span>,</span> le même calcul donne <span class="nobr"><span class="tx">2^n - (2^n + x) = -x</span>,</span> la représentation de l&#x27;entier positif <span class="nobr"><span class="tx">-x</span>.</span> Pour <span class="nobr"><span class="tx">x = 0</span>,</span> on obtient <span class="nobr"><span class="tx">2^n</span>,</span> qui vaut 0 modulo <span class="nobr"><span class="tx">2^n</span>.</span></p><p><strong>Addition.</strong> Les représentations sont les entiers modulo <span class="nobr"><span class="tx">2^n</span> :</span> celle de <span class="tx">x</span> est congrue à <span class="tx">x</span> modulo <span class="nobr"><span class="tx">2^n</span>.</span> Additionner deux représentations modulo <span class="tx">2^n</span> donne donc une représentation de <span class="nobr"><span class="tx">x + y</span>,</span> pourvu que <span class="tx">x + y</span> reste dans la plage <span class="nobr"><span class="tx">[-2^{n-1}, 2^{n-1} - 1]</span>.</span></p></div></details><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Dépassement des entiers signés</span></div><div class="md"><p>Si le résultat sort de la plage, on obtient un nombre faux, souvent de signe opposé : sur 8 bits, <span class="tx">100 + 100 = 200</span> dépasse 127, et <span class="nobr"><span class="tx">200 - 256 = -56</span>.</span> Ce type d&#x27;erreur a provoqué de vraies pannes (compteurs qui deviennent négatifs, horloges qui repartent en arrière).</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Complément à deux</div><pre><code>def representation(x, n):
+    assert -2 ** (n - 1) &lt;= x &lt; 2 ** (n - 1)
+    return format(x % 2 ** n, &quot;0&quot; + str(n) + &quot;b&quot;)
+
+for x in [5, -5, -1, 127, -128]:
+    print(x, representation(x, 8))
+
+def signe(v, n):
+    return v - 2 ** n if v &gt;= 2 ** (n - 1) else v
+
+print(&quot;100 + 100 sur 8 bits signés :&quot;, signe((100 + 100) % 256, 8))</code></pre></figure><p>En Python, <code>x % 2 ** n</code> donne toujours un résultat entre 0 et <span class="nobr"><span class="tx">2^n - 1</span>,</span> même pour <span class="nobr"><span class="tx">x &lt; 0</span> :</span> c&#x27;est exactement <span class="tx">2^n + x</span> quand <span class="nobr"><span class="tx">-2^n \leqslant x &lt; 0</span>.</span></p></section><section class="part" id="p3"><h2><span class="n">3</span>Les entiers de Python</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Entiers multi-précision</span></div><div class="md"><p>Les entiers de Python ne sont pas limités à un mot machine : ils sont <strong>multi-précision</strong>, et leur taille s&#x27;adapte au nombre de chiffres nécessaires. Il n&#x27;y a pas de dépassement de capacité : <code>2 ** 1000</code> est calculé exactement.</p></div></div><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Le coût des opérations sur les grands entiers</span></div><div class="md"><p>Une opération sur des entiers multi-précision n&#x27;est <strong>pas</strong> en temps constant : additionner deux nombres de <span class="tx">d</span> chiffres coûte <span class="nobr"><span class="tx">O(d)</span>,</span> et les multiplier coûte, avec la méthode de l&#x27;école, <span class="tx">O(d^2)</span> (Python utilise une méthode plus rapide pour les très grands nombres). Évaluer la complexité d&#x27;un algorithme qui manipule de grands entiers demande donc de tenir compte de leur taille : calculer <span class="tx">100\,000!</span> par une boucle fait <span class="tx">10^5</span> multiplications, mais sur des nombres de plus en plus longs.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Des entiers sans limite</div><pre><code>import time
+
+print(2 ** 100)
+print(len(str(2 ** 10000)), &quot;chiffres&quot;)
+
+for d in [100000, 200000, 400000]:
+    a = 7 ** d
+    t = time.perf_counter()
+    for k in range(10):
+        b = a * a
+    print(a.bit_length(), &quot;bits : produit en&quot;, round((time.perf_counter() - t) / 10, 5), &quot;s&quot;)</code></pre></figure><p>Pour la même raison, Python refuse par défaut de convertir en chaîne (avec <code>str</code> ou <code>print</code>) un entier de plus de 4300 chiffres : la conversion en base 10 coûte cher. <code>n.bit_length()</code> donne le nombre de bits de <code>n</code> sans conversion.</p><p>Les autres langages (C, Java) et les tableaux de numpy utilisent au contraire des entiers de taille fixe, sur 32 ou 64 bits, avec dépassement de capacité.</p></section><section class="part" id="p4"><h2><span class="n">4</span>Réels, décimaux, flottants</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Nombres flottants</span></div><div class="md"><p>Un <strong>flottant</strong> est un nombre de la forme <span class="nobr"><span class="tx">\pm m \times 2^e</span>,</span> où la <strong>mantisse</strong> <span class="tx">m</span> s&#x27;écrit en binaire avec un nombre fixé de chiffres, et l&#x27;<strong>exposant</strong> <span class="tx">e</span> est un entier d&#x27;une plage fixée. Pour <span class="nobr"><span class="tx">x \neq 0</span>,</span> on normalise la mantisse : <span class="nobr"><span class="tx">1 \leqslant m &lt; 2</span>,</span> de sorte que <span class="nobr"><span class="tx">m = \overline{1{,}b_1 b_2 \dots b_{p-1}}^{\,2}</span>.</span> Le nombre 0 a une représentation particulière.</p></div></div><p>En Python, les flottants occupent 64 bits : la mantisse a 53 chiffres binaires significatifs (environ 16 chiffres décimaux), et l&#x27;exposant va d&#x27;environ <span class="tx">-1022</span> à <span class="nobr"><span class="tx">1023</span>,</span> ce qui permet des nombres d&#x27;environ <span class="tx">10^{-308}</span> à <span class="nobr"><span class="tx">10^{308}</span>.</span></p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Nombres représentables</span></div><div class="md"><p>Un flottant est un nombre <strong>dyadique</strong> : une fraction dont le dénominateur est une puissance de 2. Un réel qui n&#x27;est pas de cette forme, comme <span class="nobr"><span class="tx">\frac13</span>,</span> <span class="nobr"><span class="tx">\sqrt 2</span>,</span> <span class="nobr"><span class="tx">\pi</span>,</span> mais aussi le décimal <span class="nobr"><span class="tx">0{,}1 = \frac{1}{10}</span>,</span> n&#x27;est <strong>pas</strong> représentable exactement : il est remplacé par le flottant le plus proche.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> <span class="tx">0{,}1 = \frac{1}{10}</span> a un facteur 5 au dénominateur, alors qu&#x27;un nombre écrit en binaire avec un nombre fini de chiffres a pour dénominateur une puissance de 2.</p><p><strong>Les flottants sont dyadiques.</strong> <span class="tx">m \times 2^e</span> avec <span class="tx">m = \overline{1{,}b_1 \dots b_{p-1}}^{\,2} = \frac{M}{2^{p-1}}</span> (<span class="tx">M</span> entier) : c&#x27;est <span class="nobr"><span class="tx">\frac{M \cdot 2^e}{2^{p-1}}</span>,</span> une fraction de dénominateur une puissance de 2.</p><p><strong><span class="tx">0{,}1</span> n&#x27;est pas dyadique.</strong> Si l&#x27;on avait <span class="tx">\frac{1}{10} = \frac{a}{2^k}</span> avec <span class="tx">a</span> entier, alors <span class="nobr"><span class="tx">2^k = 10a = 2 \times 5 \times a</span>,</span> et 5 diviserait <span class="nobr"><span class="tx">2^k</span> :</span> c&#x27;est impossible.</p><p><strong>Son écriture binaire.</strong> En multipliant par 2 à chaque étape et en notant la partie entière, on trouve <span class="nobr"><span class="tx">0{,}1 = \overline{0{,}000110011001100\dots}^{\,2}</span> :</span> le motif <span class="tx">0011</span> se répète indéfiniment. La machine le coupe après 53 chiffres significatifs.</p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : La vraie valeur de 0,1</div><pre><code>from fractions import Fraction
+
+print(0.1)
+print(format(0.1, &quot;.25f&quot;))
+print(Fraction(0.1))
+print(Fraction(0.5), Fraction(0.75))
+print(0.1 + 0.2, 0.1 + 0.2 == 0.3)</code></pre></figure><p>Python affiche <code>0.1</code> car c&#x27;est l&#x27;écriture décimale la plus courte qui redonne ce flottant ; sa vraie valeur est légèrement différente. <code>Fraction(x)</code> donne la valeur exacte d&#x27;un flottant sous forme de fraction.</p></section><section class="part" id="p5"><h2><span class="n">5</span>Précision des calculs</h2><p>Chaque opération sur des flottants est <strong>arrondie</strong> au flottant le plus proche du résultat exact. L&#x27;erreur relative d&#x27;un arrondi est au plus de l&#x27;ordre de <span class="nobr"><span class="tx">2^{-53} \approx 10^{-16}</span>,</span> mais les erreurs s&#x27;accumulent et peuvent être amplifiées.</p><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Ne jamais tester l&#x27;égalité de deux flottants</span></div><div class="md"><p><code>0.1 + 0.2 == 0.3</code> vaut <code>False</code>. Pour comparer deux flottants issus de calculs, on teste s&#x27;ils sont <strong>proches</strong> : <code>abs(a - b) &lt; eps</code>, avec une tolérance adaptée à l&#x27;ordre de grandeur (par exemple <code>abs(a - b) &lt;= 1e-9 * max(abs(a), abs(b))</code> en relatif). Le module <code>math</code> fournit <code>math.isclose(a, b)</code>.</p></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Absorption et élimination</span></div><div class="md"><ul><li><strong>Absorption</strong> : en ajoutant un nombre très petit à un nombre très grand, le petit peut disparaître complètement : <code>1e16 + 1</code> vaut <code>1e16</code>.</li><li><strong>Élimination</strong> (ou cancellation) : en soustrayant deux nombres très proches, les chiffres significatifs communs s&#x27;annulent, et l&#x27;erreur relative du résultat devient énorme : <code>(1 + 1e-15) - 1</code> vaut environ <code>1.11e-15</code> au lieu de <code>1e-15</code>.</li></ul></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Erreurs d&#x27;arrondi</div><pre><code>print(1e16 + 1 - 1e16)
+print((1 + 1e-15) - 1)
+
+s = 0
+for k in range(10):
+    s = s + 0.1
+print(s, s == 1, abs(s - 1) &lt; 1e-9)
+
+def somme(L):
+    s = 0.0
+    for x in L:
+        s = s + x
+    return s
+
+grand = 1e16
+petits = [1.0] * 1000
+print(somme([grand] + petits) - grand, somme(petits + [grand]) - grand)</code></pre></figure><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Calculer avec des flottants</span></div><div class="md"><ol><li>Comparer avec une tolérance, jamais avec <code>==</code>.</li><li>Pour une somme de nombres positifs de tailles très différentes, ajouter d&#x27;abord les plus petits.</li><li>Éviter de soustraire des nombres très proches ; reformuler le calcul (par exemple avec une identité algébrique) quand c&#x27;est possible.</li><li>La fonction <code>sum</code> de Python (depuis la version 3.12) et <code>math.fsum</code> compensent les erreurs d&#x27;arrondi : une boucle d&#x27;additions, elle, ne le fait pas.</li><li>Pour compter, utiliser des entiers : une boucle <code>while x != 1: x = x + 0.1</code> ne s&#x27;arrête jamais.</li><li>Ne pas espérer plus de 15 à 16 chiffres significatifs exacts, et souvent moins après de longs calculs.</li></ol></div></div><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Epsilon machine</span></div><div class="md"><p>Le plus petit flottant <span class="tx">\varepsilon</span> tel que <code>1 + eps != 1</code> est de l&#x27;ordre de <span class="nobr"><span class="tx">2^{-52} \approx 2{,}2 \times 10^{-16}</span>.</span> C&#x27;est l&#x27;écart entre 1 et le flottant suivant ; il mesure la précision relative des flottants. Il est disponible sous le nom <code>sys.float_info.epsilon</code>.</p></div></div></section><section class="part" id="p6"><h2><span class="n">6</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Base 2</td><td><span class="nobr"><span class="tx">n = \sum b_k 2^k</span> ;</span> divisions successives par 2 ; Horner <span class="tx">v \leftarrow 2v + b</span></td></tr><tr><td><span class="tx">n</span> bits non signés</td><td>de <span class="tx">0</span> à <span class="nobr"><span class="tx">2^n - 1</span> ;</span> calculs modulo <span class="tx">2^n</span> (dépassement)</td></tr><tr><td>Complément à deux</td><td><span class="tx">x &lt; 0</span> codé par <span class="nobr"><span class="tx">2^n + x</span> ;</span> plage <span class="nobr"><span class="tx">[-2^{n-1}, 2^{n-1} - 1]</span> ;</span> bit de signe à gauche</td></tr><tr><td>Opposé</td><td>inverser les bits et ajouter 1</td></tr><tr><td>Entiers Python</td><td>multi-précision, pas de dépassement ; opérations en temps croissant avec la taille</td></tr><tr><td>Flottant</td><td><span class="nobr"><span class="tx">\pm m \times 2^e</span>,</span> <span class="nobr"><span class="tx">1 \leqslant m &lt; 2</span> ;</span> 53 bits de mantisse (environ 16 chiffres)</td></tr><tr><td>Non représentables</td><td>tout ce qui n&#x27;est pas dyadique : <span class="nobr"><span class="tx">0{,}1</span>,</span> <span class="nobr"><span class="tx">\frac13</span>,</span> <span class="tx">\sqrt2</span></td></tr><tr><td>Comparer</td><td><code>abs(a - b) &lt; eps</code>, jamais <code>==</code></td></tr><tr><td>Absorption</td><td><code>1e16 + 1 == 1e16</code></td></tr><tr><td>Élimination</td><td>soustraire deux nombres proches : grosse erreur relative</td></tr><tr><td>Epsilon machine</td><td><span class="tx">2^{-52} \approx 2{,}2 \times 10^{-16}</span></td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">17 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Écriture binaire</h3><div class="md"><p>Écrire <code>binaire(n)</code> qui renvoie la chaîne de l&#x27;écriture en base 2 de l&#x27;entier <span class="nobr"><span class="tx">n \geqslant 0</span>,</span> par divisions successives (<code>&quot;0&quot;</code> pour 0).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def binaire(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Tant que <code>n &gt; 0</code>, ajoute <code>str(n % 2)</code> <strong>au début</strong> de la chaîne, puis remplace <code>n</code> par <code>n // 2</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def binaire(n):
+    if n == 0:
+        return &quot;0&quot;
+    s = &quot;&quot;
+    while n &gt; 0:
+        s = str(n % 2) + s
+        n = n // 2
+    return s</code></pre></figure><p>Les restes donnent les chiffres du dernier au premier, d&#x27;où l&#x27;ajout au début. Le nombre de tours est le nombre de chiffres binaires, <span class="nobr"><span class="tx">\lfloor \log_2 n \rfloor + 1</span>.</span></p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Lire une écriture binaire</h3><div class="md"><p>Écrire <code>valeur(s)</code> qui renvoie l&#x27;entier dont la chaîne <code>s</code> est l&#x27;écriture binaire, par la méthode de Horner, sans la fonction <code>int</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def valeur(s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours les caractères de gauche à droite avec un accumulateur <code>v</code> : <code>v = 2 * v</code>, puis ajoute 1 si le caractère est <code>&quot;1&quot;</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def valeur(s):
+    v = 0
+    for c in s:
+        v = 2 * v
+        if c == &quot;1&quot;:
+            v = v + 1
+    return v</code></pre></figure><p>La méthode de Horner évite de calculer les puissances de 2 : <span class="nobr"><span class="tx">\overline{1101}^{\,2} = ((1 \times 2 + 1) \times 2 + 0) \times 2 + 1</span>.</span></p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Nombre de bits</h3><div class="md"><p>Écrire <code>nb_bits(n)</code> qui renvoie le nombre de bits nécessaires pour écrire l&#x27;entier <span class="tx">n \geqslant 1</span> en binaire, puis <code>tient_sur(n, k)</code> qui teste si l&#x27;entier <span class="tx">n \geqslant 0</span> est représentable sur <code>k</code> bits non signés.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_bits(n):
+    pass
+
+def tient_sur(n, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>nb_bits</code> : compte les divisions par 2 jusqu&#x27;à 0. <code>tient_sur</code> : il faut <span class="nobr"><span class="tx">n \leqslant 2^k - 1</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_bits(n):
+    k = 0
+    while n &gt; 0:
+        n = n // 2
+        k = k + 1
+    return k
+
+def tient_sur(n, k):
+    return n &lt;= 2 ** k - 1</code></pre></figure><p>Un octet (8 bits) contient les entiers de 0 à 255 : c&#x27;est pourquoi les niveaux de gris et les composantes de couleur d&#x27;une image vont de 0 à 255.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Addition sur 8 bits</h3><div class="md"><p>Écrire <code>somme_8bits(a, b)</code> qui renvoie le résultat de l&#x27;addition de deux entiers de 0 à 255 calculée sur un mot de 8 bits (la retenue finale est perdue), et <code>deborde(a, b)</code> qui teste s&#x27;il y a dépassement de capacité.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def somme_8bits(a, b):
+    pass
+
+def deborde(a, b):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Le résultat est <span class="nobr"><span class="tx">(a + b) \bmod 256</span> ;</span> il y a dépassement si <span class="nobr"><span class="tx">a + b \geqslant 256</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def somme_8bits(a, b):
+    return (a + b) % 256
+
+def deborde(a, b):
+    return a + b &gt;= 256</code></pre></figure><p>On détecte le dépassement sans calculer <span class="tx">a + b</span> sur plus de 8 bits en remarquant que le résultat est alors plus petit que <code>a</code> : <code>somme_8bits(a, b) &lt; a</code>. C&#x27;est ainsi que les processeurs positionnent leur indicateur de retenue.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Comparer des flottants</h3><div class="md"><p>Écrire <code>proches(a, b, eps)</code> qui teste si <span class="nobr"><span class="tx">|a - b| \leqslant \varepsilon</span>,</span> puis <code>somme_dixiemes(n)</code> qui renvoie la somme de <code>n</code> fois <code>0.1</code> calculée par une boucle, et <code>vaut_un()</code> qui renvoie le couple <code>(somme_dixiemes(10) == 1, proches(somme_dixiemes(10), 1, 1e-9))</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def proches(a, b, eps):
+    pass
+
+def somme_dixiemes(n):
+    pass
+
+def vaut_un():
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>abs(a - b) &lt;= eps</code>. La somme se calcule avec un accumulateur initialisé à 0 et une boucle de <code>n</code> tours.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def proches(a, b, eps):
+    return abs(a - b) &lt;= eps
+
+def somme_dixiemes(n):
+    s = 0
+    for k in range(n):
+        s = s + 0.1
+    return s
+
+def vaut_un():
+    s = somme_dixiemes(10)
+    return (s == 1, proches(s, 1, 1e-9))</code></pre></figure><p>La somme de dix fois <code>0.1</code> vaut <code>0.9999999999999999</code>. Après mille additions, l&#x27;erreur atteint environ <span class="nobr"><span class="tx">1{,}4 \times 10^{-12}</span> :</span> les erreurs d&#x27;arrondi s&#x27;accumulent, et la tolérance doit tenir compte du nombre d&#x27;opérations.</p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Écrire dans une base quelconque</h3><div class="md"><p>Écrire <code>chiffres(n, b)</code> qui renvoie la liste des chiffres de l&#x27;entier <span class="tx">n \geqslant 0</span> en base <span class="nobr"><span class="tx">b \geqslant 2</span>,</span> du plus significatif au moins significatif (<code>[0]</code> pour 0), puis <code>hexa(n)</code>, la chaîne de l&#x27;écriture en base 16 avec les chiffres <code>0123456789abcdef</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def chiffres(n, b):
+    pass
+
+def hexa(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Même méthode qu&#x27;en base 2 : le reste <code>n % b</code> donne le dernier chiffre. Pour l&#x27;hexadécimal, le chiffre <code>c</code> s&#x27;écrit <code>&quot;0123456789abcdef&quot;[c]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def chiffres(n, b):
+    if n == 0:
+        return [0]
+    L = []
+    while n &gt; 0:
+        L.append(n % b)
+        n = n // b
+    L.reverse()
+    return L
+
+def hexa(n):
+    return &quot;&quot;.join(&quot;0123456789abcdef&quot;[c] for c in chiffres(n, 16))</code></pre></figure><p><code>&quot;&quot;.join(…)</code> colle des chaînes bout à bout. Ajouter à la fin puis renverser une seule fois coûte <span class="tx">O(p)</span> pour <span class="tx">p</span> chiffres, alors qu&#x27;insérer chaque chiffre en tête de liste coûterait <span class="nobr"><span class="tx">O(p^2)</span>.</span></p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Complément à deux</h3><div class="md"><p>Écrire <code>complement2(x, n)</code> qui renvoie la chaîne de <code>n</code> bits représentant l&#x27;entier <code>x</code> en complément à deux (avec une assertion qui vérifie que <code>x</code> est dans la plage), puis <code>valeur_signee(s)</code> qui fait l&#x27;opération inverse.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def complement2(x, n):
+    pass
+
+def valeur_signee(s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Si <code>x &lt; 0</code>, remplace-le par <code>2 <strong> n + x</code>. Puis écris ce nombre en binaire </strong>sur exactement <code>n</code> bits<strong> : <code>n</code> divisions par 2, sans s&#x27;arrêter à 0. Pour <code>valeur_signee</code>, calcule la valeur non signée <code>v</code> de la chaîne (méthode de Horner) ; si le premier bit est 1, le nombre est négatif et vaut <code>v - 2 </strong> len(s)</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def complement2(x, n):
+    assert -2 ** (n - 1) &lt;= x &lt; 2 ** (n - 1), &quot;hors de la plage&quot;
+    if x &lt; 0:
+        x = 2 ** n + x
+    s = &quot;&quot;
+    for k in range(n):
+        s = str(x % 2) + s
+        x = x // 2
+    return s
+
+def valeur_signee(s):
+    v = 0
+    for c in s:
+        v = 2 * v + (1 if c == &quot;1&quot; else 0)
+    if s[0] == &quot;1&quot;:
+        v = v - 2 ** len(s)
+    return v</code></pre></figure><p>Le dernier test vérifie que les deux fonctions sont réciproques sur toute la plage des 6 bits. <code>-2 ** (n - 1)</code> se lit <span class="nobr"><span class="tx">-(2^{n-1})</span> :</span> l&#x27;exponentiation est prioritaire sur le signe moins.</p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Inverser et ajouter un</h3><div class="md"><p>Écrire <code>inverse_bits(s)</code> qui inverse tous les bits d&#x27;une chaîne, <code>plus_un(s)</code> qui ajoute 1 à un mot binaire en propageant la retenue (sur le même nombre de bits, la retenue finale étant perdue), puis <code>oppose(s)</code>, l&#x27;opposé en complément à deux.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def inverse_bits(s):
+    pass
+
+def plus_un(s):
+    pass
+
+def oppose(s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour ajouter 1 : parcours le mot de droite à gauche ; tant que les bits valent 1, ils deviennent 0 (la retenue continue) ; le premier 0 rencontré devient 1, et l&#x27;on s&#x27;arrête.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def inverse_bits(s):
+    return &quot;&quot;.join(&quot;1&quot; if c == &quot;0&quot; else &quot;0&quot; for c in s)
+
+def plus_un(s):
+    L = list(s)
+    i = len(L) - 1
+    while i &gt;= 0 and L[i] == &quot;1&quot;:
+        L[i] = &quot;0&quot;
+        i = i - 1
+    if i &gt;= 0:
+        L[i] = &quot;1&quot;
+    return &quot;&quot;.join(L)
+
+def oppose(s):
+    return plus_un(inverse_bits(s))</code></pre></figure><p>Le dernier test montre une curiosité : l&#x27;opposé de <span class="tx">-128</span> sur 8 bits est <span class="tx">-128</span> lui-même, car <span class="tx">128</span> n&#x27;est pas représentable. C&#x27;est un dépassement de capacité.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Addition binaire</h3><div class="md"><p>Écrire <code>addition(s, t)</code> qui additionne deux mots binaires de même longueur <span class="tx">n</span> en posant l&#x27;addition avec retenues, et renvoie le mot de <span class="tx">n + 1</span> bits du résultat (la retenue finale à gauche).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def addition(s, t):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours les positions de droite à gauche avec une retenue <code>r</code> initialisée à 0 : la somme des deux bits et de la retenue vaut 0, 1, 2 ou 3 ; le bit du résultat est cette somme modulo 2, et la nouvelle retenue sa division entière par 2.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def addition(s, t):
+    r = 0
+    res = &quot;&quot;
+    for i in range(len(s) - 1, -1, -1):
+        b = (1 if s[i] == &quot;1&quot; else 0) + (1 if t[i] == &quot;1&quot; else 0) + r
+        res = str(b % 2) + res
+        r = b // 2
+    return str(r) + res</code></pre></figure><p>C&#x27;est l&#x27;addition posée de l&#x27;école, en base 2 : son coût est linéaire en le nombre de bits. En complément à deux, on garde les <span class="tx">n</span> bits de droite et on oublie la retenue finale : <code>addition(&quot;1111&quot;, &quot;0001&quot;)</code> donne <code>0000</code>, c&#x27;est-à-dire <span class="tx">-1 + 1 = 0</span> sur 4 bits.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Dépassement des entiers signés</h3><div class="md"><p>Écrire <code>somme_signee(a, b, n)</code> qui renvoie le résultat de l&#x27;addition de deux entiers signés de <span class="tx">n</span> bits, calculée par un processeur en complément à deux (le résultat est ramené dans la plage <span class="tx">[-2^{n-1}, 2^{n-1} - 1]</span> modulo <span class="nobr"><span class="tx">2^n</span>),</span> et <code>deborde_signe(a, b, n)</code> qui teste si ce résultat est faux.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def somme_signee(a, b, n):
+    pass
+
+def deborde_signe(a, b, n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Calcule <code>v = (a + b) % 2 <strong> n</code> (entre 0 et <span class="nobr"><span class="tx">2^n - 1</span>),</span> puis retranche <span class="tx">2^n</span> si <code>v &gt;= 2 </strong> (n - 1)</code>. Il y a dépassement quand ce résultat diffère de <code>a + b</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def somme_signee(a, b, n):
+    v = (a + b) % 2 ** n
+    if v &gt;= 2 ** (n - 1):
+        v = v - 2 ** n
+    return v
+
+def deborde_signe(a, b, n):
+    return somme_signee(a, b, n) != a + b</code></pre></figure><p>Un dépassement ne peut se produire que si <code>a</code> et <code>b</code> ont le même signe, et le résultat a alors le signe opposé : c&#x27;est ainsi que les processeurs le détectent. Le dernier test montre le célèbre <span class="tx">2\,147\,483\,647 + 1 = -2\,147\,483\,648</span> sur 32 bits.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Chiffres binaires après la virgule</h3><div class="md"><p>Écrire <code>fraction_binaire(x, k)</code> qui renvoie la chaîne des <code>k</code> premiers chiffres binaires après la virgule du réel <span class="nobr"><span class="tx">x \in [0, 1[</span> :</span> on multiplie par 2, la partie entière (0 ou 1) donne le chiffre suivant, et l&#x27;on recommence avec la partie fractionnaire.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def fraction_binaire(x, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>À chaque étape : <code>x = 2 * x</code> ; si <code>x &gt;= 1</code>, le chiffre est 1 et l&#x27;on retire 1 à <code>x</code> ; sinon, le chiffre est 0. Les multiplications par 2 sont exactes en flottants.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def fraction_binaire(x, k):
+    s = &quot;&quot;
+    for i in range(k):
+        x = 2 * x
+        if x &gt;= 1:
+            s = s + &quot;1&quot;
+            x = x - 1
+        else:
+            s = s + &quot;0&quot;
+    return s</code></pre></figure><p><span class="tx">0{,}625 = \frac12 + \frac18 = \overline{0{,}101}^{\,2}</span> s&#x27;écrit avec un nombre fini de chiffres, alors que <span class="tx">0{,}1 = \overline{0{,}000110011\dots}^{\,2}</span> a une écriture infinie, périodique de motif <code>0011</code> : la machine ne peut en garder qu&#x27;un nombre fini.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>L&#x27;ordre des additions</h3><div class="md"><p>Écrire <code>harmonique_avant(n)</code> qui calcule <span class="tx">\sum_{k=1}^{n} \frac1k</span> en ajoutant les termes de <span class="tx">k = 1</span> à <span class="nobr"><span class="tx">n</span>,</span> et <code>harmonique_arriere(n)</code> qui les ajoute de <span class="tx">k = n</span> à 1. Les tests comparent les deux résultats à la somme exactement arrondie, calculée avec <code>math.fsum</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def harmonique_avant(n):
+    pass
+
+def harmonique_arriere(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Deux boucles, l&#x27;une sur <code>range(1, n + 1)</code>, l&#x27;autre sur <code>range(n, 0, -1)</code>, avec un accumulateur flottant initialisé à <code>0.0</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def harmonique_avant(n):
+    s = 0.0
+    for k in range(1, n + 1):
+        s = s + 1 / k
+    return s
+
+def harmonique_arriere(n):
+    s = 0.0
+    for k in range(n, 0, -1):
+        s = s + 1 / k
+    return s</code></pre></figure><p>Dans l&#x27;ordre croissant des <span class="nobr"><span class="tx">k</span>,</span> les petits termes <span class="tx">\frac1k</span> sont ajoutés à une somme déjà grande (environ 12 pour <span class="nobr"><span class="tx">n = 10^5</span>) :</span> une partie de leurs chiffres est perdue à chaque addition. En commençant par les plus petits, ils s&#x27;accumulent d&#x27;abord entre eux. Pour <span class="nobr"><span class="tx">n = 10^5</span>,</span> l&#x27;erreur est d&#x27;environ <span class="tx">9 \times 10^{-14}</span> dans un sens et <span class="tx">2 \times 10^{-14}</span> dans l&#x27;autre : c&#x27;est peu, mais l&#x27;écart grandit avec <span class="nobr"><span class="tx">n</span>.</span></p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Epsilon machine</h3><div class="md"><p>Écrire <code>epsilon()</code> qui renvoie la plus petite puissance de 2 (d&#x27;exposant négatif) <span class="tx">\varepsilon</span> telle que <code>1 + eps != 1</code> en flottants, en divisant par 2 tant que c&#x27;est possible. Puis <code>chiffres_exacts()</code>, le nombre de chiffres décimaux significatifs correspondant, <span class="nobr"><span class="tx">\lfloor -\log_{10} \varepsilon \rfloor</span>,</span> et <code>absorbe(x)</code>, le plus petit entier <span class="tx">k \geqslant 0</span> tel que <code>x + 2 ** k != x</code>, pour un flottant <span class="nobr"><span class="tx">x \geqslant 1</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def epsilon():
+    pass
+
+def chiffres_exacts():
+    pass
+
+def absorbe(x):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pars de <code>e = 1.0</code> ; tant que <code>1 + e / 2 != 1</code>, divise <code>e</code> par 2. À la fin, <code>e</code> est le plus petit qui convient.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour <code>chiffres_exacts</code>, utilise <code>math.log10</code>. Pour <code>absorbe</code>, augmente <code>k</code> à partir de 0 tant que <code>x + 2 ** k == x</code>. Pour <span class="tx">x</span> entre <span class="tx">2^p</span> et <span class="nobr"><span class="tx">2^{p+1}</span>,</span> l&#x27;écart entre deux flottants voisins est <span class="nobr"><span class="tx">2^{p-52}</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def epsilon():
+    e = 1.0
+    while 1 + e / 2 != 1:
+        e = e / 2
+    return e
+
+def chiffres_exacts():
+    return math.floor(-math.log10(epsilon()))
+
+def absorbe(x):
+    k = 0
+    while x + 2 ** k == x:
+        k = k + 1
+    return k</code></pre></figure><p><span class="nobr"><span class="tx">\varepsilon = 2^{-52} \approx 2{,}2 \times 10^{-16}</span> :</span> on peut compter sur 15 chiffres décimaux. Pour <span class="nobr"><span class="tx">x = 2^{60}</span>,</span> les flottants voisins sont espacés de <span class="nobr"><span class="tx">2^{8} = 256</span> :</span> ajouter un nombre plus petit que 128 ne change rien. Au-delà de <span class="nobr"><span class="tx">2^{53} \approx 9 \times 10^{15}</span>,</span> les flottants ne représentent même plus tous les entiers.</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Mantisse et exposant</h3><div class="md"><p>Écrire <code>decompose(x)</code> qui renvoie, pour un flottant <span class="nobr"><span class="tx">x &gt; 0</span>,</span> le couple <span class="tx">(m, e)</span> tel que <span class="tx">x = m \times 2^e</span> avec <span class="tx">1 \leqslant m &lt; 2</span> et <span class="tx">e</span> entier, en multipliant ou en divisant <span class="tx">x</span> par 2 (ces opérations sont exactes). Puis <code>mantisse_binaire(x, k)</code>, les <code>k</code> premiers chiffres binaires de <span class="tx">m</span> après la virgule.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def decompose(x):
+    pass
+
+def mantisse_binaire(x, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Tant que <code>x &gt;= 2</code>, divise par 2 et augmente <code>e</code> ; tant que <code>x &lt; 1</code>, multiplie par 2 et diminue <code>e</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour la mantisse, calcule <code>m</code> avec <code>decompose</code>, retire la partie entière 1, puis extrais les chiffres comme pour <code>fraction_binaire</code> : multiplier par 2, la partie entière est le chiffre.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def decompose(x):
+    e = 0
+    while x &gt;= 2:
+        x = x / 2
+        e = e + 1
+    while x &lt; 1:
+        x = x * 2
+        e = e - 1
+    return x, e
+
+def mantisse_binaire(x, k):
+    m, e = decompose(x)
+    f = m - 1
+    s = &quot;&quot;
+    for i in range(k):
+        f = 2 * f
+        if f &gt;= 1:
+            s = s + &quot;1&quot;
+            f = f - 1
+        else:
+            s = s + &quot;0&quot;
+    return s</code></pre></figure><p><span class="tx">10 = 1{,}25 \times 2^3</span> et <span class="nobr"><span class="tx">1{,}25 = \overline{1{,}01}^{\,2}</span>.</span> La machine stocke le signe, l&#x27;exposant <span class="tx">e</span> et les 52 chiffres de <span class="tx">m</span> après la virgule (le 1 de tête est sous-entendu) : c&#x27;est la représentation des flottants sur 64 bits.</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Une équation du second degré</h3><div class="md"><p>On résout <span class="tx">ax^2 + bx + c = 0</span> avec <span class="nobr"><span class="tx">\Delta = b^2 - 4ac &gt; 0</span>.</span> Écrire <code>racines_naives(a, b, c)</code> avec les formules habituelles, et <code>racines_stables(a, b, c)</code> qui évite l&#x27;élimination : on calcule d&#x27;abord la racine de plus grande valeur absolue, <span class="nobr"><span class="tx">x_1 = \frac{-b - \operatorname{signe}(b) \sqrt\Delta}{2a}</span>,</span> puis l&#x27;autre par <span class="nobr"><span class="tx">x_2 = \frac{c}{a x_1}</span>.</span> Les deux fonctions renvoient le couple des racines dans l&#x27;ordre croissant.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import math
+
+def racines_naives(a, b, c):
+    pass
+
+def racines_stables(a, b, c):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Version naïve : <span class="nobr"><span class="tx">\frac{-b \pm \sqrt\Delta}{2a}</span>,</span> puis <code>min</code> et <code>max</code>. Pour <span class="nobr"><span class="tx">b = -10^8</span>,</span> <span class="tx">\sqrt\Delta</span> est très proche de <span class="nobr"><span class="tx">|b|</span> :</span> <span class="tx">-b - \sqrt\Delta</span> est une soustraction de deux nombres presque égaux.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Version stable : <code>s = 1 if b &gt;= 0 else -1</code>, <code>x1 = (-b - s * math.sqrt(d)) / (2 * a)</code> additionne deux nombres de même signe (pas d&#x27;élimination), puis <code>x2 = c / (a * x1)</code> d&#x27;après le produit des racines <span class="nobr"><span class="tx">x_1 x_2 = \frac ca</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def racines_naives(a, b, c):
+    d = math.sqrt(b * b - 4 * a * c)
+    x1 = (-b - d) / (2 * a)
+    x2 = (-b + d) / (2 * a)
+    return min(x1, x2), max(x1, x2)
+
+def racines_stables(a, b, c):
+    d = math.sqrt(b * b - 4 * a * c)
+    s = 1 if b &gt;= 0 else -1
+    x1 = (-b - s * d) / (2 * a)
+    x2 = c / (a * x1)
+    return min(x1, x2), max(x1, x2)</code></pre></figure><p>Pour <span class="nobr"><span class="tx">x^2 - 10^8 x + 1</span>,</span> la petite racine vaut environ <span class="nobr"><span class="tx">10^{-8}</span> ;</span> la formule naïve la donne avec une erreur relative d&#x27;environ 25 %, car <span class="tx">10^8 - \sqrt{10^{16} - 4}</span> ne garde presque aucun chiffre significatif. La formule stable obtient tous les chiffres. Reformuler un calcul pour éviter l&#x27;élimination est une technique courante en calcul scientifique.</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Arrondir à p bits</h3><div class="md"><p>Pour comprendre les flottants, on simule des flottants à <strong>p chiffres binaires</strong> de mantisse. Écrire <code>arrondi(x, p)</code> qui renvoie le nombre <span class="tx">m \times 2^e</span> le plus proche de <span class="tx">x &gt; 0</span> avec une mantisse de <span class="tx">p</span> chiffres binaires (de la forme <span class="nobr"><span class="tx">\frac{M}{2^{p-1}}</span>,</span> <span class="nobr"><span class="tx">2^{p-1} \leqslant M &lt; 2^p</span>),</span> en arrondissant <span class="tx">M</span> à l&#x27;entier le plus proche (avec <code>round</code>). Puis <code>somme_p(L, p)</code> qui additionne les éléments positifs de <code>L</code> en arrondissant après chaque addition.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def arrondi(x, p):
+    pass
+
+def somme_p(L, p):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Commence par décomposer <span class="tx">x = m \times 2^e</span> avec <span class="tx">1 \leqslant m &lt; 2</span> (exercice précédent). La mantisse à <span class="tx">p</span> chiffres la plus proche est <span class="tx">\frac{M}{2^{p-1}}</span> avec <span class="tx">M</span> = <code>round(m * 2 ** (p - 1))</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Si l&#x27;arrondi donne <span class="tx">M = 2^p</span> (cas où <span class="tx">m</span> est juste en dessous de 2), le résultat vaut <span class="nobr"><span class="tx">2^{e+1}</span> :</span> la formule <code>M / 2 <strong> (p - 1) * 2 </strong> e</code> le donne directement. Dans <code>somme_p</code>, arrondis après <strong>chaque</strong> addition : <code>s = arrondi(s + x, p)</code> (en traitant à part <code>s + x == 0</code>).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def decompose(x):
+    e = 0
+    while x &gt;= 2:
+        x = x / 2
+        e = e + 1
+    while x &lt; 1:
+        x = x * 2
+        e = e - 1
+    return x, e
+
+def arrondi(x, p):
+    m, e = decompose(x)
+    M = round(m * 2 ** (p - 1))
+    return M / 2 ** (p - 1) * 2 ** e
+
+def somme_p(L, p):
+    s = 0.0
+    for x in L:
+        t = s + x
+        s = arrondi(t, p) if t &gt; 0 else 0.0
+    return s</code></pre></figure><p>Avec 4 bits de mantisse, les nombres représentables entre 16 et 32 sont espacés de 2 : <span class="tx">16 + 1 = 17</span> s&#x27;arrondit à 16 (avec l&#x27;arrondi au pair de <code>round</code>), et ajouter des 1 un par un à 16 ne change plus rien. En ajoutant d&#x27;abord les petits nombres, on obtient 32, bien plus proche de la valeur exacte 36. C&#x27;est l&#x27;absorption, en miniature.</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Multiplier de grands entiers</h3><div class="md"><p>Pour multiplier deux entiers de <span class="tx">d</span> chiffres, la méthode de l&#x27;école fait <span class="tx">d^2</span> produits de chiffres. La méthode de <strong>Karatsuba</strong> coupe chaque nombre en deux moitiés, <span class="tx">x = x_1 10^k + x_0</span> et <span class="nobr"><span class="tx">y = y_1 10^k + y_0</span>,</span> et n&#x27;utilise que <strong>trois</strong> produits récursifs : <span class="nobr"><span class="tx">x_1 y_1</span>,</span> <span class="tx">x_0 y_0</span> et <span class="nobr"><span class="tx">(x_1 + x_0)(y_1 + y_0)</span>.</span> Écrire <code>karatsuba(x, y)</code> (entiers positifs ; si l&#x27;un est inférieur à 10, on multiplie directement), puis <code>nb_produits(d)</code>, le nombre de produits de chiffres faits pour deux nombres de <span class="tx">d = 2^p</span> chiffres, sachant que <span class="tx">P(1) = 1</span> et <span class="nobr"><span class="tx">P(d) = 3 P(d/2)</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def karatsuba(x, y):
+    pass
+
+def nb_produits(d):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Choisis <span class="tx">k</span> égal à la moitié du nombre de chiffres du plus grand des deux nombres (<code>len(str(max(x, y))) // 2</code>), puis <code>x1, x0 = x // 10 <strong> k, x % 10 </strong> k</code>, et de même pour <code>y</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Avec <span class="nobr"><span class="tx">a = x_1 y_1</span>,</span> <span class="tx">b = x_0 y_0</span> et <span class="nobr"><span class="tx">c = (x_1 + x_0)(y_1 + y_0)</span>,</span> on a <span class="nobr"><span class="tx">xy = a \cdot 10^{2k} + (c - a - b) \cdot 10^k + b</span> :</span> le terme du milieu, <span class="nobr"><span class="tx">x_1 y_0 + x_0 y_1</span>,</span> s&#x27;obtient sans nouveau produit.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def karatsuba(x, y):
+    if x &lt; 10 or y &lt; 10:
+        return x * y
+    k = len(str(max(x, y))) // 2
+    p = 10 ** k
+    x1, x0 = x // p, x % p
+    y1, y0 = y // p, y % p
+    a = karatsuba(x1, y1)
+    b = karatsuba(x0, y0)
+    c = karatsuba(x1 + x0, y1 + y0)
+    return a * p * p + (c - a - b) * p + b
+
+def nb_produits(d):
+    if d == 1:
+        return 1
+    return 3 * nb_produits(d // 2)</code></pre></figure><p>Pour <span class="nobr"><span class="tx">d = 2^p</span>,</span> <span class="nobr"><span class="tx">P(d) = 3^p = d^{\log_2 3} \approx d^{1{,}585}</span> :</span> 59 049 produits pour 1024 chiffres, contre plus d&#x27;un million par la méthode de l&#x27;école. Python utilise cette méthode pour ses très grands entiers. Les multiplications par <span class="tx">10^k</span> ne comptent pas : en base 10, ce sont des décalages, comme les multiplications par <span class="tx">2^k</span> en binaire.</p></div></details></article></section>
+    <nav class="pn"><a href="../methodes-de-programmation/"><small>← Chapitre précédent</small>Méthodes de programmation</a><a class="nx" href="../graphes-vocabulaire-et-representations/"><small>Chapitre suivant →</small>Graphes : vocabulaire et représentations</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/" aria-current="page">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

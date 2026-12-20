@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictionnaires et hachage : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Dictionnaires et hachage. Les dictionnaires Python (création, accès, insertion, parcours, copie) et leurs usages : compter, regrouper, retrouver en temps constant ; le principe du hachage, collisions, tables de hachage par chaînage, facteur de remplissage et redimensionnement ; clés…">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/dictionnaires-et-hachage/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Dictionnaires et hachage : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Dictionnaires et hachage. Les dictionnaires Python (création, accès, insertion, parcours, copie) et leurs usages : compter, regrouper, retrouver en temps constant ; le principe du hachage, collisions, tables de hachage par chaînage, facteur de remplissage et redimensionnement ; clés…"><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/dictionnaires-et-hachage/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Dictionnaires et hachage", "description": "Les dictionnaires Python (création, accès, insertion, parcours, copie) et leurs usages : compter, regrouper, retrouver en temps constant ; le principe du hachage, collisions, tables de hachage par chaînage, facteur de remplissage et redimensionnement ; clés hachables et limites.", "url": "https://taupiniere.github.io/taupiniere/informatique/dictionnaires-et-hachage/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Dictionnaires et hachage", "item": "https://taupiniere.github.io/taupiniere/informatique/dictionnaires-et-hachage/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.hachage">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Les dictionnaires en Python</a><a href="#p2"><span>2</span>Le principe du hachage</a><a href="#p3"><span>3</span>Redimensionnement</a><a href="#p4"><span>4</span>Clés hachables et limites</a><a href="#p5"><span>5</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 18</div>
+    <h1>Dictionnaires et hachage</h1>
+    <p class="desc">Les dictionnaires Python (création, accès, insertion, parcours, copie) et leurs usages : compter, regrouper, retrouver en temps constant ; le principe du hachage, collisions, tables de hachage par chaînage, facteur de remplissage et redimensionnement ; clés hachables et limites.</p>
+    <a class="app" href="../#ch.hachage"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Les dictionnaires en Python</h2><p>Un <strong>dictionnaire</strong> associe des <strong>valeurs</strong> à des <strong>clés</strong> : on retrouve une valeur à partir de sa clé, comme on cherche une définition à partir d&#x27;un mot. Les dictionnaires servent depuis la première année ; ce chapitre explique comment ils fonctionnent, et pourquoi ils sont si rapides.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Dictionnaire</span></div><div class="md"><p>Un dictionnaire <code>d</code> est un ensemble de couples (clé, valeur), où chaque clé apparaît au plus une fois.</p><ul><li>Création : <code>d = {}</code> (vide), <code>d = {&quot;chat&quot;: 4, &quot;rat&quot;: 3}</code>.</li><li>Accès : <code>d[k]</code> (erreur <code>KeyError</code> si <code>k</code> n&#x27;est pas une clé) ; test de présence : <code>k in d</code>.</li><li>Insertion ou modification : <code>d[k] = v</code> ; nombre de couples : <code>len(d)</code>.</li><li>Parcours : <code>for k in d.keys()</code>, <code>for (k, v) in d.items()</code>, <code>for v in d.values()</code>.</li><li>Copie : <code>d.copy()</code> crée un nouveau dictionnaire avec les mêmes couples.</li></ul></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Les opérations de base</div><pre><code>d = {&quot;chat&quot;: 4, &quot;rat&quot;: 3}
+d[&quot;taupe&quot;] = 5            # insertion
+d[&quot;chat&quot;] = 6             # modification : la clé existe déjà
+print(d, len(d))
+print(&quot;taupe&quot; in d, &quot;lapin&quot; in d)
+for (k, v) in d.items():
+    print(k, &quot;→&quot;, v)
+e = d                     # même dictionnaire, deux noms
+f = d.copy()              # un autre dictionnaire
+d[&quot;lapin&quot;] = 1
+print(len(e), len(f))</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Coût des opérations</span></div><div class="md"><p>Pour un dictionnaire de <span class="tx">n</span> couples, l&#x27;accès <code>d[k]</code>, l&#x27;insertion <code>d[k] = v</code> et le test <code>k in d</code> coûtent <span class="tx">O(1)</span> <strong>en moyenne</strong> : leur coût ne dépend pas de <span class="nobr"><span class="tx">n</span>.</span> Par comparaison, le test <code>x in L</code> pour une liste coûte <span class="nobr"><span class="tx">O(n)</span>.</span></p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Liste ou dictionnaire : le test d&#x27;appartenance</div><pre><code>import time
+n = 100000
+L = list(range(n))
+D = {x: True for x in L}
+t = time.perf_counter()
+for k in range(200):
+    -1 in L
+print(&quot;200 tests dans la liste             :&quot;, round(time.perf_counter() - t, 3), &quot;s&quot;)
+t = time.perf_counter()
+for k in range(200000):
+    -1 in D
+print(&quot;200 000 tests dans le dictionnaire  :&quot;, round(time.perf_counter() - t, 3), &quot;s&quot;)</code></pre></figure><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Compter avec un dictionnaire</span></div><div class="md"><p>Pour compter les occurrences des éléments d&#x27;une séquence, on parcourt la séquence en mettant à jour un dictionnaire <code>compte</code> : si <code>x in compte</code>, on ajoute 1 à <code>compte[x]</code>, sinon on crée <code>compte[x] = 1</code>. Le coût total est <span class="nobr"><span class="tx">O(n)</span>,</span> au lieu de <span class="tx">O(n^2)</span> avec une liste de couples.</p></div></div><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Regrouper avec un dictionnaire</span></div><div class="md"><p>Pour regrouper des objets selon une caractéristique (la longueur d&#x27;un mot, la première lettre, la classe d&#x27;un élève), on utilise la caractéristique comme <strong>clé</strong> et une <strong>liste</strong> comme valeur : si la clé est absente, on crée une liste vide, puis on ajoute l&#x27;objet à la liste.</p></div></div></section><section class="part" id="p2"><h2><span class="n">2</span>Le principe du hachage</h2><p>Comment retrouver une clé en temps constant parmi un million ? L&#x27;idée est de <strong>calculer</strong> où elle est rangée, au lieu de la chercher.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Table de hachage, fonction de hachage</span></div><div class="md"><p>Une <strong>table de hachage</strong> est un tableau de <span class="tx">m</span> cases (les <strong>alvéoles</strong>). Une <strong>fonction de hachage</strong> <span class="tx">h</span> associe à chaque clé un entier ; la clé <span class="tx">k</span> est rangée dans l&#x27;alvéole d&#x27;indice <span class="nobr"><span class="tx">h(k) \bmod m</span>.</span> Pour retrouver <span class="nobr"><span class="tx">k</span>,</span> on recalcule <span class="tx">h(k) \bmod m</span> et on ne regarde que cette alvéole.</p></div></div><p>Pour des chaînes de caractères, une fonction de hachage classique lit les caractères un par un, comme les chiffres d&#x27;un nombre écrit en base 31, en réduisant modulo <span class="tx">m</span> à chaque étape (schéma de Horner) :</p><figure class="code"><pre><code>def hache(s, m):
+    h = 0
+    for c in s:
+        h = (h * 31 + ord(c)) % m
+    return h</code></pre></figure><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Collision</span></div><div class="md"><p>Il y a <strong>collision</strong> quand deux clés différentes ont la même alvéole : <span class="nobr"><span class="tx">h(k_1) \bmod m = h(k_2) \bmod m</span>.</span> Les collisions sont inévitables dès qu&#x27;il y a plus de clés possibles que d&#x27;alvéoles (principe des tiroirs).</p></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Résolution par chaînage</span></div><div class="md"><p>Dans une table <strong>à chaînage</strong>, chaque alvéole contient la <strong>liste</strong> des couples (clé, valeur) qui y tombent. Pour chercher une clé, on parcourt la liste de son alvéole ; pour insérer, on remplace la valeur si la clé est déjà dans la liste, sinon on ajoute le couple.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Une table de hachage par chaînage, pas à pas</div><pre><code>def hache(s, m):
+    h = 0
+    for c in s:
+        h = (h * 31 + ord(c)) % m
+    return h
+
+def inserer(T, k, v):
+    i = hache(k, len(T))
+    for p in range(len(T[i])):
+        if T[i][p][0] == k:
+            T[i][p] = (k, v)
+            return
+    T[i].append((k, v))
+
+def chercher(T, k):
+    for (c, v) in T[hache(k, len(T))]:
+        if c == k:
+            return v
+    return None
+
+T = [[] for i in range(5)]
+for mot in [&quot;chat&quot;, &quot;chien&quot;, &quot;rat&quot;, &quot;taupe&quot;, &quot;lapin&quot;]:
+    inserer(T, mot, len(mot))
+    print(mot, &quot;→ alvéole&quot;, hache(mot, 5), &quot;:&quot;, T)
+print(chercher(T, &quot;lapin&quot;), chercher(T, &quot;zèbre&quot;))</code></pre></figure><p>Les clés <code>&quot;rat&quot;</code> et <code>&quot;lapin&quot;</code> tombent dans la même alvéole : la recherche de <code>&quot;lapin&quot;</code> compare deux clés au lieu d&#x27;une.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Facteur de remplissage</span></div><div class="md"><p>Le <strong>facteur de remplissage</strong> d&#x27;une table de hachage de <span class="tx">m</span> alvéoles contenant <span class="tx">n</span> clés est <span class="nobr"><span class="tx">\alpha = n / m</span>.</span></p></div></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Coût moyen d&#x27;une recherche</span></div><div class="md"><p>Si la fonction de hachage répartit les clés uniformément et indépendamment entre les <span class="tx">m</span> alvéoles, une alvéole contient en moyenne <span class="tx">\alpha = n / m</span> clés, et une recherche coûte en moyenne <span class="nobr"><span class="tx">O(1 + \alpha)</span>.</span> Si l&#x27;on maintient <span class="nobr"><span class="tx">\alpha \leqslant 1</span>,</span> la recherche coûte <span class="tx">O(1)</span> en moyenne.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Chaque clé tombe dans une alvéole donnée avec la probabilité <span class="nobr"><span class="tx">1/m</span> :</span> par linéarité de l&#x27;espérance, une alvéole reçoit en moyenne <span class="tx">n/m</span> clés.</p><p><strong>Taille moyenne d&#x27;une alvéole.</strong> Pour une alvéole <span class="tx">a</span> fixée, notons <span class="tx">X_j</span> la variable qui vaut 1 si la <span class="tx">j</span>-ième clé tombe dans <span class="nobr"><span class="tx">a</span>,</span> 0 sinon. Le nombre de clés de <span class="tx">a</span> est <span class="nobr"><span class="tx">X_1 + \dots + X_n</span>,</span> d&#x27;espérance <span class="nobr"><span class="tx">n \times \frac{1}{m} = \alpha</span>.</span></p><p><strong>Coût de la recherche.</strong> Chercher une clé coûte le calcul de <span class="tx">h</span> (en <span class="tx">O(1)</span> pour une clé de taille bornée), plus le parcours de son alvéole, de longueur moyenne au plus <span class="tx">1 + \alpha</span> (la clé elle-même, plus les autres). D&#x27;où <span class="nobr"><span class="tx">O(1 + \alpha)</span>.</span></p></div></details><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Le pire cas</span></div><div class="md"><p>Si toutes les clés tombent dans la même alvéole (fonction de hachage mal choisie, ou clés fabriquées exprès), la table dégénère en une seule liste : la recherche coûte <span class="nobr"><span class="tx">O(n)</span>.</span> Le coût <span class="tx">O(1)</span> n&#x27;est qu&#x27;un coût <strong>moyen</strong>, qui repose sur une bonne répartition. Par exemple, hacher un mot par sa longueur envoie des milliers de mots dans une dizaine d&#x27;alvéoles.</p></div></div></section><section class="part" id="p3"><h2><span class="n">3</span>Redimensionnement</h2><p>Quand on insère beaucoup de clés, le facteur de remplissage augmente et les alvéoles s&#x27;allongent. On <strong>agrandit</strong> alors la table : on crée une table deux fois plus grande, et on y réinsère toutes les clés (leur alvéole change, puisque <span class="tx">m</span> change).</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Coût amorti du redoublement</span></div><div class="md"><p>Si l&#x27;on double le nombre d&#x27;alvéoles chaque fois que <span class="tx">n</span> dépasse <span class="nobr"><span class="tx">m</span>,</span> l&#x27;insertion de <span class="tx">n</span> clés à partir d&#x27;une table d&#x27;une alvéole coûte <span class="tx">O(n)</span> au total en moyenne : chaque insertion coûte <span class="tx">O(1)</span> <strong>en moyenne amortie</strong>.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Les redimensionnements coûtent cher, mais ils sont de plus en plus rares : leur coût total est une somme géométrique, majorée par <span class="nobr"><span class="tx">2n</span>.</span></p><p><strong>Insertions simples.</strong> Grâce aux redoublements, <span class="tx">\alpha \leqslant 1</span> après chaque insertion : chaque insertion sans redimensionnement coûte <span class="tx">O(1)</span> en moyenne, soit <span class="tx">O(n)</span> pour les <span class="tx">n</span> insertions.</p><p><strong>Redimensionnements.</strong> Le redimensionnement qui fait passer la table de <span class="tx">2^j</span> à <span class="tx">2^{j+1}</span> alvéoles a lieu quand la table contient <span class="tx">2^j + 1</span> clés : il réinsère ces clés et crée la nouvelle table, pour un coût <span class="nobr"><span class="tx">O(2^j)</span>.</span> Si <span class="tx">2^k</span> est la dernière taille dépassée, on a <span class="nobr"><span class="tx">2^k &lt; n</span>,</span> et le coût total est <span class="nobr"><span class="tx">O(1 + 2 + 4 + \dots + 2^k) = O(2^{k+1}) = O(n)</span>.</span></p><p><strong>Conclusion.</strong> Le total est <span class="nobr"><span class="tx">O(n) + O(n) = O(n)</span> :</span> en moyenne, chaque insertion coûte <span class="nobr"><span class="tx">O(1)</span>,</span> même en comptant les redimensionnements.</p></div></details><p>C&#x27;est ainsi que fonctionnent les dictionnaires de Python (avec une autre méthode de résolution des collisions, l&#x27;adressage ouvert) et la méthode <code>append</code> des listes, qui agrandit le tableau sous-jacent par blocs.</p></section><section class="part" id="p4"><h2><span class="n">4</span>Clés hachables et limites</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Clé hachable</span></div><div class="md"><p>Une valeur est <strong>hachable</strong> si Python sait calculer son code de hachage (fonction <code>hash</code>) et si ce code ne peut pas changer. Les entiers, les flottants, les chaînes, et les tuples de valeurs hachables sont hachables ; les <strong>listes</strong> et les <strong>dictionnaires</strong>, qui sont modifiables, ne le sont pas : <code>d[[1, 2]] = 3</code> provoque une erreur <code>TypeError: unhashable type: &#x27;list&#x27;</code>.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Une liste comme clé : l&#x27;erreur</div><pre><code>d = {}
+d[(1, 2)] = &quot;un tuple&quot;       # accepté : un tuple ne change pas
+print(d)
+d[[1, 2]] = &quot;une liste&quot;      # refusé</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Pourquoi les clés doivent être immuables</span></div><div class="md"><p>Une clé est rangée dans l&#x27;alvéole calculée à partir de sa valeur au moment de l&#x27;insertion. Si l&#x27;on pouvait la modifier ensuite, son code de hachage changerait : en recalculant l&#x27;alvéole, on chercherait au mauvais endroit, et la clé deviendrait introuvable.</p></div></div><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Utiliser une liste comme clé</span></div><div class="md"><p>Pour indexer un dictionnaire par une liste (une position, un état de jeu, une configuration), on la convertit en tuple : <code>d[tuple(L)]</code>. Pour une grille (liste de listes), on convertit chaque ligne : <code>tuple(tuple(ligne) for ligne in grille)</code>.</p></div></div><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Ce que les dictionnaires ne font pas</span></div><div class="md"><p>Un dictionnaire ne garde pas ses clés triées : pour obtenir la plus petite clé, ou les clés comprises entre deux valeurs, il faut tout parcourir. (Les dictionnaires Python conservent l&#x27;ordre d&#x27;insertion, mais cela n&#x27;a rien à voir avec l&#x27;ordre des clés.) Pour ces besoins, on utilise d&#x27;autres structures, comme les arbres binaires de recherche.</p></div></div></section><section class="part" id="p5"><h2><span class="n">5</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Dictionnaire</td><td>couples (clé, valeur), clés uniques ; <code>d[k]</code>, <code>d[k] = v</code>, <code>k in d</code>, <code>len(d)</code>, <code>items()</code>, <code>copy()</code></td></tr><tr><td>Coût</td><td>accès, insertion, test <code>in</code> en <span class="tx">O(1)</span> en moyenne (liste : <code>in</code> en <span class="nobr"><span class="tx">O(n)</span>)</span></td></tr><tr><td>Compter, regrouper</td><td><code>compte[x] = compte[x] + 1</code> ou création ; clé = caractéristique, valeur = liste</td></tr><tr><td>Hachage</td><td>alvéole <span class="nobr"><span class="tx">h(k) \bmod m</span> ;</span> on calcule où est la clé au lieu de la chercher</td></tr><tr><td>Collision</td><td>deux clés, même alvéole : inévitable ; chaînage = une liste par alvéole</td></tr><tr><td>Remplissage</td><td><span class="nobr"><span class="tx">\alpha = n/m</span> ;</span> recherche en <span class="tx">O(1 + \alpha)</span> en moyenne ; pire cas <span class="tx">O(n)</span></td></tr><tr><td>Redimensionnement</td><td>doubler <span class="tx">m</span> quand <span class="nobr"><span class="tx">n &gt; m</span> :</span> <span class="tx">O(1)</span> amorti par insertion</td></tr><tr><td>Clés</td><td>hachables = immuables : <code>int</code>, <code>float</code>, <code>str</code>, <code>tuple</code> ; pas de <code>list</code> ni de <code>dict</code></td></tr><tr><td>Liste comme clé</td><td><code>tuple(L)</code></td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">20 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Compter les lettres</h3><div class="md"><p>Écrire <code>frequences(s)</code> qui renvoie le dictionnaire associant à chaque caractère de la chaîne <code>s</code> son nombre d&#x27;occurrences.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def frequences(s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours la chaîne ; pour chaque caractère <code>c</code>, si <code>c in d</code>, ajoute 1 à <code>d[c]</code>, sinon crée <code>d[c] = 1</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def frequences(s):
+    d = {}
+    for c in s:
+        if c in d:
+            d[c] = d[c] + 1
+        else:
+            d[c] = 1
+    return d</code></pre></figure><p>Un passage, et chaque opération sur le dictionnaire coûte <span class="tx">O(1)</span> en moyenne : <span class="tx">O(n)</span> au total. Avec <code>s.count(c)</code> pour chaque caractère, on referait un parcours complet par caractère.</p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Inverser un annuaire</h3><div class="md"><p>Un annuaire associe des noms à des numéros (tous distincts). Écrire <code>inverse(d)</code> qui renvoie le dictionnaire associant à chaque numéro le nom correspondant, sans modifier <code>d</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def inverse(d):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours les couples avec <code>for (k, v) in d.items()</code> et remplis un nouveau dictionnaire avec <code>r[v] = k</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def inverse(d):
+    r = {}
+    for (k, v) in d.items():
+        r[v] = k
+    return r</code></pre></figure><p>Si deux noms avaient le même numéro, le second écraserait le premier : l&#x27;inversion n&#x27;a de sens que si les valeurs sont distinctes (et hachables).</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>L&#x27;élément le plus fréquent</h3><div class="md"><p>Écrire <code>plus_frequent(L)</code> qui renvoie l&#x27;élément le plus fréquent de la liste non vide <code>L</code> ; en cas d&#x27;égalité, le plus petit d&#x27;entre eux.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def plus_frequent(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Compte d&#x27;abord les occurrences dans un dictionnaire, puis parcours les couples en gardant le meilleur : un compte plus grand, ou le même compte avec un élément plus petit.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def plus_frequent(L):
+    compte = {}
+    for x in L:
+        if x in compte:
+            compte[x] = compte[x] + 1
+        else:
+            compte[x] = 1
+    meilleur = L[0]
+    for (x, c) in compte.items():
+        if c &gt; compte[meilleur] or (c == compte[meilleur] and x &lt; meilleur):
+            meilleur = x
+    return meilleur</code></pre></figure><p>Deux parcours, donc <span class="tx">O(n)</span> en moyenne. Avec <code>L.count(x)</code> pour chaque <code>x</code>, ce serait <span class="nobr"><span class="tx">O(n^2)</span> :</span> 200 000 × 200 000 comparaisons pour le dernier test.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Regrouper par longueur</h3><div class="md"><p>Écrire <code>par_longueur(mots)</code> qui renvoie le dictionnaire associant à chaque longueur la liste des mots de cette longueur, dans l&#x27;ordre où ils apparaissent dans <code>mots</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def par_longueur(mots):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour chaque mot, calcule <code>k = len(mot)</code> ; si <code>k</code> n&#x27;est pas une clé, crée une liste vide <code>d[k] = []</code>, puis ajoute le mot avec <code>d[k].append(mot)</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def par_longueur(mots):
+    d = {}
+    for mot in mots:
+        k = len(mot)
+        if k not in d:
+            d[k] = []
+        d[k].append(mot)
+    return d</code></pre></figure><p><code>d[k].append(mot)</code> modifie la liste rangée dans le dictionnaire : il n&#x27;est pas nécessaire de la réaffecter. C&#x27;est la méthode « regrouper » du cours.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Les anagrammes</h3><div class="md"><p>Deux mots sont anagrammes s&#x27;ils ont les mêmes lettres, en même nombre. Écrire <code>anagrammes(mots)</code> qui renvoie le dictionnaire associant à chaque mot écrit avec ses lettres triées (par exemple <code>&quot;aeimnr&quot;</code> pour <code>&quot;marine&quot;</code>) la liste des mots qui ont ces lettres, dans l&#x27;ordre d&#x27;apparition.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def anagrammes(mots):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>La clé d&#x27;un mot est <code>&quot;&quot;.join(sorted(mot))</code> : deux anagrammes ont la même clé. Regroupe ensuite comme dans l&#x27;exercice précédent.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def anagrammes(mots):
+    d = {}
+    for mot in mots:
+        k = &quot;&quot;.join(sorted(mot))
+        if k not in d:
+            d[k] = []
+        d[k].append(mot)
+    return d</code></pre></figure><p>Comparer chaque mot à tous les autres coûterait <span class="tx">O(n^2)</span> comparaisons ; le dictionnaire regroupe en <span class="tx">O(n)</span> opérations (plus le tri des lettres de chaque mot). L&#x27;idée de calculer une « signature » commune à tous les objets équivalents sert très souvent.</p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Deux nombres de somme donnée</h3><div class="md"><p>Écrire <code>deux_somme(L, s)</code> qui renvoie un couple d&#x27;indices <code>(i, j)</code> avec <code>i &lt; j</code> et <code>L[i] + L[j] == s</code>, où <code>j</code> est le plus petit possible et, pour ce <code>j</code>, <code>i</code> le plus petit possible ; ou <code>None</code> s&#x27;il n&#x27;en existe pas. La liste peut contenir 200 000 nombres : il faut un algorithme en <span class="nobr"><span class="tx">O(n)</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def deux_somme(L, s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours <code>j</code> de gauche à droite en retenant, dans un dictionnaire, le <strong>premier</strong> indice de chaque valeur déjà vue. Pour chaque <code>j</code>, le complément <code>s - L[j]</code> a-t-il déjà été vu ?</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def deux_somme(L, s):
+    vu = {}
+    for j in range(len(L)):
+        if s - L[j] in vu:
+            return (vu[s - L[j]], j)
+        if L[j] not in vu:
+            vu[L[j]] = j
+    return None</code></pre></figure><p>Les deux boucles imbriquées naïves coûtent <span class="nobr"><span class="tx">O(n^2)</span>,</span> soit <span class="tx">2 \times 10^{10}</span> opérations pour le dernier test. On teste le complément <strong>avant</strong> d&#x27;ajouter <code>L[j]</code>, pour ne pas associer un élément à lui-même ; et on ne remplace pas un indice déjà vu, pour garder le plus petit <code>i</code>.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Fusionner deux inventaires</h3><div class="md"><p>Deux inventaires associent des noms d&#x27;objets à des quantités. Écrire <code>fusion(d1, d2)</code> qui renvoie un <strong>nouveau</strong> dictionnaire où la quantité de chaque objet est la somme de ses quantités dans <code>d1</code> et <code>d2</code> (un objet absent compte pour 0). Les dictionnaires <code>d1</code> et <code>d2</code> ne doivent pas être modifiés.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def fusion(d1, d2):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pars d&#x27;une copie de <code>d1</code> (<code>d1.copy()</code>), puis ajoute les quantités de <code>d2</code> une à une. Sans copie, tu modifierais <code>d1</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def fusion(d1, d2):
+    r = d1.copy()
+    for (k, q) in d2.items():
+        if k in r:
+            r[k] = r[k] + q
+        else:
+            r[k] = q
+    return r</code></pre></figure><p>Avec <code>r = d1</code>, <code>r</code> et <code>d1</code> désigneraient le même dictionnaire, et le troisième test échouerait.</p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Hacher une chaîne</h3><div class="md"><p>Écrire <code>hache(s, m)</code> qui calcule l&#x27;alvéole de la chaîne <code>s</code> dans une table de <code>m</code> alvéoles par le schéma de Horner en base 31 : partant de <span class="nobr"><span class="tx">h = 0</span>,</span> chaque caractère <code>c</code> remplace <span class="tx">h</span> par <span class="nobr"><span class="tx">(31h + \text{ord}(c)) \bmod m</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def hache(s, m):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Une boucle sur les caractères, avec <code>ord(c)</code> pour le code du caractère et <code>% m</code> à chaque étape.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def hache(s, m):
+    h = 0
+    for c in s:
+        h = (h * 31 + ord(c)) % m
+    return h</code></pre></figure><p>Réduire modulo <span class="tx">m</span> à chaque étape donne le même résultat que réduire à la fin (propriétés des congruences), mais évite de manipuler des entiers énormes pour les longues chaînes. Le résultat est toujours compris entre 0 et <span class="nobr"><span class="tx">m - 1</span>.</span></p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Compter les collisions</h3><div class="md"><p>Des clés entières distinctes sont rangées dans une table de <code>m</code> alvéoles avec <span class="nobr"><span class="tx">h(k) = k</span>,</span> soit l&#x27;alvéole <code>k % m</code>. Écrire <code>collisions(cles, m)</code> qui renvoie le nombre de clés qui tombent dans une alvéole déjà occupée lorsqu&#x27;on les insère une à une.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def collisions(cles, m):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Le nombre de collisions est le nombre de clés moins le nombre d&#x27;alvéoles occupées. Pour compter les alvéoles occupées, range-les comme clés d&#x27;un dictionnaire.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def collisions(cles, m):
+    occupees = {}
+    for k in cles:
+        occupees[k % m] = True
+    return len(cles) - len(occupees)</code></pre></figure><p>Les multiples de 10 n&#x27;occupent que 10 alvéoles sur 100 (90 collisions) : quand les clés ont un diviseur commun avec <span class="nobr"><span class="tx">m</span>,</span> la répartition est mauvaise. Les multiples de 7, premier avec 100, se répartissent mieux. C&#x27;est pourquoi on choisit souvent un nombre d&#x27;alvéoles premier.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Une mauvaise fonction de hachage</h3><div class="md"><p>Écrire <code>repartition(cles, h, m)</code> qui renvoie la liste des nombres de clés de chaque alvéole, quand on range les clés avec la fonction <code>h(cle, m)</code>. Puis <code>plus_longue(cles, h, m)</code>, la taille de l&#x27;alvéole la plus remplie. On comparera la fonction <code>hache_longueur(s, m)</code>, qui hache un mot par sa longueur, à <code>hache</code> (schéma de Horner), fournies.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def hache_longueur(s, m):
+    return len(s) % m
+
+def hache(s, m):
+    h = 0
+    for c in s:
+        h = (h * 31 + ord(c)) % m
+    return h
+
+def repartition(cles, h, m):
+    pass
+
+def plus_longue(cles, h, m):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Une liste <code>R = [0] * m</code>, puis <code>R[h(cle, m)] += 1</code> pour chaque clé ; <code>plus_longue</code> est le maximum de cette liste.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def repartition(cles, h, m):
+    R = [0] * m
+    for k in cles:
+        R[h(k, m)] = R[h(k, m)] + 1
+    return R
+
+def plus_longue(cles, h, m):
+    return max(repartition(cles, h, m))</code></pre></figure><p>Les mots <code>&quot;mot0&quot;</code> à <code>&quot;mot999&quot;</code> n&#x27;ont que 4 longueurs possibles : hachés par la longueur, ils s&#x27;entassent dans 4 alvéoles, dont une de 900 mots, et une recherche y coûte autant que dans une liste. La fonction de Horner les répartit à environ 20 par alvéole.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Une table de hachage</h3><div class="md"><p>On réalise une table de hachage par chaînage : une liste de <code>m</code> alvéoles, chacune étant une liste de couples <code>(cle, valeur)</code> ; les clés sont des chaînes, rangées dans l&#x27;alvéole <code>hache(cle, m)</code> (fonction fournie). Écrire <code>creer(m)</code>, <code>inserer(T, k, v)</code> (qui remplace la valeur si la clé est déjà présente) et <code>chercher(T, k)</code>, qui renvoie la valeur associée à <code>k</code>, ou <code>None</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def hache(s, m):
+    h = 0
+    for c in s:
+        h = (h * 31 + ord(c)) % m
+    return h
+
+def creer(m):
+    pass
+
+def inserer(T, k, v):
+    pass
+
+def chercher(T, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>creer(m)</code> : <code>[[] for i in range(m)]</code> (et surtout pas <code>[[]] * m</code>, qui répète <strong>la même</strong> liste). Pour insérer, parcours les indices <code>p</code> de l&#x27;alvéole : si <code>T[i][p][0] == k</code>, remplace <code>T[i][p]</code> par <code>(k, v)</code> et arrête ; sinon, ajoute le couple à la fin.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def creer(m):
+    return [[] for i in range(m)]
+
+def inserer(T, k, v):
+    i = hache(k, len(T))
+    for p in range(len(T[i])):
+        if T[i][p][0] == k:
+            T[i][p] = (k, v)
+            return
+    T[i].append((k, v))
+
+def chercher(T, k):
+    for (c, v) in T[hache(k, len(T))]:
+        if c == k:
+            return v
+    return None</code></pre></figure><p>Avec <code>[[]] * m</code>, toutes les cases désigneraient la même liste, et une insertion apparaîtrait dans toutes les alvéoles : c&#x27;est ce que vérifie le premier test (<code>T[0] is not T[1]</code>). Avec 5000 clés pour 1000 alvéoles, chaque recherche parcourt une alvéole d&#x27;environ 5 couples.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Supprimer et lister</h3><div class="md"><p>On reprend la table de hachage par chaînage (fonctions <code>hache</code>, <code>creer</code>, <code>inserer</code>, <code>chercher</code> fournies). Écrire <code>supprimer(T, k)</code>, qui retire la clé <code>k</code> de la table et renvoie <code>True</code>, ou renvoie <code>False</code> si elle n&#x27;y était pas, et <code>cles(T)</code>, la liste de toutes les clés de la table (dans un ordre quelconque).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def hache(s, m):
+    h = 0
+    for c in s:
+        h = (h * 31 + ord(c)) % m
+    return h
+
+def creer(m):
+    return [[] for i in range(m)]
+
+def inserer(T, k, v):
+    i = hache(k, len(T))
+    for p in range(len(T[i])):
+        if T[i][p][0] == k:
+            T[i][p] = (k, v)
+            return
+    T[i].append((k, v))
+
+def chercher(T, k):
+    for (c, v) in T[hache(k, len(T))]:
+        if c == k:
+            return v
+    return None
+
+def supprimer(T, k):
+    pass
+
+def cles(T):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pour supprimer, cherche l&#x27;indice <code>p</code> du couple dans l&#x27;alvéole de <code>k</code>. Pour le retirer sans <code>remove</code> ni <code>del</code>, reconstruis l&#x27;alvéole sans ce couple : <code>T[i] = T[i][:p] + T[i][p + 1:]</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour lister les clés, parcours toutes les alvéoles, et dans chacune tous les couples. Le coût est <span class="nobr"><span class="tx">O(m + n)</span> :</span> on visite aussi les alvéoles vides.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def supprimer(T, k):
+    i = hache(k, len(T))
+    for p in range(len(T[i])):
+        if T[i][p][0] == k:
+            T[i] = T[i][:p] + T[i][p + 1:]
+            return True
+    return False
+
+def cles(T):
+    R = []
+    for alveole in T:
+        for (c, v) in alveole:
+            R.append(c)
+    return R</code></pre></figure><p>La suppression coûte <span class="tx">O(1 + \alpha)</span> en moyenne, comme la recherche. L&#x27;ordre des clés renvoyées par <code>cles</code> dépend de la fonction de hachage, pas de l&#x27;ordre d&#x27;insertion : c&#x27;est pourquoi le test les trie avant de comparer.</p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Agrandir la table</h3><div class="md"><p>Avec les fonctions fournies, écrire <code>agrandir(T)</code>, qui renvoie une nouvelle table deux fois plus grande contenant les mêmes couples, puis <code>remplir(couples, m0)</code> qui part d&#x27;une table de <code>m0</code> alvéoles, insère les couples un à un et double la table chaque fois que le nombre de clés distinctes dépasse le nombre d&#x27;alvéoles. <code>remplir</code> renvoie la table finale.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def hache(s, m):
+    h = 0
+    for c in s:
+        h = (h * 31 + ord(c)) % m
+    return h
+
+def creer(m):
+    return [[] for i in range(m)]
+
+def inserer(T, k, v):
+    i = hache(k, len(T))
+    for p in range(len(T[i])):
+        if T[i][p][0] == k:
+            T[i][p] = (k, v)
+            return
+    T[i].append((k, v))
+
+def chercher(T, k):
+    for (c, v) in T[hache(k, len(T))]:
+        if c == k:
+            return v
+    return None
+
+def agrandir(T):
+    pass
+
+def remplir(couples, m0):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p><code>agrandir</code> : crée une table de <code>2 * len(T)</code> alvéoles et réinsère chaque couple de chaque alvéole de <code>T</code> (les alvéoles changent, puisque <code>m</code> change).</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p><code>remplir</code> : garde un compteur <code>n</code> de clés distinctes ; avant d&#x27;insérer, teste si la clé est déjà présente (<code>chercher(T, k) is None</code>), pour ne compter que les nouvelles clés. Après l&#x27;insertion, si <code>n &gt; len(T)</code>, remplace <code>T</code> par <code>agrandir(T)</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def agrandir(T):
+    N = creer(2 * len(T))
+    for alveole in T:
+        for (k, v) in alveole:
+            inserer(N, k, v)
+    return N
+
+def remplir(couples, m0):
+    T = creer(m0)
+    n = 0
+    for (k, v) in couples:
+        if chercher(T, k) is None:
+            n = n + 1
+        inserer(T, k, v)
+        if n &gt; len(T):
+            T = agrandir(T)
+    return T</code></pre></figure><p>Pour 1000 clés, la table passe par 1, 2, 4, …, 1024 alvéoles : 10 agrandissements, qui réinsèrent en tout <span class="tx">1 + 2 + \dots + 512 &lt; 1024</span> couples. Le facteur de remplissage reste au plus 1, et les alvéoles restent courtes. (Le test <code>chercher(T, k) is None</code> suppose qu&#x27;aucune valeur n&#x27;est <code>None</code>.)</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>L&#x27;adressage ouvert</h3><div class="md"><p>Une autre façon de gérer les collisions : la table est une liste de <code>m</code> cases, chacune vide (<code>None</code>) ou contenant <strong>un</strong> couple <code>(cle, valeur)</code>. Pour insérer <code>k</code>, on part de la case <code>hache(k, m)</code> et on avance d&#x27;une case (en revenant à 0 après <code>m - 1</code>) jusqu&#x27;à trouver une case vide ou contenant déjà la clé <code>k</code> : c&#x27;est le <strong>sondage linéaire</strong>. Écrire <code>inserer_ouvert(T, k, v)</code> et <code>chercher_ouvert(T, k)</code> (valeur, ou <code>None</code>). On suppose que la table n&#x27;est jamais pleine.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def hache(s, m):
+    h = 0
+    for c in s:
+        h = (h * 31 + ord(c)) % m
+    return h
+
+def inserer_ouvert(T, k, v):
+    pass
+
+def chercher_ouvert(T, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Insertion : <code>i = hache(k, len(T))</code>, puis <code>while T[i] is not None and T[i][0] != k: i = (i + 1) % len(T)</code>, et enfin <code>T[i] = (k, v)</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Recherche : même parcours ; si l&#x27;on tombe sur une case vide, la clé est absente (elle aurait été rangée là au plus tard) ; si l&#x27;on trouve la clé, on renvoie sa valeur.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def inserer_ouvert(T, k, v):
+    i = hache(k, len(T))
+    while T[i] is not None and T[i][0] != k:
+        i = (i + 1) % len(T)
+    T[i] = (k, v)
+
+def chercher_ouvert(T, k):
+    i = hache(k, len(T))
+    while T[i] is not None:
+        if T[i][0] == k:
+            return T[i][1]
+        i = (i + 1) % len(T)
+    return None</code></pre></figure><p>Dans le premier test, <code>&quot;chat&quot;</code>, <code>&quot;chien&quot;</code> et <code>&quot;rat&quot;</code> ont toutes l&#x27;alvéole 5 : <code>&quot;chien&quot;</code> va en 6, et <code>&quot;rat&quot;</code>, après 5 et 6, revient en 0. L&#x27;adressage ouvert n&#x27;utilise pas de listes, mais il exige <span class="tx">\alpha &lt; 1</span> (on garde <span class="tx">\alpha \leqslant 1/2</span> en pratique), et la suppression est délicate : vider une case couperait la recherche des clés rangées après elle. On la remplace par un marqueur « case supprimée ».</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Hachable ou non ?</h3><div class="md"><p>Écrire <code>est_hachable(x)</code> qui renvoie <code>True</code> si <code>x</code> peut servir de clé de dictionnaire, <code>False</code> sinon. On essaiera de l&#x27;utiliser comme clé, en interceptant l&#x27;erreur avec <code>try</code> / <code>except TypeError</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def est_hachable(x):
+    try:
+        pass
+    except TypeError:
+        pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Dans le bloc <code>try</code>, crée un dictionnaire avec <code>x</code> comme clé (<code>{x: 0}</code>) et renvoie <code>True</code> ; dans le bloc <code>except TypeError</code>, renvoie <code>False</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def est_hachable(x):
+    try:
+        d = {x: 0}
+        return True
+    except TypeError:
+        return False</code></pre></figure><p>Un tuple n&#x27;est hachable que si tous ses éléments le sont : <code>(1, [2])</code> contient une liste, qui pourrait être modifiée.</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Les points distincts</h3><div class="md"><p>Une liste de points est donnée sous forme de listes <code>[x, y]</code>. Écrire <code>nb_distincts(points)</code>, le nombre de points différents, en <span class="tx">O(n)</span> en moyenne.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_distincts(points):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Une liste ne peut pas être une clé : convertis chaque point en tuple, <code>(p[0], p[1])</code> ou <code>tuple(p)</code>, avant de le ranger dans un dictionnaire.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_distincts(points):
+    vus = {}
+    for p in points:
+        vus[tuple(p)] = True
+    return len(vus)</code></pre></figure><p>Comparer chaque point à tous les précédents coûterait <span class="nobr"><span class="tx">O(n^2)</span>.</span> Les points <span class="tx">(i \bmod 300, i \bmod 7)</span> prennent <span class="tx">300 \times 7 = 2100</span> valeurs, car 300 et 7 sont premiers entre eux (lemme chinois).</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Les mots les plus fréquents</h3><div class="md"><p>Écrire <code>mots_frequents(texte, k)</code> qui renvoie la liste des <code>k</code> mots les plus fréquents du texte (mots séparés par des espaces), du plus fréquent au moins fréquent, et par ordre alphabétique en cas d&#x27;égalité.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def mots_frequents(texte, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Compte les mots (<code>texte.split()</code>) dans un dictionnaire, puis trie les mots distincts selon le couple (opposé du nombre d&#x27;occurrences, mot) : <code>sorted(compte, key=lambda m: (-compte[m], m))</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def mots_frequents(texte, k):
+    compte = {}
+    for m in texte.split():
+        if m in compte:
+            compte[m] = compte[m] + 1
+        else:
+            compte[m] = 1
+    return sorted(compte, key=lambda m: (-compte[m], m))[:k]</code></pre></figure><p>Le comptage coûte <span class="nobr"><span class="tx">O(n)</span> ;</span> le tri porte sur les <span class="tx">d</span> mots <strong>distincts</strong>, en <span class="nobr"><span class="tx">O(d \log d)</span>.</span> Trier par le couple <code>(-compte, mot)</code> met les plus fréquents d&#x27;abord, puis départage par ordre alphabétique.</p></div></details></article><article class="exo" id="ex18"><div class="exo-h"><span class="exo-n">Exercice 18</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>La plus longue portion sans répétition</h3><div class="md"><p>Écrire <code>sans_repetition(s)</code>, la longueur de la plus longue portion de caractères consécutifs de <code>s</code> dans laquelle aucun caractère n&#x27;apparaît deux fois. Il faut un algorithme en <span class="nobr"><span class="tx">O(n)</span> :</span> on parcourt <code>s</code> une seule fois en retenant, pour chaque caractère, sa dernière position.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def sans_repetition(s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>On maintient une fenêtre <code>s[debut:i + 1]</code> sans répétition. Quand le caractère <code>s[i]</code> a déjà été vu à une position <code>p &gt;= debut</code>, la fenêtre doit recommencer juste après : <code>debut = p + 1</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Un dictionnaire <code>der</code> associe à chaque caractère sa dernière position. À chaque <code>i</code> : mets à jour <code>debut</code> si besoin, puis <code>der[s[i]] = i</code>, puis la meilleure longueur avec <code>i - debut + 1</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def sans_repetition(s):
+    der = {}
+    debut = 0
+    meilleur = 0
+    for i in range(len(s)):
+        c = s[i]
+        if c in der and der[c] &gt;= debut:
+            debut = der[c] + 1
+        der[c] = i
+        meilleur = max(meilleur, i - debut + 1)
+    return meilleur</code></pre></figure><p>Tester toutes les portions coûterait <span class="tx">O(n^2)</span> portions, chacune vérifiée en <span class="nobr"><span class="tx">O(n)</span>.</span> Ici, chaque caractère est traité une fois, avec des opérations en <span class="tx">O(1)</span> sur le dictionnaire. Dans <code>&quot;taupiniere&quot;</code>, la plus longue portion est <code>&quot;taupin&quot;</code>.</p></div></details></article><article class="exo" id="ex19"><div class="exo-h"><span class="exo-n">Exercice 19</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Une somme nulle</h3><div class="md"><p>Écrire <code>somme_nulle(L)</code> qui renvoie un couple <code>(i, j)</code> avec <code>i &lt; j</code> tel que <code>L[i] + L[i + 1] + ... + L[j - 1] == 0</code> (la tranche <code>L[i:j]</code> est de somme nulle), avec <code>j</code> le plus petit possible ; ou <code>None</code> s&#x27;il n&#x27;en existe pas. Il faut un algorithme en <span class="nobr"><span class="tx">O(n)</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def somme_nulle(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Avec les sommes partielles <span class="tx">S_j = L[0] + \dots + L[j - 1]</span> (et <span class="nobr"><span class="tx">S_0 = 0</span>),</span> la tranche <code>L[i:j]</code> est de somme nulle si et seulement si <span class="nobr"><span class="tx">S_i = S_j</span>.</span></p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Parcours <code>j</code> de 1 à <span class="tx">n</span> en calculant <span class="nobr"><span class="tx">S_j</span>,</span> et retiens dans un dictionnaire la première position où chaque somme partielle est apparue, en commençant par <code>{0: 0}</code>. Dès que <span class="tx">S_j</span> a déjà été vue, tu as trouvé <code>(i, j)</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def somme_nulle(L):
+    vu = {0: 0}
+    s = 0
+    for j in range(1, len(L) + 1):
+        s = s + L[j - 1]
+        if s in vu:
+            return (vu[s], j)
+        vu[s] = j
+    return None</code></pre></figure><p>C&#x27;est la même idée que « deux nombres de somme donnée » : on cherche deux sommes partielles <strong>égales</strong> au lieu de deux nombres de somme fixée. Tester toutes les tranches coûterait <span class="nobr"><span class="tx">O(n^2)</span>.</span></p></div></details></article><article class="exo" id="ex20"><div class="exo-h"><span class="exo-n">Exercice 20</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Les vols de Syracuse</h3><div class="md"><p>La suite de Syracuse part d&#x27;un entier <span class="tx">n \geqslant 1</span> et remplace <span class="tx">x</span> par <span class="tx">x/2</span> s&#x27;il est pair, par <span class="tx">3x + 1</span> sinon ; la <strong>durée de vol</strong> de <span class="tx">n</span> est le nombre d&#x27;étapes pour atteindre 1 (0 pour <span class="nobr"><span class="tx">n = 1</span>).</span> Écrire <code>plus_long_vol(N)</code> qui renvoie le couple <code>(n, d)</code> où <span class="tx">n &lt; N</span> a la plus grande durée de vol <span class="tx">d</span> (le plus petit <span class="tx">n</span> en cas d&#x27;égalité). Pour aller vite, on mémorise dans un dictionnaire la durée de vol de chaque valeur déjà rencontrée.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def plus_long_vol(N):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Dictionnaire <code>memo = {1: 0}</code>. Pour chaque <span class="nobr"><span class="tx">n</span>,</span> calcule la suite à partir de <span class="tx">n</span> en notant les valeurs parcourues dans une liste, jusqu&#x27;à tomber sur une valeur déjà dans <code>memo</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Remonte ensuite la liste des valeurs parcourues à l&#x27;envers : chacune a une durée de vol égale à celle de la valeur suivante plus 1. Range-les toutes dans <code>memo</code> : elles serviront pour les <span class="tx">n</span> suivants.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def plus_long_vol(N):
+    memo = {1: 0}
+    meilleur = (1, 0)
+    for n in range(1, N):
+        x = n
+        chemin = []
+        while x not in memo:
+            chemin.append(x)
+            if x % 2 == 0:
+                x = x // 2
+            else:
+                x = 3 * x + 1
+        d = memo[x]
+        for y in reversed(chemin):
+            d = d + 1
+            memo[y] = d
+        if memo[n] &gt; meilleur[1]:
+            meilleur = (n, memo[n])
+    return meilleur</code></pre></figure><p>Un dictionnaire convient mieux qu&#x27;une liste indexée par la valeur : les valeurs intermédiaires dépassent largement <span class="tx">N</span> (pour 77 031, la suite monte au-delà de 21 millions), et on ne mémorise que celles qu&#x27;on rencontre. C&#x27;est le principe de la <strong>mémoïsation</strong>, au cœur du chapitre suivant.</p></div></details></article></section>
+    <nav class="pn"><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/"><small>← Chapitre précédent</small>Bases de données : jointures, agrégats et sous-requêtes</a><a class="nx" href="../programmation-dynamique/"><small>Chapitre suivant →</small>Programmation dynamique</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/" aria-current="page">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

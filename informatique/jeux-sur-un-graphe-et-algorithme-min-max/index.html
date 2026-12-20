@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeux sur un graphe et algorithme min-max : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Jeux sur un graphe et algorithme min-max. Jeux d&#x27;accessibilité à deux joueurs sur un graphe : arène, parties, stratégies, positions et stratégies gagnantes ; calcul des positions gagnantes par les attracteurs, construction d&#x27;une stratégie gagnante ; algorithme min-max sur un arbre de…">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/jeux-sur-un-graphe-et-algorithme-min-max/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Jeux sur un graphe et algorithme min-max : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Jeux sur un graphe et algorithme min-max. Jeux d&#x27;accessibilité à deux joueurs sur un graphe : arène, parties, stratégies, positions et stratégies gagnantes ; calcul des positions gagnantes par les attracteurs, construction d&#x27;une stratégie gagnante ; algorithme min-max sur un arbre de…"><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/jeux-sur-un-graphe-et-algorithme-min-max/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Jeux sur un graphe et algorithme min-max", "description": "Jeux d'accessibilité à deux joueurs sur un graphe : arène, parties, stratégies, positions et stratégies gagnantes ; calcul des positions gagnantes par les attracteurs, construction d'une stratégie gagnante ; algorithme min-max sur un arbre de jeu, avec une heuristique et une profondeur limitée.", "url": "https://taupiniere.github.io/taupiniere/informatique/jeux-sur-un-graphe-et-algorithme-min-max/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Jeux sur un graphe et algorithme min-max", "item": "https://taupiniere.github.io/taupiniere/informatique/jeux-sur-un-graphe-et-algorithme-min-max/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.jeux">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Jeux d&#x27;accessibilité sur un graphe</a><a href="#p2"><span>2</span>Stratégies et positions gagnantes</a><a href="#p3"><span>3</span>Calcul des attracteurs</a><a href="#p4"><span>4</span>L&#x27;algorithme min-max</a><a href="#p5"><span>5</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 21</div>
+    <h1>Jeux sur un graphe et algorithme min-max</h1>
+    <p class="desc">Jeux d&#x27;accessibilité à deux joueurs sur un graphe : arène, parties, stratégies, positions et stratégies gagnantes ; calcul des positions gagnantes par les attracteurs, construction d&#x27;une stratégie gagnante ; algorithme min-max sur un arbre de jeu, avec une heuristique et une profondeur limitée.</p>
+    <a class="app" href="../#ch.jeux"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Jeux d&#x27;accessibilité sur un graphe</h2><p>On étudie des jeux à <strong>deux joueurs</strong>, qui jouent chacun leur tour, sans hasard, et où chacun connaît toute la situation : le morpion, les échecs, les jeux d&#x27;allumettes. Un tel jeu se représente par un graphe dont les sommets sont les <strong>positions</strong> du jeu et les arcs les <strong>coups</strong> permis.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Arène, partie</span></div><div class="md"><p>Une <strong>arène</strong> est un graphe orienté dont l&#x27;ensemble <span class="tx">S</span> des sommets, les <strong>positions</strong>, est partagé en deux : <span class="nobr"><span class="tx">S_1</span>,</span> les positions où c&#x27;est au joueur 1 de jouer, et <span class="nobr"><span class="tx">S_2</span>,</span> celles où c&#x27;est au joueur 2. Une <strong>partie</strong> depuis une position <span class="tx">s_0</span> est une suite de positions <span class="tx">s_0, s_1, s_2, \dots</span> où chaque <span class="tx">s_{i+1}</span> est un successeur de <span class="nobr"><span class="tx">s_i</span>,</span> choisi par le joueur à qui appartient <span class="nobr"><span class="tx">s_i</span>.</span> La partie est infinie, ou s&#x27;arrête dans une position sans successeur.</p></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Jeu d&#x27;accessibilité</span></div><div class="md"><p>Un <strong>jeu d&#x27;accessibilité</strong> est donné par une arène et un ensemble <span class="tx">F</span> de positions, la <strong>cible</strong> du joueur 1. Le joueur 1 gagne une partie si elle <strong>passe par</strong> une position de <span class="nobr"><span class="tx">F</span> ;</span> sinon, que la partie soit infinie ou bloquée dans une position sans successeur hors de <span class="nobr"><span class="tx">F</span>,</span> c&#x27;est le joueur 2 qui gagne.</p></div></div><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Arène bipartie</span></div><div class="md"><p>Dans la plupart des jeux, les joueurs jouent <strong>à tour de rôle</strong> : tout coup joué depuis une position de <span class="tx">S_1</span> mène à une position de <span class="nobr"><span class="tx">S_2</span>,</span> et inversement. Le graphe est alors <strong>biparti</strong>. La position du jeu doit donc contenir l&#x27;information « à qui de jouer ».</p></div></div><p>En Python, les positions sont numérotées de 0 à <span class="nobr"><span class="tx">n - 1</span> ;</span> l&#x27;arène est donnée par la liste <code>succ</code> des listes de successeurs, la liste <code>joueur</code> (<code>joueur[s]</code> vaut 1 ou 2) et la liste <code>cible</code> des positions de <span class="nobr"><span class="tx">F</span>.</span> Voici l&#x27;arène qui sert d&#x27;exemple dans tout le chapitre, avec <span class="nobr"><span class="tx">F = \{7\}</span> :</span></p><div class="tbl"><table><thead><tr><th>Position</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><td>Joueur</td><td>1</td><td>2</td><td>1</td><td>2</td><td>1</td><td>2</td><td>1</td><td>2</td></tr><tr><td>Successeurs</td><td>1, 3</td><td>0, 2</td><td>3, 5</td><td>0, 2</td><td>3, 7</td><td>4, 6</td><td>1, 7</td><td>6</td></tr></tbody></table></div><figure class="code"><div class="code-cap">Exemple à exécuter : Une arène et une partie</div><pre><code>succ = [[1, 3], [0, 2], [3, 5], [0, 2], [3, 7], [4, 6], [1, 7], [6]]
+joueur = [1, 2, 1, 2, 1, 2, 1, 2]
+cible = [7]
+
+# choix de chaque joueur dans chacune de ses positions
+choix = [3, 2, 5, 0, 7, 6, 7, 6]
+
+s = 2
+partie = [s]
+while s not in cible and len(partie) &lt; 10:
+    s = choix[s]
+    partie.append(s)
+print(&quot;partie :&quot;, partie)
+print(&quot;le joueur&quot;, 1 if s in cible else 2, &quot;gagne&quot;)</code></pre></figure><div class="blk side"><div class="tag"><b>Exemple</b> <span class="tt">Le jeu de Nim</span></div><div class="md"><p>Sur la table, <span class="tx">n</span> allumettes ; chacun à son tour, un joueur en retire 1, 2 ou 3, et celui qui prend la <strong>dernière</strong> gagne. Une position est un couple (nombre <span class="tx">k</span> d&#x27;allumettes restantes, joueur qui doit jouer), numéroté <span class="nobr"><span class="tx">s = 2k + j - 1</span> :</span> les positions paires sont au joueur 1, les impaires au joueur 2. La cible du joueur 1 est la position <span class="nobr"><span class="tx">1</span> :</span> plus d&#x27;allumette, et c&#x27;est au joueur 2 de jouer, donc le joueur 1 vient de prendre la dernière. La position <span class="nobr"><span class="tx">0</span>,</span> symétrique, est sans successeur et hors de <span class="nobr"><span class="tx">F</span> :</span> le joueur 2 gagne.</p></div></div></section><section class="part" id="p2"><h2><span class="n">2</span>Stratégies et positions gagnantes</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Stratégie</span></div><div class="md"><p>Une <strong>stratégie</strong> pour le joueur <span class="tx">j</span> associe à chaque position de <span class="tx">S_j</span> qui a au moins un successeur l&#x27;un de ses successeurs : le coup que le joueur <span class="tx">j</span> jouera s&#x27;il se trouve dans cette position. Une partie <strong>suit</strong> la stratégie si le joueur <span class="tx">j</span> joue toujours le coup indiqué.</p></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Stratégie gagnante, position gagnante</span></div><div class="md"><p>Une stratégie du joueur 1 est <strong>gagnante depuis</strong> la position <span class="tx">s</span> si <strong>toute</strong> partie depuis <span class="tx">s</span> qui la suit est gagnée par le joueur 1, quels que soient les coups du joueur 2. Une position <span class="tx">s</span> est <strong>gagnante</strong> pour le joueur 1 s&#x27;il existe une stratégie gagnante depuis <span class="nobr"><span class="tx">s</span>.</span> On définit de même les stratégies et positions gagnantes du joueur 2.</p></div></div><p>Dans l&#x27;arène d&#x27;exemple, depuis la position 2, le joueur 1 joue 5 ; le joueur 2 doit alors aller en 4 ou en 6 ; de chacune, le joueur 1 joue 7 et gagne. La stratégie « 2 → 5, 4 → 7, 6 → 7 » est gagnante depuis 2. En revanche, depuis 0, les deux coups possibles mènent en 1 ou en 3, d&#x27;où le joueur 2 peut revenir en 0 : il peut faire durer la partie indéfiniment, et la position 0 n&#x27;est pas gagnante pour le joueur 1.</p><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Des stratégies sans mémoire</span></div><div class="md"><p>Les stratégies définies ici ne dépendent que de la position courante, pas de l&#x27;historique de la partie. On admet que, pour les jeux d&#x27;accessibilité, cela suffit : s&#x27;il existe une stratégie gagnante qui utilise l&#x27;historique, il en existe une sans mémoire.</p></div></div></section><section class="part" id="p3"><h2><span class="n">3</span>Calcul des attracteurs</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Attracteur</span></div><div class="md"><p>On définit une suite croissante d&#x27;ensembles de positions : <span class="tx">A_0 = F</span> et <span class="tx d">A_{k+1} = A_k \cup \{s \in S_1 : \text{un successeur de } s \text{ est dans } A_k\} \cup \{s \in S_2 : s \text{ a au moins un successeur, et tous ses successeurs sont dans } A_k\}.</span> Cette suite est stationnaire au bout d&#x27;au plus <span class="tx">|S|</span> étapes ; sa limite est l&#x27;<strong>attracteur</strong> de <span class="tx">F</span> pour le joueur 1, noté <span class="nobr"><span class="tx">\mathrm{Attr}(F)</span>.</span> Le <strong>rang</strong> d&#x27;une position de l&#x27;attracteur est le plus petit <span class="tx">k</span> tel qu&#x27;elle appartient à <span class="nobr"><span class="tx">A_k</span>.</span></p></div></div><p>L&#x27;ensemble <span class="tx">A_k</span> est l&#x27;ensemble des positions depuis lesquelles le joueur 1 peut forcer l&#x27;arrivée dans <span class="tx">F</span> en au plus <span class="tx">k</span> coups : il lui suffit d&#x27;<strong>un</strong> bon coup, alors que le joueur 2 doit être forcé par <strong>tous</strong> ses coups.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Calcul de l&#x27;attracteur, étape par étape</div><pre><code>succ = [[1, 3], [0, 2], [3, 5], [0, 2], [3, 7], [4, 6], [1, 7], [6]]
+joueur = [1, 2, 1, 2, 1, 2, 1, 2]
+cible = [7]
+
+n = len(succ)
+A = [s in cible for s in range(n)]
+k = 0
+while True:
+    print(&quot;A&quot; + str(k), &quot;=&quot;, [s for s in range(n) if A[s]])
+    B = A[:]
+    for s in range(n):
+        if not A[s]:
+            if joueur[s] == 1 and any(A[t] for t in succ[s]):
+                B[s] = True
+            if joueur[s] == 2 and succ[s] != [] and all(A[t] for t in succ[s]):
+                B[s] = True
+    if B == A:
+        break
+    A = B
+    k = k + 1</code></pre></figure><div class="blk thm"><div class="tag"><b>Théorème</b> <span class="tt">Positions gagnantes</span></div><div class="md"><p>L&#x27;attracteur <span class="tx">\mathrm{Attr}(F)</span> est exactement l&#x27;ensemble des positions gagnantes pour le joueur 1. Depuis toute autre position, le joueur 2 a une stratégie gagnante : chaque position est gagnante pour l&#x27;un des deux joueurs.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Depuis l&#x27;attracteur, le joueur 1 fait diminuer le rang à chaque coup ; hors de l&#x27;attracteur, le joueur 2 peut toujours y rester.</p><p><strong>Le rang diminue.</strong> Soit <span class="nobr"><span class="tx">s \in A_k \setminus A_{k-1}</span>,</span> de rang <span class="nobr"><span class="tx">k \geqslant 1</span>.</span> Si <span class="nobr"><span class="tx">s \in S_1</span>,</span> elle a un successeur dans <span class="nobr"><span class="tx">A_{k-1}</span>,</span> donc de rang au plus <span class="nobr"><span class="tx">k - 1</span> :</span> la stratégie du joueur 1 est de jouer un tel successeur. Si <span class="nobr"><span class="tx">s \in S_2</span>,</span> tous ses successeurs (il y en a au moins un) sont dans <span class="nobr"><span class="tx">A_{k-1}</span> :</span> quel que soit le coup du joueur 2, le rang diminue.</p><p><strong>Depuis l&#x27;attracteur, le joueur 1 gagne.</strong> En suivant cette stratégie, le rang diminue strictement à chaque coup tant qu&#x27;on n&#x27;est pas dans <span class="tx">F</span> (rang 0) : la partie atteint <span class="tx">F</span> en au plus <span class="tx">k</span> coups. La stratégie est gagnante depuis toute position de <span class="nobr"><span class="tx">\mathrm{Attr}(F)</span>.</span></p><p><strong>Hors de l&#x27;attracteur, le joueur 2 gagne.</strong> Soit <span class="nobr"><span class="tx">s \notin \mathrm{Attr}(F)</span> ;</span> comme l&#x27;attracteur est stable, <span class="tx">s</span> n&#x27;y entre pas à l&#x27;étape suivante. Si <span class="nobr"><span class="tx">s \in S_1</span>,</span> aucun de ses successeurs n&#x27;est dans l&#x27;attracteur. Si <span class="nobr"><span class="tx">s \in S_2</span>,</span> soit <span class="tx">s</span> n&#x27;a pas de successeur (la partie s&#x27;arrête hors de <span class="nobr"><span class="tx">F</span>),</span> soit l&#x27;un de ses successeurs est hors de l&#x27;attracteur, et le joueur 2 le joue. Ainsi la partie reste hors de <span class="nobr"><span class="tx">\mathrm{Attr}(F)</span>,</span> qui contient <span class="nobr"><span class="tx">F</span> :</span> le joueur 2 gagne.</p></div></details><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Construire une stratégie gagnante</span></div><div class="md"><ol><li>Calculer le rang de chaque position de l&#x27;attracteur (on garde, pour chaque position, l&#x27;étape à laquelle elle y entre).</li><li>Pour chaque position <span class="tx">s \in S_1</span> de l&#x27;attracteur hors de <span class="nobr"><span class="tx">F</span>,</span> choisir un successeur de rang strictement inférieur à celui de <span class="nobr"><span class="tx">s</span>.</span></li><li>Depuis une position de rang <span class="nobr"><span class="tx">k</span>,</span> cette stratégie gagne en au plus <span class="tx">k</span> coups.</li></ol></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Rangs et stratégie gagnante</div><pre><code>succ = [[1, 3], [0, 2], [3, 5], [0, 2], [3, 7], [4, 6], [1, 7], [6]]
+joueur = [1, 2, 1, 2, 1, 2, 1, 2]
+cible = [7]
+
+n = len(succ)
+rang = [None] * n
+for s in cible:
+    rang[s] = 0
+k = 0
+while True:
+    k = k + 1
+    nouveaux = []
+    for s in range(n):
+        if rang[s] is None:
+            atteints = [t for t in succ[s] if rang[t] is not None]
+            if joueur[s] == 1 and atteints != []:
+                nouveaux.append(s)
+            if joueur[s] == 2 and succ[s] != [] and len(atteints) == len(succ[s]):
+                nouveaux.append(s)
+    if nouveaux == []:
+        break
+    for s in nouveaux:
+        rang[s] = k
+print(&quot;rangs :&quot;, rang)
+for s in range(n):
+    if joueur[s] == 1 and rang[s] is not None and rang[s] &gt; 0:
+        t = [t for t in succ[s] if rang[t] is not None and rang[t] &lt; rang[s]][0]
+        print(&quot;en&quot;, s, &quot;jouer&quot;, t)</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Coût du calcul</span></div><div class="md"><p>Chaque étape coûte <span class="tx">O(|S| + |A|)</span> (on examine chaque position et chacun de ses arcs), et il y a au plus <span class="tx">|S|</span> étapes : le calcul direct coûte <span class="nobr"><span class="tx">O(|S|(|S| + |A|))</span>.</span> En parcourant le graphe « à l&#x27;envers » avec, pour chaque position du joueur 2, un compteur de successeurs pas encore attirés, on obtient un coût <span class="nobr"><span class="tx">O(|S| + |A|)</span>.</span></p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Qui gagne au jeu de Nim ?</div><pre><code>def arene_nim(n):
+    succ, joueur = [], []
+    for k in range(n + 1):
+        succ.append([2 * (k - r) + 1 for r in [1, 2, 3] if r &lt;= k])   # joueur 1 joue
+        joueur.append(1)
+        succ.append([2 * (k - r) for r in [1, 2, 3] if r &lt;= k])       # joueur 2 joue
+        joueur.append(2)
+    return succ, joueur, [1]
+
+succ, joueur, cible = arene_nim(13)
+A = [s in cible for s in range(len(succ))]
+change = True
+while change:
+    change = False
+    for s in range(len(succ)):
+        if not A[s] and ((joueur[s] == 1 and any(A[t] for t in succ[s]))
+                         or (joueur[s] == 2 and succ[s] != [] and all(A[t] for t in succ[s]))):
+            A[s] = True
+            change = True
+print(&quot;le joueur 1 gagne en commençant avec&quot;, [k for k in range(14) if A[2 * k]], &quot;allumettes&quot;)</code></pre></figure><p>Le joueur 1 gagne si et seulement si le nombre d&#x27;allumettes n&#x27;est pas multiple de 4 : sa stratégie consiste à en laisser un multiple de 4 à son adversaire. (Cette version du calcul met à jour l&#x27;ensemble « sur place » : elle peut ajouter plusieurs rangs d&#x27;un coup, mais l&#x27;ensemble final est le même.)</p></section><section class="part" id="p4"><h2><span class="n">4</span>L&#x27;algorithme min-max</h2><p>Pour les échecs, le nombre de positions (de l&#x27;ordre de <span class="nobr"><span class="tx">10^{43}</span>)</span> interdit de construire l&#x27;arène et de calculer l&#x27;attracteur. On se contente d&#x27;explorer, depuis la position courante, les suites de coups possibles sur une <strong>profondeur limitée</strong>.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Arbre de jeu, valeur min-max</span></div><div class="md"><p>L&#x27;<strong>arbre de jeu</strong> d&#x27;une position a pour racine cette position, et pour fils d&#x27;un nœud les positions obtenues par chacun des coups possibles. Les feuilles étant valuées par des nombres (grands quand la situation est favorable au joueur 1), la <strong>valeur min-max</strong> d&#x27;un nœud est :</p><ul><li>la valeur de la feuille, pour une feuille ;</li><li>le <strong>maximum</strong> des valeurs de ses fils si c&#x27;est au joueur 1 de jouer (il cherche à maximiser) ;</li><li>le <strong>minimum</strong> des valeurs de ses fils si c&#x27;est au joueur 2 de jouer.</li></ul></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Min-max sur un arbre de jeu</div><pre><code># un arbre est un nombre (feuille) ou la liste de ses fils
+def minimax(arbre, maxi):
+    if isinstance(arbre, int):
+        return arbre
+    valeurs = [minimax(fils, not maxi) for fils in arbre]
+    if maxi:
+        return max(valeurs)
+    return min(valeurs)
+
+arbre = [[3, 5], [2, 9], [0, 7]]
+print(minimax(arbre, True))
+print([minimax(fils, False) for fils in arbre])</code></pre></figure><p>Le joueur 1 choisit le coup qui mène au fils de plus grande valeur : ici le premier, qui lui garantit au moins 3, quoi que fasse le joueur 2. Le fils du milieu contient un 9, mais le joueur 2 ne le laissera pas l&#x27;atteindre.</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Min-max et positions gagnantes</span></div><div class="md"><p>Si l&#x27;arbre de jeu est fini et complet, et si l&#x27;on value les fins de partie par <span class="tx">+1</span> (victoire du joueur 1) et <span class="tx">-1</span> (victoire du joueur 2), la valeur min-max de la racine vaut <span class="tx">+1</span> si et seulement si la position est gagnante pour le joueur 1 : c&#x27;est la même récurrence que pour les attracteurs, « un bon coup » pour le joueur 1, « tous les coups » pour le joueur 2.</p></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Heuristique, min-max à profondeur limitée</span></div><div class="md"><p>Une <strong>heuristique</strong> est une fonction <span class="tx">h</span> qui estime, sans explorer la suite de la partie, à quel point une position est favorable au joueur 1. L&#x27;algorithme <strong>min-max à profondeur <span class="tx">p</span></strong> évalue les positions situées à <span class="tx">p</span> coups de la position courante par <span class="tx">h</span> (et les fins de partie par leur valeur exacte), puis remonte les valeurs par maximum et minimum. Le joueur 1 joue le coup qui mène au fils de plus grande valeur.</p></div></div><div class="blk side"><div class="tag"><b>Exemple</b> <span class="tt">Une heuristique pour le morpion</span></div><div class="md"><p>Une grille de morpion est une chaîne de 9 caractères (<code>&quot;X&quot;</code>, <code>&quot;O&quot;</code> ou <code>&quot;.&quot;</code> pour une case vide), lue ligne par ligne ; le joueur 1 joue les X. Une ligne (rangée, colonne ou diagonale) est <strong>ouverte</strong> pour X si elle ne contient aucun O. On prend pour heuristique <span class="tx">h</span> = (nombre de lignes ouvertes pour X) − (nombre de lignes ouvertes pour O), et l&#x27;on value une victoire de X par 100, une victoire de O par −100, une grille pleine sans vainqueur par 0.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Min-max au morpion</div><pre><code>LIGNES = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]
+
+def gagnant(G):
+    for (a, b, c) in LIGNES:
+        if G[a] != &quot;.&quot; and G[a] == G[b] == G[c]:
+            return G[a]
+    return None
+
+def ouvertes(G, c):
+    autre = &quot;O&quot; if c == &quot;X&quot; else &quot;X&quot;
+    return len([L for L in LIGNES if all(G[i] != autre for i in L)])
+
+def minmax(G, c, p):
+    g = gagnant(G)
+    if g == &quot;X&quot;:
+        return 100
+    if g == &quot;O&quot;:
+        return -100
+    if &quot;.&quot; not in G:
+        return 0
+    if p == 0:
+        return ouvertes(G, &quot;X&quot;) - ouvertes(G, &quot;O&quot;)
+    autre = &quot;O&quot; if c == &quot;X&quot; else &quot;X&quot;
+    valeurs = [minmax(G[:i] + c + G[i + 1:], autre, p - 1) for i in range(9) if G[i] == &quot;.&quot;]
+    return max(valeurs) if c == &quot;X&quot; else min(valeurs)
+
+G = &quot;XO..X...O&quot;   # c&#x27;est à X de jouer
+for p in [1, 2, 3]:
+    valeurs = {i: minmax(G[:i] + &quot;X&quot; + G[i + 1:], &quot;O&quot;, p - 1) for i in range(9) if G[i] == &quot;.&quot;}
+    print(&quot;profondeur&quot;, p, &quot;:&quot;, valeurs)</code></pre></figure><p>À profondeur 1 ou 2, X hésite entre plusieurs cases d&#x27;après l&#x27;heuristique ; à profondeur 3, min-max découvre que jouer en 3 (menaces en 5 et en 6) ou en 6 (menaces en 2 et en 3) crée une double menace : O ne peut en parer qu&#x27;une, et la valeur 100 apparaît.</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Coût de min-max</span></div><div class="md"><p>Si chaque position offre au plus <span class="tx">b</span> coups, l&#x27;exploration à profondeur <span class="tx">p</span> examine au plus <span class="tx">1 + b + b^2 + \dots + b^p = O(b^p)</span> positions. Au morpion, depuis la grille vide : 10 positions à profondeur 1, 82 à profondeur 2, 586 à profondeur 3, 3610 à profondeur 4, et 549 946 pour l&#x27;arbre complet.</p></div></div><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Les limites de l&#x27;heuristique</span></div><div class="md"><p>Le résultat dépend de la qualité de l&#x27;heuristique et de la profondeur : une menace qui n&#x27;apparaît qu&#x27;au-delà de l&#x27;horizon <span class="tx">p</span> est invisible (<strong>effet d&#x27;horizon</strong>). Autre subtilité : avec des valeurs 100 pour toute victoire, une victoire immédiate et une victoire dans trois coups ont la même valeur ; pour préférer la plus rapide, on peut ajouter à 100 la profondeur restante.</p></div></div></section><section class="part" id="p5"><h2><span class="n">5</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Arène</td><td>graphe orienté, positions partagées en <span class="tx">S_1</span> (joueur 1) et <span class="tx">S_2</span> (joueur 2) ; souvent biparti</td></tr><tr><td>Jeu d&#x27;accessibilité</td><td>le joueur 1 gagne si la partie passe par <span class="nobr"><span class="tx">F</span> ;</span> sinon (infinie ou bloquée) le joueur 2</td></tr><tr><td>Stratégie</td><td>un successeur choisi pour chaque position du joueur ; gagnante depuis <span class="nobr"><span class="tx">s</span> :</span> gagne contre tous les coups adverses</td></tr><tr><td>Attracteur</td><td><span class="nobr"><span class="tx">A_0 = F</span> ;</span> ajouter les positions du joueur 1 ayant <strong>un</strong> successeur dans <span class="nobr"><span class="tx">A_k</span>,</span> et celles du joueur 2 dont <strong>tous</strong> les successeurs (au moins un) y sont</td></tr><tr><td>Théorème</td><td><span class="tx">\mathrm{Attr}(F)</span> = positions gagnantes du joueur 1 ; les autres sont gagnantes pour le joueur 2</td></tr><tr><td>Stratégie gagnante</td><td>jouer un successeur de rang strictement inférieur ; gagne en au plus rang(<span class="nobr"><span class="tx">s</span>)</span> coups</td></tr><tr><td>Coût</td><td><span class="tx">O(\lvert S\rvert(\lvert S\rvert + \lvert A\rvert))</span> direct ; <span class="tx">O(\lvert S\rvert + \lvert A\rvert)</span> avec compteurs et prédécesseurs</td></tr><tr><td>Min-max</td><td>max des fils pour le joueur 1, min pour le joueur 2 ; jouer vers le fils de valeur maximale</td></tr><tr><td>Heuristique</td><td>estimation d&#x27;une position ; profondeur <span class="nobr"><span class="tx">p</span> ;</span> <span class="tx">O(b^p)</span> positions ; effet d&#x27;horizon</td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">17 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Une partie valide</h3><div class="md"><p>Écrire <code>est_partie(succ, partie)</code> qui teste si la liste non vide <code>partie</code> est une suite de positions dont chacune est un successeur de la précédente.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def est_partie(succ, partie):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours les indices <span class="tx">i</span> de 0 à <code>len(partie) - 2</code> et vérifie que <code>partie[i + 1] in succ[partie[i]]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def est_partie(succ, partie):
+    for i in range(len(partie) - 1):
+        if partie[i + 1] not in succ[partie[i]]:
+            return False
+    return True</code></pre></figure><p>La partie <code>[0, 3, 4, 7]</code> n&#x27;est pas valide : 4 n&#x27;est pas un successeur de 3. Notons que <code>est_partie</code> ne vérifie pas <strong>qui</strong> joue : c&#x27;est l&#x27;arène qui fixe le joueur de chaque position.</p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Qui gagne la partie ?</h3><div class="md"><p>Une partie terminée (bloquée, ou interrompue parce qu&#x27;elle tourne en rond indéfiniment) est donnée par la liste de ses positions. Écrire <code>vainqueur(partie, cible)</code>, le numéro du joueur qui la gagne dans le jeu d&#x27;accessibilité de cible <code>cible</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def vainqueur(partie, cible):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Le joueur 1 gagne si et seulement si <strong>une</strong> position de la partie est dans la cible.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def vainqueur(partie, cible):
+    for s in partie:
+        if s in cible:
+            return 1
+    return 2</code></pre></figure><p>Le joueur 1 gagne dès que la partie <strong>passe</strong> par la cible, même si elle continue ensuite (troisième test).</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Une arène bipartie</h3><div class="md"><p>Écrire <code>est_bipartie(succ, joueur)</code> qui teste si tout coup mène d&#x27;une position d&#x27;un joueur à une position de l&#x27;autre joueur.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def est_bipartie(succ, joueur):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour chaque position <span class="tx">s</span> et chaque successeur <span class="nobr"><span class="tx">t</span>,</span> compare <code>joueur[s]</code> et <code>joueur[t]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def est_bipartie(succ, joueur):
+    for s in range(len(succ)):
+        for t in succ[s]:
+            if joueur[t] == joueur[s]:
+                return False
+    return True</code></pre></figure><p>Le coût est <span class="nobr"><span class="tx">O(|S| + |A|)</span>.</span> Dans le deuxième test, la boucle de 1 vers 1 laisserait le joueur 2 jouer deux fois de suite.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>L&#x27;arène du jeu de Nim</h3><div class="md"><p>Jeu de Nim : <span class="tx">n</span> allumettes, chaque joueur en retire 1, 2 ou 3 à son tour, celui qui prend la dernière gagne. La position « <span class="tx">k</span> allumettes, au joueur <span class="tx">j</span> de jouer » porte le numéro <span class="nobr"><span class="tx">2k + j - 1</span>.</span> Écrire <code>arene_nim(n)</code> qui renvoie le triplet <code>(succ, joueur, cible)</code> : les successeurs de chaque position, rangés par nombre d&#x27;allumettes retirées croissant (1, puis 2, puis 3), le joueur de chaque position, et la cible <code>[1]</code> du joueur 1.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def arene_nim(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour chaque <span class="tx">k</span> de 0 à <span class="nobr"><span class="tx">n</span>,</span> ajoute d&#x27;abord la position <span class="tx">2k</span> (joueur 1), dont les successeurs sont les positions <span class="tx">2(k - r) + 1</span> pour <span class="nobr"><span class="tx">r \in \{1, 2, 3\}</span>,</span> <span class="tx">r \leqslant k</span> (c&#x27;est alors au joueur 2), puis la position <span class="tx">2k + 1</span> (joueur 2), de successeurs <span class="nobr"><span class="tx">2(k - r)</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def arene_nim(n):
+    succ = []
+    joueur = []
+    for k in range(n + 1):
+        succ.append([2 * (k - r) + 1 for r in [1, 2, 3] if r &lt;= k])
+        joueur.append(1)
+        succ.append([2 * (k - r) for r in [1, 2, 3] if r &lt;= k])
+        joueur.append(2)
+    return (succ, joueur, [1])</code></pre></figure><p>L&#x27;arène a <span class="tx">2(n + 1)</span> positions et au plus <span class="tx">6(n + 1)</span> arcs. Elle est bipartie, et sans cycle : le nombre d&#x27;allumettes diminue à chaque coup, donc toute partie est finie.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Dérouler une partie</h3><div class="md"><p>Chaque joueur suit une stratégie ; on les rassemble dans une seule liste <code>strat</code> : <code>strat[s]</code> est le coup joué depuis la position <span class="tx">s</span> par le joueur à qui elle appartient (ou <code>None</code> s&#x27;il n&#x27;y a pas de coup). Écrire <code>derouler(strat, depart, cible, nmax)</code> qui renvoie la liste des positions de la partie depuis <code>depart</code>, qui s&#x27;arrête dès qu&#x27;elle atteint une position de <code>cible</code>, ou une position dont le coup est <code>None</code>, ou après <code>nmax</code> coups.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def derouler(strat, depart, cible, nmax):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Boucle <code>while</code> : tant que la position courante n&#x27;est pas dans la cible, que son coup n&#x27;est pas <code>None</code> et qu&#x27;on a joué moins de <code>nmax</code> coups (la liste a moins de <code>nmax + 1</code> positions), joue le coup et ajoute la nouvelle position.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def derouler(strat, depart, cible, nmax):
+    partie = [depart]
+    s = depart
+    while s not in cible and strat[s] is not None and len(partie) &lt;= nmax:
+        s = strat[s]
+        partie.append(s)
+    return partie</code></pre></figure><p>Avec les stratégies du deuxième test, la partie tourne indéfiniment entre 0 et 3 : le joueur 2 gagne. Le premier test suit la stratégie gagnante du cours depuis 2.</p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Min-max sur un arbre</h3><div class="md"><p>Un arbre de jeu est un entier (une feuille, valuée) ou la liste non vide de ses fils. Écrire <code>minimax(arbre, maxi)</code>, la valeur min-max de l&#x27;arbre, sachant que c&#x27;est au joueur qui maximise de jouer à la racine si <code>maxi</code> vaut <code>True</code>, au joueur qui minimise sinon.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def minimax(arbre, maxi):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Fonction récursive : si <code>isinstance(arbre, int)</code>, renvoie l&#x27;arbre ; sinon, calcule la valeur de chaque fils avec le rôle inverse (<code>not maxi</code>), puis renvoie le maximum ou le minimum.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def minimax(arbre, maxi):
+    if isinstance(arbre, int):
+        return arbre
+    valeurs = []
+    for fils in arbre:
+        valeurs.append(minimax(fils, not maxi))
+    if maxi:
+        return max(valeurs)
+    return min(valeurs)</code></pre></figure><p>Les feuilles peuvent être à des profondeurs différentes : c&#x27;est le cas quand certaines parties se terminent plus tôt que d&#x27;autres. Dans le dernier arbre, les fils valent 8, 4 et 5.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Le gagnant au morpion</h3><div class="md"><p>Une grille de morpion est une chaîne de 9 caractères (<code>&quot;X&quot;</code>, <code>&quot;O&quot;</code> ou <code>&quot;.&quot;</code>), lue ligne par ligne. Écrire <code>gagnant(G)</code> qui renvoie <code>&quot;X&quot;</code> ou <code>&quot;O&quot;</code> si ce joueur a aligné trois symboles (en ligne, en colonne ou en diagonale), et <code>None</code> sinon. La liste <code>LIGNES</code> des 8 alignements est fournie.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>LIGNES = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]
+
+def gagnant(G):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour chaque triplet <code>(a, b, c)</code> de <code>LIGNES</code>, teste si <code>G[a]</code> n&#x27;est pas <code>&quot;.&quot;</code> et si les trois cases sont égales.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def gagnant(G):
+    for (a, b, c) in LIGNES:
+        if G[a] != &quot;.&quot; and G[a] == G[b] and G[b] == G[c]:
+            return G[a]
+    return None</code></pre></figure><p>Sans le test <code>G[a] != &quot;.&quot;</code>, trois cases vides alignées seraient prises pour une victoire de « . ». La grille <code>&quot;XOXOXOOXO&quot;</code> est pleine sans vainqueur : partie nulle.</p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Les lignes ouvertes</h3><div class="md"><p>Une ligne du morpion est <strong>ouverte</strong> pour le joueur <code>c</code> si elle ne contient aucun symbole de l&#x27;adversaire. Écrire <code>ouvertes(G, c)</code>, le nombre de lignes ouvertes pour <code>c</code> dans la grille <code>G</code>. La liste <code>LIGNES</code> est fournie.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>LIGNES = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]
+
+def ouvertes(G, c):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>L&#x27;adversaire de <code>c</code> est <code>&quot;O&quot;</code> si <code>c == &quot;X&quot;</code>, <code>&quot;X&quot;</code> sinon. Compte les triplets de <code>LIGNES</code> dont aucune case ne contient l&#x27;adversaire.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def ouvertes(G, c):
+    if c == &quot;X&quot;:
+        autre = &quot;O&quot;
+    else:
+        autre = &quot;X&quot;
+    nb = 0
+    for (a, b, d) in LIGNES:
+        if G[a] != autre and G[b] != autre and G[d] != autre:
+            nb = nb + 1
+    return nb</code></pre></figure><p>Un O au centre ferme 4 lignes pour X (une rangée, une colonne, les deux diagonales) : c&#x27;est pourquoi le centre est une bonne case. L&#x27;heuristique du cours est <code>ouvertes(G, &quot;X&quot;) - ouvertes(G, &quot;O&quot;)</code>.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Le meilleur coup</h3><div class="md"><p>C&#x27;est au joueur qui maximise de jouer à la racine de l&#x27;arbre <code>arbre</code> (une liste de fils, au format de « Min-max sur un arbre »). Écrire <code>meilleur_coup(arbre)</code>, l&#x27;indice du fils de plus grande valeur min-max (le plus petit indice en cas d&#x27;égalité). La fonction <code>minimax</code> est fournie.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def minimax(arbre, maxi):
+    if isinstance(arbre, int):
+        return arbre
+    valeurs = [minimax(fils, not maxi) for fils in arbre]
+    return max(valeurs) if maxi else min(valeurs)
+
+def meilleur_coup(arbre):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Les fils de la racine sont des positions où joue le joueur qui minimise : leur valeur est <code>minimax(fils, False)</code>. Garde l&#x27;indice de la plus grande valeur, en ne remplaçant qu&#x27;en cas d&#x27;inégalité stricte.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def meilleur_coup(arbre):
+    meilleur = 0
+    v_max = minimax(arbre[0], False)
+    for i in range(1, len(arbre)):
+        v = minimax(arbre[i], False)
+        if v &gt; v_max:
+            meilleur = i
+            v_max = v
+    return meilleur</code></pre></figure><p>C&#x27;est ainsi qu&#x27;un programme de jeu choisit son coup : il calcule la valeur de chaque coup possible en supposant que l&#x27;adversaire joue au mieux. Un piège classique est d&#x27;appeler <code>minimax(fils, True)</code> : ce serait supposer que le joueur 1 rejoue.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Les coups possibles au morpion</h3><div class="md"><p>Écrire <code>suivantes(G, c)</code>, la liste des grilles obtenues quand le joueur <code>c</code> joue dans chacune des cases vides de <code>G</code>, par numéro de case croissant (ce sont les fils de <code>G</code> dans l&#x27;arbre de jeu).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def suivantes(G, c):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour chaque indice <span class="tx">i</span> tel que <code>G[i] == &quot;.&quot;</code>, la nouvelle grille est <code>G[:i] + c + G[i + 1:]</code> (une chaîne ne se modifie pas : on en construit une nouvelle).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def suivantes(G, c):
+    R = []
+    for i in range(9):
+        if G[i] == &quot;.&quot;:
+            R.append(G[:i] + c + G[i + 1:])
+    return R</code></pre></figure><p>Représenter la grille par une chaîne a deux avantages : elle n&#x27;est jamais modifiée par erreur pendant l&#x27;exploration, et elle peut servir de clé de dictionnaire pour mémoriser les positions déjà évaluées.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Le jeu de Nim par min-max</h3><div class="md"><p>Au jeu de Nim (retirer 1, 2 ou 3 allumettes, celui qui prend la dernière gagne), on value une fin de partie par <span class="tx">+1</span> si le joueur 1 a gagné, <span class="tx">-1</span> sinon. Écrire <code>valeur_nim(k, j)</code>, la valeur min-max (arbre complet) de la position « <span class="tx">k</span> allumettes, au joueur <span class="tx">j</span> de jouer » : <span class="tx">+1</span> si le joueur 1 peut gagner, <span class="tx">-1</span> sinon.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def valeur_nim(k, j):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Si <span class="nobr"><span class="tx">k = 0</span>,</span> le joueur qui vient de jouer a pris la dernière allumette : c&#x27;est l&#x27;adversaire de <span class="nobr"><span class="tx">j</span>.</span> Sinon, calcule les valeurs des positions <code>(k - r, 3 - j)</code> pour les <span class="tx">r \leqslant k</span> de <span class="nobr"><span class="tx">\{1, 2, 3\}</span>,</span> et prends le maximum si <span class="nobr"><span class="tx">j = 1</span>,</span> le minimum si <span class="nobr"><span class="tx">j = 2</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def valeur_nim(k, j):
+    if k == 0:
+        if j == 1:
+            return -1
+        return 1
+    valeurs = []
+    for r in [1, 2, 3]:
+        if r &lt;= k:
+            valeurs.append(valeur_nim(k - r, 3 - j))
+    if j == 1:
+        return max(valeurs)
+    return min(valeurs)</code></pre></figure><p>On retrouve le résultat des attracteurs : le joueur 1 gagne si et seulement si <span class="tx">k</span> n&#x27;est pas multiple de 4. Sans mémoïsation, le nombre d&#x27;appels croît exponentiellement avec <span class="tx">k</span> (environ <span class="nobr"><span class="tx">1{,}84^k</span>) :</span> avec un dictionnaire indexé par <span class="nobr"><span class="tx">(k, j)</span>,</span> il deviendrait linéaire.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Une étape du calcul</h3><div class="md"><p>L&#x27;ensemble <span class="tx">A_k</span> est donné par une liste de booléens <code>A</code> (<code>A[s]</code> vaut <code>True</code> si <span class="nobr"><span class="tx">s \in A_k</span>).</span> Écrire <code>etape(succ, joueur, A)</code> qui renvoie la <strong>nouvelle</strong> liste de booléens représentant <span class="nobr"><span class="tx">A_{k+1}</span>,</span> sans modifier <code>A</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def etape(succ, joueur, A):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pars d&#x27;une copie <code>B = A[:]</code>. Pour chaque <span class="tx">s</span> hors de <span class="nobr"><span class="tx">A</span> :</span> si <span class="tx">s</span> est au joueur 1 et a un successeur <span class="tx">t</span> avec <code>A[t]</code>, ou au joueur 2 avec au moins un successeur et <code>A[t]</code> pour tous, mets <code>B[s]</code> à <code>True</code>. Les tests se font sur <code>A</code>, pas sur <code>B</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def etape(succ, joueur, A):
+    B = A[:]
+    for s in range(len(succ)):
+        if not A[s]:
+            if joueur[s] == 1:
+                for t in succ[s]:
+                    if A[t]:
+                        B[s] = True
+            else:
+                if succ[s] != []:
+                    tous = True
+                    for t in succ[s]:
+                        if not A[t]:
+                            tous = False
+                    if tous:
+                        B[s] = True
+    return B</code></pre></figure><p>Le dernier test rappelle la règle pour une position du joueur 2 sans successeur : elle n&#x27;entre jamais dans l&#x27;attracteur, car la partie s&#x27;y arrêterait hors de la cible. En lisant <code>A</code> et en écrivant dans <code>B</code>, on obtient exactement <span class="nobr"><span class="tx">A_{k+1}</span> ;</span> mettre à jour <code>A</code> sur place donnerait un ensemble plus grand, mais le même attracteur final.</p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Les rangs</h3><div class="md"><p>Écrire <code>rangs(succ, joueur, cible)</code> qui renvoie la liste des rangs des positions : le rang d&#x27;une position de l&#x27;attracteur est le plus petit <span class="tx">k</span> tel qu&#x27;elle appartient à <span class="nobr"><span class="tx">A_k</span> ;</span> pour une position hors de l&#x27;attracteur, on met <code>None</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def rangs(succ, joueur, cible):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Liste <code>R</code> initialisée à <code>None</code>, avec <code>R[f] = 0</code> pour les positions de la cible. À l&#x27;étape <span class="nobr"><span class="tx">k = 1, 2, \dots</span>,</span> calcule la liste des positions qui entrent (en n&#x27;utilisant que les rangs <strong>déjà</strong> fixés aux étapes précédentes).</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Ne donne le rang <span class="tx">k</span> aux nouvelles positions qu&#x27;<strong>après</strong> les avoir toutes trouvées, sinon une position trouvée à l&#x27;étape <span class="tx">k</span> pourrait en attirer une autre dès la même étape. Arrête-toi quand aucune position n&#x27;entre.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def rangs(succ, joueur, cible):
+    n = len(succ)
+    R = [None] * n
+    for f in cible:
+        R[f] = 0
+    k = 0
+    while True:
+        k = k + 1
+        nouveaux = []
+        for s in range(n):
+            if R[s] is None:
+                attires = [t for t in succ[s] if R[t] is not None]
+                if joueur[s] == 1 and attires != []:
+                    nouveaux.append(s)
+                if joueur[s] == 2 and succ[s] != [] and len(attires) == len(succ[s]):
+                    nouveaux.append(s)
+        if nouveaux == []:
+            return R
+        for s in nouveaux:
+            R[s] = k</code></pre></figure><p>Avec la cible <span class="nobr"><span class="tx">\{3\}</span>,</span> toutes les positions sont gagnantes pour le joueur 1, et le rang 4 de la position 5 indique qu&#x27;il peut avoir besoin de 4 coups (les deux joueurs confondus) pour l&#x27;atteindre. Le rang est aussi la durée maximale de la partie quand le joueur 1 suit la stratégie gagnante.</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>L&#x27;attracteur du joueur 2</h3><div class="md"><p>Dans le jeu « symétrique », c&#x27;est le joueur 2 qui veut atteindre la cible : il gagne si la partie passe par une position de <code>cible</code>, et le joueur 1 gagne sinon. Écrire <code>attracteur2(succ, joueur, cible)</code>, la liste triée des positions gagnantes pour le joueur 2.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def attracteur2(succ, joueur, cible):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Les rôles sont échangés : une position du <strong>joueur 2</strong> entre dans l&#x27;attracteur si <strong>un</strong> de ses successeurs y est, une position du <strong>joueur 1</strong> si elle a au moins un successeur et que <strong>tous</strong> y sont.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Calcule l&#x27;ensemble sous forme de liste de booléens jusqu&#x27;à stabilité, puis renvoie la liste des positions à <code>True</code> (elle est triée si on la construit par indices croissants).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def attracteur2(succ, joueur, cible):
+    n = len(succ)
+    A = [False] * n
+    for f in cible:
+        A[f] = True
+    change = True
+    while change:
+        change = False
+        for s in range(n):
+            if not A[s]:
+                attires = [t for t in succ[s] if A[t]]
+                if joueur[s] == 2 and attires != []:
+                    A[s] = True
+                    change = True
+                if joueur[s] == 1 and succ[s] != [] and len(attires) == len(succ[s]):
+                    A[s] = True
+                    change = True
+    return [s for s in range(n) if A[s]]</code></pre></figure><p>Avec la cible <span class="tx">\{0\}</span> pour le joueur 2, les positions 1 et 3 sont gagnantes pour lui (il y joue 0), mais pas la position 2 : le joueur 1 y joue 5 et s&#x27;éloigne. Cette version met à jour <code>A</code> sur place : elle peut faire entrer plusieurs « rangs » en une passe, ce qui ne change pas l&#x27;ensemble final.</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Compter les positions explorées</h3><div class="md"><p>On reprend la fonction <code>minmax(G, c, p)</code> du cours sur le morpion. Écrire <code>noeuds(G, c, p)</code>, le nombre de positions qu&#x27;elle examine (ses appels, y compris le premier) : une position gagnée, pleine, ou à la profondeur 0 n&#x27;est pas développée ; sinon, on examine aussi toutes les positions obtenues en jouant <code>c</code> dans chaque case vide, avec la profondeur <span class="nobr"><span class="tx">p - 1</span>.</span> Les fonctions <code>gagnant</code> et <code>suivantes</code> sont fournies.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>LIGNES = [(0, 1, 2), (3, 4, 5), (6, 7, 8), (0, 3, 6), (1, 4, 7), (2, 5, 8), (0, 4, 8), (2, 4, 6)]
+
+def gagnant(G):
+    for (a, b, c) in LIGNES:
+        if G[a] != &quot;.&quot; and G[a] == G[b] == G[c]:
+            return G[a]
+    return None
+
+def suivantes(G, c):
+    return [G[:i] + c + G[i + 1:] for i in range(9) if G[i] == &quot;.&quot;]
+
+def noeuds(G, c, p):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Même structure récursive que <code>minmax</code>, mais on renvoie un nombre de positions : 1 pour une position non développée.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour une position développée : 1 (elle-même) plus la somme des <code>noeuds(H, autre, p - 1)</code> pour chaque grille <code>H</code> de <code>suivantes(G, c)</code>, où <code>autre</code> est l&#x27;adversaire de <code>c</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def noeuds(G, c, p):
+    if gagnant(G) is not None or &quot;.&quot; not in G or p == 0:
+        return 1
+    if c == &quot;X&quot;:
+        autre = &quot;O&quot;
+    else:
+        autre = &quot;X&quot;
+    total = 1
+    for H in suivantes(G, c):
+        total = total + noeuds(H, autre, p - 1)
+    return total</code></pre></figure><p>Depuis la grille vide, le nombre de positions est multiplié par environ 9, puis 8, puis 7… à chaque niveau (<span class="nobr"><span class="tx">1 + 9 + 9 \cdot 8 + 9 \cdot 8 \cdot 7 + \dots</span>).</span> L&#x27;arbre complet compte 549 946 positions : c&#x27;est encore possible pour le morpion, mais pas pour les échecs, où il y a une trentaine de coups par position.</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Vérifier une stratégie gagnante</h3><div class="md"><p>Une stratégie du joueur 1 est donnée par une liste <code>strat</code> : <code>strat[s]</code> est le coup joué en chaque position <span class="tx">s</span> du joueur 1 (ou <code>None</code>). Écrire <code>est_gagnante(succ, joueur, cible, strat, s)</code> qui teste si cette stratégie est gagnante depuis la position <span class="nobr"><span class="tx">s</span>.</span> On rappelle que le joueur 2 gagne si la partie est infinie, ou bloquée hors de la cible.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def est_gagnante(succ, joueur, cible, strat, s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>La stratégie est gagnante depuis <span class="tx">s</span> si, en suivant <code>strat</code> aux positions du joueur 1 et en essayant <strong>tous</strong> les coups aux positions du joueur 2, on ne peut ni boucler, ni s&#x27;arrêter, sans être passé par la cible. Fais un parcours en profondeur récursif qui s&#x27;arrête aux positions de la cible.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour détecter une boucle, marque les positions « en cours » (sur le chemin actuel) et « terminées » (dont on sait qu&#x27;elles mènent sûrement à la cible) : retomber sur une position en cours signifie que le joueur 2 peut faire tourner la partie indéfiniment. Une position hors cible sans coup à jouer (<code>None</code> pour le joueur 1, aucun successeur pour le joueur 2) fait aussi perdre le joueur 1.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def est_gagnante(succ, joueur, cible, strat, s):
+    etat = {}
+
+    def sure(u):
+        if u in cible:
+            return True
+        if u in etat:
+            return etat[u] == &quot;terminee&quot;
+        etat[u] = &quot;en cours&quot;
+        if joueur[u] == 1:
+            if strat[u] is None:
+                return False
+            suivants = [strat[u]]
+        else:
+            suivants = succ[u]
+        if suivants == []:
+            return False
+        for v in suivants:
+            if not sure(v):
+                return False
+        etat[u] = &quot;terminee&quot;
+        return True
+
+    return sure(s)</code></pre></figure><p>C&#x27;est un parcours en profondeur avec détection de cycle, sur le graphe où les positions du joueur 1 ne gardent que le coup de la stratégie. Dans le deuxième test, depuis 2, le joueur 1 joue 3, et le joueur 2 peut alors faire tourner la partie entre 0, 1 et 3. Le coût est <span class="nobr"><span class="tx">O(|S| + |A|)</span>.</span></p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>L&#x27;attracteur en temps linéaire</h3><div class="md"><p>Écrire <code>attracteur_lineaire(succ, joueur, cible)</code>, la liste triée des positions de l&#x27;attracteur, en temps <span class="nobr"><span class="tx">O(|S| + |A|)</span>.</span> On calcule les listes de prédécesseurs, et pour chaque position un compteur de successeurs pas encore attirés ; on part de la cible et l&#x27;on remonte les arcs.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def attracteur_lineaire(succ, joueur, cible):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Liste <code>pred</code> des prédécesseurs ; <code>restants[s] = len(succ[s])</code>. Une pile (ou file) contient les positions attirées dont on n&#x27;a pas encore traité les prédécesseurs ; au départ, la cible.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Quand on traite une position attirée <span class="nobr"><span class="tx">t</span>,</span> pour chaque prédécesseur <span class="tx">s</span> pas encore attiré : on diminue <code>restants[s]</code> ; <span class="tx">s</span> devient attiré s&#x27;il est au joueur 1 (un successeur suffit), ou s&#x27;il est au joueur 2 et que <code>restants[s]</code> vaut 0. On l&#x27;ajoute alors à la pile.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def attracteur_lineaire(succ, joueur, cible):
+    n = len(succ)
+    pred = [[] for s in range(n)]
+    for s in range(n):
+        for t in succ[s]:
+            pred[t].append(s)
+    restants = [len(succ[s]) for s in range(n)]
+    attire = [False] * n
+    pile = []
+    for f in cible:
+        if not attire[f]:
+            attire[f] = True
+            pile.append(f)
+    while pile != []:
+        t = pile.pop()
+        for s in pred[t]:
+            if not attire[s]:
+                restants[s] = restants[s] - 1
+                if joueur[s] == 1 or restants[s] == 0:
+                    attire[s] = True
+                    pile.append(s)
+    return [s for s in range(n) if attire[s]]</code></pre></figure><p>Chaque position entre au plus une fois dans la pile, et chaque arc est remonté au plus une fois : <span class="nobr"><span class="tx">O(|S| + |A|)</span>.</span> Une position du joueur 2 sans successeur a un compteur nul dès le départ, mais n&#x27;est jamais atteinte en remontant un arc : elle n&#x27;est pas attirée, comme le veut la définition. Pour le Nim à 20 000 allumettes, le calcul direct ferait environ 10 000 étapes sur 40 000 positions.</p></div></details></article></section>
+    <nav class="pn"><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/"><small>← Chapitre précédent</small>Apprentissage : k plus proches voisins et k-moyennes</a><span></span></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/" aria-current="page">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

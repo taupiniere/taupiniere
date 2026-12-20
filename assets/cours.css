@@ -92,3 +92,8 @@ details.sol > summary{background:var(--meth-bg); color:var(--meth)}
   .pn{grid-template-columns:1fr} .pn a.nx{text-align:left} .all ol{columns:1}
 }
 @media print{ .top,.toc,.app,.pn,.all,.foot{display:none} details{display:block} details > summary{display:none} }
+/* Code Python (informatique) */
+figure.code{margin:1.1em 0; border-radius:12px; overflow:hidden; background:#10182b; color:#e6edf8}
+figure.code .code-cap{font:700 12px var(--f-ui); letter-spacing:.06em; text-transform:uppercase; color:#93a3c4; padding:10px 16px 0}
+figure.code pre{margin:0; padding:12px 16px 14px; overflow-x:auto; font:14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; tab-size:4}
+figure.code code{background:none; padding:0; font:inherit; color:inherit}

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithmes de tri : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Algorithmes de tri. Trier une liste : tris quadratiques par sélection et par insertion, tri fusion, tri rapide, tri par comptage ; invariants, complexités, et propriétés (en place, stable, comparatif). Cours complet avec démonstrations, 17 exercices corrigés avec indices.">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/algorithmes-de-tri/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Algorithmes de tri : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Algorithmes de tri. Trier une liste : tris quadratiques par sélection et par insertion, tri fusion, tri rapide, tri par comptage ; invariants, complexités, et propriétés (en place, stable, comparatif). Cours complet avec démonstrations, 17 exercices corrigés avec indices."><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/algorithmes-de-tri/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Algorithmes de tri", "description": "Trier une liste : tris quadratiques par sélection et par insertion, tri fusion, tri rapide, tri par comptage ; invariants, complexités, et propriétés (en place, stable, comparatif).", "url": "https://taupiniere.github.io/taupiniere/informatique/algorithmes-de-tri/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Algorithmes de tri", "item": "https://taupiniere.github.io/taupiniere/informatique/algorithmes-de-tri/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.tris">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Le problème du tri</a><a href="#p2"><span>2</span>Tri par sélection</a><a href="#p3"><span>3</span>Tri par insertion</a><a href="#p4"><span>4</span>Tri fusion</a><a href="#p5"><span>5</span>Tri rapide</a><a href="#p6"><span>6</span>Tri par comptage</a><a href="#p7"><span>7</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 10</div>
+    <h1>Algorithmes de tri</h1>
+    <p class="desc">Trier une liste : tris quadratiques par sélection et par insertion, tri fusion, tri rapide, tri par comptage ; invariants, complexités, et propriétés (en place, stable, comparatif).</p>
+    <a class="app" href="../#ch.tris"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Le problème du tri</h2><p>Trier, c&#x27;est ranger les éléments d&#x27;une liste dans l&#x27;ordre croissant. C&#x27;est l&#x27;une des opérations les plus fréquentes en informatique : une liste triée permet la recherche dichotomique, le calcul rapide de la médiane, la détection des doublons, la fusion de fichiers.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Spécification du tri</span></div><div class="md"><p>Un algorithme de tri prend une liste <code>L</code> et produit une liste qui contient <strong>les mêmes éléments</strong>, avec les mêmes répétitions (une <strong>permutation</strong> de <code>L</code>), rangés dans l&#x27;ordre croissant : chaque élément est inférieur ou égal au suivant.</p></div></div><p>Python fournit deux outils, à connaître mais à ne pas utiliser quand on demande d&#x27;écrire un tri :</p><ul><li><code>sorted(L)</code> renvoie une <strong>nouvelle</strong> liste triée, sans modifier <code>L</code> ;</li><li><code>L.sort()</code> trie <code>L</code> <strong>en place</strong> et ne renvoie rien (<code>None</code>).</li></ul><p>Tous deux acceptent <code>key=</code> et <code>reverse=True</code> (chapitre sur les gloutons) et coûtent <span class="nobr"><span class="tx">O(n \log n)</span>.</span></p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Propriétés d&#x27;un tri</span></div><div class="md"><ul><li>Un tri est <strong>en place</strong> s&#x27;il réorganise la liste elle-même, en n&#x27;utilisant qu&#x27;une mémoire supplémentaire bornée (quelques variables), sans construire de nouvelle liste.</li><li>Un tri est <strong>stable</strong> si deux éléments égaux (pour le critère de tri) restent dans leur ordre de départ.</li><li>Un tri est <strong>comparatif</strong> s&#x27;il n&#x27;accède aux éléments qu&#x27;en les comparant deux à deux (<code>&lt;</code>, <code>&lt;=</code>).</li></ul></div></div><p>La stabilité compte quand on trie des enregistrements selon une clé : si l&#x27;on trie une liste d&#x27;élèves déjà rangés par ordre alphabétique selon leur note, un tri stable garde l&#x27;ordre alphabétique entre élèves de même note.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Trier en Python</div><pre><code>L = [5, 2, 9, 1, 5, 6]
+T = sorted(L)
+print(T, L)
+print(L.sort(), L)
+
+eleves = [(&quot;Inès&quot;, 14), (&quot;Hugo&quot;, 12), (&quot;Léa&quot;, 14), (&quot;Noah&quot;, 9)]
+print(sorted(eleves, key=lambda e: e[1]))</code></pre></figure></section><section class="part" id="p2"><h2><span class="n">2</span>Tri par sélection</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Tri par sélection</span></div><div class="md"><p>Pour <span class="tx">i</span> allant de 0 à <span class="nobr"><span class="tx">n - 2</span> :</span> on cherche le plus petit élément de <code>L[i:]</code>, et on l&#x27;échange avec <code>L[i]</code>.</p></div></div><figure class="code"><pre><code>def tri_selection(L):
+    n = len(L)
+    for i in range(n - 1):
+        m = i
+        for j in range(i + 1, n):
+            if L[j] &lt; L[m]:
+                m = j
+        L[i], L[m] = L[m], L[i]</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Correction et coût du tri par sélection</span></div><div class="md"><p>Le tri par sélection trie <code>L</code> en place. Il effectue exactement <span class="tx">\frac{n(n-1)}{2}</span> comparaisons, quelle que soit la liste : son coût est <strong>quadratique</strong>, en <span class="nobr"><span class="tx">O(n^2)</span>.</span> Il n&#x27;est pas stable.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Après <span class="tx">i</span> tours, les <span class="tx">i</span> premières cases contiennent les <span class="tx">i</span> plus petits éléments, dans l&#x27;ordre : chaque tour ajoute le plus petit des éléments restants à la fin de la partie triée.</p><p><strong>Invariant.</strong> Au début du tour <span class="nobr"><span class="tx">i</span> :</span> <code>L[0:i]</code> est triée, et chacun de ses éléments est inférieur ou égal à tous les éléments de <code>L[i:]</code>. C&#x27;est vrai pour <span class="tx">i = 0</span> (partie vide). Pendant le tour <span class="nobr"><span class="tx">i</span>,</span> la boucle intérieure trouve l&#x27;indice <span class="tx">m</span> d&#x27;un plus petit élément de <code>L[i:]</code> ; après l&#x27;échange, <code>L[i]</code> est ce minimum. Il est supérieur ou égal aux éléments de <code>L[0:i]</code> (invariant) et inférieur ou égal à ceux de <code>L[i+1:]</code> : l&#x27;invariant est vrai au tour <span class="nobr"><span class="tx">i + 1</span>.</span></p><p><strong>Conclusion.</strong> À la fin (<span class="nobr"><span class="tx">i = n - 1</span>),</span> <code>L[0:n-1]</code> est triée et ses éléments sont inférieurs ou égaux au dernier : toute la liste est triée. Les seules modifications sont des échanges, donc la liste contient toujours les mêmes éléments.</p><p><strong>Coût.</strong> Le tour <span class="tx">i</span> fait <span class="tx">n - 1 - i</span> comparaisons, d&#x27;où <span class="nobr"><span class="tx">\sum_{i=0}^{n-2} (n - 1 - i) = \frac{n(n-1)}{2}</span>.</span></p><p><strong>Non stable.</strong> Avec les clés <code>[2a, 2b, 1]</code>, le premier tour échange <code>2a</code> et <code>1</code> : on obtient <code>[1, 2b, 2a]</code>, et les deux 2 ont changé d&#x27;ordre.</p></div></details></section><section class="part" id="p3"><h2><span class="n">3</span>Tri par insertion</h2><p>C&#x27;est le tri du joueur de cartes : on prend les cartes une par une, et on insère chacune à sa place parmi celles déjà en main, qui sont triées.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Tri par insertion</span></div><div class="md"><p>Pour <span class="tx">i</span> allant de 1 à <span class="nobr"><span class="tx">n - 1</span> :</span> on retient <code>x = L[i]</code>, on décale vers la droite d&#x27;une case les éléments de <code>L[0:i]</code> strictement plus grands que <code>x</code>, puis on place <code>x</code> dans la case libérée.</p></div></div><figure class="code"><pre><code>def tri_insertion(L):
+    for i in range(1, len(L)):
+        x = L[i]
+        j = i
+        while j &gt; 0 and L[j - 1] &gt; x:
+            L[j] = L[j - 1]
+            j = j - 1
+        L[j] = x</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Correction et coût du tri par insertion</span></div><div class="md"><p>Le tri par insertion trie <code>L</code> en place, et il est stable. Dans le pire cas (liste triée dans l&#x27;ordre décroissant), il fait <span class="tx">\frac{n(n-1)}{2}</span> comparaisons : son coût est quadratique. Dans le meilleur cas (liste déjà triée), il en fait <span class="nobr"><span class="tx">n - 1</span> :</span> son coût est linéaire.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> La partie <code>L[0:i]</code> est toujours triée (mais ne contient pas forcément les plus petits éléments) ; chaque tour y insère un élément de plus, à sa place.</p><p><strong>Invariant.</strong> Au début du tour <span class="nobr"><span class="tx">i</span>,</span> <code>L[0:i]</code> contient, triés, les éléments qui occupaient au départ les positions 0 à <span class="nobr"><span class="tx">i - 1</span>.</span> C&#x27;est vrai pour <span class="tx">i = 1</span> (un seul élément). Pendant le tour, les éléments de <code>L[0:i]</code> strictement plus grands que <span class="tx">x</span> sont décalés d&#x27;une case vers la droite, sans changer d&#x27;ordre ; la boucle s&#x27;arrête sur la première position <span class="tx">j</span> où <code>L[j-1] &lt;= x</code> (ou <span class="nobr"><span class="tx">j = 0</span>).</span> En plaçant <span class="tx">x</span> en position <span class="nobr"><span class="tx">j</span> :</span> à sa gauche, des éléments <span class="nobr"><span class="tx">\leqslant x</span> ;</span> à sa droite, des éléments <span class="nobr"><span class="tx">&gt; x</span>.</span> La partie <code>L[0:i+1]</code> est triée.</p><p><strong>Terminaison.</strong> La boucle <code>while</code> diminue strictement <span class="nobr"><span class="tx">j</span>,</span> qui reste positif.</p><p><strong>Stabilité.</strong> On ne décale que les éléments <strong>strictement</strong> plus grands que <span class="nobr"><span class="tx">x</span> :</span> un élément égal à <span class="nobr"><span class="tx">x</span>,</span> placé avant lui au départ, reste avant lui.</p><p><strong>Coût.</strong> Au tour <span class="nobr"><span class="tx">i</span>,</span> la boucle <code>while</code> fait au plus <span class="tx">i</span> comparaisons, d&#x27;où au plus <span class="nobr"><span class="tx">\sum_{i=1}^{n-1} i = \frac{n(n-1)}{2}</span>,</span> atteint quand chaque nouvel élément est plus petit que tous les précédents (liste décroissante). Si la liste est déjà triée, chaque tour s&#x27;arrête à la première comparaison : <span class="tx">n - 1</span> comparaisons.</p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : Compter les comparaisons</div><pre><code>def selection_compte(L):
+    L, c = L[:], 0
+    for i in range(len(L) - 1):
+        m = i
+        for j in range(i + 1, len(L)):
+            c = c + 1
+            if L[j] &lt; L[m]:
+                m = j
+        L[i], L[m] = L[m], L[i]
+    return c
+
+def insertion_compte(L):
+    L, c = L[:], 0
+    for i in range(1, len(L)):
+        x, j = L[i], i
+        while j &gt; 0:
+            c = c + 1
+            if L[j - 1] &lt;= x:
+                break
+            L[j] = L[j - 1]
+            j = j - 1
+        L[j] = x
+    return c
+
+n = 1000
+for nom, L in [(&quot;triée&quot;, list(range(n))), (&quot;décroissante&quot;, list(range(n, 0, -1))), (&quot;mélangée&quot;, [(7 * i) % n for i in range(n)])]:
+    print(nom, &quot;: sélection&quot;, selection_compte(L), &quot;comparaisons, insertion&quot;, insertion_compte(L))</code></pre></figure><p><code>break</code> interrompt immédiatement la boucle en cours. Le tri par insertion est très efficace sur une liste <strong>presque triée</strong>, ce qui le rend utile en pratique pour les petites listes ou pour finir le travail d&#x27;un autre tri.</p></section><section class="part" id="p4"><h2><span class="n">4</span>Tri fusion</h2><p>Le tri fusion (ou tri par partition-fusion) applique le principe <strong>diviser pour régner</strong> : on coupe la liste en deux moitiés, on trie chaque moitié récursivement, puis on <strong>fusionne</strong> les deux moitiés triées.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Fusion de deux listes triées</span></div><div class="md"><p>Pour fusionner deux listes triées <code>A</code> et <code>B</code>, on compare leurs premiers éléments non encore pris, on prend le plus petit, et on recommence ; quand l&#x27;une des listes est épuisée, on ajoute la fin de l&#x27;autre.</p></div></div><figure class="code"><pre><code>def fusion(A, B):
+    R = []
+    i, j = 0, 0
+    while i &lt; len(A) and j &lt; len(B):
+        if A[i] &lt;= B[j]:
+            R.append(A[i])
+            i = i + 1
+        else:
+            R.append(B[j])
+            j = j + 1
+    return R + A[i:] + B[j:]
+
+def tri_fusion(L):
+    if len(L) &lt;= 1:
+        return L[:]
+    m = len(L) // 2
+    return fusion(tri_fusion(L[:m]), tri_fusion(L[m:]))</code></pre></figure><p>La fusion de deux listes de longueurs totales <span class="tx">n</span> fait au plus <span class="tx">n - 1</span> comparaisons : chaque comparaison place un élément dans <code>R</code>.</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Coût du tri fusion</span></div><div class="md"><p>Le tri fusion est stable (grâce au <code>&lt;=</code> de la fusion), mais pas en place : il construit de nouvelles listes. Pour une liste de longueur <span class="nobr"><span class="tx">n</span>,</span> il fait <span class="tx">O(n \log n)</span> opérations, et la profondeur de récursion est <span class="nobr"><span class="tx">\lceil \log_2 n \rceil</span>.</span></p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> L&#x27;arbre des appels a environ <span class="tx">\log_2 n</span> niveaux ; à chaque niveau, les fusions traitent en tout les <span class="tx">n</span> éléments une fois.</p><p><strong>Relation de récurrence.</strong> Notons <span class="tx">C(n)</span> le nombre d&#x27;opérations pour une liste de longueur <span class="nobr"><span class="tx">n</span>.</span> Les deux appels portent sur des listes de longueurs <span class="tx">\lfloor n/2 \rfloor</span> et <span class="nobr"><span class="tx">\lceil n/2 \rceil</span>,</span> et le découpage et la fusion coûtent au plus <span class="tx">an</span> pour une constante <span class="nobr"><span class="tx">a</span> :</span> <span class="nobr"><span class="tx">C(n) \leqslant C(\lfloor n/2 \rfloor) + C(\lceil n/2 \rceil) + an</span>,</span> et <span class="nobr"><span class="tx">C(1) = b</span>.</span></p><p><strong>Cas <span class="nobr"><span class="tx">n = 2^p</span>.</span></strong> On a <span class="nobr"><span class="tx">C(2^p) \leqslant 2 C(2^{p-1}) + a 2^p</span>.</span> En divisant par <span class="nobr"><span class="tx">2^p</span> :</span> <span class="tx">u_p = \frac{C(2^p)}{2^p}</span> vérifie <span class="nobr"><span class="tx">u_p \leqslant u_{p-1} + a</span>,</span> donc <span class="nobr"><span class="tx">u_p \leqslant b + ap</span>,</span> c&#x27;est-à-dire <span class="nobr"><span class="tx">C(n) \leqslant bn + an \log_2 n</span>.</span></p><p><strong>Cas général.</strong> <span class="tx">C</span> est croissante (une liste plus longue ne demande pas moins de travail). Si <span class="nobr"><span class="tx">2^{p-1} &lt; n \leqslant 2^p</span>,</span> alors <span class="nobr"><span class="tx">C(n) \leqslant C(2^p) \leqslant b 2^p + a 2^p p \leqslant 2bn + 2an(\log_2 n + 1)</span> :</span> <span class="nobr"><span class="tx">C(n) = O(n \log n)</span>.</span></p><p><strong>Profondeur.</strong> Chaque appel divise la longueur par deux (arrondie au-dessus) : il faut <span class="tx">\lceil \log_2 n \rceil</span> niveaux pour arriver à une longueur 1. Pas de risque de dépasser la pile.</p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : Quadratique contre n log n</div><pre><code>import time
+
+def tri_insertion(L):
+    for i in range(1, len(L)):
+        x, j = L[i], i
+        while j &gt; 0 and L[j - 1] &gt; x:
+            L[j] = L[j - 1]
+            j = j - 1
+        L[j] = x
+
+def fusion(A, B):
+    R, i, j = [], 0, 0
+    while i &lt; len(A) and j &lt; len(B):
+        if A[i] &lt;= B[j]:
+            R.append(A[i]); i = i + 1
+        else:
+            R.append(B[j]); j = j + 1
+    return R + A[i:] + B[j:]
+
+def tri_fusion(L):
+    if len(L) &lt;= 1:
+        return L[:]
+    m = len(L) // 2
+    return fusion(tri_fusion(L[:m]), tri_fusion(L[m:]))
+
+for n in [500, 1000, 2000]:
+    L = [(7919 * i) % 10007 for i in range(n)]
+    t = time.perf_counter(); tri_insertion(L[:]); t1 = time.perf_counter() - t
+    t = time.perf_counter(); tri_fusion(L); t2 = time.perf_counter() - t
+    print(n, &quot;insertion :&quot;, round(t1, 4), &quot;s   fusion :&quot;, round(t2, 4), &quot;s&quot;)</code></pre></figure><p>Le point-virgule permet d&#x27;écrire deux instructions sur une même ligne ; on l&#x27;évite en général, sauf pour des mesures courtes comme ici. Quand <span class="tx">n</span> double, le temps du tri par insertion est multiplié par 4, celui du tri fusion à peine plus que par 2.</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Minorant pour les tris comparatifs</span></div><div class="md"><p>Tout tri comparatif fait, dans le pire cas, au moins <span class="tx">\log_2(n!)</span> comparaisons, et <span class="nobr"><span class="tx">\log_2(n!) \geqslant \frac{n}{2} \log_2 \frac{n}{2}</span>.</span> Un tri comparatif ne peut donc pas faire mieux que <span class="nobr"><span class="tx">O(n \log n)</span> :</span> le tri fusion est optimal à une constante près.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Chaque comparaison a deux issues ; avec <span class="tx">k</span> comparaisons, l&#x27;algorithme ne peut se comporter que de <span class="tx">2^k</span> façons différentes, alors qu&#x27;il doit distinguer les <span class="tx">n!</span> ordres possibles des éléments.</p><p><strong>Comptage.</strong> Considérons les <span class="tx">n!</span> listes formées des entiers <span class="tx">1, \dots, n</span> dans tous les ordres. Pour deux listes différentes, le tri doit faire des déplacements différents, donc obtenir au moins une réponse différente à ses comparaisons. Si le tri fait au plus <span class="tx">k</span> comparaisons, les suites de réponses possibles sont au plus <span class="nobr"><span class="tx">2^k</span> :</span> il faut <span class="nobr"><span class="tx">2^k \geqslant n!</span>,</span> soit <span class="nobr"><span class="tx">k \geqslant \log_2(n!)</span>.</span></p><p><strong>Minoration.</strong> <span class="nobr"><span class="tx">n! \geqslant \left(\frac n2\right)^{n/2}</span>,</span> car <span class="tx">n!</span> contient au moins <span class="tx">\frac n2</span> facteurs supérieurs ou égaux à <span class="nobr"><span class="tx">\frac n2</span>.</span> D&#x27;où <span class="nobr"><span class="tx">\log_2(n!) \geqslant \frac{n}{2} \log_2 \frac{n}{2}</span>.</span></p></div></details></section><section class="part" id="p5"><h2><span class="n">5</span>Tri rapide</h2><p>Le tri rapide applique aussi « diviser pour régner », mais le travail est fait <strong>avant</strong> les appels récursifs : on choisit un élément, le <strong>pivot</strong>, on sépare les éléments plus petits et les éléments plus grands, puis on trie récursivement chaque partie. Il n&#x27;y a plus rien à fusionner.</p><figure class="code"><pre><code>def tri_rapide(L):
+    if len(L) &lt;= 1:
+        return L[:]
+    p = L[0]
+    petits = [x for x in L[1:] if x &lt; p]
+    grands = [x for x in L[1:] if x &gt;= p]
+    return tri_rapide(petits) + [p] + tri_rapide(grands)</code></pre></figure><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Partition en place</span></div><div class="md"><p>Pour trier en place, on <strong>partitionne</strong> la portion <code>L[g..d]</code> autour du pivot <code>p = L[d]</code> : on parcourt la portion en rangeant au fur et à mesure les éléments plus petits que <code>p</code> au début, puis on place le pivot juste après eux. La fonction renvoie la position finale du pivot.</p></div></div><figure class="code"><pre><code>def partition(L, g, d):
+    p = L[d]
+    k = g                         # L[g:k] contient les éléments &lt; p déjà vus
+    for i in range(g, d):
+        if L[i] &lt; p:
+            L[i], L[k] = L[k], L[i]
+            k = k + 1
+    L[k], L[d] = L[d], L[k]
+    return k
+
+def tri_rapide_place(L, g, d):
+    if g &lt; d:
+        k = partition(L, g, d)
+        tri_rapide_place(L, g, k - 1)
+        tri_rapide_place(L, k + 1, d)</code></pre></figure><p>On trie toute la liste avec <code>tri_rapide_place(L, 0, len(L) - 1)</code>. Après la partition, le pivot est à sa place définitive : tout ce qui est avant lui est plus petit, tout ce qui est après est plus grand ou égal.</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Coût du tri rapide</span></div><div class="md"><p>Le tri rapide coûte <span class="tx">O(n \log n)</span> en moyenne (résultat admis), mais <span class="tx">O(n^2)</span> dans le pire cas, atteint par exemple pour une liste déjà triée quand le pivot est le premier (ou le dernier) élément. Il n&#x27;est pas stable.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Si le pivot est toujours le plus petit élément, la partition ne sépare rien : un côté est vide, l&#x27;autre a perdu un seul élément.</p><p><strong>Pire cas.</strong> Sur une liste triée avec le premier élément comme pivot, <code>petits</code> est vide et <code>grands</code> contient les <span class="tx">n - 1</span> autres éléments. Le nombre de comparaisons vérifie <span class="tx">C(n) = C(n - 1) + (n - 1)</span> (pour construire les deux listes, on compare chaque élément au pivot), d&#x27;où <span class="nobr"><span class="tx">C(n) = \frac{n(n-1)}{2}</span>.</span></p><p><strong>Profondeur.</strong> La profondeur de récursion est alors <span class="nobr"><span class="tx">n</span> :</span> pour <span class="nobr"><span class="tx">n &gt; 1000</span>,</span> Python s&#x27;arrête avec une <code>RecursionError</code>.</p><p><strong>Remède.</strong> Choisir le pivot <strong>au hasard</strong> (<code>random.randint</code>), ou au milieu de la portion : le pire cas devient très improbable, et le coût moyen est <span class="nobr"><span class="tx">O(n \log n)</span>.</span> En pratique, le tri rapide est souvent le plus rapide des tris comparatifs, car ses opérations sont très simples.</p></div></details></section><section class="part" id="p6"><h2><span class="n">6</span>Tri par comptage</h2><p>Quand les éléments sont des entiers compris entre 0 et <span class="nobr"><span class="tx">m - 1</span>,</span> avec <span class="tx">m</span> pas trop grand (des notes sur 20, des âges, des niveaux de gris), on peut trier <strong>sans comparer</strong> les éléments.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Tri par comptage</span></div><div class="md"><p>On compte, pour chaque valeur <span class="tx">v</span> entre 0 et <span class="nobr"><span class="tx">m - 1</span>,</span> le nombre <code>C[v]</code> d&#x27;éléments égaux à <span class="nobr"><span class="tx">v</span> ;</span> puis on reconstruit la liste en écrivant <code>C[0]</code> fois la valeur 0, puis <code>C[1]</code> fois la valeur 1, etc.</p></div></div><figure class="code"><pre><code>def tri_comptage(L, m):
+    C = [0] * m
+    for x in L:
+        C[x] = C[x] + 1
+    R = []
+    for v in range(m):
+        for k in range(C[v]):
+            R.append(v)
+    return R</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Coût du tri par comptage</span></div><div class="md"><p>Le tri par comptage coûte <span class="nobr"><span class="tx">O(n + m)</span>.</span> Il n&#x27;est pas comparatif, et échappe donc au minorant <span class="nobr"><span class="tx">n \log n</span> :</span> il est linéaire quand <span class="nobr"><span class="tx">m = O(n)</span>.</span> Il n&#x27;est pas en place, et n&#x27;est utilisable que pour des clés entières dans un intervalle connu et pas trop grand.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Trier des notes</div><pre><code>def tri_comptage(L, m):
+    C = [0] * m
+    for x in L:
+        C[x] = C[x] + 1
+    R = []
+    for v in range(m):
+        for k in range(C[v]):
+            R.append(v)
+    return R
+
+notes = [12, 8, 15, 12, 20, 3, 8, 12, 17, 10]
+print(tri_comptage(notes, 21))</code></pre></figure><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Choisir son tri</span></div><div class="md"><div class="tbl"><table><thead><tr><th>Tri</th><th>Pire cas</th><th>Meilleur cas</th><th>En place</th><th>Stable</th><th>Comparatif</th></tr></thead><tbody><tr><td>Sélection</td><td><span class="tx">O(n^2)</span></td><td><span class="tx">O(n^2)</span></td><td>oui</td><td>non</td><td>oui</td></tr><tr><td>Insertion</td><td><span class="tx">O(n^2)</span></td><td><span class="tx">O(n)</span></td><td>oui</td><td>oui</td><td>oui</td></tr><tr><td>Fusion</td><td><span class="tx">O(n \log n)</span></td><td><span class="tx">O(n \log n)</span></td><td>non</td><td>oui</td><td>oui</td></tr><tr><td>Rapide</td><td><span class="tx">O(n^2)</span> (<span class="tx">O(n \log n)</span> en moyenne)</td><td><span class="tx">O(n \log n)</span></td><td>oui</td><td>non</td><td>oui</td></tr><tr><td>Comptage</td><td><span class="tx">O(n + m)</span></td><td><span class="tx">O(n + m)</span></td><td>non</td><td>(version adaptée)</td><td>non</td></tr><tr><td>À bulles</td><td><span class="tx">O(n^2)</span></td><td><span class="tx">O(n)</span> avec arrêt</td><td>oui</td><td>oui</td><td>oui</td></tr></tbody></table></div></div></div></section><section class="part" id="p7"><h2><span class="n">7</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Spécification</td><td>permutation de <code>L</code>, rangée dans l&#x27;ordre croissant</td></tr><tr><td><code>sorted(L)</code> / <code>L.sort()</code></td><td>nouvelle liste / en place (renvoie <code>None</code>) ; <span class="tx">O(n \log n)</span></td></tr><tr><td>En place, stable, comparatif</td><td>mémoire bornée ; ordre des égaux conservé ; seulement des comparaisons</td></tr><tr><td>Sélection</td><td>minimum de <code>L[i:]</code> échangé avec <code>L[i]</code> ; invariant : les <span class="tx">i</span> plus petits, triés ; <span class="tx">\frac{n(n-1)}{2}</span> comparaisons</td></tr><tr><td>Insertion</td><td><code>L[0:i]</code> triée, on y insère <code>L[i]</code> par décalages ; stable ; <span class="nobr"><span class="tx">O(n^2)</span>,</span> <span class="tx">O(n)</span> si déjà triée</td></tr><tr><td>Fusion</td><td>couper en deux, trier, fusionner ; <span class="nobr"><span class="tx">C(n) = 2C(n/2) + O(n)</span> :</span> <span class="nobr"><span class="tx">O(n \log n)</span> ;</span> stable</td></tr><tr><td>Minorant</td><td>tri comparatif : au moins <span class="nobr"><span class="tx">\log_2(n!)</span>,</span> de l&#x27;ordre de <span class="tx">n \log n</span></td></tr><tr><td>Rapide</td><td>pivot, partition, deux appels ; <span class="tx">O(n \log n)</span> en moyenne, <span class="tx">O(n^2)</span> si déjà triée</td></tr><tr><td>Comptage</td><td><code>C[v]</code> occurrences ; <span class="nobr"><span class="tx">O(n + m)</span> ;</span> entiers de 0 à <span class="tx">m - 1</span></td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">17 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Est-ce trié ?</h3><div class="md"><p>Écrire <code>est_trie(L)</code> qui teste si la liste est triée dans l&#x27;ordre croissant (au sens large), et <code>meme_elements(A, B)</code> qui teste si <code>B</code> est une permutation de <code>A</code>, à l&#x27;aide d&#x27;un dictionnaire de comptage.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def est_trie(L):
+    pass
+
+def meme_elements(A, B):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour <code>est_trie</code>, compare chaque élément au suivant. Pour <code>meme_elements</code>, compte les occurrences de chaque élément de <code>A</code> dans un dictionnaire, puis retire celles de <code>B</code> : tous les compteurs doivent revenir à 0.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def est_trie(L):
+    for i in range(len(L) - 1):
+        if L[i] &gt; L[i + 1]:
+            return False
+    return True
+
+def meme_elements(A, B):
+    if len(A) != len(B):
+        return False
+    D = {}
+    for x in A:
+        D[x] = D.get(x, 0) + 1
+    for x in B:
+        if D.get(x, 0) == 0:
+            return False
+        D[x] = D[x] - 1
+    return True</code></pre></figure><p>Les deux fonctions ensemble vérifient la spécification d&#x27;un tri : <code>est_trie(T) and meme_elements(L, T)</code>. <code>D.get(x, 0)</code> renvoie <code>D[x]</code> si la clé existe, et 0 sinon. Les deux fonctions coûtent <span class="nobr"><span class="tx">O(n)</span>.</span></p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Position du minimum</h3><div class="md"><p>Écrire <code>indice_min(L, i)</code> qui renvoie l&#x27;indice du plus petit élément de <code>L[i:]</code> (le premier en cas d&#x27;égalité), pour <code>i &lt; len(L)</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def indice_min(L, i):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Garde l&#x27;indice <code>m</code> du plus petit élément vu, initialisé à <code>i</code>, et parcours les indices <code>j</code> de <code>i + 1</code> à la fin.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def indice_min(L, i):
+    m = i
+    for j in range(i + 1, len(L)):
+        if L[j] &lt; L[m]:
+            m = j
+    return m</code></pre></figure><p>L&#x27;inégalité stricte garde le premier minimum en cas d&#x27;égalité. C&#x27;est la boucle intérieure du tri par sélection.</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Tri par sélection</h3><div class="md"><p>Écrire <code>tri_selection(L)</code> qui trie la liste <strong>en place</strong> par sélection, et ne renvoie rien.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def tri_selection(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour <code>i</code> de 0 à <code>n - 2</code>, cherche l&#x27;indice <code>m</code> du minimum de <code>L[i:]</code> (exercice précédent) et échange <code>L[i]</code> et <code>L[m]</code> avec <code>L[i], L[m] = L[m], L[i]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def tri_selection(L):
+    n = len(L)
+    for i in range(n - 1):
+        m = i
+        for j in range(i + 1, n):
+            if L[j] &lt; L[m]:
+                m = j
+        L[i], L[m] = L[m], L[i]</code></pre></figure><p>Le dernier test vérifie qu&#x27;un tri en place ne renvoie rien. La preuve par invariant est dans l&#x27;onglet Démos.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Insérer dans une liste triée</h3><div class="md"><p>Écrire <code>insere(L, x)</code> qui insère <code>x</code> à sa place dans la liste <strong>triée</strong> <code>L</code>, en place : ajouter une case à la fin, décaler d&#x27;une case vers la droite les éléments strictement plus grands que <code>x</code>, puis écrire <code>x</code> dans la case libérée.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def insere(L, x):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Après <code>L.append(x)</code>, pars de <code>j = len(L) - 1</code> ; tant que <code>j &gt; 0</code> et <code>L[j - 1] &gt; x</code>, recopie <code>L[j - 1]</code> dans <code>L[j]</code> et diminue <code>j</code>. Termine par <code>L[j] = x</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def insere(L, x):
+    L.append(x)
+    j = len(L) - 1
+    while j &gt; 0 and L[j - 1] &gt; x:
+        L[j] = L[j - 1]
+        j = j - 1
+    L[j] = x</code></pre></figure><p>C&#x27;est exactement un tour du tri par insertion. Le coût est proportionnel au nombre d&#x27;éléments décalés : <span class="tx">O(n)</span> dans le pire cas.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Fusionner deux listes triées</h3><div class="md"><p>Écrire <code>fusion(A, B)</code> qui renvoie la liste triée formée des éléments des deux listes triées <code>A</code> et <code>B</code>, en <span class="nobr"><span class="tx">O(\text{len}(A) + \text{len}(B))</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def fusion(A, B):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Deux indices <code>i</code> et <code>j</code>, un dans chaque liste ; tant que les deux listes ne sont pas épuisées, ajoute le plus petit de <code>A[i]</code> et <code>B[j]</code>. À la fin, ajoute ce qui reste : <code>A[i:]</code> et <code>B[j:]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def fusion(A, B):
+    R = []
+    i, j = 0, 0
+    while i &lt; len(A) and j &lt; len(B):
+        if A[i] &lt;= B[j]:
+            R.append(A[i])
+            i = i + 1
+        else:
+            R.append(B[j])
+            j = j + 1
+    return R + A[i:] + B[j:]</code></pre></figure><p>Chaque tour de boucle place un élément : au plus <span class="tx">\text{len}(A) + \text{len}(B)</span> tours. Concaténer les deux listes puis les trier coûterait <span class="nobr"><span class="tx">O(n \log n)</span>.</span></p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Trier des notes</h3><div class="md"><p>Écrire <code>tri_comptage(L, m)</code> qui trie une liste d&#x27;entiers compris entre 0 et <code>m - 1</code> par comptage, et renvoie la nouvelle liste.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def tri_comptage(L, m):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Crée <code>C = [0] * m</code> et compte les occurrences ; puis, pour chaque valeur <code>v</code> de 0 à <code>m - 1</code>, ajoute <code>C[v]</code> fois la valeur <code>v</code> au résultat.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def tri_comptage(L, m):
+    C = [0] * m
+    for x in L:
+        C[x] = C[x] + 1
+    R = []
+    for v in range(m):
+        R.extend([v] * C[v])
+    return R</code></pre></figure><p><code>R.extend(M)</code> ajoute à la fin de <code>R</code> tous les éléments de <code>M</code>. Le coût est <span class="nobr"><span class="tx">O(n + m)</span> :</span> le dernier test trie 210 000 notes en un seul parcours.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Tri par insertion</h3><div class="md"><p>Écrire <code>tri_insertion(L)</code> qui trie <code>L</code> en place par insertion, puis <code>nb_decalages(L)</code> qui renvoie, sans modifier <code>L</code>, le nombre total de décalages (affectations <code>L[j] = L[j - 1]</code>) effectués par le tri par insertion sur une copie de <code>L</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def tri_insertion(L):
+    pass
+
+def nb_decalages(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour <code>i</code> de 1 à <code>n - 1</code> : <code>x = L[i]</code>, <code>j = i</code>, puis tant que <code>j &gt; 0</code> et <code>L[j - 1] &gt; x</code>, décale et diminue <code>j</code> ; enfin <code>L[j] = x</code>. Pour compter, travaille sur <code>C = L[:]</code> et incrémente un compteur à chaque décalage.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def tri_insertion(L):
+    for i in range(1, len(L)):
+        x = L[i]
+        j = i
+        while j &gt; 0 and L[j - 1] &gt; x:
+            L[j] = L[j - 1]
+            j = j - 1
+        L[j] = x
+
+def nb_decalages(L):
+    C = L[:]
+    n = 0
+    for i in range(1, len(C)):
+        x = C[i]
+        j = i
+        while j &gt; 0 and C[j - 1] &gt; x:
+            C[j] = C[j - 1]
+            j = j - 1
+            n = n + 1
+        C[j] = x
+    return n</code></pre></figure><p>Le nombre de décalages est le nombre d&#x27;<strong>inversions</strong> de la liste : les couples <span class="tx">i &lt; j</span> avec <span class="nobr"><span class="tx">L[i] &gt; L[j]</span>.</span> Pour <code>[5, 3, 8, 1, 4]</code> : (5, 3), (5, 1), (5, 4), (3, 1), (8, 1), (8, 4), soit 6. Une liste décroissante en a le maximum, <span class="nobr"><span class="tx">\frac{n(n-1)}{2}</span>.</span></p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Tri fusion</h3><div class="md"><p>Écrire <code>tri_fusion(L)</code> qui renvoie une nouvelle liste triée par tri fusion récursif (couper en deux moitiés, trier chacune, fusionner). Elle doit trier 50 000 éléments en moins d&#x27;une seconde.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def fusion(A, B):
+    R = []
+    i, j = 0, 0
+    while i &lt; len(A) and j &lt; len(B):
+        if A[i] &lt;= B[j]:
+            R.append(A[i])
+            i = i + 1
+        else:
+            R.append(B[j])
+            j = j + 1
+    return R + A[i:] + B[j:]
+
+def tri_fusion(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Cas de base : une liste de longueur 0 ou 1 est déjà triée (renvoie une copie <code>L[:]</code>). Sinon, <code>m = len(L) // 2</code>, et fusionne les tris récursifs de <code>L[:m]</code> et <code>L[m:]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def fusion(A, B):
+    R = []
+    i, j = 0, 0
+    while i &lt; len(A) and j &lt; len(B):
+        if A[i] &lt;= B[j]:
+            R.append(A[i])
+            i = i + 1
+        else:
+            R.append(B[j])
+            j = j + 1
+    return R + A[i:] + B[j:]
+
+def tri_fusion(L):
+    if len(L) &lt;= 1:
+        return L[:]
+    m = len(L) // 2
+    return fusion(tri_fusion(L[:m]), tri_fusion(L[m:]))</code></pre></figure><p>La profondeur de récursion est <span class="nobr"><span class="tx">\lceil \log_2 n \rceil</span> :</span> 16 pour 50 000 éléments. Un tri quadratique ferait environ <span class="tx">10^9</span> comparaisons sur ce test, bien trop pour la limite de 5 secondes.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Tri rapide</h3><div class="md"><p>Écrire <code>tri_rapide(L)</code> qui renvoie une nouvelle liste triée : choisir le pivot <code>L[len(L) // 2]</code> (l&#x27;élément du milieu), construire la liste des éléments plus petits, celle des éléments égaux et celle des éléments plus grands, trier récursivement les deux listes extrêmes, et concaténer.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def tri_rapide(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Trois compréhensions : <code>[x for x in L if x &lt; p]</code>, <code>[x for x in L if x == p]</code> et <code>[x for x in L if x &gt; p]</code>. Seules la première et la dernière ont besoin d&#x27;être triées.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def tri_rapide(L):
+    if len(L) &lt;= 1:
+        return L[:]
+    p = L[len(L) // 2]
+    petits = [x for x in L if x &lt; p]
+    egaux = [x for x in L if x == p]
+    grands = [x for x in L if x &gt; p]
+    return tri_rapide(petits) + egaux + tri_rapide(grands)</code></pre></figure><p>Le pivot du milieu évite le pire cas sur une liste déjà triée (cinquième test), et la liste des égaux évite le pire cas sur une liste de valeurs toutes égales (dernier test) : avec le premier élément comme pivot et deux listes seulement, ces deux tests provoqueraient une <code>RecursionError</code>.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Partitionner</h3><div class="md"><p>Écrire <code>partition(L, g, d)</code> qui réorganise <strong>en place</strong> la portion <code>L[g..d]</code> (indices <code>g</code> à <code>d</code> inclus) autour du pivot <code>p = L[d]</code> : à la fin, les éléments strictement plus petits que <code>p</code> sont avant lui, les autres après. La fonction renvoie la position finale du pivot.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def partition(L, g, d):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Garde un indice <code>k</code>, initialisé à <code>g</code>, tel que <code>L[g:k]</code> contienne les éléments plus petits que <code>p</code> déjà rencontrés. Pour <code>i</code> de <code>g</code> à <code>d - 1</code>, si <code>L[i] &lt; p</code>, échange <code>L[i]</code> et <code>L[k]</code> et augmente <code>k</code>. Enfin, échange <code>L[k]</code> et <code>L[d]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def partition(L, g, d):
+    p = L[d]
+    k = g
+    for i in range(g, d):
+        if L[i] &lt; p:
+            L[i], L[k] = L[k], L[i]
+            k = k + 1
+    L[k], L[d] = L[d], L[k]
+    return k</code></pre></figure><p>Invariant de la boucle : <code>L[g:k]</code> contient des éléments <span class="nobr"><span class="tx">&lt; p</span>,</span> et <code>L[k:i]</code> des éléments <span class="nobr"><span class="tx">\geqslant p</span>.</span> À la fin, le pivot est échangé avec le premier élément <span class="nobr"><span class="tx">\geqslant p</span> :</span> il est à sa place définitive. Le quatrième test vérifie que la fonction ne touche pas aux éléments hors de la portion.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Comparer les tris quadratiques</h3><div class="md"><p>Écrire <code>comparaisons_selection(n)</code> et <code>comparaisons_insertion(L)</code>, le nombre de comparaisons entre éléments effectuées par chacun des deux tris (le tri par sélection en fait le même nombre pour toute liste de longueur <code>n</code>). Pour le tri par insertion, on compte chaque évaluation de <code>L[j - 1] &gt; x</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def comparaisons_selection(n):
+    pass
+
+def comparaisons_insertion(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Sélection : la somme des <span class="nobr"><span class="tx">n - 1 - i</span>,</span> ou directement <span class="nobr"><span class="tx">\frac{n(n-1)}{2}</span>.</span> Insertion : sur une copie, écris la boucle <code>while j &gt; 0:</code> avec un compteur incrémenté avant chaque test <code>if C[j - 1] &gt; x</code>, et un <code>break</code> quand le test est faux.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def comparaisons_selection(n):
+    return n * (n - 1) // 2
+
+def comparaisons_insertion(L):
+    C = L[:]
+    c = 0
+    for i in range(1, len(C)):
+        x, j = C[i], i
+        while j &gt; 0:
+            c = c + 1
+            if C[j - 1] &gt; x:
+                C[j] = C[j - 1]
+                j = j - 1
+            else:
+                break
+        C[j] = x
+    return c</code></pre></figure><p>Pour <code>[1, 3, 2]</code> : insérer 3 coûte une comparaison (avec 1), insérer 2 en coûte deux (avec 3, puis avec 1). Sur une liste presque triée, le tri par insertion est bien plus rapide que le tri par sélection.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Médiane et doublons</h3><div class="md"><p>Écrire <code>mediane(L)</code> qui renvoie la médiane d&#x27;une liste non vide de nombres (l&#x27;élément du milieu de la liste triée si sa longueur est impaire, la moyenne des deux éléments du milieu sinon), puis <code>sans_doublons(L)</code> qui renvoie la liste triée des valeurs distinctes de <code>L</code>, en <span class="nobr"><span class="tx">O(n \log n)</span>.</span> On peut utiliser <code>sorted</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def mediane(L):
+    pass
+
+def sans_doublons(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Médiane : trie une copie avec <code>sorted</code>, puis distingue <code>n</code> pair et impair. Doublons : dans la liste triée, les valeurs égales sont côte à côte ; garde chaque élément différent du précédent.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def mediane(L):
+    T = sorted(L)
+    n = len(T)
+    if n % 2 == 1:
+        return T[n // 2]
+    return (T[n // 2 - 1] + T[n // 2]) / 2
+
+def sans_doublons(L):
+    T = sorted(L)
+    R = []
+    for x in T:
+        if len(R) == 0 or x != R[-1]:
+            R.append(x)
+    return R</code></pre></figure><p>Trier d&#x27;abord rend beaucoup de problèmes faciles : les éléments égaux deviennent voisins, le minimum et le maximum sont aux extrémités, la médiane est au milieu. Tester pour chaque élément s&#x27;il est déjà dans <code>R</code> coûterait <span class="nobr"><span class="tx">O(n^2)</span>.</span></p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Tri rapide en place</h3><div class="md"><p>Écrire <code>tri_rapide_place(L, g, d)</code> qui trie en place la portion <code>L[g..d]</code> à l&#x27;aide de la fonction <code>partition</code> du cours (pivot = dernier élément), puis <code>tri_rapide(L)</code> qui trie toute la liste en place. Pour éviter le pire cas sur les listes déjà triées, <code>tri_rapide_place</code> échange d&#x27;abord l&#x27;élément du milieu de la portion avec <code>L[d]</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def partition(L, g, d):
+    p = L[d]
+    k = g
+    for i in range(g, d):
+        if L[i] &lt; p:
+            L[i], L[k] = L[k], L[i]
+            k = k + 1
+    L[k], L[d] = L[d], L[k]
+    return k
+
+def tri_rapide_place(L, g, d):
+    pass
+
+def tri_rapide(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Si <code>g &lt; d</code> : échange <code>L[(g + d) // 2]</code> et <code>L[d]</code>, partitionne, puis trie récursivement <code>L[g..k-1]</code> et <code>L[k+1..d]</code>. Si <code>g &gt;= d</code>, la portion a au plus un élément : il n&#x27;y a rien à faire.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p><code>tri_rapide(L)</code> appelle <code>tri_rapide_place(L, 0, len(L) - 1)</code> et ne renvoie rien. Le troisième test vérifie que seule la portion demandée est triée.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def partition(L, g, d):
+    p = L[d]
+    k = g
+    for i in range(g, d):
+        if L[i] &lt; p:
+            L[i], L[k] = L[k], L[i]
+            k = k + 1
+    L[k], L[d] = L[d], L[k]
+    return k
+
+def tri_rapide_place(L, g, d):
+    if g &lt; d:
+        m = (g + d) // 2
+        L[m], L[d] = L[d], L[m]
+        k = partition(L, g, d)
+        tri_rapide_place(L, g, k - 1)
+        tri_rapide_place(L, k + 1, d)
+
+def tri_rapide(L):
+    tri_rapide_place(L, 0, len(L) - 1)</code></pre></figure><p>Avec le pivot du milieu, une liste déjà triée est coupée en deux moitiés égales à chaque étape : profondeur <span class="tx">\log_2 n</span> et coût <span class="nobr"><span class="tx">O(n \log n)</span>.</span> Avec le dernier élément comme pivot, le cinquième test dépasserait la pile d&#x27;appels.</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Compter les inversions</h3><div class="md"><p>Une <strong>inversion</strong> d&#x27;une liste est un couple d&#x27;indices <span class="tx">i &lt; j</span> tel que <span class="nobr"><span class="tx">L[i] &gt; L[j]</span>.</span> Écrire <code>nb_inversions_naif(L)</code> en <span class="nobr"><span class="tx">O(n^2)</span>,</span> puis <code>nb_inversions(L)</code> en <span class="nobr"><span class="tx">O(n \log n)</span>,</span> en adaptant le tri fusion : une fonction récursive renvoie le couple (liste triée, nombre d&#x27;inversions).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_inversions_naif(L):
+    pass
+
+def nb_inversions(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Les inversions de <code>L</code> sont celles de la moitié gauche, celles de la moitié droite, et les inversions « croisées » (un élément à gauche, un à droite). On compte les premières et les deuxièmes récursivement.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pendant la fusion de <code>A</code> (gauche, triée) et <code>B</code> (droite, triée), quand on prend <code>B[j]</code> parce que <code>B[j] &lt; A[i]</code>, l&#x27;élément <code>B[j]</code> est plus petit que tous les éléments restants de <code>A</code>, à savoir <code>A[i:]</code> : cela fait <code>len(A) - i</code> inversions croisées.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_inversions_naif(L):
+    n = 0
+    for i in range(len(L)):
+        for j in range(i + 1, len(L)):
+            if L[i] &gt; L[j]:
+                n = n + 1
+    return n
+
+def tri_compte(L):
+    if len(L) &lt;= 1:
+        return L[:], 0
+    m = len(L) // 2
+    A, x = tri_compte(L[:m])
+    B, y = tri_compte(L[m:])
+    R, c = [], 0
+    i, j = 0, 0
+    while i &lt; len(A) and j &lt; len(B):
+        if A[i] &lt;= B[j]:
+            R.append(A[i])
+            i = i + 1
+        else:
+            R.append(B[j])
+            c = c + len(A) - i
+            j = j + 1
+    return R + A[i:] + B[j:], x + y + c
+
+def nb_inversions(L):
+    return tri_compte(L)[1]</code></pre></figure><p>Le nombre d&#x27;inversions mesure le désordre d&#x27;une liste ; c&#x27;est aussi le nombre de décalages du tri par insertion. Il sert à comparer deux classements (par exemple les préférences de deux personnes) : c&#x27;est la distance de Kendall. Avec 20 000 éléments, la version naïve ferait 200 millions de comparaisons.</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Tri par comptage stable</h3><div class="md"><p>On veut trier des enregistrements selon une clé entière entre 0 et <code>m - 1</code>, en gardant <strong>stable</strong> l&#x27;ordre des enregistrements de même clé. Écrire <code>tri_cle(L, m, cle)</code> : compter les clés, calculer pour chaque clé <code>v</code> la position <code>debut[v]</code> où commencent ses enregistrements dans le résultat (somme des comptes des clés plus petites), puis placer chaque enregistrement, dans l&#x27;ordre de <code>L</code>, à la position <code>debut[cle(x)]</code>, qu&#x27;on augmente ensuite de 1.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def tri_cle(L, m, cle):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p><code>C = [0] * m</code> ; pour chaque <code>x</code>, <code>C[cle(x)] += 1</code>. Puis <code>debut[0] = 0</code> et <code>debut[v] = debut[v - 1] + C[v - 1]</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Crée <code>R = [None] * len(L)</code>, puis parcours <code>L</code> dans l&#x27;ordre : <code>v = cle(x)</code>, <code>R[debut[v]] = x</code>, <code>debut[v] += 1</code>. Comme on parcourt <code>L</code> dans l&#x27;ordre, les enregistrements de même clé gardent leur ordre relatif.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def tri_cle(L, m, cle):
+    C = [0] * m
+    for x in L:
+        C[cle(x)] = C[cle(x)] + 1
+    debut = [0] * m
+    for v in range(1, m):
+        debut[v] = debut[v - 1] + C[v - 1]
+    R = [None] * len(L)
+    for x in L:
+        v = cle(x)
+        R[debut[v]] = x
+        debut[v] = debut[v] + 1
+    return R</code></pre></figure><p>Le coût est <span class="nobr"><span class="tx">O(n + m)</span>.</span> Contrairement au tri par comptage simple, cette version déplace les enregistrements eux-mêmes et pas seulement les clés, et elle est stable : c&#x27;est la brique de base du tri par base (exercice suivant).</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Tri par base</h3><div class="md"><p>Pour trier des entiers positifs qui peuvent être très grands, le <strong>tri par base</strong> trie d&#x27;abord selon le chiffre des unités, puis selon celui des dizaines, puis des centaines, etc., chaque fois par un tri par comptage <strong>stable</strong> sur le chiffre (10 valeurs possibles). Écrire <code>chiffre(x, k)</code>, le <span class="tx">k</span>-ième chiffre de <code>x</code> en partant des unités (<span class="nobr"><span class="tx">k = 0</span>),</span> puis <code>tri_base(L)</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def chiffre(x, k):
+    pass
+
+def tri_base(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p><code>chiffre(x, k)</code> vaut <code>(x // 10 ** k) % 10</code>. Le nombre de passes est le nombre de chiffres du plus grand élément.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour chaque <code>k</code>, applique à la liste courante un tri par comptage stable selon <code>chiffre(x, k)</code> (exercice précédent). Pourquoi la stabilité est-elle indispensable ? Après la passe des dizaines, deux nombres de même dizaine doivent rester rangés selon leurs unités.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def chiffre(x, k):
+    return (x // 10 ** k) % 10
+
+def tri_cle(L, m, cle):
+    C = [0] * m
+    for x in L:
+        C[cle(x)] = C[cle(x)] + 1
+    debut = [0] * m
+    for v in range(1, m):
+        debut[v] = debut[v - 1] + C[v - 1]
+    R = [None] * len(L)
+    for x in L:
+        v = cle(x)
+        R[debut[v]] = x
+        debut[v] = debut[v] + 1
+    return R
+
+def tri_base(L):
+    if len(L) == 0:
+        return []
+    M = max(L)
+    k = 0
+    R = L[:]
+    while 10 ** k &lt;= M:
+        R = tri_cle(R, 10, lambda x: chiffre(x, k))
+        k = k + 1
+    return R</code></pre></figure><p>Invariant : après <span class="tx">k</span> passes, la liste est triée selon les <span class="tx">k</span> derniers chiffres. Le coût est <span class="nobr"><span class="tx">O(d(n + 10))</span>,</span> où <span class="tx">d</span> est le nombre de chiffres du maximum : linéaire en <span class="tx">n</span> pour des entiers de taille bornée. Ce tri, utilisé dès les trieuses mécaniques de cartes perforées, n&#x27;est pas comparatif.</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Le k-ième plus petit</h3><div class="md"><p>Écrire <code>kieme(L, k)</code> qui renvoie l&#x27;élément qui serait en position <code>k</code> (à partir de 0) dans la liste triée, <strong>sans trier</strong> toute la liste : comme pour le tri rapide, on sépare les éléments plus petits, égaux et plus grands que le pivot <code>L[len(L) // 2]</code>, mais on ne continue que dans <strong>une</strong> des trois listes. Le coût moyen est linéaire.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def kieme(L, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Avec <code>petits</code>, <code>egaux</code> et <code>grands</code> : si <code>k &lt; len(petits)</code>, la réponse est le <code>k</code>-ième de <code>petits</code> ; si <code>k &lt; len(petits) + len(egaux)</code>, c&#x27;est le pivot ; sinon, c&#x27;est le <code>(k - len(petits) - len(egaux))</code>-ième de <code>grands</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Écris-le avec une boucle <code>while</code> plutôt qu&#x27;en récursif : à chaque tour, <code>L</code> et <code>k</code> sont remplacés par la partie choisie et la nouvelle position. Sur des données « au hasard », la liste est en moyenne divisée par deux à chaque tour, d&#x27;où un coût total proche de <span class="nobr"><span class="tx">n + n/2 + n/4 + \dots \leqslant 2n</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def kieme(L, k):
+    while True:
+        p = L[len(L) // 2]
+        petits = [x for x in L if x &lt; p]
+        egaux = [x for x in L if x == p]
+        if k &lt; len(petits):
+            L = petits
+        elif k &lt; len(petits) + len(egaux):
+            return p
+        else:
+            k = k - len(petits) - len(egaux)
+            L = [x for x in L if x &gt; p]</code></pre></figure><p><code>while True</code> répète la boucle jusqu&#x27;à un <code>return</code>. C&#x27;est l&#x27;algorithme de <strong>sélection rapide</strong> : il donne la médiane en temps linéaire en moyenne, alors que trier coûterait <span class="nobr"><span class="tx">O(n \log n)</span>.</span> Comme pour le tri rapide, le pire cas est quadratique.</p></div></details></article></section>
+    <nav class="pn"><a href="../matrices-de-pixels-et-images/"><small>← Chapitre précédent</small>Matrices de pixels et images</a><a class="nx" href="../methodes-de-programmation/"><small>Chapitre suivant →</small>Méthodes de programmation</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/" aria-current="page">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

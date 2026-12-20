@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fichiers, modules et données : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Fichiers, modules et données. Importer un module, lire et écrire un fichier texte, exploiter un fichier de données en colonnes, calculer des statistiques et tracer un histogramme. Cours complet avec démonstrations, 21 exercices corrigés avec indices.">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/fichiers-modules-et-donnees/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Fichiers, modules et données : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Fichiers, modules et données. Importer un module, lire et écrire un fichier texte, exploiter un fichier de données en colonnes, calculer des statistiques et tracer un histogramme. Cours complet avec démonstrations, 21 exercices corrigés avec indices."><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/fichiers-modules-et-donnees/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Fichiers, modules et données", "description": "Importer un module, lire et écrire un fichier texte, exploiter un fichier de données en colonnes, calculer des statistiques et tracer un histogramme.", "url": "https://taupiniere.github.io/taupiniere/informatique/fichiers-modules-et-donnees/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Fichiers, modules et données", "item": "https://taupiniere.github.io/taupiniere/informatique/fichiers-modules-et-donnees/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.fichiers">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Modules et bibliothèques</a><a href="#p2"><span>2</span>Lire un fichier texte</a><a href="#p3"><span>3</span>Données en colonnes</a><a href="#p4"><span>4</span>Écrire un fichier</a><a href="#p5"><span>5</span>Statistiques et graphiques</a><a href="#p6"><span>6</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 5</div>
+    <h1>Fichiers, modules et données</h1>
+    <p class="desc">Importer un module, lire et écrire un fichier texte, exploiter un fichier de données en colonnes, calculer des statistiques et tracer un histogramme.</p>
+    <a class="app" href="../#ch.fichiers"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Modules et bibliothèques</h2><p>Python ne contient pas, de base, toutes les fonctions dont on peut avoir besoin : elles sont rangées dans des <strong>modules</strong> qu&#x27;on importe à la demande. Le module <code>math</code> contient les fonctions mathématiques, <code>random</code> le hasard, <code>time</code> la mesure du temps, <code>matplotlib.pyplot</code> les graphiques.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Importer un module</span></div><div class="md"><p>Trois formes d&#x27;import sont à connaître :</p><ul><li><code>import math</code> : on écrit ensuite <code>math.sqrt(2)</code>, <code>math.pi</code> (le nom du module, un point, le nom de la fonction) ;</li><li><code>from math import sqrt, pi</code> : on écrit directement <code>sqrt(2)</code>, <code>pi</code> ;</li><li><code>import matplotlib.pyplot as plt</code> : on donne un nom court au module, et on écrit <code>plt.plot(…)</code>.</li></ul></div></div><p>La première forme est la plus sûre : on voit immédiatement d&#x27;où vient chaque fonction, et deux modules différents peuvent avoir des fonctions de même nom sans conflit. On évite <code>from math import *</code>, qui importe tout sans dire quoi.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Quelques fonctions utiles</div><pre><code>import math
+import random
+
+print(math.sqrt(2), math.pi, math.floor(3.7), math.ceil(3.2))
+print(math.cos(math.pi / 3), math.exp(1), math.log(math.e))
+print(random.randint(1, 6), random.random())</code></pre></figure><div class="tbl"><table><thead><tr><th>Fonction</th><th>Effet</th></tr></thead><tbody><tr><td><code>math.sqrt(x)</code></td><td>racine carrée</td></tr><tr><td><code>math.floor(x)</code>, <code>math.ceil(x)</code></td><td>partie entière inférieure, supérieure</td></tr><tr><td><code>math.exp</code>, <code>math.log</code>, <code>math.cos</code>, <code>math.sin</code></td><td>fonctions usuelles (<code>log</code> est le logarithme népérien)</td></tr><tr><td><code>math.pi</code>, <code>math.e</code></td><td>constantes</td></tr><tr><td><code>random.randint(a, b)</code></td><td>entier au hasard entre <code>a</code> et <code>b</code>, <strong>inclus</strong></td></tr><tr><td><code>random.random()</code></td><td>flottant au hasard dans <span class="tx">[0, 1[</span></td></tr><tr><td><code>random.choice(L)</code></td><td>élément au hasard de la liste <code>L</code></td></tr></tbody></table></div><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Rien à apprendre par cœur</span></div><div class="md"><p>Aucune connaissance sur le contenu des modules n&#x27;est exigible : à l&#x27;écrit comme en TP, l&#x27;énoncé rappelle les fonctions utiles. En revanche, il faut savoir <strong>importer</strong> un module et <strong>lire sa documentation</strong> : <code>help(math.floor)</code> affiche la description d&#x27;une fonction.</p></div></div><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Simuler le hasard</span></div><div class="md"><p>Pour estimer une probabilité, on répète une expérience aléatoire un grand nombre de fois et on compte la proportion de succès : c&#x27;est une <strong>simulation de Monte-Carlo</strong>. D&#x27;après la loi des grands nombres, la proportion se rapproche de la probabilité quand le nombre d&#x27;essais grandit.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Estimer une probabilité</div><pre><code>import random
+
+def deux_six():
+    return random.randint(1, 6) == 6 and random.randint(1, 6) == 6
+
+n = 100000
+succes = 0
+for k in range(n):
+    if deux_six():
+        succes = succes + 1
+print(&quot;fréquence :&quot;, succes / n, &quot; probabilité exacte :&quot;, 1 / 36)</code></pre></figure></section><section class="part" id="p2"><h2><span class="n">2</span>Lire un fichier texte</h2><p>Les données d&#x27;une expérience, d&#x27;un capteur ou d&#x27;un site public sont le plus souvent stockées dans des <strong>fichiers texte</strong>. Lire un fichier se fait en trois temps : on l&#x27;ouvre, on lit son contenu, on le ferme.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Ouvrir, lire, fermer</span></div><div class="md"><ul><li><code>f = open(&quot;donnees.txt&quot;)</code> (ou <code>open(&quot;donnees.txt&quot;, &quot;r&quot;)</code>) ouvre le fichier en lecture ;</li><li><code>f.read()</code> renvoie <strong>tout</strong> le contenu en une seule chaîne ;</li><li><code>f.readline()</code> renvoie la <strong>ligne suivante</strong>, caractère de fin de ligne <code>&quot;\n&quot;</code> compris (et <code>&quot;&quot;</code> à la fin du fichier) ;</li><li><code>f.readlines()</code> renvoie la <strong>liste</strong> des lignes restantes ;</li><li><code>for ligne in f:</code> parcourt les lignes une par une ;</li><li><code>f.close()</code> ferme le fichier.</li></ul></div></div><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Le caractère de fin de ligne</span></div><div class="md"><p>Chaque ligne lue se termine par <code>&quot;\n&quot;</code> (sauf parfois la dernière). Avant de l&#x27;utiliser, on le supprime avec <code>ligne.strip()</code>, qui retire les espaces et les fins de ligne au début et à la fin. Oublier cette étape donne des comparaisons qui échouent mystérieusement : <code>&quot;Ada\n&quot; == &quot;Ada&quot;</code> vaut <code>False</code>.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Écrire puis relire un fichier</div><pre><code>f = open(&quot;taupes.txt&quot;, &quot;w&quot;)
+f.write(&quot;Taupe d&#x27;Europe\n&quot;)
+f.write(&quot;Taupe dorée\n&quot;)
+f.write(&quot;Condylure étoilé\n&quot;)
+f.close()
+
+f = open(&quot;taupes.txt&quot;)
+lignes = f.readlines()
+f.close()
+print(lignes)
+for ligne in lignes:
+    print(&quot;-&quot;, ligne.strip())</code></pre></figure><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Lire un fichier ligne par ligne</span></div><div class="md"><figure class="code"><pre><code>f = open(&quot;mesures.txt&quot;)
+for ligne in f:
+    ligne = ligne.strip()
+    if ligne != &quot;&quot;:
+        # traiter la ligne
+        ...
+f.close()</code></pre></figure><p>On peut aussi écrire <code>with open(&quot;mesures.txt&quot;) as f:</code> suivi d&#x27;un bloc indenté : le fichier est alors fermé automatiquement à la fin du bloc.</p></div></div><p>Un fichier lu par <code>read</code> ou <code>readlines</code> est entièrement chargé en mémoire. Pour un très gros fichier, le parcours <code>for ligne in f</code> est préférable : il ne garde qu&#x27;une ligne à la fois.</p></section><section class="part" id="p3"><h2><span class="n">3</span>Données en colonnes</h2><p>Un fichier de données est souvent un <strong>tableau</strong> : une ligne par enregistrement, les champs étant séparés par un caractère fixe (virgule, point-virgule, tabulation). C&#x27;est le format <strong>CSV</strong> (<em>comma-separated values</em>). La première ligne donne souvent le nom des colonnes : c&#x27;est l&#x27;<strong>en-tête</strong>.</p><figure class="code"><pre><code>date;temperature
+2026-01-01;4.5
+2026-01-02;6.0
+2026-01-03;7.5</code></pre></figure><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Découper une ligne</span></div><div class="md"><p><code>ligne.split(sep)</code> renvoie la liste des morceaux de la chaîne <code>ligne</code> séparés par <code>sep</code> : <code>&quot;2026-01-01;4.5&quot;.split(&quot;;&quot;)</code> vaut <code>[&quot;2026-01-01&quot;, &quot;4.5&quot;]</code>. Sans argument, <code>split()</code> découpe selon les espaces. Les morceaux sont des <strong>chaînes</strong> : pour calculer, on les convertit avec <code>int</code> ou <code>float</code>.</p></div></div><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Charger un fichier CSV</span></div><div class="md"><ol><li>Ouvrir le fichier et lire l&#x27;en-tête avec un premier <code>readline()</code>, pour le sauter.</li><li>Pour chaque ligne suivante : <code>strip()</code>, <code>split(sep)</code>, conversion des champs numériques.</li><li>Ranger les valeurs dans des listes (une par colonne), ou dans une liste de tuples (une par ligne).</li><li>Fermer le fichier.</li></ol></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Charger des températures</div><pre><code>f = open(&quot;meteo.csv&quot;, &quot;w&quot;)
+f.write(&quot;date;temperature\n2026-01-01;4.5\n2026-01-02;6.0\n2026-01-03;7.5\n2026-01-04;3.0\n&quot;)
+f.close()
+
+dates = []
+temps = []
+f = open(&quot;meteo.csv&quot;)
+entete = f.readline()
+for ligne in f:
+    morceaux = ligne.strip().split(&quot;;&quot;)
+    dates.append(morceaux[0])
+    temps.append(float(morceaux[1]))
+f.close()
+print(dates)
+print(temps, &quot;moyenne :&quot;, sum(temps) / len(temps))</code></pre></figure><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Virgule décimale</span></div><div class="md"><p>Dans un fichier produit par un tableur français, les nombres s&#x27;écrivent souvent avec une virgule : <code>4,5</code>. <code>float(&quot;4,5&quot;)</code> provoque une <code>ValueError</code> ; on remplace d&#x27;abord la virgule : <code>float(s.replace(&quot;,&quot;, &quot;.&quot;))</code>. C&#x27;est aussi pour cela que ces fichiers utilisent le point-virgule comme séparateur.</p></div></div></section><section class="part" id="p4"><h2><span class="n">4</span>Écrire un fichier</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Écrire dans un fichier</span></div><div class="md"><ul><li><code>f = open(&quot;resultats.txt&quot;, &quot;w&quot;)</code> ouvre le fichier en <strong>écriture</strong> : il est créé s&#x27;il n&#x27;existe pas, et <strong>son ancien contenu est effacé</strong> s&#x27;il existe ;</li><li><code>open(nom, &quot;a&quot;)</code> ouvre en <strong>ajout</strong> : on écrit à la suite du contenu existant ;</li><li><code>f.write(s)</code> écrit la <strong>chaîne</strong> <code>s</code>, sans passer à la ligne : on ajoute soi-même <code>&quot;\n&quot;</code> ;</li><li><code>f.close()</code> ferme le fichier ; tant qu&#x27;il n&#x27;est pas fermé, le contenu peut ne pas être réellement écrit.</li></ul></div></div><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">write n&#x27;écrit que des chaînes</span></div><div class="md"><p><code>f.write(3.5)</code> provoque une <code>TypeError</code> : il faut convertir, <code>f.write(str(3.5) + &quot;\n&quot;)</code>. Pour écrire plusieurs valeurs sur une ligne, on construit la chaîne : <code>f.write(nom + &quot;;&quot; + str(note) + &quot;\n&quot;)</code>.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Produire un fichier CSV</div><pre><code>f = open(&quot;carres.csv&quot;, &quot;w&quot;)
+f.write(&quot;n;carre\n&quot;)
+for n in range(1, 6):
+    f.write(str(n) + &quot;;&quot; + str(n * n) + &quot;\n&quot;)
+f.close()
+
+f = open(&quot;carres.csv&quot;)
+print(f.read())
+f.close()</code></pre></figure></section><section class="part" id="p5"><h2><span class="n">5</span>Statistiques et graphiques</h2><p>Une fois les données chargées dans une liste, on les résume par quelques nombres.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Moyenne, variance, écart-type</span></div><div class="md"><p>Pour une série <span class="nobr"><span class="tx">x_0, \dots, x_{n-1}</span> :</span></p><ul><li>la <strong>moyenne</strong> est <span class="nobr"><span class="tx">\bar x = \dfrac{1}{n} \sum_{i=0}^{n-1} x_i</span> ;</span></li><li>la <strong>variance</strong> est <span class="nobr"><span class="tx">V = \dfrac{1}{n} \sum_{i=0}^{n-1} (x_i - \bar x)^2</span>,</span> moyenne des carrés des écarts à la moyenne ;</li><li>l&#x27;<strong>écart-type</strong> est <span class="nobr"><span class="tx">\sigma = \sqrt V</span>,</span> qui mesure la dispersion dans la même unité que les données.</li></ul></div></div><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Médiane</span></div><div class="md"><p>La <strong>médiane</strong> est la valeur « du milieu » de la série <strong>triée</strong> : pour <span class="tx">n</span> impair, c&#x27;est l&#x27;élément d&#x27;indice <span class="tx">\frac{n-1}{2}</span> de la série triée ; pour <span class="tx">n</span> pair, la moyenne des éléments d&#x27;indices <span class="tx">\frac n2 - 1</span> et <span class="nobr"><span class="tx">\frac n2</span>.</span> Contrairement à la moyenne, elle n&#x27;est pas sensible à quelques valeurs extrêmes.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Résumer une série</div><pre><code>import math
+
+def moyenne(L):
+    s = 0
+    for x in L:
+        s = s + x
+    return s / len(L)
+
+def variance(L):
+    m = moyenne(L)
+    return moyenne([(x - m) ** 2 for x in L])
+
+def mediane(L):
+    T = sorted(L)
+    n = len(T)
+    if n % 2 == 1:
+        return T[n // 2]
+    return (T[n // 2 - 1] + T[n // 2]) / 2
+
+temps = [4.5, 6.0, 7.5, 3.0, -1.5, 0.5, 2.0, 8.5, 11.0, 9.5]
+print(moyenne(temps), math.sqrt(variance(temps)), mediane(temps))</code></pre></figure><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Histogramme</span></div><div class="md"><p>Pour visualiser la répartition d&#x27;une série, on découpe l&#x27;intervalle des valeurs en <strong>classes</strong> de même largeur <span class="tx">\ell</span> et on compte l&#x27;<strong>effectif</strong> de chaque classe, c&#x27;est-à-dire le nombre de valeurs qu&#x27;elle contient. La valeur <span class="tx">x</span> tombe dans la classe <span class="tx">[k\ell, (k+1)\ell[</span> avec <span class="nobr"><span class="tx">k = \lfloor x / \ell \rfloor</span>.</span> L&#x27;<strong>histogramme</strong> représente chaque classe par un rectangle de hauteur proportionnelle à son effectif.</p></div></div><p>Le module <code>matplotlib.pyplot</code> trace des graphiques : <code>plt.plot(X, Y)</code> relie les points de coordonnées <code>(X[i], Y[i])</code>, <code>plt.bar(X, H)</code> trace des barres, <code>plt.hist(L, bins=…)</code> calcule et trace directement un histogramme. On ajoute un titre et des légendes d&#x27;axes avec <code>plt.title</code>, <code>plt.xlabel</code>, <code>plt.ylabel</code>, puis on affiche avec <code>plt.show()</code>. Ici, la figure apparaît sous le code.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Tracer une série et son histogramme</div><pre><code>import matplotlib.pyplot as plt
+
+jours = list(range(1, 15))
+temps = [4.5, 6.0, 7.5, 3.0, -1.5, 0.5, 2.0, 8.5, 11.0, 9.5, 6.5, 5.0, 3.5, 7.0]
+
+plt.figure()
+plt.plot(jours, temps, marker=&quot;o&quot;)
+plt.title(&quot;Températures de janvier&quot;)
+plt.xlabel(&quot;jour&quot;)
+plt.ylabel(&quot;température (°C)&quot;)
+plt.show()
+
+plt.figure()
+plt.hist(temps, bins=[-5, 0, 5, 10, 15])
+plt.title(&quot;Répartition des températures&quot;)
+plt.show()</code></pre></figure></section><section class="part" id="p6"><h2><span class="n">6</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Import</td><td><code>import math</code> puis <code>math.sqrt</code> ; <code>from math import sqrt</code> ; <code>import matplotlib.pyplot as plt</code></td></tr><tr><td>Hasard</td><td><code>random.randint(a, b)</code> (bornes incluses), <code>random.random()</code> ; simulation : fréquence de succès</td></tr><tr><td>Lecture</td><td><code>open(nom)</code>, <code>read()</code>, <code>readline()</code>, <code>readlines()</code>, <code>for ligne in f</code>, <code>close()</code></td></tr><tr><td>Fin de ligne</td><td>chaque ligne finit par <code>&quot;\n&quot;</code> : <code>strip()</code> avant d&#x27;utiliser</td></tr><tr><td>CSV</td><td>sauter l&#x27;en-tête ; <code>split(sep)</code> ; convertir avec <code>int</code>, <code>float</code></td></tr><tr><td>Écriture</td><td><code>open(nom, &quot;w&quot;)</code> efface ; <code>&quot;a&quot;</code> ajoute ; <code>write</code> n&#x27;écrit que des chaînes, sans <code>&quot;\n&quot;</code> automatique</td></tr><tr><td>Moyenne, variance</td><td><span class="nobr"><span class="tx">\bar x = \frac1n \sum x_i</span> ;</span> <span class="nobr"><span class="tx">V = \frac1n \sum (x_i - \bar x)^2</span> ;</span> <span class="tx">\sigma = \sqrt V</span></td></tr><tr><td>Médiane</td><td>milieu de la série triée ; moyenne des deux du milieu si <span class="tx">n</span> est pair</td></tr><tr><td>Histogramme</td><td>classes de largeur <span class="nobr"><span class="tx">\ell</span> :</span> <span class="nobr"><span class="tx">k = \lfloor x / \ell \rfloor</span> ;</span> effectifs dans un dictionnaire</td></tr><tr><td>Graphiques</td><td><code>plt.plot</code>, <code>plt.bar</code>, <code>plt.hist</code>, <code>plt.title</code>, <code>plt.show()</code></td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">21 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Hypoténuse et aire</h3><div class="md"><p>Écrire <code>hypotenuse(a, b)</code>, qui renvoie la longueur de l&#x27;hypoténuse d&#x27;un triangle rectangle de côtés <code>a</code> et <code>b</code>, et <code>aire_disque(r)</code>, en utilisant <code>math.sqrt</code> et <code>math.pi</code> (importe le module avec <code>import math</code>).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def hypotenuse(a, b):
+    pass
+
+def aire_disque(r):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>import math</code> en haut du programme, puis <code>math.sqrt(a * a + b * b)</code> et <code>math.pi * r ** 2</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def hypotenuse(a, b):
+    return math.sqrt(a * a + b * b)
+
+def aire_disque(r):
+    return math.pi * r ** 2</code></pre></figure><p>L&#x27;import se place en tête du programme, une fois pour toutes. <code>math.pi</code> est une valeur approchée de <span class="tx">\pi</span> à la précision des flottants, d&#x27;où la comparaison avec tolérance dans les tests.</p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Lancer de dé</h3><div class="md"><p>Écrire <code>lancer()</code> qui renvoie le résultat d&#x27;un lancer de dé à six faces, puis <code>somme_deux()</code> qui renvoie la somme de deux lancers indépendants. Utilise <code>random.randint</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def lancer():
+    pass
+
+def somme_deux():
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>random.randint(1, 6)</code> : les deux bornes sont incluses. Pour deux lancers indépendants, appelle deux fois <code>lancer()</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import random
+
+def lancer():
+    return random.randint(1, 6)
+
+def somme_deux():
+    return lancer() + lancer()</code></pre></figure><p>Les tests ne peuvent pas prévoir le résultat d&#x27;un tirage : ils vérifient des propriétés statistiques sur de nombreux tirages (toutes les faces apparaissent, 7 est plus fréquent que 2). Écrire <code>2 * lancer()</code> serait faux : on obtiendrait seulement des sommes paires.</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Nombre de lignes d&#x27;un fichier</h3><div class="md"><p>Écrire <code>nb_lignes(nom)</code> qui renvoie le nombre de lignes du fichier texte <code>nom</code>, et <code>premiere_ligne(nom)</code> qui renvoie sa première ligne sans le caractère de fin de ligne.</p><figure class="code"><div class="code-cap">Fichier taupes.txt</div><pre><code>Taupe d&#x27;Europe
+Taupe dorée
+Condylure étoilé
+Desman des Pyrénées</code></pre></figure><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_lignes(nom):
+    pass
+
+def premiere_ligne(nom):
+    pass
+
+print(nb_lignes(&quot;taupes.txt&quot;))</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>f = open(nom)</code>, puis <code>len(f.readlines())</code>, sans oublier <code>f.close()</code>. Pour la première ligne : <code>f.readline().strip()</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_lignes(nom):
+    f = open(nom)
+    n = len(f.readlines())
+    f.close()
+    return n
+
+def premiere_ligne(nom):
+    f = open(nom)
+    l = f.readline()
+    f.close()
+    return l.strip()
+
+print(nb_lignes(&quot;taupes.txt&quot;))</code></pre></figure><p>On ferme le fichier <strong>avant</strong> le <code>return</code> : après le <code>return</code>, plus aucune instruction de la fonction n&#x27;est exécutée.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Somme des nombres d&#x27;un fichier</h3><div class="md"><p>Le fichier <code>mesures.txt</code> contient un nombre (éventuellement décimal) par ligne. Écrire <code>somme_fichier(nom)</code> qui renvoie la somme de ces nombres.</p><figure class="code"><div class="code-cap">Fichier mesures.txt</div><pre><code>12.5
+7
+15.25
+-3</code></pre></figure><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def somme_fichier(nom):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours les lignes avec <code>for ligne in f:</code> et convertis chacune avec <code>float(ligne)</code> (qui accepte le <code>&quot;\n&quot;</code> final, mais <code>strip()</code> est plus sûr).</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def somme_fichier(nom):
+    f = open(nom)
+    s = 0
+    for ligne in f:
+        ligne = ligne.strip()
+        if ligne != &quot;&quot;:
+            s = s + float(ligne)
+    f.close()
+    return s</code></pre></figure><p>Le test <code>ligne != &quot;&quot;</code> ignore une éventuelle ligne vide en fin de fichier, qui ferait échouer <code>float(&quot;&quot;)</code>.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Liste des noms</h3><div class="md"><p>Le fichier <code>notes.csv</code> commence par une ligne d&#x27;en-tête, puis contient une ligne par élève, les champs étant séparés par des virgules. Écrire <code>noms(nom_fichier)</code> qui renvoie la liste des noms des élèves, dans l&#x27;ordre du fichier.</p><figure class="code"><div class="code-cap">Fichier notes.csv</div><pre><code>nom,maths,physique,info
+Léa,15,12,18
+Hugo,9,14,16
+Inès,12,11,19
+Noah,17,8,13
+Zoé,11,15,14</code></pre></figure><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def noms(nom_fichier):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Saute l&#x27;en-tête avec un premier <code>readline()</code>. Puis, pour chaque ligne, <code>ligne.strip().split(&quot;,&quot;)[0]</code> est le nom.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def noms(nom_fichier):
+    f = open(nom_fichier)
+    f.readline()
+    R = []
+    for ligne in f:
+        champs = ligne.strip().split(&quot;,&quot;)
+        R.append(champs[0])
+    f.close()
+    return R</code></pre></figure><p>Sans le premier <code>readline()</code>, la liste commencerait par <code>&quot;nom&quot;</code>, le titre de la colonne.</p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Écrire une table</h3><div class="md"><p>Écrire <code>ecrit_carres(nom, n)</code> qui crée le fichier <code>nom</code> contenant, sur la ligne <span class="tx">k</span> (de 1 à <span class="nobr"><span class="tx">n</span>),</span> l&#x27;entier <span class="nobr"><span class="tx">k^2</span>.</span> Le fichier ne doit contenir que ces <span class="tx">n</span> lignes.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def ecrit_carres(nom, n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>f = open(nom, &quot;w&quot;)</code>, puis <code>f.write(str(k * k) + &quot;\n&quot;)</code> dans une boucle, puis <code>f.close()</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def ecrit_carres(nom, n):
+    f = open(nom, &quot;w&quot;)
+    for k in range(1, n + 1):
+        f.write(str(k * k) + &quot;\n&quot;)
+    f.close()</code></pre></figure><p>Le deuxième test réécrit le même fichier : grâce au mode <code>&quot;w&quot;</code>, l&#x27;ancien contenu est effacé. En mode <code>&quot;a&quot;</code>, les lignes s&#x27;ajouteraient aux précédentes.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Moyenne et écart-type</h3><div class="md"><p>Écrire <code>moyenne(L)</code>, <code>variance(L)</code> (variance de la série, avec le facteur <span class="nobr"><span class="tx">\frac1n</span>)</span> et <code>ecart_type(L)</code> pour une liste non vide de nombres.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import math
+
+def moyenne(L):
+    pass
+
+def variance(L):
+    pass
+
+def ecart_type(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>La variance est la moyenne des carrés des écarts à la moyenne : calcule d&#x27;abord <code>m = moyenne(L)</code>, puis la moyenne des <code>(x - m) ** 2</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def moyenne(L):
+    s = 0
+    for x in L:
+        s = s + x
+    return s / len(L)
+
+def variance(L):
+    m = moyenne(L)
+    return moyenne([(x - m) ** 2 for x in L])
+
+def ecart_type(L):
+    return math.sqrt(variance(L))</code></pre></figure><p>Calculer <code>m</code> une fois, <strong>avant</strong> la compréhension, évite de recalculer la moyenne pour chaque élément : on reste en <span class="tx">O(n)</span> au lieu de <span class="nobr"><span class="tx">O(n^2)</span>.</span></p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Moyenne de chaque matière</h3><div class="md"><p>Avec le fichier <code>notes.csv</code>, écrire <code>moyenne_colonne(nom_fichier, j)</code> qui renvoie la moyenne de la colonne numéro <code>j</code> (à partir de 1 pour les maths), puis <code>moyennes_eleves(nom_fichier)</code> qui renvoie le dictionnaire associant à chaque élève la moyenne de ses trois notes.</p><figure class="code"><div class="code-cap">Fichier notes.csv</div><pre><code>nom,maths,physique,info
+Léa,15,12,18
+Hugo,9,14,16
+Inès,12,11,19
+Noah,17,8,13
+Zoé,11,15,14</code></pre></figure><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def moyenne_colonne(nom_fichier, j):
+    pass
+
+def moyennes_eleves(nom_fichier):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Écris d&#x27;abord une fonction <code>charge(nom_fichier)</code> qui renvoie la liste des lignes de données, chacune découpée en liste de champs. Les notes sont des chaînes : convertis-les avec <code>int</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def charge(nom_fichier):
+    f = open(nom_fichier)
+    f.readline()
+    R = []
+    for ligne in f:
+        ligne = ligne.strip()
+        if ligne != &quot;&quot;:
+            R.append(ligne.split(&quot;,&quot;))
+    f.close()
+    return R
+
+def moyenne_colonne(nom_fichier, j):
+    T = charge(nom_fichier)
+    s = 0
+    for champs in T:
+        s = s + int(champs[j])
+    return s / len(T)
+
+def moyennes_eleves(nom_fichier):
+    d = {}
+    for champs in charge(nom_fichier):
+        d[champs[0]] = (int(champs[1]) + int(champs[2]) + int(champs[3])) / 3
+    return d</code></pre></figure><p>Séparer la lecture du fichier (<code>charge</code>) des calculs rend chaque fonction plus courte et plus facile à tester. C&#x27;est une organisation à adopter systématiquement.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Jour le plus chaud</h3><div class="md"><p>Le fichier <code>meteo.csv</code> donne une température par jour. Écrire <code>jour_extreme(nom_fichier)</code> qui renvoie le couple <code>(date la plus chaude, date la plus froide)</code>.</p><figure class="code"><div class="code-cap">Fichier meteo.csv</div><pre><code>date;temperature
+2026-01-01;4.5
+2026-01-02;6.0
+2026-01-03;7.5
+2026-01-04;3.0
+2026-01-05;-1.5
+2026-01-06;0.5
+2026-01-07;2.0
+2026-01-08;8.5
+2026-01-09;11.0
+2026-01-10;9.5
+2026-01-11;6.5
+2026-01-12;5.0
+2026-01-13;3.5
+2026-01-14;7.0</code></pre></figure><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def jour_extreme(nom_fichier):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Charge deux listes, <code>dates</code> et <code>temps</code> (en <code>float</code>), puis cherche l&#x27;indice du maximum et celui du minimum.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def jour_extreme(nom_fichier):
+    dates, temps = [], []
+    f = open(nom_fichier)
+    f.readline()
+    for ligne in f:
+        ch = ligne.strip().split(&quot;;&quot;)
+        dates.append(ch[0])
+        temps.append(float(ch[1]))
+    f.close()
+    imax, imin = 0, 0
+    for i in range(len(temps)):
+        if temps[i] &gt; temps[imax]:
+            imax = i
+        if temps[i] &lt; temps[imin]:
+            imin = i
+    return dates[imax], dates[imin]</code></pre></figure><p>Sans la conversion en <code>float</code>, on comparerait des chaînes, dans l&#x27;ordre alphabétique : <code>&quot;11.0&quot; &lt; &quot;2.0&quot;</code>, et le résultat serait faux.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Médiane</h3><div class="md"><p>Écrire <code>mediane(L)</code> qui renvoie la médiane d&#x27;une liste non vide de nombres, sans modifier <code>L</code>. Tu peux utiliser <code>sorted(L)</code>, qui renvoie une nouvelle liste triée.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def mediane(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>T = sorted(L)</code> et <code>n = len(T)</code>. Si <code>n</code> est impair, c&#x27;est <code>T[n // 2]</code> ; sinon, la moyenne de <code>T[n // 2 - 1]</code> et <code>T[n // 2]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def mediane(L):
+    T = sorted(L)
+    n = len(T)
+    if n % 2 == 1:
+        return T[n // 2]
+    return (T[n // 2 - 1] + T[n // 2]) / 2</code></pre></figure><p><code>sorted</code> crée une nouvelle liste, contrairement à <code>L.sort()</code> qui trie <code>L</code> en place : la liste reçue n&#x27;est pas modifiée, comme le demande le dernier test.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Effectifs par classes</h3><div class="md"><p>Écrire <code>effectifs(L, largeur)</code> qui renvoie le dictionnaire associant à chaque borne inférieure de classe <span class="tx">k \times \text{largeur}</span> (pour les classes non vides) le nombre de valeurs de <code>L</code> comprises dans <span class="nobr"><span class="tx">[k \times \text{largeur}, (k+1) \times \text{largeur}[</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import math
+
+def effectifs(L, largeur):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>La borne inférieure de la classe de <code>x</code> est <code>math.floor(x / largeur) * largeur</code>. Ensuite, c&#x27;est un comptage avec un dictionnaire.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def effectifs(L, largeur):
+    d = {}
+    for x in L:
+        b = math.floor(x / largeur) * largeur
+        if b in d:
+            d[b] = d[b] + 1
+        else:
+            d[b] = 1
+    return d</code></pre></figure><p><code>math.floor</code> arrondit vers <span class="nobr"><span class="tx">-\infty</span> :</span> <span class="tx">-1{,}5</span> tombe bien dans <span class="nobr"><span class="tx">[-5, 0[</span>.</span> Avec <code>int(x / largeur)</code>, qui tronque vers 0, on le rangerait à tort dans <span class="nobr"><span class="tx">[0, 5[</span>.</span> Le test <code>20</code> vérifie que la borne droite d&#x27;une classe appartient à la classe suivante.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Copier les lignes intéressantes</h3><div class="md"><p>Écrire <code>filtre(source, cible, seuil)</code> qui recopie dans le fichier <code>cible</code> l&#x27;en-tête puis les lignes du fichier <code>meteo.csv</code> dont la température est <strong>strictement</strong> supérieure à <code>seuil</code>, et renvoie le nombre de lignes de données recopiées.</p><figure class="code"><div class="code-cap">Fichier meteo.csv</div><pre><code>date;temperature
+2026-01-01;4.5
+2026-01-02;6.0
+2026-01-03;7.5
+2026-01-04;3.0
+2026-01-05;-1.5
+2026-01-06;0.5
+2026-01-07;2.0
+2026-01-08;8.5</code></pre></figure><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def filtre(source, cible, seuil):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Ouvre <code>source</code> en lecture et <code>cible</code> en écriture. Recopie l&#x27;en-tête tel quel (il contient déjà son <code>&quot;\n&quot;</code>), puis chaque ligne qui convient, telle quelle également.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def filtre(source, cible, seuil):
+    fs = open(source)
+    fc = open(cible, &quot;w&quot;)
+    fc.write(fs.readline())
+    n = 0
+    for ligne in fs:
+        ch = ligne.strip().split(&quot;;&quot;)
+        if len(ch) == 2 and float(ch[1]) &gt; seuil:
+            fc.write(ligne)
+            n = n + 1
+    fs.close()
+    fc.close()
+    return n</code></pre></figure><p>On recopie la ligne d&#x27;origine, qui contient déjà son <code>&quot;\n&quot;</code>, plutôt que de la reconstruire. Deux fichiers sont ouverts en même temps : il faut fermer les deux.</p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Mots d&#x27;un texte</h3><div class="md"><p>Écrire <code>nb_mots(nom)</code> qui renvoie le nombre total de mots du fichier <code>nom</code> (les mots sont séparés par des espaces), puis <code>mot_le_plus_long(nom)</code> qui renvoie le premier des mots les plus longs.</p><figure class="code"><div class="code-cap">Fichier texte.txt</div><pre><code>La taupe creuse des galeries
+sous la prairie humide
+et rejette la terre en taupinières</code></pre></figure><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_mots(nom):
+    pass
+
+def mot_le_plus_long(nom):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>f.read().split()</code> donne directement la liste de tous les mots du fichier : <code>split()</code> sans argument découpe selon les espaces <strong>et</strong> les fins de ligne.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def mots(nom):
+    f = open(nom)
+    M = f.read().split()
+    f.close()
+    return M
+
+def nb_mots(nom):
+    return len(mots(nom))
+
+def mot_le_plus_long(nom):
+    M = mots(nom)
+    meilleur = M[0]
+    for m in M:
+        if len(m) &gt; len(meilleur):
+            meilleur = m
+    return meilleur</code></pre></figure><p><code>read</code> charge tout le fichier : c&#x27;est très pratique pour un petit texte. Avec <code>split(&quot; &quot;)</code>, les <code>&quot;\n&quot;</code> resteraient collés aux derniers mots des lignes.</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Estimer π par le hasard</h3><div class="md"><p>On tire au hasard des points <span class="tx">(x, y)</span> dans le carré <span class="nobr"><span class="tx">[0, 1]^2</span>.</span> La proportion de points tombant dans le quart de disque <span class="tx">x^2 + y^2 \leqslant 1</span> tend vers son aire, <span class="nobr"><span class="tx">\pi / 4</span>.</span> Écrire <code>estime_pi(n)</code> qui renvoie l&#x27;estimation <span class="nobr"><span class="tx">4 \times \frac{\text{nombre de points dans le quart de disque}}{n}</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import random
+
+def estime_pi(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Dans une boucle de <code>n</code> tours : <code>x = random.random()</code>, <code>y = random.random()</code>, et un compteur si <code>x * x + y * y &lt;= 1</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import random
+
+def estime_pi(n):
+    dedans = 0
+    for k in range(n):
+        x = random.random()
+        y = random.random()
+        if x * x + y * y &lt;= 1:
+            dedans = dedans + 1
+    return 4 * dedans / n</code></pre></figure><p>L&#x27;erreur d&#x27;une telle estimation est de l&#x27;ordre de <span class="nobr"><span class="tx">1/\sqrt n</span> :</span> pour gagner une décimale, il faut cent fois plus de points. C&#x27;est une méthode lente pour calculer <span class="nobr"><span class="tx">\pi</span>,</span> mais elle s&#x27;applique à des problèmes où l&#x27;on ne sait rien calculer exactement.</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Ajouter des mesures</h3><div class="md"><p>Écrire <code>ajoute_mesure(nom, date, valeur)</code> qui ajoute la ligne <code>date;valeur</code> à la fin du fichier <code>nom</code>, sans effacer son contenu, puis <code>nb_mesures(nom)</code> qui renvoie le nombre de lignes de données (en-tête exclu).</p><figure class="code"><div class="code-cap">Fichier journal.csv</div><pre><code>date;valeur
+2026-01-01;12</code></pre></figure><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def ajoute_mesure(nom, date, valeur):
+    pass
+
+def nb_mesures(nom):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Le mode <code>&quot;a&quot;</code> (<em>append</em>) écrit à la suite du contenu existant. N&#x27;oublie ni la conversion <code>str(valeur)</code>, ni le <code>&quot;\n&quot;</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def ajoute_mesure(nom, date, valeur):
+    f = open(nom, &quot;a&quot;)
+    f.write(date + &quot;;&quot; + str(valeur) + &quot;\n&quot;)
+    f.close()
+
+def nb_mesures(nom):
+    f = open(nom)
+    n = len(f.readlines()) - 1
+    f.close()
+    return n</code></pre></figure><p>C&#x27;est ainsi qu&#x27;un programme tient un journal : chaque exécution ajoute des lignes sans détruire les anciennes. Le mode <code>&quot;w&quot;</code> effacerait tout le journal à chaque ajout.</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Moyenne mobile</h3><div class="md"><p>Pour lisser une série bruitée, on remplace chaque valeur par la moyenne des <code>k</code> valeurs consécutives qui commencent à cette position. Écrire <code>moyenne_mobile(L, k)</code> qui renvoie la liste de ces moyennes (de longueur <span class="nobr"><span class="tx">n - k + 1</span>),</span> avec un coût linéaire en <span class="nobr"><span class="tx">n</span>,</span> quel que soit <span class="nobr"><span class="tx">k</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def moyenne_mobile(L, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Calcule la somme <code>s</code> des <code>k</code> premières valeurs. Pour passer de la fenêtre commençant en <code>i</code> à celle commençant en <code>i + 1</code>, il suffit de retirer <code>L[i]</code> et d&#x27;ajouter <code>L[i + k]</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Recalculer chaque somme avec une boucle de <code>k</code> tours coûterait <span class="tx">(n - k + 1) k</span> opérations, soit environ <span class="tx">5 \times 10^8</span> pour le grand test : trop lent. Avec la fenêtre glissante, chaque décalage coûte deux opérations.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def moyenne_mobile(L, k):
+    s = 0
+    for i in range(k):
+        s = s + L[i]
+    R = [s / k]
+    for i in range(len(L) - k):
+        s = s - L[i] + L[i + k]
+        R.append(s / k)
+    return R</code></pre></figure><p>C&#x27;est la technique de la <strong>fenêtre glissante</strong> : on met à jour la somme au lieu de la recalculer. Ce qui se conserve : avant d&#x27;ajouter la moyenne suivante, <code>s</code> est la somme de <code>L[i + 1], …, L[i + k]</code>.</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Droite de régression</h3><div class="md"><p>Pour des mesures <span class="nobr"><span class="tx">(x_i, y_i)</span>,</span> la droite des moindres carrés <span class="tx">y = ax + b</span> a pour coefficients <span class="tx d">a = \frac{\sum (x_i - \bar x)(y_i - \bar y)}{\sum (x_i - \bar x)^2}, \qquad b = \bar y - a \bar x.</span> Écrire <code>regression(X, Y)</code> qui renvoie le couple <code>(a, b)</code>, puis <code>prediction(X, Y, x)</code> qui renvoie la valeur prédite en <code>x</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def regression(X, Y):
+    pass
+
+def prediction(X, Y, x):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Calcule d&#x27;abord les moyennes <span class="tx">\bar x</span> et <span class="nobr"><span class="tx">\bar y</span>,</span> puis les deux sommes dans une même boucle sur <code>i</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour <code>prediction</code>, réutilise <code>regression</code> : <code>a, b = regression(X, Y)</code>, puis <code>a * x + b</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def moyenne(L):
+    s = 0
+    for v in L:
+        s = s + v
+    return s / len(L)
+
+def regression(X, Y):
+    mx, my = moyenne(X), moyenne(Y)
+    num, den = 0, 0
+    for i in range(len(X)):
+        num = num + (X[i] - mx) * (Y[i] - my)
+        den = den + (X[i] - mx) ** 2
+    a = num / den
+    return a, my - a * mx
+
+def prediction(X, Y, x):
+    a, b = regression(X, Y)
+    return a * x + b</code></pre></figure><p>C&#x27;est la régression linéaire utilisée en TP de physique-chimie pour exploiter des mesures. La formule n&#x27;a de sens que si les <span class="tx">x_i</span> ne sont pas tous égaux (sinon <code>den</code> est nul).</p></div></details></article><article class="exo" id="ex18"><div class="exo-h"><span class="exo-n">Exercice 18</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Données manquantes</h3><div class="md"><p>Dans le fichier <code>releves.csv</code>, certaines mesures manquent : le champ est vide. Écrire <code>moyenne_valide(nom)</code> qui renvoie la moyenne des mesures présentes, et <code>nb_manquantes(nom)</code> qui compte les lignes de données dont la mesure manque.</p><figure class="code"><div class="code-cap">Fichier releves.csv</div><pre><code>date;mesure
+2026-02-01;12.0
+2026-02-02;
+2026-02-03;15.5
+2026-02-04;
+2026-02-05;9.0
+2026-02-06;14.5</code></pre></figure><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def moyenne_valide(nom):
+    pass
+
+def nb_manquantes(nom):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Écris une fonction de lecture qui renvoie la liste des champs « mesure » (des chaînes), puis deux fonctions de calcul qui l&#x27;utilisent.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Après <code>strip()</code> et <code>split(&quot;;&quot;)</code>, une mesure manquante donne le champ <code>&quot;&quot;</code>. Teste-le avant de convertir : <code>float(&quot;&quot;)</code> provoque une <code>ValueError</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def lecture(nom):
+    f = open(nom)
+    f.readline()
+    M = []
+    for ligne in f:
+        ch = ligne.strip().split(&quot;;&quot;)
+        if len(ch) == 2:
+            M.append(ch[1])
+    f.close()
+    return M
+
+def moyenne_valide(nom):
+    V = [float(m) for m in lecture(nom) if m != &quot;&quot;]
+    return sum(V) / len(V)
+
+def nb_manquantes(nom):
+    return len([m for m in lecture(nom) if m == &quot;&quot;])</code></pre></figure><p>Les vraies données sont rarement parfaites : il faut décider explicitement quoi faire des valeurs manquantes (les ignorer, les compter, les remplacer) et l&#x27;écrire dans la spécification.</p></div></details></article><article class="exo" id="ex19"><div class="exo-h"><span class="exo-n">Exercice 19</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Associer deux fichiers</h3><div class="md"><p>Le fichier <code>eleves.csv</code> associe à chaque numéro d&#x27;élève son nom, et <code>resultats.csv</code> associe à chaque numéro une note. Écrire <code>bulletin(f1, f2)</code> qui renvoie la liste des couples <code>(nom, note)</code> dans l&#x27;ordre de <code>resultats.csv</code>, en ignorant les numéros inconnus. Le coût doit être linéaire en le nombre total de lignes.</p><figure class="code"><div class="code-cap">Fichier eleves.csv</div><pre><code>numero;nom
+101;Léa
+102;Hugo
+103;Inès
+104;Noah</code></pre></figure><figure class="code"><div class="code-cap">Fichier resultats.csv</div><pre><code>numero;note
+103;17
+101;12
+999;5
+104;9</code></pre></figure><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def bulletin(f1, f2):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Charge le premier fichier dans un dictionnaire numéro → nom. Puis, pour chaque ligne du second, cherche le numéro dans le dictionnaire.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Les numéros lus sont des chaînes dans les deux fichiers : tu peux les garder comme chaînes pour les clés. Seule la note doit être convertie en <code>int</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def bulletin(f1, f2):
+    noms = {}
+    f = open(f1)
+    f.readline()
+    for ligne in f:
+        ch = ligne.strip().split(&quot;;&quot;)
+        noms[ch[0]] = ch[1]
+    f.close()
+    R = []
+    f = open(f2)
+    f.readline()
+    for ligne in f:
+        ch = ligne.strip().split(&quot;;&quot;)
+        if ch[0] in noms:
+            R.append((noms[ch[0]], int(ch[1])))
+    f.close()
+    return R</code></pre></figure><p>C&#x27;est une <strong>jointure</strong> : on associe les lignes de deux tables qui partagent une valeur (le numéro). Pour chaque résultat, chercher le numéro par une boucle sur toutes les lignes du premier fichier serait quadratique ; le dictionnaire rend chaque recherche constante. En deuxième année, le langage SQL fera ce travail avec <code>JOIN</code>.</p></div></details></article><article class="exo" id="ex20"><div class="exo-h"><span class="exo-n">Exercice 20</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Quartiles et valeurs aberrantes</h3><div class="md"><p>On définit ici le premier quartile <span class="tx">Q_1</span> comme la médiane des valeurs <strong>strictement inférieures</strong> à la médiane, et <span class="tx">Q_3</span> comme la médiane des valeurs <strong>strictement supérieures</strong> (convention simplifiée). L&#x27;écart interquartile est <span class="nobr"><span class="tx">E = Q_3 - Q_1</span>.</span> Une valeur est dite <strong>aberrante</strong> si elle est en dehors de <span class="nobr"><span class="tx">[Q_1 - 1{,}5E, Q_3 + 1{,}5E]</span>.</span> Écrire <code>quartiles(L)</code> qui renvoie <code>(Q1, Q3)</code>, puis <code>aberrantes(L)</code> qui renvoie la liste triée des valeurs aberrantes.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def mediane(L):
+    T = sorted(L)
+    n = len(T)
+    if n % 2 == 1:
+        return T[n // 2]
+    return (T[n // 2 - 1] + T[n // 2]) / 2
+
+def quartiles(L):
+    pass
+
+def aberrantes(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Calcule <code>m = mediane(L)</code>, puis les deux sous-listes <code>[x for x in L if x &lt; m]</code> et <code>[x for x in L if x &gt; m]</code>, et leurs médianes.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour <code>[1, 2, …, 8]</code>, la médiane est 4,5 : les valeurs inférieures sont 1, 2, 3, 4, de médiane 2,5. Une valeur est aberrante si <code>x &lt; q1 - 1.5 * e</code> ou <code>x &gt; q3 + 1.5 * e</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def mediane(L):
+    T = sorted(L)
+    n = len(T)
+    if n % 2 == 1:
+        return T[n // 2]
+    return (T[n // 2 - 1] + T[n // 2]) / 2
+
+def quartiles(L):
+    m = mediane(L)
+    q1 = mediane([x for x in L if x &lt; m])
+    q3 = mediane([x for x in L if x &gt; m])
+    return q1, q3
+
+def aberrantes(L):
+    q1, q3 = quartiles(L)
+    e = q3 - q1
+    return sorted([x for x in L if x &lt; q1 - 1.5 * e or x &gt; q3 + 1.5 * e])</code></pre></figure><p>Les quartiles résistent aux valeurs extrêmes, contrairement à la moyenne et à l&#x27;écart-type : c&#x27;est ce qui permet de détecter des mesures aberrantes (une erreur de saisie, un capteur défaillant). Plusieurs conventions existent pour les quartiles ; l&#x27;important est d&#x27;en fixer une et de s&#x27;y tenir.</p></div></details></article><article class="exo" id="ex21"><div class="exo-h"><span class="exo-n">Exercice 21</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Histogramme en texte</h3><div class="md"><p>Écrire <code>histogramme(L, largeur)</code> qui <strong>affiche</strong>, pour chaque classe de la plus petite à la plus grande classe non vide (y compris les classes vides intermédiaires), une ligne de la forme <code>[a, b[ ###</code> avec un <code>#</code> par valeur. Les bornes sont affichées comme des entiers.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>import math
+
+def histogramme(L, largeur):
+    pass
+
+histogramme([4.5, 6.0, 7.5, 3.0, -1.5, 0.5, 2.0, 8.5, 11.0, 9.5, 6.5, 5.0, 3.5, 7.0], 5)</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Compte les effectifs dans un dictionnaire indexé par le numéro de classe <span class="nobr"><span class="tx">k = \lfloor x / \ell \rfloor</span>.</span> La plus petite et la plus grande classe sont le minimum et le maximum des clés.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Parcours tous les <code>k</code> entre la plus petite et la plus grande clé, et affiche <code>&quot;[&quot; + str(k * largeur) + &quot;, &quot; + str((k + 1) * largeur) + &quot;[ &quot; + &quot;#&quot; * effectif</code>, avec un effectif 0 pour les classes absentes du dictionnaire.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>import math
+
+def histogramme(L, largeur):
+    d = {}
+    for x in L:
+        k = math.floor(x / largeur)
+        if k in d:
+            d[k] = d[k] + 1
+        else:
+            d[k] = 1
+    kmin, kmax = min(d), max(d)
+    for k in range(kmin, kmax + 1):
+        e = 0
+        if k in d:
+            e = d[k]
+        print(&quot;[&quot; + str(k * largeur) + &quot;, &quot; + str((k + 1) * largeur) + &quot;[ &quot; + &quot;#&quot; * e)
+
+histogramme([4.5, 6.0, 7.5, 3.0, -1.5, 0.5, 2.0, 8.5, 11.0, 9.5, 6.5, 5.0, 3.5, 7.0], 5)</code></pre></figure><p>On indexe par le numéro de classe <code>k</code>, un entier, plutôt que par la borne : les bornes se calculent à l&#x27;affichage, et <code>range(kmin, kmax + 1)</code> parcourt toutes les classes, vides comprises. <code>min(d)</code> et <code>max(d)</code> portent sur les clés du dictionnaire. La version graphique s&#x27;obtient avec <code>plt.bar</code> ou directement <code>plt.hist</code>.</p></div></details></article></section>
+    <nav class="pn"><a href="../boucles-imbriquees-et-complexite-quadratique/"><small>← Chapitre précédent</small>Boucles imbriquées et complexité quadratique</a><a class="nx" href="../algorithmes-dichotomiques/"><small>Chapitre suivant →</small>Algorithmes dichotomiques</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/" aria-current="page">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

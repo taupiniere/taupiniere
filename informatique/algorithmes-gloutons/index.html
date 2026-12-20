@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithmes gloutons : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Algorithmes gloutons. Construire une solution pas à pas en faisant à chaque étape le choix qui semble le meilleur : rendu de monnaie, sélection d&#x27;activités, allocation de salles ; prouver qu&#x27;un glouton est optimal, ou trouver un contre-exemple. Cours complet avec démonstrations, 19…">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/algorithmes-gloutons/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Algorithmes gloutons : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Algorithmes gloutons. Construire une solution pas à pas en faisant à chaque étape le choix qui semble le meilleur : rendu de monnaie, sélection d&#x27;activités, allocation de salles ; prouver qu&#x27;un glouton est optimal, ou trouver un contre-exemple. Cours complet avec démonstrations, 19…"><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/algorithmes-gloutons/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Algorithmes gloutons", "description": "Construire une solution pas à pas en faisant à chaque étape le choix qui semble le meilleur : rendu de monnaie, sélection d'activités, allocation de salles ; prouver qu'un glouton est optimal, ou trouver un contre-exemple.", "url": "https://taupiniere.github.io/taupiniere/informatique/algorithmes-gloutons/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Algorithmes gloutons", "item": "https://taupiniere.github.io/taupiniere/informatique/algorithmes-gloutons/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.gloutons">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Le principe glouton</a><a href="#p2"><span>2</span>Rendu de monnaie</a><a href="#p3"><span>3</span>Sélection d&#x27;activités</a><a href="#p4"><span>4</span>Allocation de salles</a><a href="#p5"><span>5</span>Quand le glouton échoue</a><a href="#p6"><span>6</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 8</div>
+    <h1>Algorithmes gloutons</h1>
+    <p class="desc">Construire une solution pas à pas en faisant à chaque étape le choix qui semble le meilleur : rendu de monnaie, sélection d&#x27;activités, allocation de salles ; prouver qu&#x27;un glouton est optimal, ou trouver un contre-exemple.</p>
+    <a class="app" href="../#ch.gloutons"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Le principe glouton</h2><p>Beaucoup de problèmes demandent de trouver la <strong>meilleure</strong> solution parmi un très grand nombre de solutions possibles : rendre la monnaie avec le moins de pièces, placer le plus de réunions possible dans une salle, remplir un sac avec les objets les plus précieux. Essayer toutes les possibilités (chapitre sur la récursivité) coûte souvent <span class="tx">2^n</span> ou <span class="nobr"><span class="tx">n!</span> :</span> c&#x27;est impraticable.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Algorithme glouton</span></div><div class="md"><p>Un algorithme <strong>glouton</strong> construit une solution pas à pas : à chaque étape, il fait le choix qui paraît le meilleur <strong>sur le moment</strong>, selon un critère simple, et ne revient jamais sur ce choix.</p></div></div><p>La plupart des gloutons suivent le même schéma :</p><ol><li>trier les éléments selon un critère bien choisi ;</li><li>les parcourir dans cet ordre, et prendre chaque élément s&#x27;il est compatible avec ceux déjà pris.</li></ol><p>Le coût est dominé par le tri : <span class="nobr"><span class="tx">O(n \log n)</span>,</span> très loin de <span class="nobr"><span class="tx">2^n</span>.</span> Mais un glouton ne donne pas toujours la meilleure solution : il faut soit <strong>démontrer</strong> qu&#x27;il est optimal pour le problème étudié, soit accepter une solution seulement approchée.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Trier selon un critère</span></div><div class="md"><p><code>sorted(L, key=f)</code> renvoie une nouvelle liste contenant les éléments de <code>L</code> triés selon les valeurs <code>f(x)</code> croissantes ; <code>L.sort(key=f)</code> trie <code>L</code> en place. On ajoute <code>reverse=True</code> pour l&#x27;ordre décroissant. Le critère est souvent une petite fonction écrite avec <code>lambda</code> : <code>lambda a: a[1]</code> est la fonction qui à <code>a</code> associe <code>a[1]</code>.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Trier des activités selon différents critères</div><pre><code>activites = [(&quot;maths&quot;, 8, 10), (&quot;info&quot;, 9, 11), (&quot;sport&quot;, 13, 15), (&quot;anglais&quot;, 10, 11)]
+
+print(sorted(activites, key=lambda a: a[2]))
+print(sorted(activites, key=lambda a: a[2] - a[1]))
+print(sorted(activites, key=lambda a: a[1], reverse=True))</code></pre></figure><p>Quand deux éléments ont la même valeur du critère, le tri de Python les laisse dans leur ordre de départ : on dit qu&#x27;il est <strong>stable</strong>.</p></section><section class="part" id="p2"><h2><span class="n">2</span>Rendu de monnaie</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Problème du rendu de monnaie</span></div><div class="md"><p>On dispose de pièces de valeurs <span class="nobr"><span class="tx">c_1 &gt; c_2 &gt; \dots &gt; c_k = 1</span>,</span> en quantité illimitée. On veut rendre une somme <span class="tx">s</span> avec <strong>le moins de pièces possible</strong>.</p></div></div><p>L&#x27;algorithme glouton, celui qu&#x27;utilisent naturellement les commerçants, rend à chaque étape la plus grande pièce possible :</p><figure class="code"><pre><code>def rendu_glouton(s, pieces):
+    &quot;&quot;&quot;pieces est triée dans l&#x27;ordre décroissant ; renvoie la liste des pièces rendues.&quot;&quot;&quot;
+    rendu = []
+    for p in pieces:
+        while s &gt;= p:
+            rendu.append(p)
+            s = s - p
+    return rendu</code></pre></figure><figure class="code"><div class="code-cap">Exemple à exécuter : Rendre la monnaie</div><pre><code>def rendu_glouton(s, pieces):
+    rendu = []
+    for p in pieces:
+        while s &gt;= p:
+            rendu.append(p)
+            s = s - p
+    return rendu
+
+euros = [500, 200, 100, 50, 20, 10, 5, 2, 1]
+print(rendu_glouton(388, euros))
+print(rendu_glouton(6, [4, 3, 1]))</code></pre></figure><p>Pour les euros, le glouton donne toujours le nombre minimal de pièces et billets : on dit que le système est <strong>canonique</strong>. Mais ce n&#x27;est pas vrai pour n&#x27;importe quel système de pièces.</p><div class="blk side"><div class="tag"><b>Exemple</b> <span class="tt">Un glouton qui se trompe</span></div><div class="md"><p>Avec des pièces de 4, 3 et 1, pour rendre 6, le glouton prend 4, puis 1, puis 1 : trois pièces. Or <span class="tx">6 = 3 + 3</span> n&#x27;en demande que deux. Le premier choix, qui semblait le meilleur, empêche d&#x27;atteindre la solution optimale.</p></div></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Le système 1, 2, 5, 10 est canonique</span></div><div class="md"><p>Pour les pièces 10, 5, 2, 1, l&#x27;algorithme glouton rend toujours le nombre minimal de pièces. Il en va de même pour le système complet des euros.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Dans une solution optimale, les petites pièces ne peuvent pas « s&#x27;accumuler » : leur total reste plus petit que la pièce suivante, donc il faut prendre autant de grosses pièces que possible, exactement comme le glouton.</p><p><strong>Ce qu&#x27;une solution optimale ne contient pas.</strong> Considérons une solution avec le moins de pièces possible. Elle ne contient pas deux pièces de 1 (on les remplacerait par une de 2), ni trois pièces de 2 (remplacées par 5 et 1), ni deux de 2 avec une de 1 (remplacées par 5), ni deux de 5 (remplacées par 10) : chaque remplacement diminue le nombre de pièces.</p><p><strong>Conséquence.</strong> Les pièces de 1, 2 et 5 d&#x27;une solution optimale totalisent au plus <span class="nobr"><span class="tx">5 + 2 + 2 = 9</span>.</span> Le nombre de pièces de 10 vaut donc exactement <span class="nobr"><span class="tx">\lfloor s / 10 \rfloor</span> :</span> avec une pièce de 10 de moins, les petites pièces devraient totaliser au moins 10. De même, parmi les pièces de 1 et 2, le total est au plus <span class="nobr"><span class="tx">2 + 2 = 4 &lt; 5</span>,</span> donc le nombre de pièces de 5 est celui que choisit le glouton, et ainsi de suite.</p><p><strong>Conclusion.</strong> La solution optimale fait à chaque étape le même choix que le glouton : c&#x27;est la solution gloutonne.</p></div></details><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Montrer qu&#x27;un glouton n&#x27;est pas optimal</span></div><div class="md"><p>Il suffit d&#x27;<strong>un</strong> contre-exemple : une entrée pour laquelle on connaît une solution meilleure que celle du glouton. Pour le trouver, on peut comparer le glouton à une recherche exhaustive sur toutes les petites entrées.</p></div></div></section><section class="part" id="p3"><h2><span class="n">3</span>Sélection d&#x27;activités</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Problème de la sélection d&#x27;activités</span></div><div class="md"><p>On dispose d&#x27;une salle et d&#x27;une liste d&#x27;activités, chacune donnée par son heure de début <span class="tx">d</span> et son heure de fin <span class="nobr"><span class="tx">f</span>,</span> avec <span class="nobr"><span class="tx">d &lt; f</span>.</span> Deux activités sont <strong>compatibles</strong> si elles ne se chevauchent pas : l&#x27;une se termine avant que l&#x27;autre commence (<span class="tx">f_1 \leqslant d_2</span> ou <span class="nobr"><span class="tx">f_2 \leqslant d_1</span>).</span> On veut choisir <strong>le plus grand nombre</strong> d&#x27;activités deux à deux compatibles.</p></div></div><p>Plusieurs critères gloutons viennent à l&#x27;esprit : prendre d&#x27;abord les activités qui commencent le plus tôt, ou les plus courtes. Aucun des deux ne fonctionne (voir les exercices). Le bon critère est de prendre d&#x27;abord celles qui <strong>se terminent le plus tôt</strong> : elles laissent le plus de temps libre pour la suite.</p><figure class="code"><pre><code>def selection(activites):
+    &quot;&quot;&quot;activites : liste de couples (debut, fin).&quot;&quot;&quot;
+    choisies = []
+    fin_derniere = None
+    for d, f in sorted(activites, key=lambda a: a[1]):
+        if fin_derniere is None or d &gt;= fin_derniere:
+            choisies.append((d, f))
+            fin_derniere = f
+    return choisies</code></pre></figure><p>Comme les activités sont parcourues par fin croissante, il suffit de comparer chaque activité à la <strong>dernière</strong> activité choisie.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Sélectionner des activités</div><pre><code>def selection(activites):
+    choisies = []
+    fin_derniere = None
+    for d, f in sorted(activites, key=lambda a: a[1]):
+        if fin_derniere is None or d &gt;= fin_derniere:
+            choisies.append((d, f))
+            fin_derniere = f
+    return choisies
+
+A = [(8, 10), (9, 12), (10, 11), (11, 13), (12, 14), (8, 9), (13, 15)]
+print(selection(A))</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Optimalité du glouton par fin croissante</span></div><div class="md"><p>L&#x27;algorithme qui parcourt les activités par heure de fin croissante, en prenant chacune si elle est compatible avec la dernière choisie, renvoie un nombre maximal d&#x27;activités deux à deux compatibles. Son coût est en <span class="tx">O(n \log n)</span> (le tri) plus <span class="tx">O(n)</span> (le parcours).</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Le glouton « reste en avance » : sa <span class="tx">i</span>-ième activité se termine au plus tard en même temps que la <span class="tx">i</span>-ième activité de n&#x27;importe quelle autre solution. Il a donc toujours au moins autant de place pour la suite.</p><p><strong>Notations.</strong> Soit <span class="tx">g_1, \dots, g_k</span> les activités choisies par le glouton, dans l&#x27;ordre où il les choisit (fins croissantes), et <span class="tx">o_1, \dots, o_m</span> une solution optimale, rangée par fins croissantes. Comme ses activités sont compatibles, chaque <span class="tx">o_{i+1}</span> commence après la fin de <span class="nobr"><span class="tx">o_i</span>.</span> On note <span class="tx">f(a)</span> la fin d&#x27;une activité <span class="nobr"><span class="tx">a</span>.</span></p><p><strong>Le glouton reste en avance.</strong> Montrons par récurrence que <span class="tx">f(g_i) \leqslant f(o_i)</span> pour <span class="nobr"><span class="tx">i \leqslant \min(k, m)</span>.</span> Pour <span class="nobr"><span class="tx">i = 1</span> :</span> <span class="tx">g_1</span> est l&#x27;activité qui se termine le plus tôt de toutes, donc <span class="nobr"><span class="tx">f(g_1) \leqslant f(o_1)</span>.</span> Supposons <span class="nobr"><span class="tx">f(g_i) \leqslant f(o_i)</span>.</span> L&#x27;activité <span class="tx">o_{i+1}</span> commence après <span class="nobr"><span class="tx">f(o_i) \geqslant f(g_i)</span> :</span> elle est compatible avec <span class="nobr"><span class="tx">g_i</span>.</span> Le glouton choisit, parmi les activités qui commencent après <span class="nobr"><span class="tx">f(g_i)</span>,</span> celle qui se termine le plus tôt ; donc <span class="nobr"><span class="tx">f(g_{i+1}) \leqslant f(o_{i+1})</span>.</span></p><p><strong>Conclusion.</strong> Si l&#x27;on avait <span class="nobr"><span class="tx">m &gt; k</span>,</span> l&#x27;activité <span class="tx">o_{k+1}</span> commencerait après <span class="nobr"><span class="tx">f(o_k) \geqslant f(g_k)</span> :</span> elle serait compatible avec la dernière activité du glouton, qui l&#x27;aurait donc prise, et aurait choisi au moins <span class="tx">k + 1</span> activités. C&#x27;est absurde : <span class="nobr"><span class="tx">k \geqslant m</span>,</span> et la solution gloutonne est optimale.</p></div></details></section><section class="part" id="p4"><h2><span class="n">4</span>Allocation de salles</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Problème de l&#x27;allocation de salles</span></div><div class="md"><p>On doit placer <strong>tous</strong> les cours d&#x27;une liste, donnés par leurs horaires <code>(debut, fin)</code>, dans des salles, sans que deux cours d&#x27;une même salle se chevauchent. On veut utiliser <strong>le moins de salles possible</strong>.</p></div></div><p>Le glouton parcourt les cours par heure de <strong>début</strong> croissante, et place chaque cours dans une salle déjà ouverte qui est libre à son heure de début ; s&#x27;il n&#x27;y en a pas, il ouvre une nouvelle salle.</p><figure class="code"><pre><code>def allocation(cours):
+    &quot;&quot;&quot;Renvoie le nombre de salles utilisées par le glouton.&quot;&quot;&quot;
+    fins = []          # fins[j] : heure à laquelle la salle j se libère
+    for d, f in sorted(cours):
+        place = False
+        for j in range(len(fins)):
+            if not place and fins[j] &lt;= d:
+                fins[j] = f
+                place = True
+        if not place:
+            fins.append(f)
+    return len(fins)</code></pre></figure><p><code>sorted(cours)</code> trie les couples par leur premier élément, l&#x27;heure de début (puis par heure de fin en cas d&#x27;égalité).</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Optimalité de l&#x27;allocation gloutonne</span></div><div class="md"><p>Notons <span class="tx">p</span> le plus grand nombre de cours qui ont lieu en même temps à un instant donné. Toute répartition utilise au moins <span class="tx">p</span> salles, et le glouton en utilise exactement <span class="nobr"><span class="tx">p</span> :</span> il est optimal.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Le glouton n&#x27;ouvre une nouvelle salle que lorsque toutes les salles ouvertes sont occupées à cet instant : il y a alors réellement autant de cours simultanés que de salles.</p><p><strong>Au moins <span class="tx">p</span> salles.</strong> À l&#x27;instant où <span class="tx">p</span> cours ont lieu en même temps, ils doivent être dans <span class="tx">p</span> salles différentes.</p><p><strong>Le glouton en utilise au plus <span class="nobr"><span class="tx">p</span>.</span></strong> Supposons que le glouton ouvre une salle numéro <span class="tx">j + 1</span> pour placer un cours <span class="tx">c</span> qui commence à l&#x27;instant <span class="nobr"><span class="tx">t</span>.</span> Les <span class="tx">j</span> salles déjà ouvertes sont occupées à l&#x27;instant <span class="nobr"><span class="tx">t</span> :</span> chacune contient un cours qui a commencé avant <span class="tx">t</span> (les cours sont parcourus par début croissant) et se termine après <span class="nobr"><span class="tx">t</span>.</span> Avec <span class="nobr"><span class="tx">c</span>,</span> cela fait <span class="tx">j + 1</span> cours qui ont lieu à l&#x27;instant <span class="nobr"><span class="tx">t</span> :</span> donc <span class="nobr"><span class="tx">j + 1 \leqslant p</span>.</span></p><p><strong>Conclusion.</strong> Le glouton utilise exactement <span class="tx">p</span> salles, le minimum possible.</p></div></details><p>Le nombre <span class="tx">p</span> se calcule directement en parcourant les <strong>événements</strong> (débuts et fins de cours) dans l&#x27;ordre chronologique, avec un compteur de cours en cours : <span class="tx">+1</span> à chaque début, <span class="tx">-1</span> à chaque fin. Quand une fin et un début ont lieu au même instant, on traite la fin d&#x27;abord, car une salle libérée à 10 h peut accueillir un cours qui commence à 10 h.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Compter les salles nécessaires</div><pre><code>def nb_salles(cours):
+    evenements = []
+    for d, f in cours:
+        evenements.append((d, 1))
+        evenements.append((f, -1))
+    evenements.sort()          # à égalité d&#x27;horaire, -1 (fin) passe avant 1 (début)
+    en_cours, maxi = 0, 0
+    for t, e in evenements:
+        en_cours = en_cours + e
+        if en_cours &gt; maxi:
+            maxi = en_cours
+    return maxi
+
+C = [(8, 10), (9, 12), (10, 11), (11, 13), (12, 14), (8, 9)]
+print(nb_salles(C), &quot;salles&quot;)</code></pre></figure></section><section class="part" id="p5"><h2><span class="n">5</span>Quand le glouton échoue</h2><p>Le glouton n&#x27;est optimal que pour certains problèmes, et avec le bon critère. Pour beaucoup d&#x27;autres, il donne seulement une solution <strong>approchée</strong>, rapidement.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Problème du sac à dos</span></div><div class="md"><p>On dispose d&#x27;objets, chacun ayant une valeur <span class="tx">v</span> et un poids <span class="nobr"><span class="tx">w</span>,</span> et d&#x27;un sac qui supporte un poids total <span class="nobr"><span class="tx">P</span>.</span> On veut choisir des objets de poids total au plus <span class="tx">P</span> et de valeur totale <strong>maximale</strong>.</p></div></div><p>Le critère glouton naturel est le <strong>rapport valeur / poids</strong> : on prend d&#x27;abord les objets qui rapportent le plus par kilogramme.</p><div class="blk side"><div class="tag"><b>Exemple</b> <span class="tt">Le glouton n&#x27;est pas optimal pour le sac à dos</span></div><div class="md"><p>Objets <span class="nobr"><span class="tx">(v, w)</span> :</span> <span class="nobr"><span class="tx">(60, 10)</span>,</span> <span class="nobr"><span class="tx">(100, 20)</span>,</span> <span class="nobr"><span class="tx">(120, 30)</span>,</span> avec <span class="nobr"><span class="tx">P = 50</span>.</span> Les rapports sont 6, 5 et 4 : le glouton prend les deux premiers (valeur 160, poids 30), puis le troisième ne rentre plus. Or les deux derniers objets ensemble pèsent 50 et valent 220.</p></div></div><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Le sac à dos fractionnaire</span></div><div class="md"><p>Si l&#x27;on peut prendre une <strong>fraction</strong> d&#x27;objet (des liquides, de la poudre), le glouton par rapport valeur/poids devient optimal : on remplit avec les objets les plus rentables, et on complète avec une fraction du suivant. Dans l&#x27;exemple, on obtient <span class="nobr"><span class="tx">60 + 100 + \frac{20}{30} \times 120 = 240</span>.</span></p></div></div><p>Le problème du <strong>voyageur de commerce</strong> (visiter <span class="tx">n</span> villes et revenir au départ par le plus court circuit) est un autre exemple : le glouton du <strong>plus proche voisin</strong> (aller toujours à la ville non visitée la plus proche) donne vite un circuit, mais il peut être bien plus long que le meilleur. Pour ces problèmes, on obtient la solution exacte par <strong>programmation dynamique</strong> (deuxième année) quand la taille le permet, ou par recherche exhaustive pour de très petites tailles.</p><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Un glouton n&#x27;est pas optimal par défaut</span></div><div class="md"><p>Devant un algorithme glouton, se poser systématiquement la question : est-il optimal ? Si oui, il faut le démontrer (souvent par un argument « le glouton reste en avance » ou par échange). Sinon, il suffit d&#x27;exhiber un contre-exemple, si possible petit.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Comparer le glouton à la recherche exhaustive</div><pre><code>def sac_glouton(objets, P):
+    valeur, poids = 0, 0
+    for v, w in sorted(objets, key=lambda o: o[0] / o[1], reverse=True):
+        if poids + w &lt;= P:
+            valeur, poids = valeur + v, poids + w
+    return valeur
+
+def sous_listes(L, i):
+    if i == len(L):
+        return [[]]
+    R = sous_listes(L, i + 1)
+    return R + [[L[i]] + S for S in R]
+
+def sac_exhaustif(objets, P):
+    meilleur = 0
+    for S in sous_listes(objets, 0):
+        if sum(w for v, w in S) &lt;= P:
+            meilleur = max(meilleur, sum(v for v, w in S))
+    return meilleur
+
+objets = [(60, 10), (100, 20), (120, 30)]
+print(&quot;glouton :&quot;, sac_glouton(objets, 50), &quot; exhaustif :&quot;, sac_exhaustif(objets, 50))</code></pre></figure></section><section class="part" id="p6"><h2><span class="n">6</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Glouton</td><td>choix localement le meilleur à chaque étape, jamais remis en cause</td></tr><tr><td>Schéma</td><td>trier selon un critère, puis prendre chaque élément compatible</td></tr><tr><td>Coût</td><td><span class="tx">O(n \log n)</span> en général (le tri)</td></tr><tr><td><code>sorted(L, key=f)</code></td><td>tri selon les valeurs <code>f(x)</code> ; <code>reverse=True</code> pour décroissant ; tri stable</td></tr><tr><td>Rendu de monnaie</td><td>plus grande pièce possible ; optimal pour les euros, pas pour 4, 3, 1 (rendre 6)</td></tr><tr><td>Sélection d&#x27;activités</td><td>par <strong>fin</strong> croissante, comparer à la dernière choisie ; optimal</td></tr><tr><td>Preuve</td><td>« le glouton reste en avance » : <span class="tx">f(g_i) \leqslant f(o_i)</span></td></tr><tr><td>Allocation de salles</td><td>par <strong>début</strong> croissant, salle libre ou nouvelle salle ; optimal : <span class="tx">p</span> salles</td></tr><tr><td><span class="tx">p</span></td><td>nombre maximal de cours simultanés (événements triés, fins avant débuts)</td></tr><tr><td>Sac à dos</td><td>glouton valeur/poids non optimal ; optimal en version fractionnaire</td></tr><tr><td>Non-optimalité</td><td>un seul contre-exemple suffit</td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">19 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Rendre la monnaie</h3><div class="md"><p>Écrire <code>rendu_glouton(s, pieces)</code> qui renvoie la liste des pièces rendues par l&#x27;algorithme glouton pour la somme entière <code>s</code>, la liste <code>pieces</code> étant triée dans l&#x27;ordre <strong>décroissant</strong> et contenant 1.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def rendu_glouton(s, pieces):
+    rendu = []
+    return rendu</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour chaque pièce <code>p</code>, dans l&#x27;ordre, tant que <code>s &gt;= p</code> : ajouter <code>p</code> au rendu et retirer <code>p</code> de <code>s</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def rendu_glouton(s, pieces):
+    rendu = []
+    for p in pieces:
+        while s &gt;= p:
+            rendu.append(p)
+            s = s - p
+    return rendu</code></pre></figure><p>Le quatrième test montre que le glouton n&#x27;est pas toujours optimal : <code>[3, 3]</code> suffisait.</p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Compter les pièces sans boucle intérieure</h3><div class="md"><p>Écrire <code>nb_pieces(s, pieces)</code> qui renvoie le <strong>nombre</strong> de pièces rendues par le glouton, sans boucle <code>while</code> : pour chaque pièce, le nombre de fois qu&#x27;on la prend est un quotient.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_pieces(s, pieces):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour la pièce <code>p</code>, on en prend <code>s // p</code>, et il reste <code>s % p</code> à rendre.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_pieces(s, pieces):
+    n = 0
+    for p in pieces:
+        n = n + s // p
+        s = s % p
+    return n</code></pre></figure><p>La version avec <code>while</code> ferait deux millions de tours pour rendre un milliard ; celle-ci fait un tour par type de pièce.</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Le détail du rendu</h3><div class="md"><p>Écrire <code>detail(s)</code> qui renvoie un dictionnaire associant à chaque valeur de pièce ou billet en euros (500, 200, 100, 50, 20, 10, 5, 2, 1) le nombre rendu par le glouton, <strong>seulement pour les valeurs utilisées</strong>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def detail(s):
+    euros = [500, 200, 100, 50, 20, 10, 5, 2, 1]
+    D = {}
+    return D</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour chaque valeur <code>p</code>, calcule <code>k = s // p</code> ; si <code>k &gt; 0</code>, ajoute <code>D[p] = k</code>, puis remplace <code>s</code> par <code>s % p</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def detail(s):
+    euros = [500, 200, 100, 50, 20, 10, 5, 2, 1]
+    D = {}
+    for p in euros:
+        k = s // p
+        if k &gt; 0:
+            D[p] = k
+        s = s % p
+    return D</code></pre></figure><p>Deux dictionnaires sont égaux s&#x27;ils ont les mêmes clés associées aux mêmes valeurs, quel que soit l&#x27;ordre d&#x27;insertion.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Activités compatibles</h3><div class="md"><p>Une activité est un couple <code>(debut, fin)</code>. Écrire <code>compatibles(a, b)</code> qui teste si deux activités ne se chevauchent pas (l&#x27;une peut commencer à l&#x27;heure exacte où l&#x27;autre finit), puis <code>selection_valide(S)</code> qui teste si les activités de la liste <code>S</code> sont deux à deux compatibles.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def compatibles(a, b):
+    pass
+
+def selection_valide(S):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>a</code> et <code>b</code> sont compatibles si <code>a</code> finit avant que <code>b</code> commence, ou l&#x27;inverse. Pour la sélection, teste toutes les paires <code>i &lt; j</code> avec deux boucles imbriquées.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def compatibles(a, b):
+    return a[1] &lt;= b[0] or b[1] &lt;= a[0]
+
+def selection_valide(S):
+    for i in range(len(S)):
+        for j in range(i + 1, len(S)):
+            if not compatibles(S[i], S[j]):
+                return False
+    return True</code></pre></figure><p>Le quatrième test est le piège classique : une activité entièrement contenue dans une autre. Tester seulement <code>a[1] &lt;= b[0]</code> oublierait le cas où <code>b</code> est avant <code>a</code>.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Trier selon un critère</h3><div class="md"><p>Les activités sont des triplets <code>(nom, debut, fin)</code>. Écrire <code>par_fin(L)</code>, qui renvoie la liste triée par heure de fin croissante, <code>par_duree(L)</code>, triée par durée croissante, et <code>plus_tardive(L)</code>, qui renvoie le <strong>nom</strong> de l&#x27;activité qui commence le plus tard.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def par_fin(L):
+    pass
+
+def par_duree(L):
+    pass
+
+def plus_tardive(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>sorted(L, key=lambda a: a[2])</code> trie selon le troisième élément. Pour la durée, la clé est <code>a[2] - a[1]</code>. Pour la plus tardive, trie par début décroissant (<code>reverse=True</code>) et prends le nom du premier élément.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def par_fin(L):
+    return sorted(L, key=lambda a: a[2])
+
+def par_duree(L):
+    return sorted(L, key=lambda a: a[2] - a[1])
+
+def plus_tardive(L):
+    return sorted(L, key=lambda a: a[1], reverse=True)[0][0]</code></pre></figure><p>Le tri est stable : « info » et « anglais » finissent toutes deux à 11 h, et restent dans leur ordre de départ. Pour <code>plus_tardive</code>, un simple parcours en <span class="tx">O(n)</span> serait plus économique que le tri en <span class="nobr"><span class="tx">O(n \log n)</span>.</span></p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Le plus d&#x27;objets possible</h3><div class="md"><p>On veut emporter le <strong>plus grand nombre</strong> d&#x27;objets possible dans un sac qui supporte un poids <code>P</code>. Écrire <code>nb_objets_max(poids, P)</code> qui renvoie ce nombre, par un glouton : prendre les objets du plus léger au plus lourd tant qu&#x27;ils rentrent.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_objets_max(poids, P):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Trie les poids dans l&#x27;ordre croissant, puis ajoute-les un par un à un total tant que le total ne dépasse pas <code>P</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_objets_max(poids, P):
+    total, n = 0, 0
+    for w in sorted(poids):
+        if total + w &gt; P:
+            return n
+        total = total + w
+        n = n + 1
+    return n</code></pre></figure><p>Ce glouton est optimal : si une solution contient <span class="tx">k</span> objets, les <span class="tx">k</span> objets les plus légers pèsent au plus autant qu&#x27;eux, donc rentrent aussi. Ici on cherche le nombre d&#x27;objets, pas leur valeur : c&#x27;est ce qui rend le problème facile.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Sélection d&#x27;activités</h3><div class="md"><p>Écrire <code>selection(activites)</code> qui renvoie la liste des activités <code>(debut, fin)</code> choisies par le glouton optimal (fin croissante), dans l&#x27;ordre où elles sont choisies.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def selection(activites):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours <code>sorted(activites, key=lambda a: a[1])</code>, en gardant l&#x27;heure de fin de la dernière activité choisie ; prends chaque activité qui commence à partir de cette heure.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def selection(activites):
+    choisies = []
+    fin_derniere = None
+    for d, f in sorted(activites, key=lambda a: a[1]):
+        if fin_derniere is None or d &gt;= fin_derniere:
+            choisies.append((d, f))
+            fin_derniere = f
+    return choisies</code></pre></figure><p>Comparer à la dernière activité seulement suffit, et donne un parcours linéaire ; comparer à toutes les activités choisies serait quadratique, et le dernier test (100 000 activités) le ferait sentir. La preuve d&#x27;optimalité est dans l&#x27;onglet Démos.</p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Le glouton se trompe</h3><div class="md"><p>Écrire une fonction <strong>récursive</strong> <code>nb_min(s, pieces)</code> qui renvoie le nombre minimal de pièces pour rendre <code>s</code> par recherche exhaustive : 0 si <code>s == 0</code>, et sinon 1 plus le minimum de <code>nb_min(s - p, pieces)</code> sur les pièces <code>p &lt;= s</code>. Puis <code>nb_glouton(s, pieces)</code> (pièces triées décroissantes) et <code>premier_echec(pieces, smax)</code>, qui renvoie la plus petite somme <span class="tx">s \leqslant</span> <code>smax</code> pour laquelle le glouton n&#x27;est pas optimal, ou <code>None</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_min(s, pieces):
+    pass
+
+def nb_glouton(s, pieces):
+    pass
+
+def premier_echec(pieces, smax):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Dans <code>nb_min</code>, garde un meilleur nombre <code>m</code> initialisé à <code>s</code> (on peut toujours rendre <code>s</code> avec des pièces de 1), et mets-le à jour pour chaque pièce <code>p &lt;= s</code> avec <code>1 + nb_min(s - p, pieces)</code>. Pour <code>premier_echec</code>, compare les deux fonctions pour <code>s</code> allant de 1 à <code>smax</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_min(s, pieces):
+    if s == 0:
+        return 0
+    m = s
+    for p in pieces:
+        if p &lt;= s:
+            r = 1 + nb_min(s - p, pieces)
+            if r &lt; m:
+                m = r
+    return m
+
+def nb_glouton(s, pieces):
+    n = 0
+    for p in pieces:
+        n = n + s // p
+        s = s % p
+    return n
+
+def premier_echec(pieces, smax):
+    for s in range(1, smax + 1):
+        if nb_glouton(s, pieces) != nb_min(s, pieces):
+            return s
+    return None</code></pre></figure><p>La recherche exhaustive essaie toutes les premières pièces possibles : son coût est exponentiel, et elle n&#x27;est utilisable que pour de petites sommes. La programmation dynamique (deuxième année) la rendra rapide en mémorisant les résultats.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Combien de salles ?</h3><div class="md"><p>Écrire <code>nb_salles(cours)</code> qui renvoie le nombre maximal de cours qui ont lieu en même temps, en triant les événements (débuts et fins). Un cours qui finit à 10 h et un cours qui commence à 10 h ne se chevauchent pas.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_salles(cours):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Crée la liste des événements <code>(d, 1)</code> et <code>(f, -1)</code>, trie-la, puis parcours-la avec un compteur de cours en cours, en retenant sa plus grande valeur. Le tri des couples place <code>(10, -1)</code> avant <code>(10, 1)</code> : les fins passent avant les débuts.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_salles(cours):
+    evenements = []
+    for d, f in cours:
+        evenements.append((d, 1))
+        evenements.append((f, -1))
+    evenements.sort()
+    en_cours, maxi = 0, 0
+    for t, e in evenements:
+        en_cours = en_cours + e
+        if en_cours &gt; maxi:
+            maxi = en_cours
+    return maxi</code></pre></figure><p>Coût : <span class="tx">O(n \log n)</span> pour le tri. Si l&#x27;on traitait les débuts avant les fins, le quatrième test donnerait 2 au lieu de 1.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Sac à dos fractionnaire</h3><div class="md"><p>Des produits en vrac sont donnés par des couples <code>(valeur, poids)</code> ; on peut en prendre n&#x27;importe quelle fraction. Écrire <code>sac_fractionnaire(objets, P)</code> qui renvoie la valeur maximale emportée dans un sac de capacité <code>P</code>, par le glouton du rapport valeur / poids.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def sac_fractionnaire(objets, P):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Trie les objets par rapport <code>v / w</code> décroissant. Pour chacun : s&#x27;il rentre en entier, prends-le ; sinon, prends la fraction <code>reste / w</code> de l&#x27;objet, et arrête-toi.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def sac_fractionnaire(objets, P):
+    valeur, reste = 0, P
+    for v, w in sorted(objets, key=lambda o: o[0] / o[1], reverse=True):
+        if w &lt;= reste:
+            valeur = valeur + v
+            reste = reste - w
+        else:
+            return valeur + v * reste / w
+    return valeur</code></pre></figure><p>Pour le dernier test : rapports 16,7 (50, 3), 10 (40, 4), 5 (30, 6), 2 (10, 5) ; on prend les deux premiers (poids 7), puis la moitié du troisième : <span class="nobr"><span class="tx">50 + 40 + 15 = 105</span>.</span></p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Le plus proche voisin</h3><div class="md"><p>Des villes sont numérotées de 0 à <span class="nobr"><span class="tx">n - 1</span>,</span> et <code>D[i][j]</code> est la distance de <code>i</code> à <code>j</code>. Écrire <code>plus_proche_voisin(D)</code> qui renvoie le couple <code>(circuit, longueur)</code> obtenu en partant de la ville 0, en allant à chaque étape vers la ville non visitée la plus proche (la plus petite en cas d&#x27;égalité), puis en revenant en 0.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def plus_proche_voisin(D):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Garde une liste <code>visitee</code> de booléens, la ville courante et la longueur parcourue. À chaque étape, cherche la ville non visitée <code>j</code> qui minimise <code>D[courante][j]</code> (un parcours de recherche du minimum), puis déplace-toi.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def plus_proche_voisin(D):
+    n = len(D)
+    visitee = [False] * n
+    visitee[0] = True
+    circuit, longueur, v = [0], 0, 0
+    for etape in range(n - 1):
+        meilleur = None
+        for j in range(n):
+            if not visitee[j] and (meilleur is None or D[v][j] &lt; D[v][meilleur]):
+                meilleur = j
+        visitee[meilleur] = True
+        longueur = longueur + D[v][meilleur]
+        circuit.append(meilleur)
+        v = meilleur
+    circuit.append(0)
+    longueur = longueur + D[v][0]
+    return circuit, longueur</code></pre></figure><p>Sur le premier exemple, le meilleur circuit a une longueur de 21 (chapitre sur la récursivité, recherche exhaustive) : le glouton fait 33, plus de 50 % de plus. Son coût est <span class="nobr"><span class="tx">O(n^2)</span>,</span> contre <span class="tx">O(n!)</span> pour la recherche exhaustive.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Faire le plein</h3><div class="md"><p>Une voiture part de la position 0 avec le plein, et peut parcourir <code>A</code> kilomètres avec un plein. Les stations-service sont aux positions de la liste croissante <code>stations</code>, et la destination est à la position <code>L</code>. Écrire <code>nb_arrets(stations, A, L)</code> qui renvoie le nombre minimal d&#x27;arrêts, ou <code>None</code> si le trajet est impossible, par le glouton : rouler jusqu&#x27;à la station la plus lointaine qu&#x27;on peut atteindre.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_arrets(stations, A, L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Garde la position actuelle <code>pos</code> et un indice <code>i</code> de la première station pas encore dépassée. Tant que <code>pos + A &lt; L</code>, avance <code>j</code> à partir de <code>i</code> sur toutes les stations telles que <code>stations[j] &lt;= pos + A</code> ; s&#x27;il n&#x27;y en a aucune nouvelle, c&#x27;est impossible ; sinon, va à la dernière d&#x27;entre elles et compte un arrêt.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_arrets(stations, A, L):
+    pos, i, n = 0, 0, 0
+    while pos + A &lt; L:
+        j = i
+        while j &lt; len(stations) and stations[j] &lt;= pos + A:
+            j = j + 1
+        if j == i:
+            return None
+        pos = stations[j - 1]
+        i = j
+        n = n + 1
+    return n</code></pre></figure><p>Chaque station est examinée une seule fois (l&#x27;indice <code>j</code> ne recule jamais) : le coût est linéaire. Ce glouton est optimal, par le même argument que la sélection d&#x27;activités : après <span class="tx">k</span> arrêts, il est toujours au moins aussi loin que n&#x27;importe quelle autre stratégie.</p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Temps d&#x27;attente</h3><div class="md"><p>Un guichet unique doit traiter des clients, dont les durées de service sont données. Le temps d&#x27;attente d&#x27;un client est la somme des durées des clients servis avant lui. Écrire <code>attente_totale(durees)</code> qui renvoie la somme des temps d&#x27;attente dans l&#x27;ordre donné, puis <code>attente_min(durees)</code> qui renvoie la plus petite attente totale possible, obtenue en servant les clients du plus rapide au plus long.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def attente_totale(durees):
+    pass
+
+def attente_min(durees):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Garde le temps écoulé <code>t</code> : chaque client attend <code>t</code>, puis <code>t</code> augmente de sa durée. Pour le minimum, applique la même fonction à la liste triée.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def attente_totale(durees):
+    t, total = 0, 0
+    for d in durees:
+        total = total + t
+        t = t + d
+    return total
+
+def attente_min(durees):
+    return attente_totale(sorted(durees))</code></pre></figure><p>Pourquoi le plus court d&#x27;abord ? La durée du client en position <span class="tx">i</span> (sur <span class="nobr"><span class="tx">n</span>)</span> est attendue par les <span class="tx">n - i</span> clients suivants. Si un client long passait juste avant un client plus court, les échanger diminuerait l&#x27;attente du second sans changer celle des autres : c&#x27;est un <strong>argument d&#x27;échange</strong>.</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Attribuer les salles</h3><div class="md"><p>Écrire <code>attribue_salles(cours)</code> qui renvoie une liste <code>R</code> de même longueur que <code>cours</code>, où <code>R[i]</code> est le numéro de la salle (0, 1, 2, …) attribuée au cours <code>i</code> par le glouton : parcourir les cours par début croissant, et placer chaque cours dans la salle libre de plus petit numéro, ou dans une nouvelle salle.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def attribue_salles(cours):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Parcours les <strong>indices</strong> des cours dans l&#x27;ordre des débuts : <code>ordre = sorted(range(len(cours)), key=lambda i: cours[i][0])</code>. Garde une liste <code>fins</code> où <code>fins[j]</code> est l&#x27;heure de libération de la salle <code>j</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour le cours <code>i</code> de début <code>d</code> : cherche le plus petit <code>j</code> tel que <code>fins[j] &lt;= d</code> ; s&#x27;il existe, <code>R[i] = j</code> et <code>fins[j]</code> prend la fin du cours ; sinon, ajoute une nouvelle salle à <code>fins</code>. Initialise <code>R = [None] * len(cours)</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def attribue_salles(cours):
+    R = [None] * len(cours)
+    fins = []
+    ordre = sorted(range(len(cours)), key=lambda i: cours[i][0])
+    for i in ordre:
+        d, f = cours[i]
+        j = 0
+        while j &lt; len(fins) and fins[j] &gt; d:
+            j = j + 1
+        if j == len(fins):
+            fins.append(f)
+        else:
+            fins[j] = f
+        R[i] = j
+    return R</code></pre></figure><p>Trier les indices plutôt que les cours permet de remplir le résultat dans l&#x27;ordre de départ. La recherche d&#x27;une salle libre coûte <span class="tx">O(k)</span> si <span class="tx">k</span> salles sont ouvertes, d&#x27;où un coût <span class="nobr"><span class="tx">O(nk)</span> ;</span> une structure de tas (hors programme) le ramènerait à <span class="nobr"><span class="tx">O(n \log n)</span>.</span> Les tests vérifient qu&#x27;aucune salle n&#x27;accueille deux cours qui se chevauchent.</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Sac à dos : glouton contre exhaustif</h3><div class="md"><p>Les objets sont des couples <code>(valeur, poids)</code>, en un seul exemplaire chacun. Écrire <code>sac_glouton(objets, P)</code> (rapport valeur / poids décroissant, on prend chaque objet qui rentre encore), puis <code>sac_optimal(objets, P)</code> par recherche exhaustive, récursive : pour chaque objet, on le prend (s&#x27;il rentre) ou non.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def sac_glouton(objets, P):
+    pass
+
+def sac_optimal(objets, P):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pour la recherche exhaustive, écris une fonction auxiliaire <code>meilleur(i, reste)</code> : la meilleure valeur avec les objets d&#x27;indice <code>i</code> et suivants, dans une capacité <code>reste</code>. Cas de base : <code>i == len(objets)</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Sinon, deux possibilités : sans l&#x27;objet <code>i</code> (<code>meilleur(i + 1, reste)</code>), ou avec, si son poids est au plus <code>reste</code> (<code>v + meilleur(i + 1, reste - w)</code>). On garde la plus grande.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def sac_glouton(objets, P):
+    valeur, reste = 0, P
+    for v, w in sorted(objets, key=lambda o: o[0] / o[1], reverse=True):
+        if w &lt;= reste:
+            valeur = valeur + v
+            reste = reste - w
+    return valeur
+
+def sac_optimal(objets, P):
+    def meilleur(i, reste):
+        if i == len(objets):
+            return 0
+        sans = meilleur(i + 1, reste)
+        v, w = objets[i]
+        if w &lt;= reste:
+            avec = v + meilleur(i + 1, reste - w)
+            if avec &gt; sans:
+                return avec
+        return sans
+    return meilleur(0, P)</code></pre></figure><p>La recherche exhaustive fait jusqu&#x27;à <span class="tx">2^n</span> appels : <span class="tx">2^{16} = 65\,536</span> pour le dernier test, encore raisonnable, mais 30 objets demanderaient un milliard d&#x27;appels. Le glouton est instantané mais peut se tromper, ici de 160 contre 220.</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Retard maximal</h3><div class="md"><p>Des tâches sont données par des couples <code>(duree, echeance)</code>, à exécuter l&#x27;une après l&#x27;autre à partir de l&#x27;instant 0. Le retard d&#x27;une tâche qui se termine à l&#x27;instant <span class="tx">t</span> est <span class="nobr"><span class="tx">\max(0, t - \text{échéance})</span>.</span> Écrire <code>retard_ordre(taches)</code> qui renvoie le plus grand retard quand on exécute les tâches dans l&#x27;ordre donné, puis <code>retard_min(taches)</code> qui renvoie le plus petit retard maximal possible, obtenu en exécutant les tâches par <strong>échéance croissante</strong>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def retard_ordre(taches):
+    pass
+
+def retard_min(taches):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pour <code>retard_ordre</code>, garde l&#x27;instant courant <code>t</code> (somme des durées déjà exécutées) et le plus grand retard rencontré.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour <code>retard_min</code>, applique <code>retard_ordre</code> aux tâches triées par échéance : <code>sorted(taches, key=lambda x: x[1])</code>. Le deuxième et le troisième test montrent que le critère « la plus courte d&#x27;abord » ne convient pas.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def retard_ordre(taches):
+    t, pire = 0, 0
+    for duree, echeance in taches:
+        t = t + duree
+        if t - echeance &gt; pire:
+            pire = t - echeance
+    return pire
+
+def retard_min(taches):
+    return retard_ordre(sorted(taches, key=lambda x: x[1]))</code></pre></figure><p>L&#x27;optimalité se prouve par échange : si deux tâches consécutives sont dans le mauvais ordre (échéance plus tardive d&#x27;abord), les échanger n&#x27;augmente pas le retard maximal. En répétant les échanges, on arrive à l&#x27;ordre par échéance croissante sans jamais augmenter le retard.</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Système canonique ?</h3><div class="md"><p>Un système de pièces (trié dans l&#x27;ordre décroissant, contenant 1) est <strong>canonique</strong> si le glouton est optimal pour toutes les sommes. La fonction <code>optimal(s, pieces)</code> est donnée : elle calcule le nombre minimal de pièces pour rendre <code>s</code> en remplissant un tableau (c&#x27;est de la programmation dynamique, vue en deuxième année). Écrire <code>glouton(s, pieces)</code>, puis <code>contre_exemples(pieces, smax)</code>, la liste des sommes <span class="tx">s \leqslant</span> <code>smax</code> où le glouton n&#x27;est pas optimal, et <code>est_canonique(pieces)</code>, qui teste les sommes jusqu&#x27;à la somme des deux plus grandes pièces (on admet que cela suffit).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def optimal(s, pieces):
+    meilleur = [0] * (s + 1)
+    for v in range(1, s + 1):
+        meilleur[v] = v
+        for p in pieces:
+            if p &lt;= v and meilleur[v - p] + 1 &lt; meilleur[v]:
+                meilleur[v] = meilleur[v - p] + 1
+    return meilleur[s]
+
+def glouton(s, pieces):
+    pass
+
+def contre_exemples(pieces, smax):
+    pass
+
+def est_canonique(pieces):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p><code>glouton</code> : la version avec <code>//</code> et <code>%</code>. <code>contre_exemples</code> : une liste construite en testant chaque <code>s</code> de 1 à <code>smax</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p><code>est_canonique</code> : la liste des contre-exemples jusqu&#x27;à <code>pieces[0] + pieces[1]</code> doit être vide.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def optimal(s, pieces):
+    meilleur = [0] * (s + 1)
+    for v in range(1, s + 1):
+        meilleur[v] = v
+        for p in pieces:
+            if p &lt;= v and meilleur[v - p] + 1 &lt; meilleur[v]:
+                meilleur[v] = meilleur[v - p] + 1
+    return meilleur[s]
+
+def glouton(s, pieces):
+    n = 0
+    for p in pieces:
+        n = n + s // p
+        s = s % p
+    return n
+
+def contre_exemples(pieces, smax):
+    return [s for s in range(1, smax + 1) if glouton(s, pieces) != optimal(s, pieces)]
+
+def est_canonique(pieces):
+    return contre_exemples(pieces, pieces[0] + pieces[1]) == []</code></pre></figure><p>Pour 12, 5, 1, le premier contre-exemple est 15 (<span class="tx">5 + 5 + 5</span> contre <span class="nobr"><span class="tx">12 + 1 + 1 + 1</span>).</span> Le résultat admis (un éventuel plus petit contre-exemple est inférieur à la somme des deux plus grandes pièces) est un théorème de Kozen et Zaks.</p></div></details></article><article class="exo" id="ex18"><div class="exo-h"><span class="exo-n">Exercice 18</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Coder un texte avec peu de bits</h3><div class="md"><p>Pour compresser un texte, on code les caractères fréquents avec peu de bits. Le <strong>code de Huffman</strong> s&#x27;obtient par un glouton : on part de la liste des fréquences des caractères ; tant qu&#x27;il reste au moins deux nombres, on retire les deux <strong>plus petits</strong> <span class="tx">a</span> et <span class="nobr"><span class="tx">b</span>,</span> et on ajoute <span class="nobr"><span class="tx">a + b</span>.</span> On admet que le nombre total de bits du texte codé est la somme de tous les <span class="tx">a + b</span> calculés, et que c&#x27;est le minimum possible pour un code où chaque caractère a son mot binaire. Écrire <code>cout_huffman(freqs)</code>, puis <code>cout_texte(s)</code>, et <code>cout_fixe(s)</code>, le nombre de bits avec un code de longueur fixe : <span class="tx">k</span> bits par caractère, avec <span class="tx">k</span> le plus petit entier tel que <span class="tx">2^k</span> soit au moins le nombre de caractères distincts (et <span class="tx">k = 1</span> s&#x27;il n&#x27;y en a qu&#x27;un).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def cout_huffman(freqs):
+    pass
+
+def cout_texte(s):
+    pass
+
+def cout_fixe(s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pour <code>cout_huffman</code>, recopie la liste ; à chaque étape, trie-la, retire les deux premiers éléments (<code>pop(0)</code> deux fois), ajoute leur somme au coût et à la liste. Pour <code>cout_texte</code>, compte les caractères avec un dictionnaire (chapitre 3), puis applique <code>cout_huffman</code> à la liste de ses valeurs.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour <code>cout_fixe</code>, calcule le nombre <code>m</code> de caractères distincts, puis le plus petit <code>k &gt;= 1</code> tel que <code>2 <em>* k &gt;= m</code> par une boucle ; le résultat est <code>k </em> len(s)</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def cout_huffman(freqs):
+    F = list(freqs)
+    cout = 0
+    while len(F) &gt;= 2:
+        F.sort()
+        a = F.pop(0)
+        b = F.pop(0)
+        cout = cout + a + b
+        F.append(a + b)
+    return cout
+
+def cout_texte(s):
+    D = {}
+    for c in s:
+        if c in D:
+            D[c] = D[c] + 1
+        else:
+            D[c] = 1
+    return cout_huffman(list(D.values()))
+
+def cout_fixe(s):
+    m = len(set(s))
+    k = 1
+    while 2 ** k &lt; m:
+        k = k + 1
+    return k * len(s)</code></pre></figure><p>Le texte de 29 caractères en compte 12 distincts : il faut 4 bits par caractère en longueur fixe (116 bits), contre 100 avec le code de Huffman. Le tri à chaque étape donne un coût <span class="tx">O(n^2 \log n)</span> pour <span class="tx">n</span> caractères distincts ; une file de priorité (deuxième année) le ramène à <span class="nobr"><span class="tx">O(n \log n)</span>.</span> Ce glouton-là est optimal : c&#x27;est un théorème démontré en deuxième année.</p></div></details></article><article class="exo" id="ex19"><div class="exo-h"><span class="exo-n">Exercice 19</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Bons et mauvais critères</h3><div class="md"><p>Écrire <code>glouton_critere(L, cle)</code> qui trie les activités <code>(debut, fin)</code> de <code>L</code> selon la fonction <code>cle</code>, puis prend chaque activité compatible avec <strong>toutes</strong> celles déjà prises, et renvoie le nombre d&#x27;activités prises. Écrire <code>optimum(L)</code>, le nombre maximal d&#x27;activités compatibles, par recherche exhaustive récursive. Enfin, définir deux listes <code>contre_debut</code> et <code>contre_duree</code> sur lesquelles le glouton par début croissant (respectivement par durée croissante) n&#x27;est pas optimal.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def glouton_critere(L, cle):
+    pass
+
+def optimum(L):
+    pass
+
+contre_debut = []
+contre_duree = []</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Pour <code>optimum</code>, une fonction récursive <code>meilleur(i, choisies)</code> : sans l&#x27;activité <code>i</code>, ou avec elle si elle est compatible avec toutes les <code>choisies</code>. Ou plus simplement : trie les activités par début, et pour chaque activité <code>i</code>, soit on la saute, soit on la prend et on continue avec les activités qui commencent après sa fin.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Contre-exemples : une activité très longue qui commence la première, et qui en recouvre deux courtes ; une activité courte à cheval sur deux activités longues qui ne se chevauchent pas entre elles.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def compatibles(a, b):
+    return a[1] &lt;= b[0] or b[1] &lt;= a[0]
+
+def glouton_critere(L, cle):
+    prises = []
+    for a in sorted(L, key=cle):
+        ok = True
+        for b in prises:
+            if not compatibles(a, b):
+                ok = False
+        if ok:
+            prises.append(a)
+    return len(prises)
+
+def optimum(L):
+    def meilleur(i, choisies):
+        if i == len(L):
+            return len(choisies)
+        sans = meilleur(i + 1, choisies)
+        for b in choisies:
+            if not compatibles(L[i], b):
+                return sans
+        avec = meilleur(i + 1, choisies + [L[i]])
+        if avec &gt; sans:
+            return avec
+        return sans
+    return meilleur(0, [])
+
+contre_debut = [(0, 10), (1, 2), (3, 4)]
+contre_duree = [(0, 5), (4, 7), (6, 11)]</code></pre></figure><p>Avec <code>contre_debut</code>, le glouton par début prend <span class="nobr"><span class="tx">(0, 10)</span>,</span> qui bloque tout : 1 activité au lieu de 2. Avec <code>contre_duree</code>, la plus courte, <span class="nobr"><span class="tx">(4, 7)</span>,</span> chevauche les deux autres : 1 au lieu de 2. Le critère par fin croissante, lui, trouve l&#x27;optimum dans tous les cas : c&#x27;est le théorème démontré dans l&#x27;onglet Démos.</p></div></details></article></section>
+    <nav class="pn"><a href="../recursivite/"><small>← Chapitre précédent</small>Récursivité</a><a class="nx" href="../matrices-de-pixels-et-images/"><small>Chapitre suivant →</small>Matrices de pixels et images</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/" aria-current="page">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

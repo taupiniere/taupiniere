@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithmes dichotomiques : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Algorithmes dichotomiques. Recherche dichotomique dans un tableau trié, exponentiation rapide, résolution d&#x27;une équation par dichotomie : diviser le problème par deux à chaque étape, et passer d&#x27;un coût linéaire à un coût logarithmique. Cours complet avec démonstrations, 18 exercices…">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/algorithmes-dichotomiques/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Algorithmes dichotomiques : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Algorithmes dichotomiques. Recherche dichotomique dans un tableau trié, exponentiation rapide, résolution d&#x27;une équation par dichotomie : diviser le problème par deux à chaque étape, et passer d&#x27;un coût linéaire à un coût logarithmique. Cours complet avec démonstrations, 18 exercices…"><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/algorithmes-dichotomiques/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Algorithmes dichotomiques", "description": "Recherche dichotomique dans un tableau trié, exponentiation rapide, résolution d'une équation par dichotomie : diviser le problème par deux à chaque étape, et passer d'un coût linéaire à un coût logarithmique.", "url": "https://taupiniere.github.io/taupiniere/informatique/algorithmes-dichotomiques/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Algorithmes dichotomiques", "item": "https://taupiniere.github.io/taupiniere/informatique/algorithmes-dichotomiques/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.dichotomie">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Recherche dichotomique</a><a href="#p2"><span>2</span>Complexité logarithmique</a><a href="#p3"><span>3</span>Exponentiation rapide</a><a href="#p4"><span>4</span>Résoudre une équation par dichotomie</a><a href="#p5"><span>5</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 6</div>
+    <h1>Algorithmes dichotomiques</h1>
+    <p class="desc">Recherche dichotomique dans un tableau trié, exponentiation rapide, résolution d&#x27;une équation par dichotomie : diviser le problème par deux à chaque étape, et passer d&#x27;un coût linéaire à un coût logarithmique.</p>
+    <a class="app" href="../#ch.dichotomie"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Recherche dichotomique</h2><p>Pour chercher un mot dans un dictionnaire papier, personne ne lit les pages une par une : on ouvre au milieu, on regarde si le mot est avant ou après, et on recommence dans la bonne moitié. C&#x27;est la <strong>dichotomie</strong> (du grec « couper en deux »). Elle ne fonctionne que parce que le dictionnaire est <strong>trié</strong>.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Recherche dichotomique</span></div><div class="md"><p>Pour chercher <code>x</code> dans une liste <code>L</code> <strong>triée</strong> dans l&#x27;ordre croissant, on maintient deux indices <code>g</code> et <code>d</code> tels que <code>x</code>, s&#x27;il est présent, se trouve entre les positions <code>g</code> et <code>d</code>. À chaque étape, on compare <code>x</code> à l&#x27;élément du milieu <code>L[m]</code>, avec <code>m = (g + d) // 2</code> :</p><ul><li>si <code>L[m] == x</code>, on a trouvé ;</li><li>si <code>L[m] &lt; x</code>, <code>x</code> ne peut être qu&#x27;à droite de <code>m</code> : on pose <code>g = m + 1</code> ;</li><li>sinon, <code>x</code> ne peut être qu&#x27;à gauche de <code>m</code> : on pose <code>d = m - 1</code>.</li></ul><p>On s&#x27;arrête quand on a trouvé ou quand la zone de recherche est vide (<code>g &gt; d</code>).</p></div></div><figure class="code"><pre><code>def recherche_dicho(L, x):
+    g, d = 0, len(L) - 1
+    while g &lt;= d:
+        m = (g + d) // 2
+        if L[m] == x:
+            return m
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return None</code></pre></figure><figure class="code"><div class="code-cap">Exemple à exécuter : Suivre une recherche dichotomique</div><pre><code>def recherche_dicho(L, x):
+    g, d = 0, len(L) - 1
+    while g &lt;= d:
+        m = (g + d) // 2
+        print(&quot;zone&quot;, g, &quot;à&quot;, d, &quot;: milieu&quot;, m, &quot;valeur&quot;, L[m])
+        if L[m] == x:
+            return m
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return None
+
+L = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91]
+print(&quot;trouvé en&quot;, recherche_dicho(L, 23))
+print(&quot;trouvé en&quot;, recherche_dicho(L, 40))</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Correction de la recherche dichotomique</span></div><div class="md"><p>Si <code>L</code> est triée dans l&#x27;ordre croissant, <code>recherche_dicho(L, x)</code> termine, renvoie un indice <code>i</code> tel que <code>L[i] == x</code> si <code>x</code> est dans <code>L</code>, et <code>None</code> sinon.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Tout au long de la boucle, <code>x</code> ne peut se trouver qu&#x27;entre les positions <code>g</code> et <code>d</code> (c&#x27;est ce qui se conserve, un <strong>invariant</strong>) ; et la largeur <code>d - g</code> diminue strictement à chaque tour (c&#x27;est ce qui assure l&#x27;arrêt, un <strong>variant</strong>).</p><p><strong>Invariant.</strong> Montrons qu&#x27;au début de chaque tour, tout indice <code>i</code> tel que <code>L[i] == x</code> vérifie <span class="nobr"><span class="tx">g \leqslant i \leqslant d</span>.</span> Au départ, <span class="tx">g = 0</span> et <span class="nobr"><span class="tx">d = n - 1</span> :</span> c&#x27;est vrai. Supposons-le au début d&#x27;un tour, et considérons le milieu <span class="nobr"><span class="tx">m</span>.</span> Si <span class="nobr"><span class="tx">L[m] &lt; x</span>,</span> alors pour tout <span class="nobr"><span class="tx">i \leqslant m</span>,</span> <span class="tx">L[i] \leqslant L[m] &lt; x</span> car la liste est triée : aucun indice <span class="tx">i \leqslant m</span> ne convient, et la propriété reste vraie avec <span class="nobr"><span class="tx">g = m + 1</span>.</span> Le cas <span class="tx">L[m] &gt; x</span> est symétrique, avec <span class="nobr"><span class="tx">d = m - 1</span>.</span></p><p><strong>Terminaison.</strong> Comme <span class="nobr"><span class="tx">g \leqslant m \leqslant d</span>,</span> la nouvelle zone <code>[m + 1, d]</code> ou <code>[g, m - 1]</code> est strictement plus petite : l&#x27;entier <span class="nobr"><span class="tx">d - g + 1</span>,</span> nombre de positions encore possibles, diminue strictement à chaque tour. Il devient nul (ou on a trouvé <code>x</code>) après un nombre fini de tours.</p><p><strong>Conclusion.</strong> Si la fonction renvoie <code>m</code>, c&#x27;est que <code>L[m] == x</code>. Si la boucle s&#x27;arrête parce que <span class="nobr"><span class="tx">g &gt; d</span>,</span> la zone est vide : d&#x27;après l&#x27;invariant, aucun indice ne contient <code>x</code>, et <code>None</code> est la bonne réponse.</p></div></details><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Les deux erreurs classiques</span></div><div class="md"><ul><li>Écrire <code>g = m</code> au lieu de <code>g = m + 1</code> : quand <code>d = g + 1</code>, on a <code>m = g</code>, la zone ne rétrécit plus, et la boucle ne s&#x27;arrête jamais.</li><li>Écrire <code>while g &lt; d</code> au lieu de <code>while g &lt;= d</code> : quand la zone se réduit à une case (<code>g == d</code>), on sort sans l&#x27;avoir examinée, et on manque l&#x27;élément.</li></ul><p>Tester systématiquement : l&#x27;élément en première position, en dernière position, absent (plus petit que tout, plus grand que tout, entre deux éléments), liste vide, liste à un élément.</p></div></div></section><section class="part" id="p2"><h2><span class="n">2</span>Complexité logarithmique</h2><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Nombre de tours de la recherche dichotomique</span></div><div class="md"><p>Pour une liste de longueur <span class="nobr"><span class="tx">n \geqslant 1</span>,</span> la recherche dichotomique fait au plus <span class="tx">\lfloor \log_2 n \rfloor + 1</span> tours de boucle. Son coût dans le pire cas est <strong>logarithmique</strong> : en <span class="nobr"><span class="tx">O(\log n)</span>.</span></p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> Chaque tour divise au moins par deux le nombre de positions encore possibles ; on ne peut diviser <span class="tx">n</span> par deux qu&#x27;environ <span class="tx">\log_2 n</span> fois avant d&#x27;arriver à moins d&#x27;une position.</p><p><strong>Une étape divise par deux.</strong> Notons <span class="tx">t = d - g + 1</span> la taille de la zone et <span class="nobr"><span class="tx">m = \lfloor (g + d)/2 \rfloor</span>.</span> La zone <code>[g, m - 1]</code> contient <span class="tx">m - g \leqslant \frac{t - 1}{2}</span> positions, et la zone <code>[m + 1, d]</code> en contient <span class="nobr"><span class="tx">d - m \leqslant \frac{t}{2}</span>.</span> Dans les deux cas, la nouvelle taille est au plus <span class="nobr"><span class="tx">\lfloor t/2 \rfloor</span>.</span></p><p><strong>Comptage.</strong> Après <span class="tx">k</span> tours, la taille est au plus <span class="nobr"><span class="tx">\lfloor n / 2^k \rfloor</span>.</span> Un tour n&#x27;a lieu que si la taille est au moins 1, donc le tour numéro <span class="tx">k + 1</span> n&#x27;a lieu que si <span class="nobr"><span class="tx">n / 2^k \geqslant 1</span>,</span> soit <span class="nobr"><span class="tx">k \leqslant \log_2 n</span>.</span> Le nombre de tours est donc au plus <span class="nobr"><span class="tx">\lfloor \log_2 n \rfloor + 1</span>.</span></p><p><strong>Coût.</strong> Chaque tour fait un nombre borné d&#x27;opérations : le coût total est en <span class="nobr"><span class="tx">O(\log n)</span>.</span></p></div></details><p>Le logarithme croît extrêmement lentement : multiplier la taille par 1000 ajoute seulement une dizaine de tours.</p><div class="tbl"><table><thead><tr><th>Taille <span class="tx">n</span></th><th>Recherche séquentielle (pire cas)</th><th>Recherche dichotomique (pire cas)</th></tr></thead><tbody><tr><td><span class="tx">10^3</span></td><td>1 000 comparaisons</td><td>10 tours</td></tr><tr><td><span class="tx">10^6</span></td><td>1 000 000 comparaisons</td><td>20 tours</td></tr><tr><td><span class="tx">10^9</span></td><td>1 000 000 000 comparaisons</td><td>30 tours</td></tr></tbody></table></div><div class="blk side"><div class="tag"><b>Remarque</b> <span class="tt">Le prix du tri</span></div><div class="md"><p>La dichotomie exige une liste triée. Trier coûte plus cher qu&#x27;une recherche séquentielle (<span class="tx">O(n \log n)</span> au mieux, chapitre sur les tris) : trier pour une seule recherche ne vaut pas le coup. Mais si l&#x27;on fait beaucoup de recherches dans la même liste, on trie une fois et chaque recherche devient très rapide.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Mesurer l&#x27;écart</div><pre><code>import time
+
+def recherche_seq(L, x):
+    for i in range(len(L)):
+        if L[i] == x:
+            return i
+    return None
+
+def recherche_dicho(L, x):
+    g, d = 0, len(L) - 1
+    while g &lt;= d:
+        m = (g + d) // 2
+        if L[m] == x:
+            return m
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return None
+
+L = list(range(0, 2000000, 2))
+for f in [recherche_seq, recherche_dicho]:
+    t = time.perf_counter()
+    for x in [1, 999999, 1999998]:
+        f(L, x)
+    print(f.__name__, round(time.perf_counter() - t, 5), &quot;s&quot;)</code></pre></figure></section><section class="part" id="p3"><h2><span class="n">3</span>Exponentiation rapide</h2><p>Calculer <span class="tx">a^n</span> en multipliant <span class="tx">a</span> par lui-même demande <span class="tx">n - 1</span> multiplications. On peut faire beaucoup mieux en remarquant que <span class="tx d">a^{n} = \left(a^{2}\right)^{n/2} \text{ si } n \text{ est pair}, \qquad a^{n} = a \times \left(a^{2}\right)^{(n-1)/2} \text{ si } n \text{ est impair}.</span> À chaque étape, l&#x27;exposant est divisé par deux : c&#x27;est encore une dichotomie.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Exponentiation rapide</span></div><div class="md"><figure class="code"><pre><code>def puissance_rapide(a, n):
+    r = 1
+    while n &gt; 0:
+        if n % 2 == 1:
+            r = r * a
+        a = a * a
+        n = n // 2
+    return r</code></pre></figure></div></div><div class="blk side"><div class="tag"><b>Exemple</b> <span class="tt">Calcul de 3 puissance 13</span></div><div class="md"><p><span class="tx">13</span> s&#x27;écrit <span class="tx">1101</span> en binaire : <span class="nobr"><span class="tx">3^{13} = 3^8 \times 3^4 \times 3^1</span>.</span> La boucle calcule successivement <span class="nobr"><span class="tx">a = 3, 3^2, 3^4, 3^8</span>,</span> et multiplie <code>r</code> par <span class="tx">a</span> quand le bit correspondant de l&#x27;exposant vaut 1. On fait 5 multiplications utiles (et deux carrés inutiles en toute fin) au lieu de 12.</p></div></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Correction et coût de l&#x27;exponentiation rapide</span></div><div class="md"><p>Notons <span class="tx">A</span> et <span class="tx">N</span> les valeurs initiales de <code>a</code> et <code>n</code>. Au début de chaque tour, on a <span class="nobr"><span class="tx">r \times a^{n} = A^{N}</span>.</span> La boucle termine, et renvoie <span class="tx">A^N</span> en effectuant au plus <span class="tx">2(\lfloor \log_2 N \rfloor + 1)</span> multiplications : le coût est en <span class="tx">O(\log N)</span> multiplications.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> La quantité <span class="tx">r \times a^n</span> ne change pas d&#x27;un tour à l&#x27;autre, et <span class="tx">n</span> est divisé par deux à chaque tour.</p><p><strong>Invariant.</strong> Au départ, <span class="nobr"><span class="tx">r = 1</span>,</span> <span class="nobr"><span class="tx">a = A</span>,</span> <span class="nobr"><span class="tx">n = N</span> :</span> <span class="nobr"><span class="tx">r a^n = A^N</span>.</span> Supposons <span class="tx">r a^n = A^N</span> au début d&#x27;un tour. Si <span class="tx">n = 2k</span> est pair, les nouvelles valeurs sont <span class="nobr"><span class="tx">r&#x27; = r</span>,</span> <span class="nobr"><span class="tx">a&#x27; = a^2</span>,</span> <span class="nobr"><span class="tx">n&#x27; = k</span>,</span> et <span class="nobr"><span class="tx">r&#x27; a&#x27;^{n&#x27;} = r a^{2k} = r a^n</span>.</span> Si <span class="tx">n = 2k + 1</span> est impair, <span class="nobr"><span class="tx">r&#x27; = ra</span>,</span> <span class="nobr"><span class="tx">a&#x27; = a^2</span>,</span> <span class="nobr"><span class="tx">n&#x27; = k</span>,</span> et <span class="nobr"><span class="tx">r&#x27; a&#x27;^{n&#x27;} = r a \cdot a^{2k} = r a^n</span>.</span> Dans les deux cas, l&#x27;égalité est conservée.</p><p><strong>Terminaison.</strong> Pour <span class="nobr"><span class="tx">n \geqslant 1</span>,</span> on a <span class="nobr"><span class="tx">\lfloor n/2 \rfloor &lt; n</span> :</span> l&#x27;entier <span class="tx">n</span> diminue strictement, il finit par valoir 0.</p><p><strong>Conclusion.</strong> À la sortie, <span class="tx">n = 0</span> et l&#x27;invariant donne <span class="nobr"><span class="tx">r \times a^0 = r = A^N</span>.</span></p><p><strong>Coût.</strong> L&#x27;exposant est divisé par deux à chaque tour, donc il y a <span class="tx">\lfloor \log_2 N \rfloor + 1</span> tours pour <span class="tx">N \geqslant 1</span> (le nombre de chiffres de <span class="tx">N</span> en binaire), avec au plus deux multiplications par tour.</p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : Comparer les nombres de multiplications</div><pre><code>def puissance_naive(a, n):
+    r, nb = 1, 0
+    for k in range(n):
+        r = r * a
+        nb = nb + 1
+    return r, nb
+
+def puissance_rapide(a, n):
+    r, nb = 1, 0
+    while n &gt; 0:
+        if n % 2 == 1:
+            r = r * a
+            nb = nb + 1
+        a = a * a
+        nb = nb + 1
+        n = n // 2
+    return r, nb
+
+for n in [13, 1000, 100000]:
+    r1, m1 = puissance_naive(3, n)
+    r2, m2 = puissance_rapide(3, n)
+    print(n, r1 == r2, m1, &quot;multiplications contre&quot;, m2)</code></pre></figure><p>Le gain est décisif pour les très grands exposants, utilisés en cryptographie : on calcule <span class="tx">a^n \bmod p</span> avec des exposants de plusieurs centaines de chiffres, en réduisant modulo <span class="tx">p</span> après chaque multiplication pour garder des nombres de taille raisonnable.</p></section><section class="part" id="p4"><h2><span class="n">4</span>Résoudre une équation par dichotomie</h2><p>La même idée permet d&#x27;approcher la solution d&#x27;une équation <span class="nobr"><span class="tx">f(x) = 0</span>.</span> C&#x27;est la méthode de dichotomie, déjà rencontrée en mathématiques avec le théorème des valeurs intermédiaires.</p><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Méthode de dichotomie</span></div><div class="md"><p>Soit <span class="tx">f</span> continue sur <span class="tx">[a, b]</span> avec <span class="nobr"><span class="tx">f(a) \leqslant 0 \leqslant f(b)</span>.</span> On pose <span class="nobr"><span class="tx">m = \frac{a + b}{2}</span> ;</span> si <span class="nobr"><span class="tx">f(m) \leqslant 0</span>,</span> on remplace <span class="tx">a</span> par <span class="nobr"><span class="tx">m</span>,</span> sinon on remplace <span class="tx">b</span> par <span class="nobr"><span class="tx">m</span>.</span> On garde ainsi <span class="nobr"><span class="tx">f(a) \leqslant 0 \leqslant f(b)</span>,</span> et l&#x27;intervalle <span class="tx">[a, b]</span> contient toujours une solution, d&#x27;après le théorème des valeurs intermédiaires. Après <span class="tx">k</span> étapes, sa largeur est <span class="nobr"><span class="tx">\frac{b - a}{2^k}</span>.</span></p></div></div><figure class="code"><pre><code>def zero(f, a, b, eps):
+    while b - a &gt; eps:
+        m = (a + b) / 2
+        if f(m) &lt;= 0:
+            a = m
+        else:
+            b = m
+    return a</code></pre></figure><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> L&#x27;intervalle est divisé par deux à chaque étape, tout en gardant un changement de signe ; il contient donc toujours une solution, et devient aussi petit qu&#x27;on veut.</p><p><strong>Invariant.</strong> Si <span class="tx">f(a) \leqslant 0 \leqslant f(b)</span> au début d&#x27;une étape, alors après l&#x27;étape on a encore <span class="nobr"><span class="tx">f(a) \leqslant 0 \leqslant f(b)</span> :</span> soit <span class="tx">f(m) \leqslant 0</span> et <span class="tx">m</span> remplace <span class="nobr"><span class="tx">a</span>,</span> soit <span class="tx">f(m) &gt; 0</span> et <span class="tx">m</span> remplace <span class="nobr"><span class="tx">b</span>.</span> Par le théorème des valeurs intermédiaires, <span class="tx">[a, b]</span> contient une solution.</p><p><strong>Nombre d&#x27;étapes.</strong> La largeur est divisée par deux à chaque étape. On s&#x27;arrête dès qu&#x27;elle est au plus <span class="nobr"><span class="tx">\varepsilon</span>,</span> c&#x27;est-à-dire après le plus petit <span class="tx">k</span> tel que <span class="nobr"><span class="tx">\frac{b - a}{2^k} \leqslant \varepsilon</span>,</span> soit <span class="nobr"><span class="tx">k = \left\lceil \log_2 \frac{b - a}{\varepsilon} \right\rceil</span>.</span></p><p><strong>Précision.</strong> La valeur renvoyée <span class="tx">a</span> est à distance au plus <span class="tx">\varepsilon</span> d&#x27;une solution, puisque cette solution est dans <span class="tx">[a, b]</span> et <span class="nobr"><span class="tx">b - a \leqslant \varepsilon</span>.</span></p></div></details><figure class="code"><div class="code-cap">Exemple à exécuter : Approcher racine de 2</div><pre><code>def zero(f, a, b, eps):
+    etapes = 0
+    while b - a &gt; eps:
+        m = (a + b) / 2
+        if f(m) &lt;= 0:
+            a = m
+        else:
+            b = m
+        etapes = etapes + 1
+    return a, etapes
+
+def g(x):
+    return x * x - 2
+
+print(zero(g, 0, 2, 1e-3))
+print(zero(g, 0, 2, 1e-12))</code></pre></figure><p>Pour gagner 3 décimales, il suffit d&#x27;environ 10 étapes de plus (<span class="nobr"><span class="tx">2^{10} \approx 10^3</span>).</span> En mathématiques, on parle de <strong>convergence linéaire</strong> de l&#x27;erreur ; en informatique, le coût est logarithmique en la précision demandée <span class="nobr"><span class="tx">1/\varepsilon</span>.</span></p><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Reconnaître une dichotomie</span></div><div class="md"><p>On peut appliquer la dichotomie dès qu&#x27;on cherche une valeur dans un ensemble <strong>ordonné</strong> et qu&#x27;un test permet de savoir de quel côté se trouve la réponse : un élément dans une liste triée, un zéro d&#x27;une fonction qui change de signe, le plus petit entier vérifiant une propriété « croissante » (fausse, puis vraie à partir d&#x27;un certain rang), la racine carrée entière d&#x27;un très grand entier.</p></div></div></section><section class="part" id="p5"><h2><span class="n">5</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Recherche dichotomique</td><td>liste <strong>triée</strong> ; zone <code>[g, d]</code> ; <code>m = (g + d) // 2</code> ; <code>g = m + 1</code> ou <code>d = m - 1</code> ; <code>while g &lt;= d</code></td></tr><tr><td>Invariant</td><td>si <code>x</code> est présent, il est entre <code>g</code> et <code>d</code></td></tr><tr><td>Variant</td><td><code>d - g + 1</code> diminue strictement</td></tr><tr><td>Coût</td><td>au plus <span class="tx">\lfloor \log_2 n \rfloor + 1</span> tours : <span class="tx">O(\log n)</span></td></tr><tr><td>Erreurs classiques</td><td><code>g = m</code> (boucle infinie), <code>while g &lt; d</code> (case manquée)</td></tr><tr><td>Exponentiation rapide</td><td>si <code>n</code> impair, <code>r = r * a</code> ; puis <code>a = a * a</code>, <code>n = n // 2</code></td></tr><tr><td>Invariant de la puissance</td><td><span class="tx">r \times a^n = A^N</span></td></tr><tr><td>Coût de la puissance</td><td><span class="tx">O(\log n)</span> multiplications au lieu de <span class="tx">n - 1</span></td></tr><tr><td>Zéro par dichotomie</td><td><span class="tx">f(a) \leqslant 0 \leqslant f(b)</span> conservé ; largeur <span class="tx">(b - a)/2^k</span></td></tr><tr><td>Étapes pour une précision <span class="tx">\varepsilon</span></td><td><span class="tx">\lceil \log_2 \frac{b-a}{\varepsilon} \rceil</span></td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">18 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Présent ou absent</h3><div class="md"><p>Écrire <code>appartient_dicho(L, x)</code> qui renvoie <code>True</code> si <code>x</code> est dans la liste <strong>triée</strong> <code>L</code>, par recherche dichotomique.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def appartient_dicho(L, x):
+    g, d = 0, len(L) - 1
+    return False</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Boucle <code>while g &lt;= d</code> ; milieu <code>m = (g + d) // 2</code> ; trois cas selon que <code>L[m]</code> est égal, plus petit ou plus grand que <code>x</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def appartient_dicho(L, x):
+    g, d = 0, len(L) - 1
+    while g &lt;= d:
+        m = (g + d) // 2
+        if L[m] == x:
+            return True
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return False</code></pre></figure><p>Les tests couvrent les cas pièges : premier et dernier élément, absent avant, après et au milieu, liste vide, liste à un élément.</p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Les milieux examinés</h3><div class="md"><p>Écrire <code>milieux(L, x)</code> qui renvoie la liste des <strong>valeurs</strong> <code>L[m]</code> examinées successivement par la recherche dichotomique de <code>x</code> dans la liste triée <code>L</code>. C&#x27;est la trace de l&#x27;algorithme : la refaire à la main est un exercice classique de l&#x27;écrit.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def milieux(L, x):
+    T = []
+    return T</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Reprends la recherche dichotomique, et ajoute <code>L[m]</code> à la liste <code>T</code> à chaque tour, juste après avoir calculé <code>m</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def milieux(L, x):
+    T = []
+    g, d = 0, len(L) - 1
+    while g &lt;= d:
+        m = (g + d) // 2
+        T.append(L[m])
+        if L[m] == x:
+            return T
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return T</code></pre></figure><p>Pour <code>x = 23</code> : zone <span class="nobr"><span class="tx">[0, 9]</span>,</span> milieu 4 (valeur 16) ; zone <span class="nobr"><span class="tx">[5, 9]</span>,</span> milieu 7 (valeur 56) ; zone <span class="nobr"><span class="tx">[5, 6]</span>,</span> milieu 5 (valeur 23). À l&#x27;écrit, on présente souvent cette trace sous forme de tableau des valeurs de <code>g</code>, <code>d</code> et <code>m</code>.</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Deviner un nombre</h3><div class="md"><p>Un joueur pense à un entier <code>secret</code> entre 1 et <code>n</code>. À chaque proposition, on lui répond « plus grand », « plus petit » ou « gagné ». Écrire <code>nb_essais(secret, n)</code> qui renvoie le nombre de propositions faites par la stratégie dichotomique (proposer toujours le milieu de l&#x27;intervalle encore possible).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_essais(secret, n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Même boucle que la recherche dichotomique, sur l&#x27;intervalle d&#x27;entiers <code>[g, d] = [1, n]</code>, avec un compteur de propositions.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_essais(secret, n):
+    g, d = 1, n
+    k = 0
+    while g &lt;= d:
+        m = (g + d) // 2
+        k = k + 1
+        if m == secret:
+            return k
+        elif m &lt; secret:
+            g = m + 1
+        else:
+            d = m - 1
+    return k</code></pre></figure><p>On ne cherche plus dans une liste mais dans un intervalle d&#x27;entiers : c&#x27;est la même dichotomie. Le dernier test vérifie qu&#x27;on trouve toujours en au plus <span class="tx">\lfloor \log_2 1000 \rfloor + 1 = 10</span> essais.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Combien de divisions par deux ?</h3><div class="md"><p>Écrire <code>nb_moities(n)</code> qui renvoie le nombre de fois qu&#x27;il faut diviser l&#x27;entier <span class="tx">n \geqslant 1</span> par deux (division entière) pour arriver à 1. C&#x27;est <span class="nobr"><span class="tx">\lfloor \log_2 n \rfloor</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_moities(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Boucle <code>while n &gt; 1: n = n // 2</code> avec un compteur.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_moities(n):
+    k = 0
+    while n &gt; 1:
+        n = n // 2
+        k = k + 1
+    return k</code></pre></figure><p>On obtient <span class="nobr"><span class="tx">\lfloor \log_2 n \rfloor</span> :</span> c&#x27;est aussi le nombre de chiffres binaires de <span class="tx">n</span> moins un. Un milliard de milliards (<span class="nobr"><span class="tx">10^{18}</span>)</span> ne se divise par deux que 59 fois : c&#x27;est pourquoi les algorithmes dichotomiques sont si rapides.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Puissance naïve</h3><div class="md"><p>Écrire <code>puissance(a, n)</code> qui calcule <span class="tx">a^n</span> (pour un entier <span class="nobr"><span class="tx">n \geqslant 0</span>)</span> par multiplications successives, sans utiliser <code>**</code>, puis <code>premier_depassement(a, s)</code> qui renvoie le plus petit entier <span class="tx">n</span> tel que <span class="nobr"><span class="tx">a^n \geqslant s</span>,</span> pour des entiers <span class="tx">a \geqslant 2</span> et <span class="nobr"><span class="tx">s \geqslant 1</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def puissance(a, n):
+    pass
+
+def premier_depassement(a, s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Pour la puissance : accumulateur initialisé à 1, multiplié <code>n</code> fois par <code>a</code>. Pour le dépassement : multiplie un accumulateur par <code>a</code> tant qu&#x27;il est strictement inférieur à <code>s</code>, en comptant les tours.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def puissance(a, n):
+    r = 1
+    for k in range(n):
+        r = r * a
+    return r
+
+def premier_depassement(a, s):
+    p, n = 1, 0
+    while p &lt; s:
+        p = p * a
+        n = n + 1
+    return n</code></pre></figure><p>Cette puissance fait <span class="tx">n</span> multiplications. Pour <span class="nobr"><span class="tx">n = 10^{18}</span>,</span> ce serait des siècles de calcul : l&#x27;exponentiation rapide en fait environ 120. <code>premier_depassement(2, s)</code> vaut <span class="nobr"><span class="tx">\lceil \log_2 s \rceil</span> :</span> c&#x27;est aussi le nombre d&#x27;étapes d&#x27;une dichotomie sur un intervalle de longueur <span class="nobr"><span class="tx">s</span>.</span></p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Racine carrée entière</h3><div class="md"><p>Écrire <code>racine_entiere(n)</code> qui renvoie le plus grand entier <span class="tx">r</span> tel que <span class="nobr"><span class="tx">r^2 \leqslant n</span>,</span> pour un entier <span class="nobr"><span class="tx">n \geqslant 0</span>,</span> par dichotomie sur l&#x27;intervalle <span class="nobr"><span class="tx">[0, n]</span>,</span> <strong>sans aucun flottant</strong>. Elle doit fonctionner pour des entiers de 100 chiffres.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def racine_entiere(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Garde un intervalle <code>[g, d]</code> tel que <span class="nobr"><span class="tx">g^2 \leqslant n &lt; (d + 1)^2</span>,</span> par exemple <code>g, d = 0, n</code>. Pour le milieu <code>m</code>, si <code>m * m &lt;= n</code>, la réponse est au moins <code>m</code> : <code>g = m</code> ; sinon elle est au plus <code>m - 1</code> : <code>d = m - 1</code>. Pour éviter la boucle infinie quand <code>d = g + 1</code>, prends le milieu <strong>arrondi au-dessus</strong> : <code>m = (g + d + 1) // 2</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def racine_entiere(n):
+    g, d = 0, n
+    while g &lt; d:
+        m = (g + d + 1) // 2
+        if m * m &lt;= n:
+            g = m
+        else:
+            d = m - 1
+    return g</code></pre></figure><p>Ce qui se conserve : <span class="tx">g^2 \leqslant n</span> et <span class="nobr"><span class="tx">(d + 1)^2 &gt; n</span>.</span> Quand <span class="nobr"><span class="tx">g = d</span>,</span> c&#x27;est la réponse. Avec le milieu arrondi au-dessus, <code>m &gt; g</code>, donc <code>g = m</code> fait toujours progresser. Les flottants n&#x27;ont que 16 chiffres significatifs : <code>int(n ** 0.5)</code> serait faux pour un entier de 100 chiffres. Une centaine de tours suffisent ici (<span class="nobr"><span class="tx">\log_2 10^{100} \approx 332</span>).</span></p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Position d&#x27;un élément</h3><div class="md"><p>Écrire <code>recherche_dicho(L, x)</code> qui renvoie un indice <code>i</code> tel que <code>L[i] == x</code> dans la liste triée <code>L</code>, ou <code>None</code> si <code>x</code> est absent. Puis <code>nb_tours(L, x)</code> qui renvoie le nombre de tours de boucle effectués.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def recherche_dicho(L, x):
+    pass
+
+def nb_tours(L, x):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>La boucle de la recherche dichotomique, avec un compteur incrémenté au début de chaque tour pour <code>nb_tours</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def recherche_dicho(L, x):
+    g, d = 0, len(L) - 1
+    while g &lt;= d:
+        m = (g + d) // 2
+        if L[m] == x:
+            return m
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return None
+
+def nb_tours(L, x):
+    g, d = 0, len(L) - 1
+    k = 0
+    while g &lt;= d:
+        k = k + 1
+        m = (g + d) // 2
+        if L[m] == x:
+            return k
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return k</code></pre></figure><p>Le dernier test vérifie la borne du cours : pour <span class="nobr"><span class="tx">n = 1000</span>,</span> jamais plus de 10 tours, quel que soit <code>x</code>, présent ou absent.</p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Première occurrence</h3><div class="md"><p>Dans une liste triée, une valeur peut apparaître plusieurs fois. Écrire <code>premiere_occurrence(L, x)</code> qui renvoie le <strong>plus petit</strong> indice <code>i</code> tel que <code>L[i] == x</code>, ou <code>None</code>, en <span class="nobr"><span class="tx">O(\log n)</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def premiere_occurrence(L, x):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Quand <code>L[m] == x</code>, ne t&#x27;arrête pas : retiens <code>m</code> comme candidat, et continue à chercher <strong>à gauche</strong> (<code>d = m - 1</code>), où il pourrait y avoir une occurrence plus à gauche.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def premiere_occurrence(L, x):
+    g, d = 0, len(L) - 1
+    res = None
+    while g &lt;= d:
+        m = (g + d) // 2
+        if L[m] == x:
+            res = m
+            d = m - 1
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return res</code></pre></figure><p>Ce qui se conserve : si <code>x</code> apparaît avant <code>res</code> (ou si <code>res</code> est <code>None</code> et que <code>x</code> apparaît), sa première occurrence est entre <code>g</code> et <code>d</code>. Trouver une occurrence puis reculer case par case serait linéaire dans le pire cas : le test avec un million de 5 le détecte.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Compter les occurrences dans une liste triée</h3><div class="md"><p>Écrire <code>nb_inferieurs(L, x)</code> qui renvoie le nombre d&#x27;éléments de la liste triée <code>L</code> strictement inférieurs à <code>x</code>, en <span class="nobr"><span class="tx">O(\log n)</span>.</span> En déduire <code>compte_trie(L, x)</code>, le nombre d&#x27;occurrences de <code>x</code>, en <span class="nobr"><span class="tx">O(\log n)</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_inferieurs(L, x):
+    pass
+
+def compte_trie(L, x):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Le nombre d&#x27;éléments strictement inférieurs à <code>x</code> est l&#x27;indice du premier élément <code>&gt;= x</code> (ou <code>len(L)</code>). Cherche-le avec un intervalle <code>[g, d[</code> : <code>g, d = 0, len(L)</code> ; si <code>L[m] &lt; x</code>, <code>g = m + 1</code>, sinon <code>d = m</code>. Pour compter les occurrences, fais de même avec le test <code>L[m] &lt;= x</code> (nombre d&#x27;éléments <code>&lt;= x</code>), et soustrais.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_inferieurs(L, x):
+    g, d = 0, len(L)
+    while g &lt; d:
+        m = (g + d) // 2
+        if L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m
+    return g
+
+def nb_inferieurs_ou_egaux(L, x):
+    g, d = 0, len(L)
+    while g &lt; d:
+        m = (g + d) // 2
+        if L[m] &lt;= x:
+            g = m + 1
+        else:
+            d = m
+    return g
+
+def compte_trie(L, x):
+    return nb_inferieurs_ou_egaux(L, x) - nb_inferieurs(L, x)</code></pre></figure><p>Ici l&#x27;intervalle est <strong>semi-ouvert</strong> <code>[g, d[</code> : <code>d = m</code> est correct car <code>m</code> n&#x27;est pas exclu, et la boucle termine car <code>m &lt; d</code>. Invariant : les éléments d&#x27;indice <code>&lt; g</code> sont <code>&lt; x</code>, ceux d&#x27;indice <code>&gt;= d</code> sont <code>&gt;= x</code>. Quand <code>g == d</code>, c&#x27;est la frontière cherchée.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Exponentiation rapide</h3><div class="md"><p>Écrire <code>puissance_rapide(a, n)</code> qui calcule <span class="tx">a^n</span> par l&#x27;exponentiation rapide itérative, sans <code>**</code>, puis <code>nb_tours_puissance(n)</code> qui renvoie le nombre de tours de sa boucle.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def puissance_rapide(a, n):
+    pass
+
+def nb_tours_puissance(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>r = 1</code> ; tant que <code>n &gt; 0</code> : si <code>n</code> est impair, <code>r = r * a</code> ; puis <code>a = a * a</code> et <code>n = n // 2</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def puissance_rapide(a, n):
+    r = 1
+    while n &gt; 0:
+        if n % 2 == 1:
+            r = r * a
+        a = a * a
+        n = n // 2
+    return r
+
+def nb_tours_puissance(n):
+    k = 0
+    while n &gt; 0:
+        n = n // 2
+        k = k + 1
+    return k</code></pre></figure><p>Le nombre de tours est le nombre de chiffres de <span class="tx">n</span> en binaire, <span class="nobr"><span class="tx">\lfloor \log_2 n \rfloor + 1</span> :</span> 60 tours pour <span class="nobr"><span class="tx">n = 10^{18}</span>.</span> La preuve de correction (invariant <span class="nobr"><span class="tx">r a^n = A^N</span>)</span> est dans l&#x27;onglet Démos.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Puissance modulaire</h3><div class="md"><p>Écrire <code>puissance_mod(a, n, p)</code> qui calcule <span class="tx">a^n \bmod p</span> pour des entiers <span class="nobr"><span class="tx">a \geqslant 0</span>,</span> <span class="nobr"><span class="tx">n \geqslant 0</span>,</span> <span class="nobr"><span class="tx">p \geqslant 2</span>,</span> en réduisant modulo <span class="tx">p</span> après <strong>chaque</strong> multiplication, pour que les nombres manipulés restent plus petits que <span class="nobr"><span class="tx">p^2</span>.</span> Elle doit traiter <span class="tx">n = 10^{18}</span> instantanément.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def puissance_mod(a, n, p):
+    return (a ** n) % p</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Reprends l&#x27;exponentiation rapide, et remplace chaque <code>r = r * a</code> par <code>r = (r * a) % p</code>, et <code>a = a * a</code> par <code>a = (a * a) % p</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def puissance_mod(a, n, p):
+    r = 1
+    a = a % p
+    while n &gt; 0:
+        if n % 2 == 1:
+            r = (r * a) % p
+        a = (a * a) % p
+        n = n // 2
+    return r % p</code></pre></figure><p>Le code de départ calcule d&#x27;abord <span class="nobr"><span class="tx">3^{10^{18}}</span>,</span> un nombre de près de <span class="tx">5 \times 10^{17}</span> chiffres : impossible. Réduire modulo <span class="tx">p</span> à chaque étape est correct car <span class="nobr"><span class="tx">(xy) \bmod p = ((x \bmod p)(y \bmod p)) \bmod p</span>.</span> C&#x27;est l&#x27;opération de base du chiffrement RSA.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Approcher une solution</h3><div class="md"><p>Écrire <code>zero(f, a, b, eps)</code> qui renvoie une valeur approchée à <code>eps</code> près d&#x27;une solution de <span class="tx">f(x) = 0</span> sur <span class="nobr"><span class="tx">[a, b]</span>,</span> en supposant <span class="nobr"><span class="tx">f(a) \leqslant 0 \leqslant f(b)</span>,</span> par dichotomie. Puis <code>racine3(c)</code> qui renvoie une valeur approchée à <span class="tx">10^{-9}</span> près de la racine cubique de <span class="nobr"><span class="tx">c \geqslant 1</span>,</span> à l&#x27;aide de <code>zero</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def zero(f, a, b, eps):
+    pass
+
+def racine3(c):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Tant que <code>b - a &gt; eps</code> : milieu <code>m</code>, puis <code>a = m</code> si <code>f(m) &lt;= 0</code>, sinon <code>b = m</code>. Pour la racine cubique, cherche un zéro de <span class="tx">x \mapsto x^3 - c</span> sur <span class="tx">[0, c]</span> (il y a bien changement de signe pour <span class="nobr"><span class="tx">c \geqslant 1</span>) ;</span> tu peux définir cette fonction avec <code>def</code> à l&#x27;intérieur de <code>racine3</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def zero(f, a, b, eps):
+    while b - a &gt; eps:
+        m = (a + b) / 2
+        if f(m) &lt;= 0:
+            a = m
+        else:
+            b = m
+    return a
+
+def racine3(c):
+    def f(x):
+        return x ** 3 - c
+    return zero(f, 0, c, 1e-9)</code></pre></figure><p>Une fonction peut prendre une autre fonction en argument : <code>zero</code> marche pour n&#x27;importe quelle <code>f</code>. Les tests utilisent <code>lambda x: …</code>, une façon d&#x27;écrire une petite fonction sans lui donner de nom. La fonction <code>f</code> définie dans <code>racine3</code> utilise la variable <code>c</code> de la fonction englobante.</p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Trouver l&#x27;erreur</h3><div class="md"><p>La fonction ci-dessous est censée faire une recherche dichotomique, mais elle échoue sur certains tests, et ne s&#x27;arrête même pas sur l&#x27;un d&#x27;eux. Exécute-la, repère les <strong>deux</strong> erreurs et corrige-les.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def recherche(L, x):
+    g, d = 0, len(L) - 1
+    while g &lt; d:
+        m = (g + d) // 2
+        if L[m] == x:
+            return m
+        elif L[m] &lt; x:
+            g = m
+        else:
+            d = m - 1
+    return None</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Que se passe-t-il pour la liste <code>[4]</code> ? Et pour <code>[1, 3, 5, 7]</code> avec <code>x = 7</code>, quand <code>g = 2</code> et <code>d = 3</code> ?</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def recherche(L, x):
+    g, d = 0, len(L) - 1
+    while g &lt;= d:
+        m = (g + d) // 2
+        if L[m] == x:
+            return m
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return None</code></pre></figure><p>Première erreur : <code>while g &lt; d</code> ne teste pas la dernière case restante, d&#x27;où l&#x27;échec pour <code>[4]</code>. Seconde erreur : avec <code>g = m</code>, quand <code>d = g + 1</code>, le milieu vaut <code>g</code> et rien ne change : boucle infinie pour <code>x = 7</code>. Le bouton Exécuter coupe le programme au bout de 5 secondes ; sur une vraie machine, il tournerait indéfiniment.</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Liste tournée</h3><div class="md"><p>Une liste triée de valeurs <strong>distinctes</strong> a été « tournée » : <code>[12, 16, 23, 2, 5, 8]</code> est la liste <code>[2, 5, 8, 12, 16, 23]</code> dont on a déplacé le début à la fin. Écrire <code>position_min(L)</code> qui renvoie l&#x27;indice du plus petit élément en <span class="nobr"><span class="tx">O(\log n)</span>,</span> puis <code>recherche_tournee(L, x)</code> qui renvoie l&#x27;indice de <code>x</code> ou <code>None</code>, en <span class="nobr"><span class="tx">O(\log n)</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def position_min(L):
+    pass
+
+def recherche_tournee(L, x):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Compare <code>L[m]</code> au dernier élément <code>L[n - 1]</code> : si <code>L[m] &gt; L[n - 1]</code>, le minimum est strictement à droite de <code>m</code> ; sinon, il est en <code>m</code> ou à sa gauche. Avec un intervalle <code>[g, d]</code> et <code>d = m</code> dans le second cas, la boucle <code>while g &lt; d</code> se termine sur l&#x27;indice du minimum.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Une fois le minimum trouvé en position <code>k</code>, la liste est formée de deux parties triées : <code>L[k:]</code> et <code>L[:k]</code>. Une recherche dichotomique ordinaire dans la bonne partie (selon que <code>x &lt;= L[n - 1]</code> ou non) suffit. Écris une recherche dichotomique entre deux indices <code>g</code> et <code>d</code> donnés, pour ne pas recopier de tranche.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def position_min(L):
+    g, d = 0, len(L) - 1
+    while g &lt; d:
+        m = (g + d) // 2
+        if L[m] &gt; L[len(L) - 1]:
+            g = m + 1
+        else:
+            d = m
+    return g
+
+def dicho_entre(L, x, g, d):
+    while g &lt;= d:
+        m = (g + d) // 2
+        if L[m] == x:
+            return m
+        elif L[m] &lt; x:
+            g = m + 1
+        else:
+            d = m - 1
+    return None
+
+def recherche_tournee(L, x):
+    if len(L) == 0:
+        return None
+    k = position_min(L)
+    if x &lt;= L[len(L) - 1]:
+        return dicho_entre(L, x, k, len(L) - 1)
+    return dicho_entre(L, x, 0, k - 1)</code></pre></figure><p>Tous les éléments à partir du minimum sont <span class="nobr"><span class="tx">\leqslant L[n - 1]</span>,</span> tous ceux d&#x27;avant sont <span class="nobr"><span class="tx">&gt; L[n - 1]</span> :</span> la propriété « <code>L[i] &lt;= L[n - 1]</code> » est fausse puis vraie, et la dichotomie cherche la frontière. Extraire des tranches <code>L[k:]</code> coûterait <span class="nobr"><span class="tx">O(n)</span> :</span> d&#x27;où la recherche entre deux indices.</p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Sommet d&#x27;une montagne</h3><div class="md"><p>Une liste est une <strong>montagne</strong> si elle est strictement croissante, puis strictement décroissante : <code>[1, 4, 9, 12, 7, 3]</code>. Écrire <code>sommet(L)</code> qui renvoie l&#x27;indice du plus grand élément d&#x27;une montagne, en <span class="nobr"><span class="tx">O(\log n)</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def sommet(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Compare <code>L[m]</code> et <code>L[m + 1]</code> : si <code>L[m] &lt; L[m + 1]</code>, on est sur la pente montante, et le sommet est strictement à droite de <code>m</code>. Sinon, le sommet est en <code>m</code> ou à sa gauche.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Garde un intervalle <code>[g, d]</code> qui contient le sommet, avec <code>while g &lt; d</code> : dans le premier cas <code>g = m + 1</code>, dans le second <code>d = m</code> (on ne peut pas exclure <code>m</code>). Comme <code>m &lt; d</code>, l&#x27;élément <code>L[m + 1]</code> existe toujours.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def sommet(L):
+    g, d = 0, len(L) - 1
+    while g &lt; d:
+        m = (g + d) // 2
+        if L[m] &lt; L[m + 1]:
+            g = m + 1
+        else:
+            d = m
+    return g</code></pre></figure><p>Comme <code>m &lt; d</code> dans la boucle, <code>L[m + 1]</code> existe toujours. Invariant : le sommet est entre <code>g</code> et <code>d</code>. On ne cherche pas une valeur, mais l&#x27;endroit où la propriété « <code>L[i] &lt; L[i + 1]</code> » cesse d&#x27;être vraie : c&#x27;est le même schéma que pour la liste tournée.</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Premier entier qui convient</h3><div class="md"><p>Soit <code>P</code> une fonction qui à un entier <span class="tx">n \geqslant 0</span> associe un booléen, <strong>fausse puis vraie</strong> à partir d&#x27;un certain rang (et vraie pour au moins un entier). Écrire <code>premier_vrai(P)</code> qui renvoie le plus petit <span class="tx">n</span> tel que <code>P(n)</code> soit vrai, en <span class="tx">O(\log n)</span> appels à <code>P</code> : on cherche d&#x27;abord une borne en doublant (<span class="nobr"><span class="tx">1, 2, 4, 8, \dots</span>),</span> puis on fait une dichotomie.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def premier_vrai(P):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Si <code>P(0)</code> est vrai, c&#x27;est fini. Sinon, double <code>d</code> en partant de 1 tant que <code>P(d)</code> est faux : à la fin, <code>P(d // 2)</code> est faux (ou <code>d = 1</code>) et <code>P(d)</code> est vrai.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Dichotomie sur l&#x27;intervalle <code>]g, d]</code> avec <code>P(g)</code> faux et <code>P(d)</code> vrai : tant que <code>d - g &gt; 1</code>, prends le milieu <code>m</code> ; si <code>P(m)</code> est vrai, <code>d = m</code>, sinon <code>g = m</code>. À la fin, <code>d</code> est la réponse.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def premier_vrai(P):
+    if P(0):
+        return 0
+    g, d = 0, 1
+    while not P(d):
+        g = d
+        d = 2 * d
+    while d - g &gt; 1:
+        m = (g + d) // 2
+        if P(m):
+            d = m
+        else:
+            g = m
+    return d</code></pre></figure><p>Invariant : <code>P(g)</code> est faux et <code>P(d)</code> est vrai. La phase de doublement fait environ <span class="tx">\log_2 n</span> appels, la dichotomie aussi. Pour <span class="nobr"><span class="tx">n = 10^{15}</span>,</span> une centaine d&#x27;appels suffit, alors que tester <span class="tx">0, 1, 2, \dots</span> dans l&#x27;ordre en demanderait un million de milliards.</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Racine k-ième entière</h3><div class="md"><p>Écrire <code>racine_k(n, k)</code> qui renvoie le plus grand entier <span class="tx">r</span> tel que <span class="nobr"><span class="tx">r^k \leqslant n</span>,</span> pour des entiers <span class="tx">n \geqslant 0</span> et <span class="nobr"><span class="tx">k \geqslant 1</span>,</span> <strong>sans flottants</strong>, en <span class="tx">O(\log n)</span> étapes (chacune calculant une puissance <span class="tx">k</span>-ième). Puis <code>est_puissance(n)</code> qui renvoie <code>True</code> s&#x27;il existe des entiers <span class="tx">a \geqslant 2</span> et <span class="tx">k \geqslant 2</span> tels que <span class="nobr"><span class="tx">n = a^k</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def racine_k(n, k):
+    pass
+
+def est_puissance(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Commence par trouver une borne : <code>d = 1</code>, et double <code>d</code> tant que <span class="nobr"><span class="tx">d^k \leqslant n</span>.</span> Ensuite, dichotomie sur <code>[g, d]</code> avec <span class="nobr"><span class="tx">g^k \leqslant n &lt; d^k</span>,</span> comme pour la racine carrée entière.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour <code>est_puissance</code>, si <span class="tx">n = a^k</span> avec <span class="nobr"><span class="tx">a \geqslant 2</span>,</span> alors <span class="nobr"><span class="tx">k \leqslant \log_2 n</span> :</span> essaie tous les <code>k</code> de 2 jusqu&#x27;à ce que <span class="nobr"><span class="tx">2^k &gt; n</span>,</span> et vérifie si <code>racine_k(n, k) ** k == n</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def racine_k(n, k):
+    g, d = 0, 1
+    while d ** k &lt;= n:
+        g = d
+        d = 2 * d
+    while d - g &gt; 1:
+        m = (g + d) // 2
+        if m ** k &lt;= n:
+            g = m
+        else:
+            d = m
+    return g
+
+def est_puissance(n):
+    k = 2
+    while 2 ** k &lt;= n:
+        r = racine_k(n, k)
+        if r ** k == n:
+            return True
+        k = k + 1
+    return False</code></pre></figure><p>Invariant de la dichotomie : <span class="nobr"><span class="tx">g^k \leqslant n &lt; d^k</span>.</span> Les entiers Python ont une taille illimitée, ce qui permet de calculer exactement avec des nombres de 100 chiffres ; les flottants, eux, n&#x27;ont que 16 chiffres significatifs.</p></div></details></article><article class="exo" id="ex18"><div class="exo-h"><span class="exo-n">Exercice 18</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Fibonacci rapide</h3><div class="md"><p>La suite de Fibonacci vérifie <span class="nobr"><span class="tx">F_0 = 0</span>,</span> <span class="nobr"><span class="tx">F_1 = 1</span>,</span> <span class="nobr"><span class="tx">F_{n+2} = F_{n+1} + F_n</span>,</span> et <span class="tx d">\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}^n = \begin{pmatrix} F_{n+1} &amp; F_n \\ F_n &amp; F_{n-1} \end{pmatrix} \text{ pour } n \geqslant 1.</span> Écrire <code>produit_mod(A, B, p)</code> qui renvoie le produit de deux matrices <span class="tx">2 \times 2</span> (listes de deux lignes) modulo <code>p</code>, puis <code>fibo_mod(n, p)</code> qui renvoie <span class="tx">F_n \bmod p</span> en <span class="tx">O(\log n)</span> produits de matrices, par exponentiation rapide.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def produit_mod(A, B, p):
+    pass
+
+def fibo_mod(n, p):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Le produit : <span class="nobr"><span class="tx">(AB)_{ij} = A_{i0} B_{0j} + A_{i1} B_{1j}</span>,</span> réduit modulo <code>p</code>. Pour la puissance, la matrice identité <span class="tx">\begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}</span> joue le rôle de 1.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Calcule <span class="tx">M^n</span> avec <span class="tx">M = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}</span> par l&#x27;exponentiation rapide, en remplaçant les multiplications de nombres par <code>produit_mod</code>. Le coefficient en haut à droite de <span class="tx">M^n</span> est <span class="tx">F_n</span> (et pour <span class="nobr"><span class="tx">n = 0</span>,</span> <span class="tx">M^0</span> est l&#x27;identité, dont ce coefficient vaut bien <span class="nobr"><span class="tx">F_0 = 0</span>).</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def produit_mod(A, B, p):
+    return [[(A[i][0] * B[0][j] + A[i][1] * B[1][j]) % p for j in range(2)] for i in range(2)]
+
+def fibo_mod(n, p):
+    R = [[1, 0], [0, 1]]
+    M = [[1, 1], [1, 0]]
+    while n &gt; 0:
+        if n % 2 == 1:
+            R = produit_mod(R, M, p)
+        M = produit_mod(M, M, p)
+        n = n // 2
+    return R[0][1] % p</code></pre></figure><p>L&#x27;exponentiation rapide marche pour toute multiplication <strong>associative</strong> : nombres, matrices, et même composition de fonctions. Calculer <span class="tx">F_{10^{18}}</span> terme à terme prendrait des millénaires ; ici, 60 tours suffisent. Le calcul de <span class="tx">F_{10^{18}} \bmod p</span> aboutit instantanément.</p></div></details></article></section>
+    <nav class="pn"><a href="../fichiers-modules-et-donnees/"><small>← Chapitre précédent</small>Fichiers, modules et données</a><a class="nx" href="../recursivite/"><small>Chapitre suivant →</small>Récursivité</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/" aria-current="page">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>

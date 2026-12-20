@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listes, chaînes et tuples : cours et exercices corrigés · Informatique</title>
+<meta name="description" content="Informatique — Listes, chaînes et tuples. Créer, parcourir, modifier et copier des listes ; chaînes de caractères et tuples ; listes de listes. Les structures de données de tous les jours. Cours complet avec démonstrations, 23 exercices corrigés avec indices.">
+<link rel="canonical" href="https://taupiniere.github.io/taupiniere/informatique/listes-chaines-et-tuples/">
+<meta property="og:type" content="article"><meta property="og:site_name" content="La Taupinière"><meta property="og:title" content="Listes, chaînes et tuples : cours et exercices corrigés · Informatique"><meta property="og:description" content="Informatique — Listes, chaînes et tuples. Créer, parcourir, modifier et copier des listes ; chaînes de caractères et tuples ; listes de listes. Les structures de données de tous les jours. Cours complet avec démonstrations, 23 exercices corrigés avec indices."><meta property="og:url" content="https://taupiniere.github.io/taupiniere/informatique/listes-chaines-et-tuples/"><meta property="og:locale" content="fr_FR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='46' height='46' rx='12' fill='%23e0492f'/%3E%3Ccircle cx='24' cy='24' r='9' fill='%2313213f'/%3E%3Ccircle cx='20.6' cy='22' r='1.7' fill='%23fff'/%3E%3Ccircle cx='27.4' cy='22' r='1.7' fill='%23fff'/%3E%3Cellipse cx='24' cy='26.6' rx='2' ry='1.4' fill='%23ffb4a6'/%3E%3Cpath d='M3 45 Q8 30 24 30 Q40 30 45 45 Z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500..800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,400..600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="../../assets/cours.css">
+<style>:root{--mc:#8a5a00}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Listes, chaînes et tuples", "description": "Créer, parcourir, modifier et copier des listes ; chaînes de caractères et tuples ; listes de listes. Les structures de données de tous les jours.", "url": "https://taupiniere.github.io/taupiniere/informatique/listes-chaines-et-tuples/", "inLanguage": "fr", "learningResourceType": "Cours et exercices corrigés", "isAccessibleForFree": true, "educationalLevel": "PCSI et PC", "about": "Informatique", "provider": {"@type": "Organization", "name": "La Taupinière", "url": "https://taupiniere.github.io/taupiniere/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "La Taupinière", "item": "https://taupiniere.github.io/taupiniere/"}, {"@type": "ListItem", "position": 2, "name": "Informatique", "item": "https://taupiniere.github.io/taupiniere/informatique/"}, {"@type": "ListItem", "position": 3, "name": "Listes, chaînes et tuples", "item": "https://taupiniere.github.io/taupiniere/informatique/listes-chaines-et-tuples/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a>
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../../">Accueil</a><span>›</span><a href="../">Informatique</a></nav>
+  <a class="cta" href="../#ch.listes">Ouvrir dans l’appli</a>
+</div></header>
+<div class="wrap">
+  <aside class="toc" aria-label="Sommaire"><b>Sommaire</b><a href="#p1"><span>1</span>Listes</a><a href="#p2"><span>2</span>Parcourir et construire une liste</a><a href="#p3"><span>3</span>Mutabilité, alias et copies</a><a href="#p4"><span>4</span>Chaînes de caractères et tuples</a><a href="#p5"><span>5</span>Listes de listes</a><a href="#p6"><span>6</span>Synthèse du chapitre</a><a href="#exercices"><span>✎</span>Exercices corrigés</a></aside>
+  <main>
+    <div class="kick">Informatique · PCSI et PC · chapitre 2</div>
+    <h1>Listes, chaînes et tuples</h1>
+    <p class="desc">Créer, parcourir, modifier et copier des listes ; chaînes de caractères et tuples ; listes de listes. Les structures de données de tous les jours.</p>
+    <a class="app" href="../#ch.listes"><span><b>Travailler ce chapitre dans l’appli</b>Code Python exécuté dans ton navigateur, tests automatiques pour chaque exercice, cartes de révision, quiz et suivi de ta progression. Gratuit, sans compte obligatoire.</span><i>→</i></a>
+    <section class="part" id="p1"><h2><span class="n">1</span>Listes</h2><p>Dès qu&#x27;un programme manipule beaucoup de valeurs (les notes d&#x27;une classe, les mesures d&#x27;une expérience, les pixels d&#x27;une image), on ne crée pas une variable par valeur : on les range dans une <strong>liste</strong>.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Liste</span></div><div class="md"><p>Une <strong>liste</strong> est une suite finie et ordonnée de valeurs, notée entre crochets : <code>L = [12, 7, 15, 9]</code>. Ses éléments sont numérotés à partir de <strong>0</strong> : <code>L[0]</code> vaut <code>12</code> et <code>L[3]</code> vaut <code>9</code>. La <strong>longueur</strong> <code>len(L)</code> est le nombre d&#x27;éléments ; les indices valides vont donc de <code>0</code> à <code>len(L) - 1</code>. La liste vide s&#x27;écrit <code>[]</code>.</p></div></div><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Le premier élément est L[0]</span></div><div class="md"><p>Pour une liste de longueur <span class="nobr"><span class="tx">n</span>,</span> <code>L[n]</code> n&#x27;existe pas : y accéder provoque une <code>IndexError</code>. Le dernier élément est <code>L[n - 1]</code>, c&#x27;est-à-dire <code>L[len(L) - 1]</code>.</p></div></div><p>Les opérations sur les listes à connaître sont les suivantes.</p><div class="tbl"><table><thead><tr><th>Opération</th><th>Effet</th><th>Exemple avec <code>L = [3, 1, 4]</code></th></tr></thead><tbody><tr><td><code>L[i]</code></td><td>lire l&#x27;élément d&#x27;indice <code>i</code></td><td><code>L[1]</code> vaut <code>1</code></td></tr><tr><td><code>L[i] = v</code></td><td>remplacer l&#x27;élément d&#x27;indice <code>i</code></td><td>après <code>L[1] = 9</code>, <code>L</code> vaut <code>[3, 9, 4]</code></td></tr><tr><td><code>len(L)</code></td><td>longueur</td><td><code>3</code></td></tr><tr><td><code>L.append(v)</code></td><td>ajouter <code>v</code> à la fin (modifie <code>L</code>)</td><td><code>[3, 1, 4, v]</code></td></tr><tr><td><code>L.pop()</code></td><td>retirer et renvoyer le dernier élément</td><td>renvoie <code>4</code>, <code>L</code> devient <code>[3, 1]</code></td></tr><tr><td><code>L + M</code></td><td>nouvelle liste : concaténation</td><td><code>[3, 1, 4] + [5]</code> vaut <code>[3, 1, 4, 5]</code></td></tr><tr><td><code>[v] * n</code></td><td>nouvelle liste de <code>n</code> fois <code>v</code></td><td><code>[0] * 3</code> vaut <code>[0, 0, 0]</code></td></tr><tr><td><code>L[i:j]</code></td><td>nouvelle liste des éléments d&#x27;indices <code>i</code> à <code>j - 1</code> (tranche)</td><td><code>L[0:2]</code> vaut <code>[3, 1]</code></td></tr><tr><td><code>v in L</code></td><td><code>True</code> si <code>v</code> est un élément de <code>L</code></td><td><code>4 in L</code> vaut <code>True</code></td></tr></tbody></table></div><p>Dans une tranche, on peut omettre une borne : <code>L[:j]</code> part du début, <code>L[i:]</code> va jusqu&#x27;à la fin. Comme pour <code>range</code>, la borne de droite est <strong>exclue</strong>.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Manipuler une liste</div><pre><code>L = [12, 7, 15, 9]
+print(L[0], L[3], len(L))
+L[1] = 8
+L.append(20)
+print(L)
+x = L.pop()
+print(x, L)
+print(L[1:3], L[:2], L[2:])</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Coût des opérations</span></div><div class="md"><ul><li><code>L[i]</code>, <code>L[i] = v</code>, <code>len(L)</code>, <code>L.append(v)</code> et <code>L.pop()</code> se font en <strong>temps constant</strong> : leur durée ne dépend pas de la longueur de la liste.</li><li><code>L + M</code>, <code>L[i:j]</code> et <code>v in L</code> construisent une nouvelle liste ou parcourent la liste : leur coût est <strong>proportionnel</strong> au nombre d&#x27;éléments concernés.</li></ul></div></div><p>Cette distinction compte dès qu&#x27;une opération est répétée dans une boucle : <code>L = L + [v]</code> recopie toute la liste à chaque tour, alors que <code>L.append(v)</code> ne la recopie pas.</p></section><section class="part" id="p2"><h2><span class="n">2</span>Parcourir et construire une liste</h2><p>Il y a deux façons de parcourir une liste, à choisir selon ce dont on a besoin.</p><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Parcours par élément ou par indice</span></div><div class="md"><ul><li><strong>Par élément</strong>, <code>for x in L:</code>, quand seules les valeurs comptent (somme, maximum, comptage).</li><li><strong>Par indice</strong>, <code>for i in range(len(L)):</code>, quand on a besoin de la position (indice du maximum, comparaison de voisins <code>L[i]</code> et <code>L[i + 1]</code>, modification de <code>L[i]</code>).</li></ul></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Deux parcours</div><pre><code>notes = [12, 7, 15, 9]
+s = 0
+for x in notes:
+    s = s + x
+print(&quot;moyenne :&quot;, s / len(notes))
+for i in range(len(notes)):
+    print(&quot;note numéro&quot;, i, &quot;:&quot;, notes[i])</code></pre></figure><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Recherche du maximum</span></div><div class="md"><p>Pour une liste <code>L</code> non vide, le programme</p><figure class="code"><pre><code>m = L[0]
+for i in range(1, len(L)):
+    if L[i] &gt; m:
+        m = L[i]</code></pre></figure><p>se termine avec <code>m</code> égal au plus grand élément de <code>L</code>.</p></div></div><details class="demo"><summary>Démonstration</summary><div class="md"><p><strong>L&#x27;idée.</strong> On garde dans <code>m</code> le plus grand élément « vu jusqu&#x27;ici » ; à chaque tour on regarde un élément de plus, et <code>m</code> reste le maximum de la partie déjà vue.</p><p><strong>Ce qui se conserve.</strong> Montrons qu&#x27;au début du tour d&#x27;indice <span class="nobr"><span class="tx">i</span>,</span> <code>m</code> est le maximum de <span class="nobr"><span class="tx">L[0], \dots, L[i - 1]</span>.</span> C&#x27;est vrai au premier tour (<span class="nobr"><span class="tx">i = 1</span>) :</span> <code>m</code> vaut <span class="nobr"><span class="tx">L[0]</span>,</span> maximum de la seule valeur <span class="nobr"><span class="tx">L[0]</span>.</span> Si c&#x27;est vrai au début du tour <span class="nobr"><span class="tx">i</span>,</span> alors après le tour, <code>m</code> vaut <span class="nobr"><span class="tx">\max(m, L[i])</span>,</span> qui est le maximum de <span class="nobr"><span class="tx">L[0], \dots, L[i]</span> :</span> c&#x27;est la propriété au début du tour <span class="nobr"><span class="tx">i + 1</span>.</span></p><p><strong>Conclusion.</strong> Après le dernier tour (<span class="nobr"><span class="tx">i = n - 1</span>),</span> <code>m</code> est le maximum de <span class="nobr"><span class="tx">L[0], \dots, L[n - 1]</span>,</span> c&#x27;est-à-dire de toute la liste. La boucle <code>for</code> fait <span class="tx">n - 1</span> tours : elle termine, et le coût est proportionnel à <span class="nobr"><span class="tx">n</span>.</span></p></div></details><p>Pour <strong>construire</strong> une liste, on part de la liste vide et on ajoute les éléments un par un avec <code>append</code>. Python offre aussi une écriture plus compacte, très proche de la notation mathématique <span class="nobr"><span class="tx">\{ f(x) \mid x \in E \}</span>.</span></p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Liste en compréhension</span></div><div class="md"><p><code>[expr for x in sequence]</code> est la liste des valeurs de <code>expr</code> quand <code>x</code> parcourt <code>sequence</code>. On peut filtrer : <code>[expr for x in sequence if condition]</code> ne garde que les <code>x</code> qui vérifient la condition.</p></div></div><div class="blk side"><div class="tag"><b>Exemple</b> <span class="tt">Deux écritures de la même liste</span></div><div class="md"><p>Les carrés des entiers pairs inférieurs à 10 :</p><figure class="code"><pre><code>C = []
+for k in range(10):
+    if k % 2 == 0:
+        C.append(k * k)</code></pre></figure><p>s&#x27;écrit aussi <code>C = [k * k for k in range(10) if k % 2 == 0]</code>. Les deux donnent <code>[0, 4, 16, 36, 64]</code>.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Listes en compréhension</div><pre><code>carres = [k * k for k in range(1, 8)]
+print(carres)
+pairs = [x for x in carres if x % 2 == 0]
+print(pairs)
+print([0] * 5)</code></pre></figure></section><section class="part" id="p3"><h2><span class="n">3</span>Mutabilité, alias et copies</h2><p>C&#x27;est <strong>le</strong> point délicat des listes, source d&#x27;innombrables erreurs. Une liste est un objet <strong>mutable</strong> : on peut modifier son contenu sans en créer une nouvelle.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Alias</span></div><div class="md"><p>Après <code>M = L</code>, les noms <code>L</code> et <code>M</code> désignent <strong>la même liste</strong> : ce sont des <strong>alias</strong>. L&#x27;affectation ne recopie pas la liste, elle donne un second nom au même objet. Toute modification faite par l&#x27;un des noms (<code>M[0] = 5</code>, <code>M.append(1)</code>) est visible par l&#x27;autre.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Deux noms pour une même liste</div><pre><code>L = [1, 2, 3]
+M = L
+M[0] = 99
+print(&quot;L =&quot;, L)
+C = L.copy()
+C[1] = 0
+print(&quot;L =&quot;, L, &quot;et C =&quot;, C)</code></pre></figure><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Copier une liste</span></div><div class="md"><p>Pour obtenir une liste <strong>indépendante</strong> ayant le même contenu, on la copie : <code>C = L.copy()</code>, ou <code>C = L[:]</code> (tranche de tout), ou <code>C = [x for x in L]</code>. Ces copies sont <strong>superficielles</strong> : si les éléments sont eux-mêmes des listes, elles sont partagées (voir la dernière partie).</p></div></div><div class="blk prop"><div class="tag"><b>Proposition</b> <span class="tt">Une fonction peut modifier la liste reçue</span></div><div class="md"><p>Quand on appelle <code>f(L)</code>, le paramètre de <code>f</code> devient un alias de <code>L</code> : si <code>f</code> modifie la liste (<code>L[i] = …</code>, <code>append</code>, <code>pop</code>), la modification est visible après l&#x27;appel. On dit que <code>f</code> a un <strong>effet de bord</strong>. À l&#x27;inverse, une affectation <code>L = …</code> dans la fonction ne fait que changer ce que désigne le nom local.</p></div></div><figure class="code"><pre><code>def vider(L):
+    while len(L) &gt; 0:
+        L.pop()
+
+notes = [12, 15]
+vider(notes)      # notes vaut maintenant []</code></pre></figure><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Modifier en place ou renvoyer une nouvelle liste</span></div><div class="md"><p>Une fonction sur les listes fait l&#x27;un ou l&#x27;autre, et sa spécification doit le dire :</p><ul><li><strong>en place</strong> : elle modifie la liste reçue et ne renvoie rien (<code>None</code>), comme <code>L.append</code> ;</li><li><strong>sans effet de bord</strong> : elle laisse la liste intacte et renvoie une nouvelle liste.</li></ul><p>Écrire <code>L = L.append(3)</code> est une erreur classique : <code>append</code> renvoie <code>None</code>, et <code>L</code> perd sa liste.</p></div></div><p>Les entiers, flottants, booléens, chaînes et tuples sont <strong>immuables</strong> : aucune opération ne modifie une valeur existante. Avec eux, la question des alias ne se pose pas : <code>b = a</code> puis <code>a = a + 1</code> laisse <code>b</code> inchangé.</p></section><section class="part" id="p4"><h2><span class="n">4</span>Chaînes de caractères et tuples</h2><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Chaîne de caractères</span></div><div class="md"><p>Une <strong>chaîne</strong> (type <code>str</code>) est une suite de caractères : <code>s = &quot;taupe&quot;</code>. Elle s&#x27;utilise comme une liste pour la lecture : <code>len(s)</code> vaut <code>5</code>, <code>s[0]</code> vaut <code>&quot;t&quot;</code>, <code>s[1:4]</code> vaut <code>&quot;aup&quot;</code>, <code>for c in s:</code> parcourt les caractères, <code>&quot;au&quot; in s</code> teste la présence d&#x27;une sous-chaîne. La concaténation <code>+</code> et la répétition <code>*</code> fonctionnent aussi.</p></div></div><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Une chaîne n&#x27;est pas modifiable</span></div><div class="md"><p><code>s[0] = &quot;T&quot;</code> provoque une <code>TypeError</code> : les chaînes sont <strong>immuables</strong>. Pour « modifier » une chaîne, on en <strong>construit une nouvelle</strong>, par exemple <code>s = &quot;T&quot; + s[1:]</code>.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Modifier une chaîne : erreur attendue</div><pre><code>s = &quot;taupe&quot;
+s = &quot;T&quot; + s[1:]
+print(s)
+s[0] = &quot;t&quot;</code></pre></figure><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Construire une chaîne caractère par caractère</span></div><div class="md"><p>On part de la chaîne vide <code>&quot;&quot;</code> et on concatène : <code>r = r + c</code> ajoute <code>c</code> à droite, <code>r = c + r</code> l&#x27;ajoute à gauche. Ainsi le programme suivant renverse une chaîne :</p><figure class="code"><pre><code>r = &quot;&quot;
+for c in s:
+    r = c + r</code></pre></figure></div></div><p>Quelques fonctions sur les caractères sont utiles : <code>ord(c)</code> donne le code numérique d&#x27;un caractère, <code>chr(n)</code> le caractère de code <code>n</code>. Les lettres minuscules <code>&quot;a&quot;</code> à <code>&quot;z&quot;</code> ont des codes consécutifs (de 97 à 122) : <code>ord(c) - ord(&quot;a&quot;)</code> est la position de <code>c</code> dans l&#x27;alphabet, à partir de 0.</p><div class="blk def"><div class="tag"><b>Définition</b> <span class="tt">Tuple</span></div><div class="md"><p>Un <strong>tuple</strong> est une suite <strong>immuable</strong> de valeurs, notée entre parenthèses : <code>p = (3, 4)</code>. On le lit comme une liste (<code>p[0]</code>, <code>len(p)</code>, tranches, <code>for</code>), mais on ne peut pas le modifier. Un tuple à un élément s&#x27;écrit avec une virgule : <code>(5,)</code>.</p></div></div><p>Les tuples servent à <strong>regrouper</strong> quelques valeurs qui vont ensemble (les coordonnées d&#x27;un point, une date, un couple nom-note) et à <strong>renvoyer plusieurs résultats</strong> d&#x27;une fonction. Le dépaquetage <code>x, y = p</code> range chaque composante dans une variable.</p><figure class="code"><div class="code-cap">Exemple à exécuter : Tuples et dépaquetage</div><pre><code>def min_max(L):
+    mi = L[0]
+    ma = L[0]
+    for x in L:
+        if x &lt; mi:
+            mi = x
+        if x &gt; ma:
+            ma = x
+    return mi, ma
+
+a, b = min_max([4, 8, 1, 6])
+print(a, b)
+points = [(0, 0), (3, 4), (1, 1)]
+for x, y in points:
+    print(x, y, (x * x + y * y) ** 0.5)</code></pre></figure></section><section class="part" id="p5"><h2><span class="n">5</span>Listes de listes</h2><p>Un tableau à deux dimensions (une grille de jeu, une image, une matrice) se représente par une <strong>liste de lignes</strong>, chaque ligne étant elle-même une liste. Pour <code>T = [[1, 2, 3], [4, 5, 6]]</code>, <code>T[0]</code> est la ligne <code>[1, 2, 3]</code>, et <code>T[1][2]</code> est l&#x27;élément de la ligne 1, colonne 2, ici <code>6</code>. Le nombre de lignes est <code>len(T)</code>, le nombre de colonnes <code>len(T[0])</code>.</p><div class="blk meth"><div class="tag"><b>Méthode</b> <span class="tt">Parcourir un tableau</span></div><div class="md"><p>Deux boucles imbriquées : la première sur les lignes, la seconde sur les colonnes.</p><figure class="code"><pre><code>for i in range(len(T)):
+    for j in range(len(T[0])):
+        print(T[i][j])</code></pre></figure></div></div><div class="blk warn"><div class="tag"><b>Attention</b> <span class="tt">Créer un tableau de zéros</span></div><div class="md"><p><code>T = [[0] * m] * n</code> crée une liste de <span class="tx">n</span> <strong>alias de la même ligne</strong> : modifier <code>T[0][0]</code> modifie la première case de toutes les lignes. La bonne écriture crée une nouvelle ligne pour chaque <code>i</code> : <code>T = [[0] * m for i in range(n)]</code>.</p></div></div><figure class="code"><div class="code-cap">Exemple à exécuter : Le piège des lignes partagées</div><pre><code>mauvais = [[0] * 3] * 2
+mauvais[0][0] = 7
+print(mauvais)
+bon = [[0] * 3 for i in range(2)]
+bon[0][0] = 7
+print(bon)</code></pre></figure><p>Pour la même raison, <code>T.copy()</code> ne suffit pas à copier un tableau : la liste des lignes est copiée, mais les lignes sont partagées. On copie chaque ligne : <code>[ligne.copy() for ligne in T]</code>.</p></section><section class="part" id="p6"><h2><span class="n">6</span>Synthèse du chapitre</h2><div class="blk neu"><div class="tag"><b>Synthèse</b></div><div class="md"><div class="tbl"><table><thead><tr><th>Notion</th><th>À retenir</th></tr></thead><tbody><tr><td>Indices</td><td>de <code>0</code> à <code>len(L) - 1</code> ; <code>L[len(L)]</code> provoque une <code>IndexError</code></td></tr><tr><td>Opérations</td><td><code>append</code>, <code>pop</code>, <code>len</code>, <code>L[i] = v</code> en temps constant ; <code>+</code>, tranches, <code>in</code> en temps proportionnel à la taille</td></tr><tr><td>Tranches</td><td><code>L[i:j]</code> va de <code>i</code> à <code>j - 1</code> et crée une nouvelle liste</td></tr><tr><td>Parcours</td><td>par élément <code>for x in L</code> ; par indice <code>for i in range(len(L))</code></td></tr><tr><td>Compréhension</td><td><code>[f(x) for x in L if condition]</code></td></tr><tr><td>Alias</td><td><code>M = L</code> ne copie pas ; copier avec <code>L.copy()</code> ou <code>L[:]</code></td></tr><tr><td>Effet de bord</td><td>une fonction peut modifier la liste reçue ; <code>append</code> renvoie <code>None</code></td></tr><tr><td>Chaînes</td><td>immuables ; on construit une nouvelle chaîne (<code>r = c + r</code>)</td></tr><tr><td>Tuples</td><td>immuables ; regrouper des valeurs, renvoyer plusieurs résultats, <code>x, y = p</code></td></tr><tr><td>Tableaux</td><td><code>T[i][j]</code> ; créer avec <code>[[0] * m for i in range(n)]</code>, jamais <code>[[0] * m] * n</code></td></tr></tbody></table></div></div></div></section>
+    <section class="part" id="exercices"><h2><span class="n">✎</span>Exercices corrigés</h2><p class="lead2">23 exercices, du plus simple au plus difficile. Cherche d’abord, puis ouvre l’indice ou le corrigé. Dans l’appli, tu peux noter ta réussite : les exercices ratés reviennent plus tard.</p><article class="exo" id="ex1"><div class="exo-h"><span class="exo-n">Exercice 1</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Somme et moyenne</h3><div class="md"><p>Écrire <code>somme(L)</code> qui renvoie la somme des éléments de la liste de nombres <code>L</code> (et <code>0</code> si elle est vide), puis <code>moyenne(L)</code> qui renvoie leur moyenne pour une liste non vide, en appelant <code>somme</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def somme(L):
+    pass
+
+def moyenne(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Accumulateur et parcours par élément : <code>for x in L:</code>. La moyenne est la somme divisée par <code>len(L)</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def somme(L):
+    s = 0
+    for x in L:
+        s = s + x
+    return s
+
+def moyenne(L):
+    return somme(L) / len(L)</code></pre></figure><p>Le parcours par élément suffit : on n&#x27;a pas besoin des indices. La moyenne d&#x27;une liste vide n&#x27;a pas de sens (division par zéro) : la spécification l&#x27;exclut.</p></div></details></article><article class="exo" id="ex2"><div class="exo-h"><span class="exo-n">Exercice 2</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Compter les occurrences</h3><div class="md"><p>Écrire <code>occurrences(L, v)</code> qui renvoie le nombre de fois où la valeur <code>v</code> apparaît dans la liste <code>L</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def occurrences(L, v):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Un compteur, augmenté de 1 quand l&#x27;élément courant vaut <code>v</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def occurrences(L, v):
+    c = 0
+    for x in L:
+        if x == v:
+            c = c + 1
+    return c</code></pre></figure><p>La fonction marche pour n&#x27;importe quel type de valeurs, pas seulement des nombres.</p></div></details></article><article class="exo" id="ex3"><div class="exo-h"><span class="exo-n">Exercice 3</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Liste des carrés</h3><div class="md"><p>Écrire <code>carres(n)</code> qui renvoie la liste <span class="tx">[1, 4, 9, \dots, n^2]</span> des carrés de <span class="tx">1</span> à <span class="nobr"><span class="tx">n</span>.</span> Écris-la d&#x27;abord avec <code>append</code>, puis en une ligne avec une liste en compréhension.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def carres(n):
+    C = []
+    return C</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p><code>[k * k for k in range(1, n + 1)]</code>. Attention aux bornes : <span class="tx">1</span> et <span class="tx">n</span> inclus.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def carres(n):
+    return [k * k for k in range(1, n + 1)]</code></pre></figure><p>Version avec <code>append</code> : <code>C = []</code>, puis <code>for k in range(1, n + 1): C.append(k * k)</code>, puis <code>return C</code>. Les deux sont équivalentes ; la compréhension est plus lisible pour une construction simple.</p></div></details></article><article class="exo" id="ex4"><div class="exo-h"><span class="exo-n">Exercice 4</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Garder les éléments pairs</h3><div class="md"><p>Écrire <code>pairs(L)</code> qui renvoie la liste des éléments pairs de la liste d&#x27;entiers <code>L</code>, dans le même ordre. La liste <code>L</code> ne doit pas être modifiée.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def pairs(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Une compréhension avec filtre : <code>[x for x in L if …]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def pairs(L):
+    return [x for x in L if x % 2 == 0]</code></pre></figure><p>La compréhension crée une nouvelle liste : <code>L</code> n&#x27;est pas modifiée. Retirer les éléments impairs de <code>L</code> elle-même pendant qu&#x27;on la parcourt serait une mauvaise idée : les indices se décalent à chaque suppression.</p></div></details></article><article class="exo" id="ex5"><div class="exo-h"><span class="exo-n">Exercice 5</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Échanger le premier et le dernier</h3><div class="md"><p>Écrire <code>echange_bouts(L)</code> qui échange, <strong>en place</strong>, le premier et le dernier élément d&#x27;une liste non vide <code>L</code>. La fonction ne renvoie rien.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def echange_bouts(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Le dernier indice est <code>len(L) - 1</code>. L&#x27;affectation multiple <code>L[i], L[j] = L[j], L[i]</code> échange deux cases.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def echange_bouts(L):
+    n = len(L)
+    L[0], L[n - 1] = L[n - 1], L[0]</code></pre></figure><p>La liste reçue est modifiée directement : c&#x27;est un effet de bord, voulu ici. La fonction n&#x27;a pas de <code>return</code>, donc renvoie <code>None</code>, comme <code>append</code>.</p></div></details></article><article class="exo" id="ex6"><div class="exo-h"><span class="exo-n">Exercice 6</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Renverser une chaîne</h3><div class="md"><p>Écrire <code>renverse(s)</code> qui renvoie la chaîne <code>s</code> écrite à l&#x27;envers, en la construisant caractère par caractère (sans tranche <code>[::-1]</code> ni <code>reversed</code>).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def renverse(s):
+    r = &quot;&quot;
+    return r</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Ajoute chaque caractère <strong>à gauche</strong> de la chaîne en construction : <code>r = c + r</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def renverse(s):
+    r = &quot;&quot;
+    for c in s:
+        r = c + r
+    return r</code></pre></figure><p>Chaque concaténation crée une nouvelle chaîne. Pour des chaînes très longues, on préfère construire une liste de caractères puis la convertir, mais pour ce cours cette écriture est la plus naturelle.</p></div></details></article><article class="exo" id="ex7"><div class="exo-h"><span class="exo-n">Exercice 7</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Distance entre deux points</h3><div class="md"><p>Les points du plan sont représentés par des tuples <code>(x, y)</code>. Écrire <code>distance(p, q)</code> qui renvoie la distance euclidienne entre <code>p</code> et <code>q</code>, puis <code>milieu(p, q)</code> qui renvoie le tuple des coordonnées du milieu.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def distance(p, q):
+    pass
+
+def milieu(p, q):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Dépaquette les tuples : <code>x1, y1 = p</code>. La racine carrée s&#x27;obtient avec <code>** 0.5</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def distance(p, q):
+    x1, y1 = p
+    x2, y2 = q
+    return ((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5
+
+def milieu(p, q):
+    x1, y1 = p
+    x2, y2 = q
+    return ((x1 + x2) / 2, (y1 + y2) / 2)</code></pre></figure><p>Les tests comparent des flottants avec une tolérance : <code>5.0</code> et <code>5</code> sont considérés comme égaux.</p></div></details></article><article class="exo" id="ex8"><div class="exo-h"><span class="exo-n">Exercice 8</span><span class="dots" title="Application"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span><span class="dl">Application</span></div><h3>Compter les mots</h3><div class="md"><p>Écrire <code>nb_mots(s)</code> qui compte les mots d&#x27;une phrase <code>s</code> dont les mots sont séparés par <strong>un seul</strong> espace, sans espace au début ni à la fin (et <code>0</code> pour la chaîne vide). Interdit d&#x27;utiliser <code>split</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def nb_mots(s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Dans une phrase non vide de ce type, il y a exactement un mot de plus que d&#x27;espaces.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def nb_mots(s):
+    if s == &quot;&quot;:
+        return 0
+    n = 1
+    for c in s:
+        if c == &quot; &quot;:
+            n = n + 1
+    return n</code></pre></figure><p>Compter les séparateurs plutôt que les mots est une astuce fréquente. Le cas de la chaîne vide est à part : elle n&#x27;a ni espace ni mot.</p></div></details></article><article class="exo" id="ex9"><div class="exo-h"><span class="exo-n">Exercice 9</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Maximum et position du maximum</h3><div class="md"><p>Écrire <code>indice_max(L)</code> qui renvoie l&#x27;indice du plus grand élément d&#x27;une liste non vide <code>L</code>. S&#x27;il apparaît plusieurs fois, on renvoie le <strong>premier</strong> indice.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def indice_max(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Parcours par indice : garde <code>im</code>, l&#x27;indice du maximum vu jusqu&#x27;ici, et compare <code>L[i]</code> à <code>L[im]</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def indice_max(L):
+    im = 0
+    for i in range(1, len(L)):
+        if L[i] &gt; L[im]:
+            im = i
+    return im</code></pre></figure><p>Le <code>&gt;</code> strict garantit qu&#x27;on garde le premier indice en cas d&#x27;égalité ; avec <code>&gt;=</code>, on obtiendrait le dernier. Ici on a besoin de la position : le parcours par indice s&#x27;impose.</p></div></details></article><article class="exo" id="ex10"><div class="exo-h"><span class="exo-n">Exercice 10</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Renverser une liste en place</h3><div class="md"><p>Écrire <code>renverse_en_place(L)</code> qui renverse l&#x27;ordre des éléments de <code>L</code> <strong>en place</strong>, en échangeant les éléments deux à deux, sans créer d&#x27;autre liste.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def renverse_en_place(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Échange <code>L[i]</code> et <code>L[n - 1 - i]</code>. Combien de tours ? Si tu vas jusqu&#x27;au bout de la liste, tu échanges chaque paire deux fois et tu retombes sur la liste de départ.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def renverse_en_place(L):
+    n = len(L)
+    for i in range(n // 2):
+        L[i], L[n - 1 - i] = L[n - 1 - i], L[i]</code></pre></figure><p>On fait <span class="tx">\lfloor n/2 \rfloor</span> échanges : pour <span class="tx">n</span> impair, l&#x27;élément du milieu reste en place. Le coût est proportionnel à <span class="nobr"><span class="tx">n</span>,</span> et aucune liste n&#x27;est créée.</p></div></details></article><article class="exo" id="ex11"><div class="exo-h"><span class="exo-n">Exercice 11</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Le piège de l&#x27;alias</h3><div class="md"><p>La fonction ci-dessous doit renvoyer une <strong>nouvelle</strong> liste où chaque élément de <code>L</code> est doublé, sans modifier <code>L</code>. Elle passe le premier test mais pas le deuxième. Exécute, comprends pourquoi, et corrige une ligne.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def doubles(L):
+    R = L
+    for i in range(len(R)):
+        R[i] = 2 * R[i]
+    return R</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Après <code>R = L</code>, combien de listes y a-t-il ?</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def doubles(L):
+    R = L.copy()
+    for i in range(len(R)):
+        R[i] = 2 * R[i]
+    return R</code></pre></figure><p><code>R = L</code> ne copie rien : <code>R</code> et <code>L</code> désignent la même liste, qui est donc modifiée. Avec <code>L.copy()</code>, on travaille sur une liste distincte. Encore plus simple : <code>return [2 * x for x in L]</code>.</p></div></details></article><article class="exo" id="ex12"><div class="exo-h"><span class="exo-n">Exercice 12</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Décalage circulaire</h3><div class="md"><p>Écrire <code>decale(L)</code> qui renvoie une nouvelle liste où chaque élément est décalé d&#x27;un cran vers la droite, le dernier revenant en tête : <code>[1, 2, 3, 4]</code> donne <code>[4, 1, 2, 3]</code>. Puis <code>decale_k(L, k)</code> qui décale de <code>k</code> crans (avec <code>k &gt;= 0</code>).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def decale(L):
+    pass
+
+def decale_k(L, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Avec des tranches : le dernier élément, puis tous les autres. Pour <code>decale_k</code>, un décalage de <code>n</code> crans ne change rien : réduis <code>k</code> modulo <code>n</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def decale(L):
+    if len(L) == 0:
+        return []
+    return L[len(L) - 1:] + L[:len(L) - 1]
+
+def decale_k(L, k):
+    n = len(L)
+    if n == 0:
+        return []
+    k = k % n
+    return L[n - k:] + L[:n - k]</code></pre></figure><p>Les tranches ne lèvent pas d&#x27;erreur hors des bornes, mais le cas vide est traité à part pour éviter <code>k % 0</code>. Sans tranche, on peut écrire <code>[L[(i - k) % n] for i in range(n)]</code> : l&#x27;élément qui arrive en position <code>i</code> venait de la position <code>i - k</code>, modulo <code>n</code>.</p></div></details></article><article class="exo" id="ex13"><div class="exo-h"><span class="exo-n">Exercice 13</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Palindromes</h3><div class="md"><p>Écrire <code>est_palindrome(s)</code> qui teste si la chaîne <code>s</code> se lit de la même façon dans les deux sens, en comparant les caractères deux à deux depuis les extrémités, et en s&#x27;arrêtant dès qu&#x27;une différence apparaît.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def est_palindrome(s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Compare <code>s[i]</code> et <code>s[n - 1 - i]</code> pour <code>i</code> de <code>0</code> à <code>n // 2 - 1</code> ; renvoie <code>False</code> dès qu&#x27;ils diffèrent, <code>True</code> après la boucle.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def est_palindrome(s):
+    n = len(s)
+    for i in range(n // 2):
+        if s[i] != s[n - 1 - i]:
+            return False
+    return True</code></pre></figure><p>On s&#x27;arrête au premier contre-exemple : schéma « tous vérifient » du chapitre précédent. Comparer <code>s</code> à sa version renversée marche aussi, mais construit une chaîne entière et ne s&#x27;arrête jamais plus tôt.</p></div></details></article><article class="exo" id="ex14"><div class="exo-h"><span class="exo-n">Exercice 14</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Chiffrement de César</h3><div class="md"><p>Le chiffrement de César décale chaque lettre de <code>k</code> rangs dans l&#x27;alphabet, en revenant à <code>a</code> après <code>z</code> : avec <code>k = 3</code>, <code>&quot;taupe&quot;</code> devient <code>&quot;wdxsh&quot;</code>. Écrire <code>cesar(s, k)</code> pour une chaîne <code>s</code> de lettres minuscules et d&#x27;espaces (les espaces restent inchangés).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def cesar(s, k):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Position de <code>c</code> dans l&#x27;alphabet : <code>p = ord(c) - ord(&quot;a&quot;)</code>. Nouvelle position : <code>(p + k) % 26</code>. Retour au caractère : <code>chr(… + ord(&quot;a&quot;))</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def cesar(s, k):
+    r = &quot;&quot;
+    for c in s:
+        if c == &quot; &quot;:
+            r = r + c
+        else:
+            p = ord(c) - ord(&quot;a&quot;)
+            r = r + chr((p + k) % 26 + ord(&quot;a&quot;))
+    return r</code></pre></figure><p>Le modulo 26 réalise le « retour à <code>a</code> après <code>z</code> ». Déchiffrer revient à chiffrer avec <code>26 - k</code>, d&#x27;où le quatrième test : <span class="nobr"><span class="tx">7 + 19 = 26</span>.</span></p></div></details></article><article class="exo" id="ex15"><div class="exo-h"><span class="exo-n">Exercice 15</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Sommes cumulées</h3><div class="md"><p>Écrire <code>cumul(L)</code> qui renvoie la liste des sommes cumulées de <code>L</code> : l&#x27;élément d&#x27;indice <code>i</code> est <span class="nobr"><span class="tx">L[0] + \dots + L[i]</span>.</span> Par exemple <code>[3, 1, 4]</code> donne <code>[3, 4, 8]</code>. Le coût doit être proportionnel à la longueur de <code>L</code> : pas de recalcul de chaque somme depuis le début.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def cumul(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Garde la somme courante <code>s</code> dans une variable : à chaque élément, <code>s = s + x</code>, puis ajoute <code>s</code> à la liste résultat.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def cumul(L):
+    R = []
+    s = 0
+    for x in L:
+        s = s + x
+        R.append(s)
+    return R</code></pre></figure><p>Une version <code>[sum(L[:i + 1]) for i in range(len(L))]</code> est correcte mais recalcule chaque somme : de l&#x27;ordre de <span class="tx">n^2/2</span> additions au lieu de <span class="nobr"><span class="tx">n</span>.</span> Les sommes cumulées permettent ensuite d&#x27;obtenir n&#x27;importe quelle somme <span class="tx">L[i] + \dots + L[j]</span> en une soustraction.</p></div></details></article><article class="exo" id="ex16"><div class="exo-h"><span class="exo-n">Exercice 16</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Liste triée ?</h3><div class="md"><p>Écrire <code>est_croissante(L)</code> qui renvoie <code>True</code> si la liste <code>L</code> est triée dans l&#x27;ordre croissant (au sens large), en comparant chaque élément à son voisin.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def est_croissante(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Compare <code>L[i]</code> et <code>L[i + 1]</code> pour <code>i</code> de <code>0</code> à <code>len(L) - 2</code> : attention au dernier indice, <code>L[i + 1]</code> doit exister.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def est_croissante(L):
+    for i in range(len(L) - 1):
+        if L[i] &gt; L[i + 1]:
+            return False
+    return True</code></pre></figure><p><code>range(len(L) - 1)</code> s&#x27;arrête à <code>len(L) - 2</code>, si bien que <code>L[i + 1]</code> existe toujours. Pour une liste vide, <code>range(-1)</code> est vide et on renvoie <code>True</code> : une liste vide est triée.</p></div></details></article><article class="exo" id="ex17"><div class="exo-h"><span class="exo-n">Exercice 17</span><span class="dots" title="Entraînement"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="dl">Entraînement</span></div><h3>Créer et remplir un tableau</h3><div class="md"><p>Écrire <code>table(n, m)</code> qui renvoie un tableau de <code>n</code> lignes et <code>m</code> colonnes où la case <code>(i, j)</code> contient <code>i * j</code>. Les lignes doivent être des listes <strong>indépendantes</strong>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def table(n, m):
+    T = [[0] * m] * n
+    for i in range(n):
+        for j in range(m):
+            T[i][j] = i * j
+    return T</code></pre></figure></div><details class="hint"><summary>Indice</summary><div class="md"><p>Exécute le code proposé et regarde le résultat : toutes les lignes sont identiques. Pourquoi ?</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def table(n, m):
+    T = [[0] * m for i in range(n)]
+    for i in range(n):
+        for j in range(m):
+            T[i][j] = i * j
+    return T</code></pre></figure><p><code>[[0] * m] * n</code> répète <code>n</code> fois <strong>la même</strong> ligne : chaque affectation <code>T[i][j]</code> modifie la case <code>j</code> de toutes les lignes, et on ne voit que la dernière. Plus court : <code>[[i * j for j in range(m)] for i in range(n)]</code>.</p></div></details></article><article class="exo" id="ex18"><div class="exo-h"><span class="exo-n">Exercice 18</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Second maximum</h3><div class="md"><p>Écrire <code>second_max(L)</code> qui renvoie la deuxième plus grande <strong>valeur distincte</strong> d&#x27;une liste contenant au moins deux valeurs distinctes, en <strong>un seul parcours</strong>. Par exemple <code>[5, 9, 9, 3]</code> donne <code>5</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def second_max(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Garde deux variables : <code>m1</code>, le maximum vu jusqu&#x27;ici, et <code>m2</code>, la plus grande valeur vue strictement inférieure à <code>m1</code>. Initialise <code>m2</code> à <code>None</code> pour dire « pas encore de valeur ».</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour chaque <code>x</code> : si <code>x &gt; m1</code>, l&#x27;ancien maximum devient le second (<code>m2 = m1</code>, <code>m1 = x</code>) ; sinon, si <code>x &lt; m1</code> et que <code>x</code> dépasse <code>m2</code> (ou que <code>m2</code> vaut <code>None</code>), <code>x</code> devient le second. Si <code>x == m1</code>, rien ne change.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def second_max(L):
+    m1 = L[0]
+    m2 = None
+    for x in L[1:]:
+        if x &gt; m1:
+            m2 = m1
+            m1 = x
+        elif x &lt; m1 and (m2 is None or x &gt; m2):
+            m2 = x
+    return m2</code></pre></figure><p>Ce qui se conserve : après chaque élément, <code>m1</code> est le maximum de la partie vue et <code>m2</code> la plus grande valeur strictement inférieure à <code>m1</code> (ou <code>None</code> s&#x27;il n&#x27;y en a pas). Le test <code>m2 is None or x &gt; m2</code> utilise l&#x27;évaluation paresseuse : on ne compare jamais <code>x</code> à <code>None</code>.</p></div></details></article><article class="exo" id="ex19"><div class="exo-h"><span class="exo-n">Exercice 19</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Crible d&#x27;Ératosthène</h3><div class="md"><p>Pour trouver tous les nombres premiers jusqu&#x27;à <span class="nobr"><span class="tx">n</span>,</span> le crible d&#x27;Ératosthène part d&#x27;une liste de booléens <code>premier</code> de longueur <span class="nobr"><span class="tx">n + 1</span>,</span> tous à <code>True</code> sauf pour 0 et 1. Pour chaque <code>i</code> encore marqué premier, il barre (met à <code>False</code>) tous les multiples <span class="tx">2i, 3i, \dots</span> jusqu&#x27;à <span class="nobr"><span class="tx">n</span>.</span> Écrire <code>crible(n)</code> qui renvoie la liste des nombres premiers inférieurs ou égaux à <code>n</code>. Il doit traiter <span class="tx">n = 100\,000</span> en une fraction de seconde.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def crible(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p><code>premier = [True] * (n + 1)</code>, puis mets <code>premier[0]</code> et <code>premier[1]</code> à <code>False</code> (attention si <code>n &lt; 1</code>). Pour barrer les multiples de <code>i</code>, une boucle <code>j = 2 * i</code>, puis <code>j = j + i</code> tant que <code>j &lt;= n</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Il suffit de traiter les <code>i</code> tels que <span class="nobr"><span class="tx">i^2 \leqslant n</span> :</span> un nombre composé <span class="tx">k \leqslant n</span> a un facteur premier <span class="nobr"><span class="tx">p \leqslant \sqrt k</span>,</span> et il a déjà été barré à ce moment-là. On peut même commencer à barrer à <span class="nobr"><span class="tx">i^2</span>.</span></p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def crible(n):
+    premier = [True] * (n + 1)
+    premier[0] = False
+    if n &gt;= 1:
+        premier[1] = False
+    i = 2
+    while i * i &lt;= n:
+        if premier[i]:
+            j = i * i
+            while j &lt;= n:
+                premier[j] = False
+                j = j + i
+        i = i + 1
+    return [k for k in range(n + 1) if premier[k]]</code></pre></figure><p>Au lieu de tester chaque nombre séparément, on élimine les composés en bloc : le coût total est de l&#x27;ordre de <span class="nobr"><span class="tx">n \ln \ln n</span>,</span> presque linéaire. La liste <code>premier</code> sert de tableau indexé par les entiers, une idée qui reviendra souvent (tri par comptage, marquage des sommets visités d&#x27;un graphe).</p></div></details></article><article class="exo" id="ex20"><div class="exo-h"><span class="exo-n">Exercice 20</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Transposée d&#x27;une matrice</h3><div class="md"><p>Une matrice de <span class="tx">n</span> lignes et <span class="tx">m</span> colonnes est représentée par une liste de <span class="tx">n</span> lignes de longueur <span class="nobr"><span class="tx">m</span>.</span> Écrire <code>transposee(M)</code> qui renvoie sa transposée, de <span class="tx">m</span> lignes et <span class="tx">n</span> colonnes : la case <code>(i, j)</code> de la transposée est la case <code>(j, i)</code> de <code>M</code>. Puis <code>est_symetrique(M)</code> pour une matrice carrée.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def transposee(M):
+    pass
+
+def est_symetrique(M):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p><code>n = len(M)</code>, <code>m = len(M[0])</code>. La ligne <code>i</code> de la transposée est <code>[M[j][i] for j in range(n)]</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour <code>est_symetrique</code>, compare <code>M[i][j]</code> et <code>M[j][i]</code> : inutile de construire la transposée, et il suffit de regarder les cases avec <code>j &gt; i</code>.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def transposee(M):
+    n = len(M)
+    m = len(M[0])
+    return [[M[j][i] for j in range(n)] for i in range(m)]
+
+def est_symetrique(M):
+    n = len(M)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if M[i][j] != M[j][i]:
+                return False
+    return True</code></pre></figure><p>La compréhension imbriquée se lit de l&#x27;extérieur vers l&#x27;intérieur : pour chaque ligne <code>i</code> de la transposée, on construit la liste des <code>M[j][i]</code>. Pour la symétrie, on s&#x27;arrête au premier contre-exemple, et on ne compare chaque paire de cases qu&#x27;une fois.</p></div></details></article><article class="exo" id="ex21"><div class="exo-h"><span class="exo-n">Exercice 21</span><span class="dots" title="Approfondissement"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="dl">Approfondissement</span></div><h3>Supprimer les doublons consécutifs</h3><div class="md"><p>Écrire <code>sans_repetition(L)</code> qui renvoie une nouvelle liste où chaque suite de valeurs égales consécutives est réduite à une seule : <code>[1, 1, 2, 2, 2, 1, 3, 3]</code> donne <code>[1, 2, 1, 3]</code>. Puis <code>compresse(s)</code> qui code une chaîne par la liste des couples (caractère, nombre de répétitions consécutives) : <code>&quot;aaabcc&quot;</code> donne <code>[(&quot;a&quot;, 3), (&quot;b&quot;, 1), (&quot;c&quot;, 2)]</code>.</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def sans_repetition(L):
+    pass
+
+def compresse(s):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>On ajoute <code>x</code> au résultat seulement s&#x27;il est différent du dernier élément ajouté, <code>R[len(R) - 1]</code> (et si <code>R</code> est vide, on ajoute toujours).</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour <code>compresse</code>, garde le caractère courant et un compteur ; quand le caractère change, ajoute le couple au résultat et repars à 1. N&#x27;oublie pas d&#x27;ajouter le dernier couple après la boucle.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def sans_repetition(L):
+    R = []
+    for x in L:
+        if len(R) == 0 or R[len(R) - 1] != x:
+            R.append(x)
+    return R
+
+def compresse(s):
+    if s == &quot;&quot;:
+        return []
+    R = []
+    c = s[0]
+    k = 1
+    for i in range(1, len(s)):
+        if s[i] == c:
+            k = k + 1
+        else:
+            R.append((c, k))
+            c = s[i]
+            k = 1
+    R.append((c, k))
+    return R</code></pre></figure><p>Dans <code>sans_repetition</code>, l&#x27;évaluation paresseuse de <code>or</code> protège l&#x27;accès à <code>R[len(R) - 1]</code> quand <code>R</code> est vide. Dans <code>compresse</code>, le dernier groupe n&#x27;est jamais suivi d&#x27;un changement de caractère : l&#x27;oublier après la boucle est l&#x27;erreur classique, que le test <code>&quot;aaabcc&quot;</code> détecte.</p></div></details></article><article class="exo" id="ex22"><div class="exo-h"><span class="exo-n">Exercice 22</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Triangle de Pascal</h3><div class="md"><p>Écrire <code>ligne_suivante(L)</code> qui, à partir d&#x27;une ligne du triangle de Pascal, renvoie la suivante : <code>[1, 3, 3, 1]</code> donne <code>[1, 4, 6, 4, 1]</code> (chaque terme intérieur est la somme des deux termes au-dessus). Puis <code>pascal(n)</code> qui renvoie la ligne <span class="nobr"><span class="tx">n</span>,</span> c&#x27;est-à-dire la liste des <span class="tx">\binom{n}{k}</span> pour <span class="nobr"><span class="tx">0 \leqslant k \leqslant n</span>,</span> et <code>triangle(n)</code> qui renvoie la liste des lignes <span class="tx">0</span> à <span class="nobr"><span class="tx">n</span>.</span></p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def ligne_suivante(L):
+    pass
+
+def pascal(n):
+    pass
+
+def triangle(n):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>La ligne suivante commence et finit par 1 ; entre les deux, ses termes sont <code>L[i] + L[i + 1]</code> pour <code>i</code> de <code>0</code> à <code>len(L) - 2</code>.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p><code>pascal(n)</code> applique <code>n</code> fois <code>ligne_suivante</code> à partir de <code>[1]</code>. Pour <code>triangle</code>, ajoute chaque ligne à la liste des lignes au fur et à mesure : comme <code>ligne_suivante</code> crée une nouvelle liste, les lignes ne sont pas partagées.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def ligne_suivante(L):
+    R = [1]
+    for i in range(len(L) - 1):
+        R.append(L[i] + L[i + 1])
+    R.append(1)
+    return R
+
+def pascal(n):
+    L = [1]
+    for k in range(n):
+        L = ligne_suivante(L)
+    return L
+
+def triangle(n):
+    T = [[1]]
+    for k in range(n):
+        T.append(ligne_suivante(T[len(T) - 1]))
+    return T</code></pre></figure><p>C&#x27;est la relation de Pascal <span class="nobr"><span class="tx">\binom{n+1}{k} = \binom{n}{k-1} + \binom{n}{k}</span>,</span> traduite en code. Le dernier test vérifie que les lignes sont indépendantes : modifier la ligne 3 ne touche pas la ligne 2. On obtient tous les <span class="tx">\binom nk</span> sans calculer aucune factorielle, avec uniquement des additions d&#x27;entiers.</p></div></details></article><article class="exo" id="ex23"><div class="exo-h"><span class="exo-n">Exercice 23</span><span class="dots" title="Défi"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="dl">Défi</span></div><h3>Plus longue montée</h3><div class="md"><p>Une <strong>montée</strong> de <code>L</code> est une suite d&#x27;éléments <strong>consécutifs</strong> strictement croissante. Écrire <code>plus_longue_montee(L)</code> qui renvoie la longueur de la plus longue montée (et <code>0</code> pour une liste vide), en un seul parcours. Puis <code>montee(L)</code> qui renvoie la plus longue montée elle-même (la première en cas d&#x27;égalité).</p><figure class="code"><div class="code-cap">Code de départ</div><pre><code>def plus_longue_montee(L):
+    pass
+
+def montee(L):
+    pass</code></pre></figure></div><details class="hint"><summary>Indice 1</summary><div class="md"><p>Garde deux nombres : <code>courant</code>, la longueur de la montée qui se termine à l&#x27;indice <code>i</code>, et <code>meilleur</code>. Si <code>L[i] &gt; L[i - 1]</code>, la montée courante s&#x27;allonge ; sinon, elle repart à 1.</p></div></details><details class="hint"><summary>Indice 2</summary><div class="md"><p>Pour <code>montee</code>, retiens aussi l&#x27;indice de début de la meilleure montée : quand <code>courant</code> dépasse strictement <code>meilleur</code>, la meilleure montée finit en <code>i</code> et commence en <code>i - courant + 1</code>. Une tranche donne le résultat.</p></div></details><details class="sol"><summary>Corrigé</summary><div class="md"><figure class="code"><pre><code>def plus_longue_montee(L):
+    if len(L) == 0:
+        return 0
+    meilleur = 1
+    courant = 1
+    for i in range(1, len(L)):
+        if L[i] &gt; L[i - 1]:
+            courant = courant + 1
+        else:
+            courant = 1
+        if courant &gt; meilleur:
+            meilleur = courant
+    return meilleur
+
+def montee(L):
+    if len(L) == 0:
+        return []
+    meilleur, debut = 1, 0
+    courant = 1
+    for i in range(1, len(L)):
+        if L[i] &gt; L[i - 1]:
+            courant = courant + 1
+        else:
+            courant = 1
+        if courant &gt; meilleur:
+            meilleur = courant
+            debut = i - courant + 1
+    return L[debut:debut + meilleur]</code></pre></figure><p>Ce qui se conserve : après le tour <code>i</code>, <code>courant</code> est la longueur de la plus longue montée finissant en <code>i</code>, et <code>meilleur</code> celle de la plus longue montée contenue dans <code>L[0], …, L[i]</code>. Un seul parcours suffit, alors qu&#x27;essayer tous les débuts et toutes les fins coûterait de l&#x27;ordre de <span class="nobr"><span class="tx">n^2</span>.</span> Le <code>&gt;</code> strict garde la première montée en cas d&#x27;égalité.</p></div></details></article></section>
+    <nav class="pn"><a href="../les-bases-de-python/"><small>← Chapitre précédent</small>Les bases de Python</a><a class="nx" href="../recherche-sequentielle-et-dictionnaires/"><small>Chapitre suivant →</small>Recherche séquentielle et dictionnaires</a></nav>
+    <section class="all"><h2>Tous les chapitres · Informatique</h2><ol><li><a href="../les-bases-de-python/">Les bases de Python</a></li><li><a href="../listes-chaines-et-tuples/" aria-current="page">Listes, chaînes et tuples</a></li><li><a href="../recherche-sequentielle-et-dictionnaires/">Recherche séquentielle et dictionnaires</a></li><li><a href="../boucles-imbriquees-et-complexite-quadratique/">Boucles imbriquées et complexité quadratique</a></li><li><a href="../fichiers-modules-et-donnees/">Fichiers, modules et données</a></li><li><a href="../algorithmes-dichotomiques/">Algorithmes dichotomiques</a></li><li><a href="../recursivite/">Récursivité</a></li><li><a href="../algorithmes-gloutons/">Algorithmes gloutons</a></li><li><a href="../matrices-de-pixels-et-images/">Matrices de pixels et images</a></li><li><a href="../algorithmes-de-tri/">Algorithmes de tri</a></li><li><a href="../methodes-de-programmation/">Méthodes de programmation</a></li><li><a href="../representation-des-nombres/">Représentation des nombres</a></li><li><a href="../graphes-vocabulaire-et-representations/">Graphes : vocabulaire et représentations</a></li><li><a href="../parcours-de-graphes/">Parcours de graphes</a></li><li><a href="../plus-courts-chemins-dijkstra-et-a/">Plus courts chemins : Dijkstra et A*</a></li><li><a href="../bases-de-donnees-requetes-simples/">Bases de données : requêtes simples</a></li><li><a href="../bases-de-donnees-jointures-agregats-et-sous-requetes/">Bases de données : jointures, agrégats et sous-requêtes</a></li><li><a href="../dictionnaires-et-hachage/">Dictionnaires et hachage</a></li><li><a href="../programmation-dynamique/">Programmation dynamique</a></li><li><a href="../apprentissage-k-plus-proches-voisins-et-k-moyennes/">Apprentissage : k plus proches voisins et k-moyennes</a></li><li><a href="../jeux-sur-un-graphe-et-algorithme-min-max/">Jeux sur un graphe et algorithme min-max</a></li></ol></section>
+  </main>
+</div>
+<footer class="foot"><div><a class="logo" href="../../"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="12" fill="#e0492f"/><circle cx="24" cy="24" r="9" fill="#13213f"/><circle cx="20.6" cy="22" r="1.7" fill="#fff"/><circle cx="27.4" cy="22" r="1.7" fill="#fff"/><ellipse cx="24" cy="26.6" rx="2" ry="1.4" fill="#ffb4a6"/><path d="M3 45 Q8 30 24 30 Q40 30 45 45 Z" fill="#fff"/></svg><span>La Taupinière</span></a> · cours et exercices corrigés, du lycée à la prépa · <a href="../../planning/">Planning</a> · <a href="../">Informatique dans l’appli</a></div><p>Contenu non relu par un professeur : en cas de doute, vérifie avec ton cours.</p></footer>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  var M = {"\\R": "\\mathbb{R}", "\\C": "\\mathbb{C}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\K": "\\mathbb{K}", "\\U": "\\mathbb{U}", "\\Re": "\\operatorname{Re}", "\\Im": "\\operatorname{Im}", "\\Ker": "\\operatorname{Ker}", "\\rg": "\\operatorname{rg}", "\\Vect": "\\operatorname{Vect}", "\\id": "\\mathrm{id}", "\\ch": "\\operatorname{ch}", "\\sh": "\\operatorname{sh}", "\\Arcsin": "\\operatorname{Arcsin}", "\\Arccos": "\\operatorname{Arccos}", "\\Arctan": "\\operatorname{Arctan}", "\\Card": "\\operatorname{Card}", "\\tr": "\\operatorname{tr}", "\\dd": "\\mathrm{d}", "\\e": "\\mathrm{e}", "\\ent": "\\llbracket #1,#2\\rrbracket", "\\eps": "\\varepsilon", "\\GL": "\\mathrm{GL}", "\\Mat": "\\operatorname{Mat}", "\\pgcd": "\\operatorname{pgcd}", "\\ppcm": "\\operatorname{ppcm}", "\\Cov": "\\operatorname{Cov}", "\\det": "\\operatorname{det}", "\\ind": "\\mathbf{1}", "\\sgn": "\\operatorname{sgn}"};
+  document.querySelectorAll('.tx').forEach(function (el) {
+    try { katex.render(el.textContent, el, { displayMode: el.classList.contains('d'), throwOnError: false, strict: 'ignore', macros: Object.assign({}, M) }); } catch (e) {}
+  });
+});
+</script>
+</body>
+</html>
